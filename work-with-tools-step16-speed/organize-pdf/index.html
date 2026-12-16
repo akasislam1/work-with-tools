@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#1f4bd8" />
+<title>Organize PDF Online – Reorder, Rotate &amp; Merge Pages | Work With Tools</title>
+<meta name="description" content="Reorder, rotate, delete and merge PDF pages for free, right in your browser. Drag and drop to organize your PDF — nothing is ever uploaded." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blue-700:#1a3fb8;
+    --blue-600:#1f4bd8;
+    --blue-500:#3b63e6;
+    --blue-100:#e8edfc;
+    --blue-50:#eef1fb;
+    --amber-500:#f5a623;
+    --amber-600:#e2950f;
+    --navy-900:#0f1a3d;
+    --navy-800:#16224a;
+    --ink-900:#111827;
+    --ink-600:#4b5563;
+    --ink-400:#9ca3af;
+    --line-200:#e5e7eb;
+    --red-600:#dc2626;
+    --red-50:#fdecec;
+    --green-600:#16a34a;
+    --radius-lg:16px;
+    --radius-md:10px;
+    --shadow-card:0 1px 2px rgba(16,24,40,.04), 0 1px 3px rgba(16,24,40,.06);
+    --shadow-pop:0 8px 24px rgba(16,24,40,.16);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Inter',system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    color:var(--ink-900);
+    background:#ffffff;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none;}
+  button{font-family:inherit;cursor:pointer;}
+  img{max-width:100%;display:block;}
+
+  /* ---------- Header ---------- */
+  .site-header{
+    background:var(--blue-600);
+    color:#fff;
+    position:sticky;top:0;z-index:40;
+  }
+  .site-header .inner{
+    max-width:1180px;margin:0 auto;padding:14px 24px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+  }
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem;color:#fff;}
+  .logo .mark{
+    width:30px;height:30px;border-radius:8px;background:var(--amber-500);
+    display:flex;align-items:center;justify-content:center;font-weight:900;color:#17203f;
+  }
+  .nav-links{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+  .nav-links a{
+    font-weight:600;font-size:.92rem;padding:9px 14px;border-radius:9px;
+    color:#eaf0ff;white-space:nowrap;
+  }
+  .nav-links a.pill{background:rgba(255,255,255,.14);}
+  .nav-links a.signup{background:#fff;color:var(--blue-600);}
+  .nav-links a.premium{background:var(--amber-500);color:#2a1a02;}
+
+  /* ---------- Hero ---------- */
+  .hero{background:var(--blue-50);border-bottom:1px solid var(--line-200);}
+  .hero .inner{max-width:1180px;margin:0 auto;padding:40px 24px 32px;}
+  .hero h1{font-size:2.1rem;font-weight:900;letter-spacing:-0.02em;margin:0 0 10px;}
+  .hero p{color:var(--ink-600);font-size:1.02rem;max-width:640px;margin:0;line-height:1.5;}
+
+  main{max-width:1180px;margin:0 auto;padding:28px 24px 64px;}
+
+  /* ---------- Dropzone ---------- */
+  .dropzone-card{
+    background:#fff;border:2px dashed #c7d2fe;border-radius:var(--radius-lg);
+    padding:64px 24px;text-align:center;transition:border-color .15s, background .15s;
+  }
+  .dropzone-card.drag-over{border-color:var(--blue-500);background:var(--blue-50);}
+  .dropzone-card h2{margin:0 0 6px;font-size:1.3rem;font-weight:800;}
+  .dropzone-card p{margin:0 0 20px;color:var(--ink-600);}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;border:none;border-radius:10px;
+    font-weight:700;font-size:.95rem;padding:12px 22px;transition:transform .05s, background .15s, box-shadow .15s;
+  }
+  .btn:active{transform:translateY(1px);}
+  .btn-primary{background:var(--blue-600);color:#fff;}
+  .btn-primary:hover{background:var(--blue-700);}
+  .btn-ghost{background:#fff;color:var(--ink-900);border:1px solid var(--line-200);}
+  .btn-ghost:hover{background:#f9fafb;}
+  .btn-danger-ghost{background:#fff;color:var(--red-600);border:1px solid #f3c6c6;}
+  .btn-danger-ghost:hover{background:var(--red-50);}
+  .btn-sm{padding:8px 14px;font-size:.85rem;border-radius:9px;}
+  .btn:disabled{opacity:.45;cursor:not-allowed;}
+  .hint{color:var(--ink-400);font-size:.85rem;margin-top:18px;}
+  #fileInput, #addInput{display:none;}
+
+  /* ---------- Workspace ---------- */
+  .workspace{display:none;}
+  .workspace.active{display:block;}
+  .toolbar{
+    display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    background:#fff;border:1px solid var(--line-200);border-radius:var(--radius-md);
+    padding:12px 14px;margin-bottom:18px;position:sticky;top:66px;z-index:20;
+    box-shadow:var(--shadow-card);
+  }
+  .toolbar .spacer{flex:1;}
+  .toolbar .sep{width:1px;height:26px;background:var(--line-200);margin:0 4px;}
+  .doc-summary{font-weight:700;font-size:.92rem;color:var(--ink-900);white-space:nowrap;}
+  .doc-summary span{color:var(--ink-600);font-weight:500;}
+
+  .page-grid{
+    display:grid;grid-template-columns:repeat(auto-fill, minmax(150px, 1fr));
+    gap:18px;
+  }
+  .page-card{
+    position:relative;background:#fff;border:1px solid var(--line-200);border-radius:12px;
+    padding:10px 10px 34px;box-shadow:var(--shadow-card);
+    transition:box-shadow .15s, border-color .15s, opacity .15s;
+    touch-action:none;
+  }
+  .page-card.selected{border-color:var(--blue-500);box-shadow:0 0 0 3px var(--blue-100);}
+  .page-card.dragging{opacity:.35;}
+  .page-card.drop-target{border-color:var(--blue-500);}
+  .thumb-wrap{
+    background:#f3f4f6;border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center;
+    aspect-ratio:3/4;cursor:grab;position:relative;
+  }
+  .thumb-wrap:active{cursor:grabbing;}
+  .thumb-wrap img{
+    width:100%;height:100%;object-fit:contain;background:#fff;
+    transition:transform .18s ease;
+  }
+  .page-num{
+    position:absolute;left:0;right:0;bottom:8px;text-align:center;
+    font-size:.78rem;font-weight:700;color:var(--ink-600);
+  }
+  .page-controls{
+    position:absolute;top:6px;left:6px;right:6px;display:flex;justify-content:space-between;
+    opacity:0;transition:opacity .12s;
+  }
+  .page-card:hover .page-controls, .page-card.selected .page-controls{opacity:1;}
+  .icon-btn{
+    width:28px;height:28px;border-radius:50%;border:none;background:rgba(17,24,39,.72);
+    color:#fff;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(2px);
+  }
+  .icon-btn:hover{background:rgba(17,24,39,.9);}
+  .icon-btn.danger:hover{background:var(--red-600);}
+  .select-check{
+    position:absolute;top:6px;left:6px;width:20px;height:20px;border-radius:6px;
+    border:2px solid rgba(255,255,255,.9);background:rgba(17,24,39,.3);cursor:pointer;
+  }
+  .select-check.checked{background:var(--blue-600);border-color:var(--blue-600);}
+  .select-check.checked::after{
+    content:"";display:block;width:6px;height:10px;border:solid #fff;border-width:0 2px 2px 0;
+    transform:rotate(45deg);margin:2px auto 0;
+  }
+  .add-card{
+    display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;
+    border:2px dashed var(--line-200);border-radius:12px;min-height:180px;color:var(--ink-600);
+    background:#fafbff;font-weight:600;font-size:.88rem;
+  }
+  .add-card:hover{border-color:var(--blue-500);color:var(--blue-600);background:var(--blue-50);}
+
+  /* ---------- Loading overlay ---------- */
+  .loading-overlay{
+    display:none;position:fixed;inset:0;background:rgba(15,20,40,.55);z-index:100;
+    align-items:center;justify-content:center;
+  }
+  .loading-overlay.active{display:flex;}
+  .loading-box{
+    background:#fff;border-radius:16px;padding:28px 34px;text-align:center;min-width:240px;box-shadow:var(--shadow-pop);
+  }
+  .spinner{
+    width:34px;height:34px;border-radius:50%;border:4px solid var(--blue-100);border-top-color:var(--blue-600);
+    margin:0 auto 14px;animation:spin .8s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg);}}
+  .loading-box p{margin:0;font-weight:600;color:var(--ink-900);}
+  .loading-box small{color:var(--ink-600);}
+
+  /* ---------- Toast ---------- */
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);
+    background:var(--navy-900);color:#fff;padding:12px 18px;border-radius:12px;
+    display:flex;align-items:center;gap:14px;font-size:.9rem;font-weight:600;
+    box-shadow:var(--shadow-pop);opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;z-index:120;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto;}
+  .toast button{background:none;border:none;color:#9ec1ff;font-weight:700;}
+  .error-banner{
+    background:var(--red-50);border:1px solid #f3c6c6;color:#9b1c1c;border-radius:12px;
+    padding:14px 16px;font-size:.9rem;margin-bottom:18px;display:none;
+  }
+  .error-banner.active{display:block;}
+
+  /* ---------- Footer ---------- */
+  .site-footer{background:var(--navy-900);color:#c9d2ef;}
+  .site-footer .inner{
+    max-width:1180px;margin:0 auto;padding:44px 24px 20px;
+    display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:28px;
+  }
+  .site-footer h3{color:#fff;font-size:.9rem;margin:0 0 12px;}
+  .site-footer .brand p{color:#93a0c9;font-size:.88rem;line-height:1.5;max-width:260px;}
+  .site-footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;}
+  .site-footer a{color:#c9d2ef;font-size:.88rem;}
+  .site-footer a:hover{color:#fff;}
+  .foot-bottom{
+    border-top:1px solid rgba(255,255,255,.08);max-width:1180px;margin:0 auto;
+    padding:16px 24px 26px;color:#93a0c9;font-size:.82rem;
+  }
+  .foot-bottom a{color:#c9d2ef;}
+
+  @media (max-width:720px){
+    .site-footer .inner{grid-template-columns:1fr 1fr;}
+    .toolbar{position:static;}
+    .hero h1{font-size:1.6rem;}
+    .dropzone-card{padding:44px 18px;}
+  }
+</style>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="canonical" href="https://workwithtool.com/organize-pdf/">
+<meta property="og:url" content="https://workwithtool.com/organize-pdf/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Organize PDF", "url": "https://workwithtool.com/organize-pdf/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Reorder, rotate, delete and merge PDF pages for free, right in your browser. Drag and drop to organize your PDF — nothing is ever uploaded."}</script>
+</head>
+<body>
+
+  <div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+
+  <section class="hero">
+    <div class="inner">
+      <h1>Organize PDF</h1>
+      <p>Reorder, rotate, delete and combine the pages of one or more PDFs by dragging them into place — then download the result. Everything happens in your browser; your files are never uploaded anywhere.</p>
+    </div>
+  </section>
+
+  <main>
+    <div class="error-banner" id="errorBanner"></div>
+
+    <div class="dropzone-card" id="dropzone">
+      <h2 id="dzTitle">Drop your PDF here</h2>
+      <p id="dzSubtitle">or choose one or more files from your computer</p>
+      <button class="btn btn-primary" id="chooseBtn" type="button">Choose PDF</button>
+      <div class="hint">Your file never leaves your device.</div>
+    </div>
+    <input type="file" id="fileInput" accept="application/pdf" multiple />
+
+    <div class="workspace" id="workspace">
+      <div class="toolbar">
+        <div class="doc-summary" id="docSummary">0 pages</div>
+        <div class="sep"></div>
+        <button class="btn btn-ghost btn-sm" id="selectAllBtn" type="button">Select all</button>
+        <button class="btn btn-ghost btn-sm" id="clearSelectBtn" type="button" style="display:none;">Clear selection</button>
+        <button class="btn btn-ghost btn-sm" id="rotateSelBtn" type="button" disabled>Rotate ↻</button>
+        <button class="btn btn-ghost btn-sm" id="duplicateSelBtn" type="button" disabled>Duplicate</button>
+        <button class="btn btn-danger-ghost btn-sm" id="deleteSelBtn" type="button" disabled>Delete</button>
+        <div class="spacer"></div>
+        <button class="btn btn-ghost btn-sm" id="addMoreBtn" type="button">+ Add PDF</button>
+        <button class="btn btn-ghost btn-sm" id="resetBtn" type="button">Start over</button>
+        <button class="btn btn-primary" id="downloadBtn" type="button">Download PDF</button>
+      </div>
+      <input type="file" id="addInput" accept="application/pdf" multiple />
+
+      <div class="page-grid" id="pageGrid"></div>
+    </div>
+  </main>
+
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-box">
+      <div class="spinner"></div>
+      <p id="loadingText">Reading your PDF…</p>
+      <small id="loadingSub"></small>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">
+    <span id="toastMsg"></span>
+    <button id="toastAction" type="button" style="display:none;">Undo</button>
+  </div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script>
+(function(){
+  "use strict";
+
+  pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+  // ---------- State ----------
+  var docs = [];     // { id, name, pdfLibDoc, pageCount }
+  var pages = [];    // { uid, docId, pageIndex, baseRotation, extraRotation, thumbUrl, selected }
+  var uidCounter = 0;
+  var docCounter = 0;
+  var lastDeleted = null; // for undo: { items:[{page,index}] }
+
+  // ---------- DOM ----------
+  var dropzone = document.getElementById('dropzone');
+  var dzTitle = document.getElementById('dzTitle');
+  var dzSubtitle = document.getElementById('dzSubtitle');
+  var chooseBtn = document.getElementById('chooseBtn');
+  var fileInput = document.getElementById('fileInput');
+  var addInput = document.getElementById('addInput');
+  var addMoreBtn = document.getElementById('addMoreBtn');
+  var workspace = document.getElementById('workspace');
+  var pageGrid = document.getElementById('pageGrid');
+  var docSummary = document.getElementById('docSummary');
+  var loadingOverlay = document.getElementById('loadingOverlay');
+  var loadingText = document.getElementById('loadingText');
+  var loadingSub = document.getElementById('loadingSub');
+  var errorBanner = document.getElementById('errorBanner');
+  var toast = document.getElementById('toast');
+  var toastMsg = document.getElementById('toastMsg');
+  var toastAction = document.getElementById('toastAction');
+  var selectAllBtn = document.getElementById('selectAllBtn');
+  var clearSelectBtn = document.getElementById('clearSelectBtn');
+  var rotateSelBtn = document.getElementById('rotateSelBtn');
+  var duplicateSelBtn = document.getElementById('duplicateSelBtn');
+  var deleteSelBtn = document.getElementById('deleteSelBtn');
+  var resetBtn = document.getElementById('resetBtn');
+  var downloadBtn = document.getElementById('downloadBtn');
+
+  var toastTimer = null;
+
+  // ---------- Helpers ----------
+  function showLoading(text, sub){
+    loadingText.textContent = text || 'Working…';
+    loadingSub.textContent = sub || '';
+    loadingOverlay.classList.add('active');
+  }
+  function hideLoading(){ loadingOverlay.classList.remove('active'); }
+  function showError(msg){
+    errorBanner.textContent = msg;
+    errorBanner.classList.add('active');
+  }
+  function clearError(){
+    errorBanner.textContent = '';
+    errorBanner.classList.remove('active');
+  }
+  function showToast(msg, actionLabel, actionFn){
+    toastMsg.textContent = msg;
+    if (actionLabel && actionFn){
+      toastAction.style.display = 'inline-block';
+      toastAction.textContent = actionLabel;
+      toastAction.onclick = function(){
+        actionFn();
+        toast.classList.remove('show');
+      };
+    } else {
+      toastAction.style.display = 'none';
+      toastAction.onclick = null;
+    }
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 5000);
+  }
+
+  function updateSummary(){
+    var n = pages.length;
+    docSummary.textContent = n + (n === 1 ? ' page' : ' pages') +
+      (docs.length > 1 ? ' · ' + docs.length + ' files' : '');
+  }
+
+  function updateBulkButtons(){
+    var selCount = pages.filter(function(p){ return p.selected; }).length;
+    rotateSelBtn.disabled = selCount === 0;
+    duplicateSelBtn.disabled = selCount === 0;
+    deleteSelBtn.disabled = selCount === 0;
+    clearSelectBtn.style.display = selCount > 0 ? 'inline-flex' : 'none';
+    selectAllBtn.textContent = (selCount === pages.length && pages.length > 0) ? 'Deselect all' : 'Select all';
+  }
+
+  // ---------- Loading a PDF ----------
+  function loadFiles(fileList, isAppend){
+    var files = Array.prototype.filter.call(fileList, function(f){
+      return f.type === 'application/pdf' || /\.pdf$/i.test(f.name);
+    });
+    if (files.length === 0){
+      showError('Please choose a PDF file.');
+      return;
+    }
+    clearError();
+    showLoading('Reading your PDF…', files.length > 1 ? ('0 of ' + files.length + ' files') : '');
+
+    var chain = Promise.resolve();
+    files.forEach(function(file, fi){
+      chain = chain.then(function(){
+        loadingSub.textContent = files.length > 1 ? ((fi+1) + ' of ' + files.length + ' files') : file.name;
+        return loadOneFile(file);
+      });
+    });
+    chain.then(function(){
+      hideLoading();
+      if (!isAppend){
+        dropzone.style.display = 'none';
+      }
+      workspace.classList.add('active');
+      renderGrid();
+    }).catch(function(err){
+      console.error(err);
+      hideLoading();
+      showError('That file could not be read. It may be corrupted or password-protected, and encrypted PDFs cannot be opened in the browser yet.');
+    });
+  }
+
+  function loadOneFile(file){
+    return file.arrayBuffer().then(function(buf){
+      // Keep a copy for pdf-lib (it may detach/transfer the buffer) and one for pdf.js
+      var bufForLib = buf.slice(0);
+      var bufForJs = buf.slice(0);
+
+      return Promise.all([
+        PDFLib.PDFDocument.load(bufForLib, { ignoreEncryption: false }),
+        pdfjsLib.getDocument({ data: bufForJs }).promise
+      ]).then(function(results){
+        var pdfLibDoc = results[0];
+        var pdfJsDoc = results[1];
+        var docId = 'd' + (docCounter++);
+        var pageCount = pdfLibDoc.getPageCount();
+
+        docs.push({ id: docId, name: file.name, pdfLibDoc: pdfLibDoc, pageCount: pageCount });
+
+        var renderChain = Promise.resolve();
+        var _loop = function(i){
+          renderChain = renderChain.then(function(){
+            return renderThumbnail(pdfJsDoc, i + 1).then(function(dataUrl){
+              var baseRotation = pdfLibDoc.getPage(i).getRotation().angle;
+              pages.push({
+                uid: 'p' + (uidCounter++),
+                docId: docId,
+                pageIndex: i,
+                baseRotation: ((baseRotation % 360) + 360) % 360,
+                extraRotation: 0,
+                thumbUrl: dataUrl,
+                selected: false
+              });
+            });
+          });
+        };
+        for (var i = 0; i < pageCount; i++) { _loop(i); }
+        return renderChain;
+      });
+    });
+  }
+
+  function renderThumbnail(pdfJsDoc, pageNum){
+    return pdfJsDoc.getPage(pageNum).then(function(page){
+      var targetWidth = 320;
+      var baseViewport = page.getViewport({ scale: 1 });
+      var scale = targetWidth / baseViewport.width;
+      var viewport = page.getViewport({ scale: scale });
+      var canvas = document.createElement('canvas');
+      canvas.width = Math.ceil(viewport.width);
+      canvas.height = Math.ceil(viewport.height);
+      var ctx = canvas.getContext('2d');
+      return page.render({ canvasContext: ctx, viewport: viewport }).promise.then(function(){
+        var url = canvas.toDataURL('image/jpeg', 0.82);
+        canvas.width = 0; canvas.height = 0; // free memory
+        return url;
+      });
+    });
+  }
+
+  // ---------- Rendering the grid ----------
+  function renderGrid(){
+    pageGrid.innerHTML = '';
+    pages.forEach(function(p, idx){
+      pageGrid.appendChild(buildCard(p, idx));
+    });
+    var addCard = document.createElement('div');
+    addCard.className = 'add-card';
+    addCard.innerHTML = '<div style="font-size:1.4rem;">+</div><div>Add another PDF</div>';
+    addCard.addEventListener('click', function(){ addInput.click(); });
+    pageGrid.appendChild(addCard);
+
+    updateSummary();
+    updateBulkButtons();
+  }
+
+  function buildCard(p, idx){
+    var card = document.createElement('div');
+    card.className = 'page-card' + (p.selected ? ' selected' : '');
+    card.dataset.uid = p.uid;
+
+    var check = document.createElement('div');
+    check.className = 'select-check' + (p.selected ? ' checked' : '');
+    check.addEventListener('click', function(e){
+      e.stopPropagation();
+      p.selected = !p.selected;
+      renderGrid();
+    });
+
+    var controls = document.createElement('div');
+    controls.className = 'page-controls';
+
+    var rotateBtn = document.createElement('button');
+    rotateBtn.className = 'icon-btn';
+    rotateBtn.type = 'button';
+    rotateBtn.title = 'Rotate 90°';
+    rotateBtn.innerHTML = rotateIconSvg();
+    rotateBtn.addEventListener('click', function(e){
+      e.stopPropagation();
+      p.extraRotation = (p.extraRotation + 90) % 360;
+      updateThumbTransform(card, p);
+    });
+
+    var delBtn = document.createElement('button');
+    delBtn.className = 'icon-btn danger';
+    delBtn.type = 'button';
+    delBtn.title = 'Delete page';
+    delBtn.innerHTML = trashIconSvg();
+    delBtn.addEventListener('click', function(e){
+      e.stopPropagation();
+      deletePages([p.uid]);
+    });
+
+    controls.appendChild(rotateBtn);
+    controls.appendChild(delBtn);
+
+    var thumbWrap = document.createElement('div');
+    thumbWrap.className = 'thumb-wrap';
+    var img = document.createElement('img');
+    img.src = p.thumbUrl;
+    img.draggable = false;
+    img.style.transform = 'rotate(' + p.extraRotation + 'deg)';
+    thumbWrap.appendChild(img);
+
+    var num = document.createElement('div');
+    num.className = 'page-num';
+    num.textContent = String(idx + 1);
+
+    card.appendChild(check);
+    card.appendChild(controls);
+    card.appendChild(thumbWrap);
+    card.appendChild(num);
+
+    attachDrag(card, thumbWrap, p);
+
+    return card;
+  }
+
+  function updateThumbTransform(card, p){
+    var img = card.querySelector('.thumb-wrap img');
+    if (img) img.style.transform = 'rotate(' + p.extraRotation + 'deg)';
+  }
+
+  function rotateIconSvg(){
+    return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3.5-7.1"/><path d="M21 3v6h-6"/></svg>';
+  }
+  function trashIconSvg(){
+    return '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>';
+  }
+
+  // ---------- Drag to reorder (mouse + touch, unified via pointer events) ----------
+  var dragState = null;
+
+  function attachDrag(card, handle, p){
+    handle.addEventListener('pointerdown', function(e){
+      if (e.button !== undefined && e.button !== 0) return;
+      e.preventDefault();
+      var rect = card.getBoundingClientRect();
+      dragState = {
+        uid: p.uid,
+        card: card,
+        startX: e.clientX,
+        startY: e.clientY,
+        origRect: rect,
+        moved: false
+      };
+      if (handle.setPointerCapture) handle.setPointerCapture(e.pointerId);
+      document.addEventListener('pointermove', onDragMove);
+      document.addEventListener('pointerup', onDragEnd);
+    });
+  }
+
+  function onDragMove(e){
+    if (!dragState) return;
+    var dx = e.clientX - dragState.startX;
+    var dy = e.clientY - dragState.startY;
+    if (!dragState.moved && Math.abs(dx) < 4 && Math.abs(dy) < 4) return;
+    dragState.moved = true;
+    dragState.card.classList.add('dragging');
+    dragState.card.style.position = 'relative';
+    dragState.card.style.zIndex = '50';
+    dragState.card.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(1.03)';
+    dragState.card.style.pointerEvents = 'none';
+
+    // find card under pointer
+    var el = document.elementFromPoint(e.clientX, e.clientY);
+    var overCard = el ? el.closest('.page-card') : null;
+    Array.prototype.forEach.call(pageGrid.querySelectorAll('.page-card'), function(c){
+      c.classList.remove('drop-target');
+    });
+    if (overCard && overCard !== dragState.card){
+      overCard.classList.add('drop-target');
+      dragState.overUid = overCard.dataset.uid;
+    } else {
+      dragState.overUid = null;
+    }
+  }
+
+  function onDragEnd(e){
+    if (!dragState) return;
+    document.removeEventListener('pointermove', onDragMove);
+    document.removeEventListener('pointerup', onDragEnd);
+
+    var card = dragState.card;
+    card.classList.remove('dragging');
+    card.style.position = '';
+    card.style.zIndex = '';
+    card.style.transform = '';
+    card.style.pointerEvents = '';
+    Array.prototype.forEach.call(pageGrid.querySelectorAll('.page-card'), function(c){
+      c.classList.remove('drop-target');
+    });
+
+    if (dragState.moved && dragState.overUid){
+      var fromIdx = pages.findIndex(function(p){ return p.uid === dragState.uid; });
+      var toIdx = pages.findIndex(function(p){ return p.uid === dragState.overUid; });
+      if (fromIdx !== -1 && toIdx !== -1 && fromIdx !== toIdx){
+        var item = pages.splice(fromIdx, 1)[0];
+        pages.splice(toIdx, 0, item);
+        renderGrid();
+      }
+    }
+    dragState = null;
+  }
+
+  // ---------- Bulk actions ----------
+  function deletePages(uids){
+    var removed = [];
+    uids.forEach(function(uid){
+      var idx = pages.findIndex(function(p){ return p.uid === uid; });
+      if (idx !== -1){
+        removed.push({ page: pages[idx], index: idx });
+      }
+    });
+    // remove from highest index first so earlier indices stay valid
+    removed.sort(function(a,b){ return b.index - a.index; });
+    removed.forEach(function(r){ pages.splice(r.index, 1); });
+
+    if (pages.length === 0){
+      // nothing left — go back to dropzone
+      resetAll();
+      return;
+    }
+
+    lastDeleted = removed.sort(function(a,b){ return a.index - b.index; });
+    renderGrid();
+    showToast(
+      removed.length === 1 ? 'Page deleted.' : (removed.length + ' pages deleted.'),
+      'Undo',
+      function(){
+        lastDeleted.forEach(function(r){
+          pages.splice(Math.min(r.index, pages.length), 0, r.page);
+        });
+        renderGrid();
+      }
+    );
+  }
+
+  function rotateSelected(){
+    pages.forEach(function(p){
+      if (p.selected) p.extraRotation = (p.extraRotation + 90) % 360;
+    });
+    renderGrid();
+  }
+
+  function duplicateSelected(){
+    var next = [];
+    pages.forEach(function(p){
+      next.push(p);
+      if (p.selected){
+        next.push({
+          uid: 'p' + (uidCounter++),
+          docId: p.docId,
+          pageIndex: p.pageIndex,
+          baseRotation: p.baseRotation,
+          extraRotation: p.extraRotation,
+          thumbUrl: p.thumbUrl,
+          selected: false
+        });
+      }
+    });
+    pages = next;
+    renderGrid();
+  }
+
+  function deleteSelected(){
+    var uids = pages.filter(function(p){ return p.selected; }).map(function(p){ return p.uid; });
+    deletePages(uids);
+  }
+
+  function selectAllToggle(){
+    var allSelected = pages.every(function(p){ return p.selected; }) && pages.length > 0;
+    pages.forEach(function(p){ p.selected = !allSelected; });
+    renderGrid();
+  }
+
+  function clearSelection(){
+    pages.forEach(function(p){ p.selected = false; });
+    renderGrid();
+  }
+
+  function resetAll(){
+    docs = [];
+    pages = [];
+    dropzone.style.display = '';
+    workspace.classList.remove('active');
+    fileInput.value = '';
+    addInput.value = '';
+    clearError();
+  }
+
+  // ---------- Download ----------
+  function downloadPdf(){
+    if (pages.length === 0) return;
+    showLoading('Building your PDF…', pages.length + ' pages');
+
+    PDFLib.PDFDocument.create().then(function(outDoc){
+      var chain = Promise.resolve();
+      pages.forEach(function(p){
+        chain = chain.then(function(){
+          var srcDoc = docs.find(function(d){ return d.id === p.docId; }).pdfLibDoc;
+          return outDoc.copyPages(srcDoc, [p.pageIndex]).then(function(copied){
+            var copiedPage = copied[0];
+            var totalRotation = (p.baseRotation + p.extraRotation) % 360;
+            copiedPage.setRotation(PDFLib.degrees(totalRotation));
+            outDoc.addPage(copiedPage);
+          });
+        });
+      });
+      return chain.then(function(){ return outDoc.save(); });
+    }).then(function(bytes){
+      hideLoading();
+      var blob = new Blob([bytes], { type: 'application/pdf' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      var baseName = docs.length === 1 ? docs[0].name.replace(/\.pdf$/i, '') : 'merged';
+      a.href = url;
+      a.download = baseName + '-organized.pdf';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+    }).catch(function(err){
+      console.error(err);
+      hideLoading();
+      showError('Something went wrong while building the PDF. Please try again.');
+    });
+  }
+
+  // ---------- Wire up events ----------
+  chooseBtn.addEventListener('click', function(){ fileInput.click(); });
+  dropzone.addEventListener('click', function(e){
+    if (e.target === dropzone) fileInput.click();
+  });
+  fileInput.addEventListener('change', function(){
+    if (fileInput.files.length) loadFiles(fileInput.files, false);
+  });
+  addMoreBtn.addEventListener('click', function(){ addInput.click(); });
+  addInput.addEventListener('change', function(){
+    if (addInput.files.length) loadFiles(addInput.files, true);
+    addInput.value = '';
+  });
+
+  ['dragenter','dragover'].forEach(function(evt){
+    dropzone.addEventListener(evt, function(e){
+      e.preventDefault(); e.stopPropagation();
+      dropzone.classList.add('drag-over');
+    });
+  });
+  ['dragleave','drop'].forEach(function(evt){
+    dropzone.addEventListener(evt, function(e){
+      e.preventDefault(); e.stopPropagation();
+      dropzone.classList.remove('drag-over');
+    });
+  });
+  dropzone.addEventListener('drop', function(e){
+    if (e.dataTransfer && e.dataTransfer.files.length) loadFiles(e.dataTransfer.files, false);
+  });
+
+  // Allow dropping onto the whole workspace too (merge more files in)
+  document.addEventListener('dragover', function(e){
+    if (workspace.classList.contains('active')) e.preventDefault();
+  });
+  document.addEventListener('drop', function(e){
+    if (workspace.classList.contains('active') && e.target.closest && !e.target.closest('.dropzone-card')){
+      if (e.dataTransfer && e.dataTransfer.files.length){
+        e.preventDefault();
+        loadFiles(e.dataTransfer.files, true);
+      }
+    }
+  });
+
+  selectAllBtn.addEventListener('click', selectAllToggle);
+  clearSelectBtn.addEventListener('click', clearSelection);
+  rotateSelBtn.addEventListener('click', rotateSelected);
+  duplicateSelBtn.addEventListener('click', duplicateSelected);
+  deleteSelBtn.addEventListener('click', deleteSelected);
+  resetBtn.addEventListener('click', function(){
+    if (confirm('Start over? This will clear all loaded pages.')) resetAll();
+  });
+  downloadBtn.addEventListener('click', downloadPdf);
+
+})();
+</script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

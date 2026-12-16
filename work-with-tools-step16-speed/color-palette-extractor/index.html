@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Color Palette Extractor and Contrast Checker – Work With Tools</title>
+<meta name="description" content="Extract a color palette from any image and check WCAG and APCA contrast. Free, runs in your browser, no uploads.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="Color Palette Extractor and Contrast Checker – Work With Tools">
+<meta property="og:description" content="Extract a color palette from any image and check WCAG/APCA contrast. Free, no uploads.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="../assets/site.css">
+<meta name="theme-color" content="#1f4bd8">
+<style>
+:root{--brand:#1f4bd8;--brand-ink:#fff;--bg:#f5f7fc;--card:#fff;--ink:#0f172a;--muted:#5b6475;--line:#dde3ef;--ok:#0b7a3b;--okbg:#e3f6ea;--bad:#b42318;--badbg:#fdeaea;--r:10px;--font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+@media(prefers-color-scheme:dark){:root{--brand:#6d8dff;--brand-ink:#0b1220;--bg:#0c1220;--card:#141c2e;--ink:#e8edf8;--muted:#9aa6bd;--line:#26314a;--ok:#6fe3a0;--okbg:#10301f;--bad:#ff9b92;--badbg:#3a1614}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.5;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header.top{border-bottom:1px solid var(--line);background:var(--card)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:56px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink);text-decoration:none}
+.logo{width:28px;height:28px;border-radius:7px;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-size:15px}
+header.top a.all{color:var(--muted);text-decoration:none;font-size:14px}
+h1{font-size:clamp(26px,4.4vw,38px);line-height:1.15;margin:34px 0 10px;letter-spacing:-.02em}
+.lead{color:var(--muted);max-width:62ch;margin:0 0 22px}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:22px}
+.tab{appearance:none;background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;font:inherit;font-weight:600;color:var(--muted);cursor:pointer;margin-bottom:-1px}
+.tab[aria-selected=true]{color:var(--brand);border-color:var(--brand)}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.drop{border:2px dashed var(--line);border-radius:var(--r);padding:34px 18px;text-align:center;background:var(--card);transition:border-color .15s,background .15s}
+.drop.over{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 8%,var(--card))}
+.drop p{margin:6px 0;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:6px;background:var(--brand);color:var(--brand-ink);border:0;border-radius:8px;padding:9px 16px;font:inherit;font-weight:600;cursor:pointer}
+.btn.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.sm{padding:5px 10px;font-size:13px}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.grid2{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:18px;align-items:start}
+@media(max-width:800px){.grid2{grid-template-columns:1fr}}
+#view{max-width:100%;border-radius:8px;display:block;cursor:crosshair;margin:0 auto;border:1px solid var(--line)}
+.ctl{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:14px 0}
+.ctl label{display:flex;align-items:center;gap:8px;font-size:14px}
+input[type=range]{accent-color:var(--brand)}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.sw{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card)}
+.sw .chip{height:92px;padding:10px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;border:0;width:100%;text-align:left;font:inherit}
+.sw .chip b{font-size:17px;letter-spacing:.02em}
+.sw .chip small{font-size:12px;opacity:.9}
+.sw .meta{padding:8px 10px;font-size:12px;color:var(--muted);display:grid;gap:6px}
+.sw .acts{display:flex;gap:5px;flex-wrap:wrap}
+.strip{display:flex;height:44px;border-radius:8px;overflow:hidden;margin:0 0 14px;border:1px solid var(--line)}
+.strip i{display:block}
+h2{font-size:18px;margin:26px 0 10px}
+textarea{width:100%;min-height:130px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;resize:vertical}
+select,input[type=text]{font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.mx{overflow-x:auto}
+table.mx2{border-collapse:separate;border-spacing:3px;font-size:12px}
+table.mx2 th{font-weight:500;color:var(--muted);padding:2px 6px}
+table.mx2 td button{min-width:64px;height:40px;border-radius:6px;border:1px solid var(--line);font:inherit;font-weight:600;cursor:pointer}
+table.mx2 td.na{background:var(--bg);border-radius:6px}
+.fields{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end}
+@media(max-width:640px){.fields{grid-template-columns:1fr}}
+.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+.field .in{display:flex;gap:8px}
+.field input[type=color]{width:46px;height:42px;padding:2px;border:1px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer}
+.field input[type=text]{flex:1;min-width:0;font-family:ui-monospace,Menlo,Consolas,monospace;text-transform:uppercase}
+.ratio{font-size:clamp(40px,8vw,64px);font-weight:800;letter-spacing:-.03em;line-height:1}
+.ratio small{font-size:18px;font-weight:500;color:var(--muted)}
+table.res{width:100%;border-collapse:collapse;font-size:14px}
+table.res td{padding:8px 4px;border-top:1px solid var(--line)}
+table.res td:last-child{text-align:right}
+.badge{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700}
+.badge.p{background:var(--okbg);color:var(--ok)}
+.badge.f{background:var(--badbg);color:var(--bad)}
+.prev{border-radius:var(--r);padding:22px;border:1px solid var(--line)}
+.prev h3{margin:0 0 6px;font-size:26px}
+.prev p{margin:0 0 12px;font-size:16px}
+.prev .pb{display:inline-block;padding:8px 16px;border-radius:8px;border:2px solid;font-weight:600}
+.sug{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;padding:6px 0}
+.dot{width:20px;height:20px;border-radius:5px;border:1px solid var(--line);display:inline-block;vertical-align:middle}
+.note{font-size:13px;color:var(--muted)}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+footer{margin:44px 0 30px;color:var(--muted);font-size:13px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<link rel="canonical" href="https://workwithtool.com/color-palette-extractor/">
+<meta property="og:url" content="https://workwithtool.com/color-palette-extractor/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Color Palette Extractor", "url": "https://workwithtool.com/color-palette-extractor/", "applicationCategory": "Utility", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Extract a color palette from any image and check WCAG and APCA contrast. Free, runs in your browser, no uploads."}</script>
+</head>
+<body>
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<main class="wrap">
+<h1>Color palette extractor and contrast checker</h1>
+<p class="lead">Pull the main colors out of any image, then test them against WCAG and APCA contrast rules. Everything runs in your browser, so your images are never uploaded.</p>
+
+<div class="tabs" role="tablist">
+<button class="tab" role="tab" id="t1" aria-selected="true" aria-controls="p1">Extract palette</button>
+<button class="tab" role="tab" id="t2" aria-selected="false" aria-controls="p2">Contrast checker</button>
+</div>
+
+<section id="p1" role="tabpanel" aria-labelledby="t1">
+<div class="drop" id="drop">
+<p><strong>Drop an image here</strong>, paste it (Ctrl+V), or</p>
+<label class="btn" for="file">Choose image</label>
+<input type="file" id="file" accept="image/*" hidden>
+<p class="note">PNG, JPG, WebP, GIF, SVG. Transparent areas are ignored.</p>
+</div>
+
+<div id="work" hidden>
+<div class="grid2" style="margin-top:18px">
+<div class="card">
+<canvas id="view" aria-label="Uploaded image. Click to pick an exact color."></canvas>
+<p class="note" style="margin:10px 0 0">Click the image to add the exact pixel color.</p>
+<div class="row" style="margin-top:10px">
+<button class="btn sec sm" id="eye" hidden>Pick from screen</button>
+<label class="btn sec sm" for="file">Change image</label>
+</div>
+</div>
+<div>
+<div class="ctl">
+<label>Colors <input type="range" id="n" min="3" max="12" value="6" aria-label="Number of colors"> <output id="nout">6</output></label>
+<label><input type="checkbox" id="ign" checked> Ignore white and black backgrounds</label>
+</div>
+<div class="strip" id="strip"></div>
+<div class="swatches" id="sws"></div>
+</div>
+</div>
+
+<h2>Export</h2>
+<div class="card">
+<div class="row" style="margin-bottom:10px">
+<select id="fmt" aria-label="Export format"><option value="css">CSS variables</option><option value="scss">SCSS variables</option><option value="tw">Tailwind config</option><option value="json">JSON</option><option value="hex">Plain HEX list</option></select>
+<button class="btn sm" id="copyx">Copy</button>
+<button class="btn sec sm" id="png">Download PNG</button>
+</div>
+<textarea id="out" readonly aria-label="Exported palette"></textarea>
+</div>
+
+<h2>Contrast between palette colors</h2>
+<p class="note">Rows are backgrounds, columns are text. Click a pair to open it in the contrast checker.</p>
+<div class="card mx" id="mx"></div>
+</div>
+</section>
+
+<section id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+<div class="card">
+<div class="fields">
+<div class="field"><label for="fgt">Text color</label><div class="in"><input type="color" id="fgc" aria-label="Text color picker"><input type="text" id="fgt" maxlength="7" spellcheck="false"></div></div>
+<div class="field"><label for="bgt">Background color</label><div class="in"><input type="color" id="bgc" aria-label="Background color picker"><input type="text" id="bgt" maxlength="7" spellcheck="false"></div></div>
+<button class="btn sec" id="swap">Swap</button>
+</div>
+</div>
+<div class="grid2" style="margin-top:18px">
+<div class="card">
+<div class="ratio" id="ratio"></div>
+<p class="note" id="rlabel" style="margin:6px 0 14px"></p>
+<table class="res" id="res"></table>
+</div>
+<div>
+<div class="prev" id="prev"><h3>Large text sample</h3><p>The quick brown fox jumps over the lazy dog. This is normal body text at 16 pixels.</p><span class="pb" id="pbtn">Button or UI border</span></div>
+<div class="card" style="margin-top:14px" id="sugbox"></div>
+</div>
+</div>
+</section>
+
+<p class="note" style="margin:24px 0 0">WCAG 2.x ratios are exact. APCA (version 0.0.98G) is a draft guideline and is shown as guidance only.</p>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const clamp=(v,a=0,b=255)=>Math.max(a,Math.min(b,v));
+const hex2rgb=h=>{h=(h||'').trim().replace('#','');if(h.length===3)h=[...h].map(c=>c+c).join('');return/^[0-9a-f]{6}$/i.test(h)?[0,2,4].map(i=>parseInt(h.substr(i,2),16)):null};
+const rgb2hex=c=>'#'+c.map(v=>Math.round(clamp(v)).toString(16).padStart(2,'0')).join('').toUpperCase();
+const lin=v=>{v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)};
+const lum=c=>.2126*lin(c[0])+.7152*lin(c[1])+.0722*lin(c[2]);
+const ratio=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const flr=r=>(Math.floor(r*100)/100).toFixed(2);
+function apca(fg,bg){const Y=c=>.2126729*Math.pow(c[0]/255,2.4)+.7151522*Math.pow(c[1]/255,2.4)+.072175*Math.pow(c[2]/255,2.4);
+let t=Y(fg),b=Y(bg);const th=.022,cl=1.414;t=t>th?t:t+Math.pow(th-t,cl);b=b>th?b:b+Math.pow(th-b,cl);
+if(Math.abs(b-t)<.0005)return 0;let s;
+if(b>t){s=(Math.pow(b,.56)-Math.pow(t,.57))*1.14;return(s<.1?0:s-.027)*100}
+s=(Math.pow(b,.65)-Math.pow(t,.62))*1.14;return(s>-.1?0:s+.027)*100}
+function lab(c){const r=lin(c[0]),g=lin(c[1]),b=lin(c[2]);
+let x=(r*.4124564+g*.3575761+b*.1804375)/.95047,y=r*.2126729+g*.7151522+b*.072175,z=(r*.0193339+g*.119192+b*.9503041)/1.08883;
+const f=t=>t>.008856?Math.cbrt(t):7.787*t+16/116;x=f(x);y=f(y);z=f(z);return[116*y-16,500*(x-y),200*(y-z)]}
+function rgb2hsl([r,g,b]){r/=255;g/=255;b/=255;const M=Math.max(r,g,b),m=Math.min(r,g,b),d=M-m;let h=0,s=0;const l=(M+m)/2;
+if(d){s=d/(1-Math.abs(2*l-1));h=M===r?((g-b)/d)%6:M===g?(b-r)/d+2:(r-g)/d+4;h*=60;if(h<0)h+=360}return[h,s*100,l*100]}
+function hsl2rgb([h,s,l]){s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));return[f(0),f(8),f(4)].map(v=>v*255)}
+const fmtRgb=c=>`rgb(${c.map(Math.round).join(', ')})`;
+const fmtHsl=c=>{const h=rgb2hsl(c);return`hsl(${Math.round(h[0])}, ${Math.round(h[1])}%, ${Math.round(h[2])}%)`};
+const onCol=c=>ratio([255,255,255],c)>=ratio([11,18,32],c)?'#fff':'#0b1220';
+
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1400)}
+async function copy(text,msg){try{await navigator.clipboard.writeText(text)}catch(e){const a=document.createElement('textarea');a.value=text;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}toast(msg||'Copied '+text)}
+
+/* tabs */
+function tab(i){[1,2].forEach(k=>{$('#t'+k).setAttribute('aria-selected',k===i);$('#p'+k).hidden=k!==i});history.replaceState(null,'',i===2?'#contrast':'#')}
+$('#t1').onclick=()=>tab(1);$('#t2').onclick=()=>tab(2);
+
+/* ---------- extraction ---------- */
+let pal=[],sample=null;
+function kmeans(pts,K,seed){
+let s=seed;const rnd=()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const d2=(a,b)=>{const x=a[0]-b[0],y=a[1]-b[1],z=a[2]-b[2];return x*x+y*y+z*z};
+const C=[pts[Math.floor(rnd()*pts.length)].lab];const D=pts.map(p=>d2(p.lab,C[0]));
+while(C.length<K){let sum=0;for(const v of D)sum+=v;if(!sum)break;let r=rnd()*sum,i=0;for(;i<D.length-1&&r>D[i];i++)r-=D[i];C.push(pts[i].lab);for(let j=0;j<D.length;j++){const v=d2(pts[j].lab,pts[i].lab);if(v<D[j])D[j]=v}}
+let S;
+for(let it=0;it<14;it++){S=C.map(()=>[0,0,0,0,0,0,0]);
+for(const p of pts){let bi=0,bd=1e9;for(let k=0;k<C.length;k++){const v=d2(p.lab,C[k]);if(v<bd){bd=v;bi=k}}
+const a=S[bi];a[0]+=p.lab[0];a[1]+=p.lab[1];a[2]+=p.lab[2];a[3]++;a[4]+=p.rgb[0];a[5]+=p.rgb[1];a[6]+=p.rgb[2]}
+S.forEach((a,k)=>{if(a[3])C[k]=[a[0]/a[3],a[1]/a[3],a[2]/a[3]]})}
+return S.filter(a=>a[3]).map(a=>({lab:[a[0]/a[3],a[1]/a[3],a[2]/a[3]],rgb:[a[4]/a[3],a[5]/a[3],a[6]/a[3]],n:a[3]}))}
+function extract(px,n,ign){
+let pts=px.map(p=>({rgb:p,lab:lab(p)}));
+if(ign)pts=pts.filter(p=>{const[L,a,b]=p.lab;return!((L>94&&Math.hypot(a,b)<8)||L<6)});
+if(!pts.length)return[];
+const MAX=24000;if(pts.length>MAX){const st=pts.length/MAX;pts=Array.from({length:MAX},(_,i)=>pts[Math.floor(i*st)])}
+let cl=kmeans(pts,Math.min(n*2+2,pts.length),7);
+const total=pts.length;
+for(;;){let bi=-1,bj=-1,bd=1e9;
+for(let i=0;i<cl.length;i++)for(let j=i+1;j<cl.length;j++){const d=Math.hypot(cl[i].lab[0]-cl[j].lab[0],cl[i].lab[1]-cl[j].lab[1],cl[i].lab[2]-cl[j].lab[2]);if(d<bd){bd=d;bi=i;bj=j}}
+if(cl.length<=n&&bd>9||cl.length<2)break;
+if(cl.length<=n&&bd>9)break;
+const a=cl[bi],b=cl[bj],t=a.n+b.n;
+cl[bi]={n:t,lab:a.lab.map((v,k)=>(v*a.n+b.lab[k]*b.n)/t),rgb:a.rgb.map((v,k)=>(v*a.n+b.rgb[k]*b.n)/t)};cl.splice(bj,1);
+if(cl.length<=n&&bd>9)break}
+return cl.sort((x,y)=>y.n-x.n).slice(0,n).map(c=>({rgb:c.rgb.map(Math.round),pct:c.n/total*100,lab:c.lab}))}
+function tagPal(p){p.forEach(c=>c.tag='');if(!p.length)return;
+const real=p.filter(c=>c.pct!==null&&c.lab);if(!real.length)return;
+const set=(c,t)=>{if(c&&!c.tag)c.tag=t};
+set(real[0],'Dominant');
+set([...real].sort((a,b)=>Math.hypot(b.lab[1],b.lab[2])*Math.sqrt(b.pct)-Math.hypot(a.lab[1],a.lab[2])*Math.sqrt(a.pct))[0],'Vibrant');
+set([...real].sort((a,b)=>a.lab[0]-b.lab[0])[0],'Darkest');
+set([...real].sort((a,b)=>b.lab[0]-a.lab[0])[0],'Lightest')}
+
+const view=$('#view'),vctx=view.getContext('2d',{willReadFrequently:true});
+function loadFile(f){if(!f||!f.type.startsWith('image/')){toast('Please choose an image file');return}
+const url=URL.createObjectURL(f),img=new Image();
+img.onload=()=>{const sc=Math.min(1,1200/Math.max(img.width,img.height));view.width=Math.max(1,Math.round(img.width*sc));view.height=Math.max(1,Math.round(img.height*sc));
+vctx.clearRect(0,0,view.width,view.height);vctx.drawImage(img,0,0,view.width,view.height);URL.revokeObjectURL(url);
+const s=Math.min(1,400/Math.max(view.width,view.height)),w=Math.max(1,Math.round(view.width*s)),h=Math.max(1,Math.round(view.height*s));
+const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(view,0,0,w,h);
+const d=x.getImageData(0,0,w,h).data;sample=[];for(let i=0;i<d.length;i+=4)if(d[i+3]>=125)sample.push([d[i],d[i+1],d[i+2]]);
+$('#work').hidden=false;$('#drop').hidden=true;run()};
+img.onerror=()=>toast('Could not read this image');img.src=url}
+function run(){if(!sample)return;if(!sample.length){toast('No visible pixels found');return}
+pal=extract(sample,+$('#n').value,$('#ign').checked);render()}
+$('#file').onchange=e=>{loadFile(e.target.files[0]);e.target.value=''};
+const drop=$('#drop');
+['dragenter','dragover'].forEach(ev=>document.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')}));
+['dragleave','drop'].forEach(ev=>document.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));
+document.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f){tab(1);loadFile(f)}});
+document.addEventListener('paste',e=>{const it=[...(e.clipboardData?.items||[])].find(i=>i.type.startsWith('image/'));if(it){tab(1);loadFile(it.getAsFile())}});
+$('#n').oninput=e=>{$('#nout').textContent=e.target.value;run()};$('#ign').onchange=run;
+view.onclick=e=>{const r=view.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)*view.width/r.width),y=Math.floor((e.clientY-r.top)*view.height/r.height);
+const d=vctx.getImageData(x,y,1,1).data;if(d[3]<10)return;pal.push({rgb:[d[0],d[1],d[2]],pct:null,tag:'Picked'});render()};
+if('EyeDropper' in window){$('#eye').hidden=false;$('#eye').onclick=async()=>{try{const r=await new EyeDropper().open();pal.push({rgb:hex2rgb(r.sRGBHex),pct:null,tag:'Picked'});render()}catch(e){}}}
+
+function render(){tagPal(pal);
+$('#strip').innerHTML=pal.map(c=>`<i style="background:${rgb2hex(c.rgb)};flex:${c.pct===null?3:Math.max(c.pct,3)}"></i>`).join('');
+$('#sws').innerHTML=pal.map((c,i)=>{const h=rgb2hex(c.rgb),f=onCol(c.rgb);
+return`<div class="sw"><button class="chip" style="background:${h};color:${f}" data-hex="${h}" aria-label="Copy ${h}"><span><b>${h}</b></span><small>${c.tag||''}${c.tag&&c.pct!==null?' · ':''}${c.pct!==null?c.pct.toFixed(1)+'%':''}</small></button>
+<div class="meta"><div>${fmtRgb(c.rgb)}<br>${fmtHsl(c.rgb)}</div><div class="acts"><button class="btn sec sm" data-c="${fmtRgb(c.rgb)}">RGB</button><button class="btn sec sm" data-c="${fmtHsl(c.rgb)}">HSL</button><button class="btn sec sm" data-fg="${h}">Test</button></div></div></div>`}).join('');
+$('#sws').querySelectorAll('[data-hex]').forEach(b=>b.onclick=()=>copy(b.dataset.hex));
+$('#sws').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>copy(b.dataset.c));
+$('#sws').querySelectorAll('[data-fg]').forEach(b=>b.onclick=()=>{setPair(b.dataset.fg,cfg.bg);tab(2)});
+exportTxt();matrix()}
+function exportTxt(){const v=$('#fmt').value,H=pal.map(c=>rgb2hex(c.rgb));let t='';
+if(v==='css')t=':root {\n'+H.map((h,i)=>`  --color-${i+1}: ${h};`).join('\n')+'\n}';
+if(v==='scss')t=H.map((h,i)=>`$color-${i+1}: ${h};`).join('\n');
+if(v==='tw')t="module.exports = {\n  theme: {\n    extend: {\n      colors: {\n"+H.map((h,i)=>`        'palette-${i+1}': '${h}',`).join('\n')+'\n      }\n    }\n  }\n}';
+if(v==='json')t=JSON.stringify(pal.map(c=>({hex:rgb2hex(c.rgb),rgb:fmtRgb(c.rgb),hsl:fmtHsl(c.rgb),percent:c.pct===null?null:+c.pct.toFixed(1)})),null,2);
+if(v==='hex')t=H.join('\n');$('#out').value=t}
+$('#fmt').onchange=exportTxt;$('#copyx').onclick=()=>copy($('#out').value,'Palette copied');
+$('#png').onclick=()=>{const w=1200,h=360,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),n=pal.length||1,cw=w/n;
+pal.forEach((p,i)=>{x.fillStyle=rgb2hex(p.rgb);x.fillRect(i*cw,0,cw+1,h);x.fillStyle=onCol(p.rgb);x.font='600 '+Math.min(28,cw/6)+'px system-ui,sans-serif';x.textAlign='center';x.fillText(rgb2hex(p.rgb),i*cw+cw/2,h-34)});
+c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='palette.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)})};
+function matrix(){const P=pal.slice(0,12);if(P.length<2){$('#mx').innerHTML='<p class="note">Extract at least two colors to see this.</p>';return}
+const H=P.map(c=>rgb2hex(c.rgb));
+$('#mx').innerHTML='<table class="mx2"><tr><th></th>'+H.map(h=>`<th>${h}</th>`).join('')+'</tr>'+H.map((b,i)=>`<tr><th>${b}</th>`+H.map((f,j)=>{
+if(i===j)return'<td class="na"></td>';const r=ratio(P[j].rgb,P[i].rgb);
+return`<td><button style="background:${b};color:${f}" data-f="${f}" data-b="${b}" aria-label="Text ${f} on ${b}, ratio ${flr(r)}">${r>=4.5?'':'✕ '}${flr(r)}</button></td>`}).join('')+'</tr>').join('')+'</table>';
+$('#mx').querySelectorAll('button').forEach(b=>b.onclick=()=>{setPair(b.dataset.f,b.dataset.b);tab(2)})}
+
+/* ---------- contrast checker ---------- */
+const cfg={fg:'#0F172A',bg:'#FFFFFF'};
+function setPair(f,b){cfg.fg=f.toUpperCase();cfg.bg=b.toUpperCase();update()}
+function fix(c,other,target){const h=rgb2hsl(c);let best=null;
+for(const dir of[1,-1])for(let s=0;s<=200;s++){const l=h[2]+dir*s*.5;if(l<0||l>100)break;const rgb=hsl2rgb([h[0],h[1],l]).map(Math.round);
+if(ratio(rgb,other)>=target){if(!best||s<best.s)best={rgb,s};break}}
+return best&&best.rgb}
+function update(){const f=hex2rgb(cfg.fg),b=hex2rgb(cfg.bg);if(!f||!b)return;
+$('#fgc').value=cfg.fg.toLowerCase();$('#bgc').value=cfg.bg.toLowerCase();
+if(document.activeElement!==$('#fgt'))$('#fgt').value=cfg.fg;if(document.activeElement!==$('#bgt'))$('#bgt').value=cfg.bg;
+const r=ratio(f,b),lc=apca(f,b),al=Math.abs(lc);
+$('#ratio').innerHTML=flr(r)+'<small> : 1</small>';
+$('#rlabel').textContent=r>=7?'Excellent contrast':r>=4.5?'Good contrast':r>=3?'Only enough for large text and UI parts':'Poor contrast';
+const row=(n,t,s)=>`<tr><td>${n}</td><td class="note">${s}</td><td><span class="badge ${r>=t?'p':'f'}">${r>=t?'✓ Pass':'✕ Fail'}</span></td></tr>`;
+const lv=al>=90?'Fluent body text, any size':al>=75?'Body text, 18px+ regular or 14px+ bold':al>=60?'Content text, 24px+ regular or 16px+ bold':al>=45?'Large headlines, 36px+':al>=30?'Spot text only, 48px+':al>=15?'Non-text elements only':'Too low for any text';
+$('#res').innerHTML=row('Normal text AA',4.5,'4.5 : 1')+row('Normal text AAA',7,'7 : 1')+row('Large text AA',3,'3 : 1')+row('Large text AAA',4.5,'4.5 : 1')+row('UI components and graphics',3,'3 : 1')+
+`<tr><td>APCA Lc</td><td class="note">${lv}</td><td><b>${Math.round(lc*10)/10}</b></td></tr>`;
+const p=$('#prev');p.style.background=cfg.bg;p.style.color=cfg.fg;$('#pbtn').style.borderColor=cfg.fg;
+let h='';for(const[name,t]of[['AA',4.5],['AAA',7]]){if(r>=t)continue;
+const nf=fix(f,b,t),nb=fix(b,f,t);
+h+=`<div><b>To reach ${name} (${t} : 1)</b>`;
+if(nf)h+=`<div class="sug"><span class="dot" style="background:${rgb2hex(nf)}"></span>Text ${rgb2hex(nf)} <span class="note">(${flr(ratio(nf,b))} : 1)</span> <button class="btn sec sm" data-k="fg" data-v="${rgb2hex(nf)}">Use</button></div>`;
+if(nb)h+=`<div class="sug"><span class="dot" style="background:${rgb2hex(nb)}"></span>Background ${rgb2hex(nb)} <span class="note">(${flr(ratio(f,nb))} : 1)</span> <button class="btn sec sm" data-k="bg" data-v="${rgb2hex(nb)}">Use</button></div>`;
+if(!nf&&!nb)h+='<p class="note">No close match found. Try a different base color.</p>';h+='</div>'}
+$('#sugbox').innerHTML=h||'<b>All WCAG text levels pass.</b><p class="note" style="margin:6px 0 0">No changes needed for this pair.</p>';
+$('#sugbox').querySelectorAll('[data-k]').forEach(x=>x.onclick=()=>{cfg[x.dataset.k]=x.dataset.v;update()})}
+[['fg','#fgt','#fgc'],['bg','#bgt','#bgc']].forEach(([k,t,c])=>{
+$(t).oninput=e=>{let v=e.target.value.trim();if(v&&v[0]!=='#')v='#'+v;if(hex2rgb(v)){cfg[k]=rgb2hex(hex2rgb(v));update()}};
+$(t).onblur=()=>{$(t).value=cfg[k]};
+$(c).oninput=e=>{cfg[k]=e.target.value.toUpperCase();update()}});
+$('#swap').onclick=()=>{[cfg.fg,cfg.bg]=[cfg.bg,cfg.fg];update()};
+update();if(location.hash==='#contrast')tab(2);
+</script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

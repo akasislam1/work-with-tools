@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Image &amp; PDF to Excel / Word Table Extractor – Free, No Upload | Work With Tools</title>
+<meta name="description" content="Extract tables from images, screenshots, scanned and normal PDFs into Excel (.xlsx), Word (.docx) or CSV. Keeps merged cells, reads Bangla and English, fixes wrapped rows. Free and runs in your browser – nothing is uploaded.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="Image & PDF to Excel / Word Table Extractor – Free, No Upload">
+<meta property="og:description" content="Turn tables in images, screenshots and PDFs into editable Excel, Word or CSV. Free, private, runs in your browser.">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+/* Design tokens: same as the other tool pages (JPG to PDF, PDF to JPG) */
+:root{
+  --bg:#f5f7fb; --surface:#ffffff; --text:#1c2333; --muted:#667085;
+  --primary:#2f5bea; --primary-dark:#2347c2; --border:#d9deea; --danger:#d63a3a;
+  --warn-bg:#fff4cc; --warn-line:#e7b416; --ok:#1d7a46;
+  --radius:12px;
+  --font:'Noto Sans Bengali','Hind Siliguri',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#10141f;--surface:#1a2030;--text:#e8ecf5;--muted:#97a1b8;--border:#2c3550;--primary:#5b82ff;--primary-dark:#7b9bff;--warn-bg:#4a3d10;--warn-line:#c99a12}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.5}
+.wrap{max-width:1240px;margin:0 auto;padding:16px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+h1{font-size:1.5rem;margin:0}
+.sub{color:var(--muted);margin:0 0 16px;max-width:75ch}
+button,select,input{font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--surface);padding:8px 14px;border-radius:8px;cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--primary)}
+.btn.primary{background:var(--primary);border-color:var(--primary);color:#fff;font-weight:600;padding:11px 20px}
+.btn.primary:hover{background:var(--primary-dark)}
+.btn.sm{padding:5px 10px;font-size:.85rem;border-radius:7px}
+.btn.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.drop{display:block;border:2px dashed var(--border);background:var(--surface);border-radius:var(--radius);padding:30px 16px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
+.drop.over{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 8%,var(--surface))}
+.drop strong{display:block;font-size:1.1rem}
+.drop span{color:var(--muted);font-size:.9rem}
+.drop input{display:none}
+.drop .types{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-top:10px}
+.drop .types b{font-size:.75rem;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--border);color:var(--muted)}
+.drop.compact{padding:14px 16px}
+.drop.compact .types,.drop.compact span{display:none}
+#status{min-height:1.5em;margin:10px 0 4px;color:var(--muted);font-size:.92rem}
+.bar{height:8px;background:var(--border);border-radius:999px;overflow:hidden;margin-bottom:10px;visibility:hidden}
+.bar.on{visibility:visible}
+.bar div{height:100%;width:0;background:var(--primary);transition:width .2s}
+.error{color:var(--danger)}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.spacer{flex:1}
+
+/* settings */
+.opts{margin:14px 0;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius)}
+.opts summary{cursor:pointer;padding:12px 16px;font-weight:600;list-style:none;display:flex;align-items:center;gap:8px}
+.opts summary::-webkit-details-marker{display:none}
+.opts summary::before{content:"";width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .15s}
+.opts[open] summary::before{transform:rotate(45deg)}
+.opts .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;padding:0 16px 16px}
+.opts label.f{display:flex;flex-direction:column;gap:4px;font-size:.88rem;color:var(--muted)}
+.opts select{padding:8px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text)}
+.chk{display:flex;align-items:flex-start;gap:8px;font-size:.9rem;cursor:pointer}
+.chk input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--primary);flex:none}
+.chk small{display:block;color:var(--muted);font-size:.8rem}
+
+/* pages */
+.pages{margin:12px 0;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px}
+.pages .head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;font-size:.92rem;color:var(--muted)}
+#thumbs{list-style:none;margin:0;padding:0;display:flex;gap:10px;overflow-x:auto;padding-bottom:6px}
+#thumbs li{flex:none;width:104px;position:relative;border:2px solid var(--border);border-radius:10px;padding:5px;background:var(--bg);cursor:pointer;text-align:center;font-size:.75rem;color:var(--muted)}
+#thumbs li.sel{border-color:var(--primary)}
+#thumbs li.cur{box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 35%,transparent)}
+#thumbs li input{position:absolute;top:8px;left:8px;width:18px;height:18px;accent-color:var(--primary)}
+#thumbs .im{height:120px;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:6px;background:#fff}
+#thumbs img{max-width:100%;max-height:100%}
+#thumbs .badge{position:absolute;top:8px;right:8px;background:var(--ok);color:#fff;border-radius:999px;font-size:.7rem;padding:0 6px;font-weight:600}
+#thumbs .badge.none{background:var(--muted)}
+
+/* results */
+#results{margin-top:14px}
+.reshead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.reshead h2{font-size:1.15rem;margin:0}
+.exports{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.exports .opt{display:flex;gap:14px;flex-wrap:wrap;width:100%;font-size:.88rem;padding-top:8px;border-top:1px solid var(--border);margin-top:2px}
+.exports .opt .chk{font-size:.86rem}
+#chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);background:var(--surface);border-radius:999px;padding:4px 6px 4px 12px;font-size:.85rem;cursor:pointer}
+.chip.cur{border-color:var(--primary);background:color-mix(in srgb,var(--primary) 10%,var(--surface));font-weight:600}
+.chip .x{border:0;background:none;cursor:pointer;color:var(--muted);font-size:1rem;line-height:1;padding:0 4px;border-radius:50%}
+.chip .x:hover{color:var(--danger)}
+.chip .warn{width:8px;height:8px;border-radius:50%;background:var(--warn-line)}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:14px;align-items:start}
+@media (max-width:900px){.split{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.panel .ptool{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:8px;border-bottom:1px solid var(--border);font-size:.85rem}
+.viewer{position:relative;max-height:78vh;overflow:auto;background:#e9edf5}
+@media (prefers-color-scheme:dark){.viewer{background:#0c1018}}
+.viewer canvas{display:block;width:100%;height:auto}
+.viewer #ov{position:absolute;inset:0;width:100%;height:100%}
+.viewer.selecting{cursor:crosshair}
+.viewer .vhint{position:sticky;bottom:0;margin:0;padding:6px 10px;background:rgba(15,25,50,.78);color:#fff;font-size:.8rem}
+.ed{max-height:78vh;overflow:auto}
+table.grid{border-collapse:collapse;font-size:.88rem;min-width:100%}
+table.grid th{position:sticky;top:0;z-index:2;background:var(--bg);color:var(--muted);font-weight:600;font-size:.75rem;padding:3px 6px;border:1px solid var(--border);cursor:pointer;user-select:none}
+table.grid th.rh{position:sticky;left:0;z-index:1;min-width:34px}
+table.grid thead th:first-child{left:0;z-index:3}
+table.grid td{border:1px solid var(--border);padding:4px 7px;min-width:70px;max-width:340px;vertical-align:top;white-space:pre-wrap;word-break:break-word;background:var(--surface);outline:none}
+table.grid td:focus{box-shadow:inset 0 0 0 2px var(--primary)}
+table.grid td.low{background:var(--warn-bg);box-shadow:inset 3px 0 0 var(--warn-line)}
+table.grid td.sel{background:color-mix(in srgb,var(--primary) 16%,var(--surface))}
+table.grid tr.hdr td{font-weight:700}
+table.grid td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+table.grid td.nw{white-space:nowrap}
+.legend{font-size:.78rem;color:var(--muted);display:flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:14px;height:14px;background:var(--warn-bg);border-left:3px solid var(--warn-line)}
+.empty{color:var(--muted);text-align:center;padding:26px}
+.sep{width:1px;align-self:stretch;background:var(--border);margin:0 2px}
+
+/* info section */
+.info{margin-top:40px;display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.info section{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px}
+.info h2{font-size:1.1rem;margin:0 0 8px}
+.info ol,.info ul{margin:0;padding-left:20px;color:var(--text)}
+.info li{margin:4px 0}
+.info details{border-top:1px solid var(--border);padding:8px 0}
+.info details:first-of-type{border-top:0}
+.info summary{cursor:pointer;font-weight:600}
+.info p{margin:6px 0 0;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0c1a3a;color:#fff;padding:10px 16px;border-radius:10px;font-size:.92rem;z-index:100;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+</style>
+<link rel="canonical" href="https://workwithtool.com/table-extractor/">
+<meta property="og:url" content="https://workwithtool.com/table-extractor/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Image & PDF to Table", "url": "https://workwithtool.com/table-extractor/", "applicationCategory": "Utility", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Extract tables from images, screenshots, scanned and normal PDFs into Excel (.xlsx), Word (.docx) or CSV. Keeps merged cells, reads Bangla and English, fixes wrapped rows. Free and runs in your browser – nothing is uploaded."}</script>
+</head>
+<body>
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+
+<div class="wrap">
+  <header class="top">
+    <h1 data-i18n="title"></h1>
+    <button class="btn" id="langBtn" style="display:none" aria-hidden="true" tabindex="-1" type="button"></button>
+  </header>
+  <p class="sub" data-i18n="subtitle"></p>
+
+  <label class="drop" id="drop">
+    <strong data-i18n="dropTitle"></strong>
+    <span data-i18n="dropHint"></span>
+    <div class="types"><b>PDF</b><b>JPG</b><b>PNG</b><b>WEBP</b><b>BMP</b><b data-i18n="typeShot"></b></div>
+    <input type="file" id="file" multiple accept="application/pdf,.pdf,image/png,image/jpeg,image/webp,image/bmp,image/gif,.jpg,.jpeg,.png,.webp,.bmp,.gif">
+  </label>
+
+  <details class="opts" id="optsBox">
+    <summary data-i18n="settings"></summary>
+    <div class="grid">
+      <label class="f"><span data-i18n="ocrLang"></span>
+        <select id="optLang">
+          <option value="eng">English</option>
+          <option value="ben+eng">বাংলা + English</option>
+          <option value="ben">বাংলা</option>
+          <option value="hin+eng">हिन्दी + English</option>
+          <option value="ara+eng">العربية + English</option>
+          <option value="urd+eng">اردو + English</option>
+          <option value="chi_sim+eng">简体中文 + English</option>
+          <option value="spa">Español</option>
+          <option value="fra">Français</option>
+          <option value="deu">Deutsch</option>
+          <option value="por">Português</option>
+          <option value="rus">Русский</option>
+          <option value="ind">Bahasa Indonesia</option>
+          <option value="tur">Türkçe</option>
+        </select>
+      </label>
+      <label class="f"><span data-i18n="detect"></span>
+        <select id="optDetect">
+          <option value="auto" data-i18n="detectAuto"></option>
+          <option value="page" data-i18n="detectPage"></option>
+        </select>
+      </label>
+      <label class="f"><span data-i18n="pdfText"></span>
+        <select id="optPdf">
+          <option value="auto" data-i18n="pdfAuto"></option>
+          <option value="ocr" data-i18n="pdfOcr"></option>
+        </select>
+      </label>
+      <label class="chk"><input type="checkbox" id="optWrap" checked><span><span data-i18n="optWrap"></span><small data-i18n="optWrapHint"></small></span></label>
+      <label class="chk"><input type="checkbox" id="optBreaks"><span><span data-i18n="optBreaks"></span><small data-i18n="optBreaksHint"></small></span></label>
+      <label class="chk"><input type="checkbox" id="optDigits"><span><span data-i18n="optDigits"></span><small data-i18n="optDigitsHint"></small></span></label>
+    </div>
+  </details>
+
+  <section class="pages" id="pagesBox" hidden>
+    <div class="head">
+      <span id="pageCount"></span>
+      <button class="btn sm" id="toggleAll" type="button"></button>
+      <span class="spacer"></span>
+      <button class="btn sm" id="cancelBtn" type="button" hidden data-i18n="cancel"></button>
+      <button class="btn primary" id="runBtn" type="button" data-i18n="run"></button>
+    </div>
+    <ul id="thumbs"></ul>
+  </section>
+
+  <div id="status" role="status" aria-live="polite"></div>
+  <div class="bar" id="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"><div id="barFill"></div></div>
+
+  <section id="results" hidden>
+    <div class="exports">
+      <button class="btn primary" id="xlsxBtn" type="button"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span data-i18n="dlExcel"></span></button>
+      <button class="btn" id="docxBtn" type="button"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span data-i18n="dlWord"></span></button>
+      <button class="btn" id="csvBtn" type="button"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span data-i18n="dlCsv"></span></button>
+      <button class="btn" id="copyBtn" type="button"><svg viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span data-i18n="copy"></span></button>
+      <span class="spacer"></span>
+      <span class="legend"><i></i><span data-i18n="legendLow"></span></span>
+      <div class="opt">
+        <label class="chk"><input type="checkbox" id="exHeader" checked><span data-i18n="exHeader"></span></label>
+        <label class="chk"><input type="checkbox" id="exJoin"><span data-i18n="exJoin"></span></label>
+        <label class="chk"><input type="checkbox" id="exOne"><span data-i18n="exOne"></span></label>
+        <label class="chk"><input type="checkbox" id="exText"><span data-i18n="exText"></span></label>
+      </div>
+    </div>
+
+    <div class="reshead"><h2 id="resTitle"></h2></div>
+    <div id="chips"></div>
+
+    <div class="split">
+      <div class="panel">
+        <div class="ptool">
+          <button class="btn sm" id="areaBtn" type="button"><svg viewBox="0 0 24 24"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/></svg><span data-i18n="selectArea"></span></button>
+          <button class="btn sm" id="rotBtn" type="button"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg><span data-i18n="rotate"></span></button>
+          <span class="spacer"></span>
+          <span id="pageLabel" class="legend"></span>
+        </div>
+        <div class="viewer" id="viewer">
+          <canvas id="pv"></canvas>
+          <canvas id="ov"></canvas>
+          <p class="vhint" id="vhint" hidden data-i18n="areaHint"></p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="ptool" id="edTools">
+          <button class="btn sm" data-op="undo" type="button" disabled><svg viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span data-i18n="undo"></span></button>
+          <span class="sep"></span>
+          <button class="btn sm" data-op="rowAbove" type="button" data-i18n-title="rowAboveT">+ <span data-i18n="row"></span> ↑</button>
+          <button class="btn sm" data-op="rowBelow" type="button" data-i18n-title="rowBelowT">+ <span data-i18n="row"></span> ↓</button>
+          <button class="btn sm" data-op="colLeft" type="button" data-i18n-title="colLeftT">+ <span data-i18n="col"></span> ←</button>
+          <button class="btn sm" data-op="colRight" type="button" data-i18n-title="colRightT">+ <span data-i18n="col"></span> →</button>
+          <span class="sep"></span>
+          <button class="btn sm" data-op="delRow" type="button" data-i18n="delRow"></button>
+          <button class="btn sm" data-op="delCol" type="button" data-i18n="delCol"></button>
+          <span class="sep"></span>
+          <button class="btn sm" data-op="joinUp" type="button" data-i18n="joinUp" data-i18n-title="joinUpT"></button>
+          <button class="btn sm" data-op="merge" type="button" data-i18n="merge"></button>
+          <button class="btn sm" data-op="unmerge" type="button" data-i18n="unmerge"></button>
+        </div>
+        <div class="ed" id="ed"></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="info">
+    <section>
+      <h2 data-i18n="howTitle"></h2>
+      <ol>
+        <li data-i18n="how1"></li>
+        <li data-i18n="how2"></li>
+        <li data-i18n="how3"></li>
+        <li data-i18n="how4"></li>
+      </ol>
+    </section>
+    <section>
+      <h2 data-i18n="whyTitle"></h2>
+      <ul>
+        <li data-i18n="why1"></li>
+        <li data-i18n="why2"></li>
+        <li data-i18n="why3"></li>
+        <li data-i18n="why4"></li>
+        <li data-i18n="why5"></li>
+        <li data-i18n="why6"></li>
+      </ul>
+    </section>
+    <section>
+      <h2 data-i18n="faqTitle"></h2>
+      <details><summary data-i18n="faq1q"></summary><p data-i18n="faq1a"></p></details>
+      <details><summary data-i18n="faq2q"></summary><p data-i18n="faq2a"></p></details>
+      <details><summary data-i18n="faq3q"></summary><p data-i18n="faq3a"></p></details>
+      <details><summary data-i18n="faq4q"></summary><p data-i18n="faq4a"></p></details>
+    </section>
+  </div>
+</div>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Image & PDF to Excel / Word Table Extractor","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Extract tables from images, screenshots and PDFs into Excel, Word or CSV in your browser. Keeps merged cells, reads Bangla and English."}
+</script>
+<!-- PDF.js: library and worker must use the same version (3.11.174). Tesseract.js, ExcelJS and JSZip load only when needed. -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="engine.js"></script>
+<script src="script.js"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

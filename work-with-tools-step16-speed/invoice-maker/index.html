@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Free Invoice &amp; Quotation Maker – Create PDF Invoices Online | Work With Tools</title>
+<meta name="description" content="Make professional invoices, quotations, estimates, receipts, purchase orders and delivery challans in your browser. 7 templates, English and Bangla, VAT/GST, amount in words, QR payments, PDF download. Free, no sign-up, no watermark.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="Free Invoice & Quotation Maker – Work With Tools">
+<meta property="og:description" content="Professional invoices and quotations in your browser. PDF download, no sign-up, no watermark. Your data stays on your device.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700;800&family=Roboto:wght@300;400;500;700;900&family=Lora:wght@400;500;600;700&family=Merriweather:wght@300;400;700;900&family=Playfair+Display:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500;600;700&family=Hind+Siliguri:wght@300;400;500;600;700&family=Dancing+Script:wght@600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Invoice & Quotation Maker","url":"https://workwithtool.com/invoice-maker/","applicationCategory":"BusinessApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free browser-based invoice, quotation, receipt and purchase order maker with PDF export."}
+</script>
+<link rel="canonical" href="https://workwithtool.com/invoice-maker/">
+<meta property="og:url" content="https://workwithtool.com/invoice-maker/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+
+<main class="im" id="app">
+  <header class="im-head">
+    <div>
+      <h1>Invoice &amp; Quotation Maker</h1>
+      <p class="im-sub">Professional invoices, quotations, receipts and more, ready as a PDF in seconds. Free, no sign-up, and nothing leaves your browser.</p>
+    </div>
+    <ul class="im-perks" aria-label="Highlights">
+      <li>No watermark</li><li>English &amp; বাংলা</li><li>Saved on your device</li>
+    </ul>
+  </header>
+
+  <!-- ===== Toolbar ===== -->
+  <div class="im-toolbar">
+    <div class="im-types" id="typeTabs" role="tablist" aria-label="Document type"></div>
+    <div class="im-actions">
+      <button type="button" class="im-btn" id="btnNew" title="Start a new document">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>New</span></button>
+      <button type="button" class="im-btn" id="btnSaved" title="Saved documents, clients and products">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6l2 2h8v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/></svg><span>My documents</span><b class="im-count" id="docCount" hidden></b></button>
+      <button type="button" class="im-btn" id="btnSave" title="Save (Ctrl+S)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h11l3 3v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1zM8 3v5h8V3M8 21v-7h8v7"/></svg><span>Save</span></button>
+      <button type="button" class="im-btn im-convert" id="btnConvert" hidden></button>
+      <div class="im-menu-wrap">
+        <button type="button" class="im-btn" id="btnMore" aria-haspopup="menu" aria-expanded="false"><span>More</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="im-menu" id="moreMenu" role="menu" hidden>
+          <button type="button" role="menuitem" data-act="print">Print / save as vector PDF <kbd>Ctrl P</kbd></button>
+          <button type="button" role="menuitem" data-act="png">Download as image (PNG)</button>
+          <button type="button" role="menuitem" data-act="share" id="actShare" hidden>Share PDF…</button>
+          <button type="button" role="menuitem" data-act="email">Send by email</button>
+          <button type="button" role="menuitem" data-act="whatsapp">Send on WhatsApp</button>
+          <button type="button" role="menuitem" data-act="link">Copy shareable link</button>
+          <hr>
+          <button type="button" role="menuitem" data-act="duplicate">Duplicate this document</button>
+          <button type="button" role="menuitem" data-act="sample">Fill with sample data</button>
+          <button type="button" role="menuitem" data-act="clearItems">Clear all items</button>
+          <hr>
+          <button type="button" role="menuitem" data-act="backup">Back up all data (.json)</button>
+          <button type="button" role="menuitem" data-act="restore">Restore from backup…</button>
+          <input type="file" id="restoreInput" accept="application/json,.json" hidden>
+        </div>
+      </div>
+      <button type="button" class="im-btn im-primary" id="btnPdf">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span>Download PDF</span></button>
+    </div>
+  </div>
+
+  <div class="im-grid">
+    <!-- ===================== EDITOR ===================== -->
+    <section class="im-editor" id="editor" aria-label="Editor">
+
+      <!-- Document -->
+      <details class="im-card" open>
+        <summary><span class="im-step">1</span><span id="docCardTitle">Invoice details</span></summary>
+        <div class="im-body">
+          <div class="im-row">
+            <label class="im-f"><span>Number</span><input data-k="number" autocomplete="off"></label>
+            <label class="im-f"><span>Status</span>
+              <select data-k="status">
+                <option value="draft">Draft</option><option value="sent">Sent</option>
+                <option value="partial">Partly paid</option><option value="paid">Paid</option>
+                <option value="accepted">Accepted</option><option value="declined">Declined</option>
+                <option value="cancelled">Cancelled</option>
+              </select></label>
+          </div>
+          <div class="im-row">
+            <label class="im-f"><span>Date</span><input type="date" data-k="date"></label>
+            <label class="im-f" data-show-type="invoice"><span>Payment terms</span>
+              <select data-k="termsDays">
+                <option value="">None</option><option value="0">Due on receipt</option>
+                <option value="7">Net 7</option><option value="15">Net 15</option><option value="30">Net 30</option>
+                <option value="45">Net 45</option><option value="60">Net 60</option><option value="90">Net 90</option>
+                <option value="custom">Custom date</option>
+              </select></label>
+            <label class="im-f" data-show-type="invoice,quotation,estimate,proforma,po"><span id="lblDate2">Due date</span><input type="date" data-k="date2"></label>
+          </div>
+          <div class="im-sublabel">Extra fields <small>(PO number, reference, project, vehicle no. …)</small></div>
+          <div id="metaList" class="im-kv"></div>
+          <button type="button" class="im-link" id="addMeta">+ Add a field</button>
+          <div class="im-row im-mt">
+            <label class="im-f"><span>Currency</span><select data-k="settings.currency" id="currencySel" data-re></select></label>
+            <div class="im-f"><span>Document language</span>
+              <div class="im-seg" role="radiogroup" aria-label="Document language">
+                <label><input type="radio" name="lang" value="en" data-k="settings.lang" data-re><span>English</span></label>
+                <label><input type="radio" name="lang" value="bn" data-k="settings.lang" data-re><span>বাংলা</span></label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      <!-- From -->
+      <details class="im-card" open>
+        <summary><span class="im-step">2</span>Your business</summary>
+        <div class="im-body">
+          <div class="im-logo" id="logoBox" data-free-drop="logo">
+            <img id="logoImg" alt="Your logo" hidden>
+            <div class="im-logo-empty" id="logoEmpty">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-8 8"/></svg>
+              <span><b>Add your logo</b><br><small>PNG, JPG, SVG or WEBP. Drop it here or click.</small></span>
+            </div>
+            <input type="file" id="logoInput" accept="image/*" aria-label="Upload logo">
+            <button type="button" class="im-x" id="logoRemove" hidden aria-label="Remove logo">×</button>
+          </div>
+          <label class="im-f"><span>Business name</span><input data-k="from.name" placeholder="Your company or your name" autocomplete="organization"></label>
+          <label class="im-f"><span>Address</span><textarea data-k="from.address" rows="2" placeholder="Street, city, postcode, country"></textarea></label>
+          <div class="im-row">
+            <label class="im-f"><span>Phone</span><input data-k="from.phone" type="tel" autocomplete="tel"></label>
+            <label class="im-f"><span>Email</span><input data-k="from.email" type="email" autocomplete="email"></label>
+          </div>
+          <div class="im-row">
+            <label class="im-f"><span>Website</span><input data-k="from.website" placeholder="www.example.com"></label>
+            <label class="im-f"><span>Tax / VAT / BIN / GSTIN</span><input data-k="from.taxId"></label>
+          </div>
+          <label class="im-f"><span>Other details <small>(trade licence, registration no. …)</small></span><textarea data-k="from.extra" rows="1"></textarea></label>
+          <div class="im-inline">
+            <button type="button" class="im-btn im-soft" id="saveProfile">Save as my default business</button>
+            <span class="im-hint" id="profileHint">Saves your details, logo, payment info, terms, signature and design, so every new document starts filled in.</span>
+          </div>
+        </div>
+      </details>
+
+      <!-- To -->
+      <details class="im-card" open>
+        <summary><span class="im-step">3</span><span id="toCardTitle">Bill to</span></summary>
+        <div class="im-body">
+          <div class="im-row im-row-end">
+            <label class="im-f"><span>Saved clients</span><select id="clientPick"><option value="">Choose a saved client…</option></select></label>
+            <button type="button" class="im-btn im-soft" id="saveClient">Save client</button>
+          </div>
+          <div class="im-row">
+            <label class="im-f"><span>Client name</span><input data-k="to.name" placeholder="Contact person"></label>
+            <label class="im-f"><span>Company</span><input data-k="to.company"></label>
+          </div>
+          <label class="im-f"><span>Address</span><textarea data-k="to.address" rows="2"></textarea></label>
+          <div class="im-row">
+            <label class="im-f"><span>Phone</span><input data-k="to.phone" type="tel"></label>
+            <label class="im-f"><span>Email</span><input data-k="to.email" type="email"></label>
+          </div>
+          <label class="im-f"><span>Client tax / VAT / BIN</span><input data-k="to.taxId"></label>
+          <label class="im-check"><input type="checkbox" data-k="ship.on" data-re> Add a different delivery address</label>
+          <div data-show-if="ship.on" class="im-indent">
+            <label class="im-f"><span>Deliver to (name)</span><input data-k="ship.name"></label>
+            <label class="im-f"><span>Delivery address</span><textarea data-k="ship.address" rows="2"></textarea></label>
+          </div>
+        </div>
+      </details>
+
+      <!-- Items -->
+      <details class="im-card" open>
+        <summary><span class="im-step">4</span>Items <b class="im-pill" id="itemCount"></b></summary>
+        <div class="im-body">
+          <div id="items" class="im-items"></div>
+          <div class="im-inline im-wrap">
+            <button type="button" class="im-btn im-soft" id="addItem">+ Add item</button>
+            <button type="button" class="im-btn im-ghost" id="addFromLib">Add from my products</button>
+            <button type="button" class="im-btn im-ghost" id="pasteItems">Paste from Excel / CSV</button>
+          </div>
+          <div class="im-opts">
+            <label class="im-check"><input type="checkbox" data-k="settings.cols.num" data-re> Row numbers</label>
+            <label class="im-check"><input type="checkbox" data-k="settings.cols.sku" data-re> Item code / HSN column</label>
+            <label class="im-check"><input type="checkbox" data-k="settings.cols.disc" data-re> Discount per item</label>
+            <label class="im-check"><input type="checkbox" data-k="settings.hidePrices" data-re> Hide prices (delivery challan)</label>
+          </div>
+          <datalist id="prodList"></datalist>
+          <datalist id="unitList"><option value="pcs"><option value="hrs"><option value="days"><option value="month"><option value="kg"><option value="g"><option value="ltr"><option value="m"><option value="sq ft"><option value="box"><option value="set"><option value="pair"><option value="dozen"><option value="ton"></datalist>
+        </div>
+      </details>
+
+      <!-- Totals -->
+      <details class="im-card" open data-hide-if="settings.hidePrices">
+        <summary><span class="im-step">5</span>Tax, discount &amp; totals</summary>
+        <div class="im-body">
+          <div class="im-f"><span>Tax</span>
+            <div class="im-seg im-seg-4" role="radiogroup" aria-label="Tax mode">
+              <label><input type="radio" name="taxmode" value="none" data-k="tax.mode" data-re><span>No tax</span></label>
+              <label><input type="radio" name="taxmode" value="single" data-k="tax.mode" data-re><span>One rate</span></label>
+              <label><input type="radio" name="taxmode" value="multi" data-k="tax.mode" data-re><span>Several</span></label>
+              <label><input type="radio" name="taxmode" value="item" data-k="tax.mode" data-re><span>Per item</span></label>
+            </div>
+          </div>
+          <div class="im-chips" id="taxPresets" aria-label="Tax presets"></div>
+          <div id="taxList" data-hide-tax="none"></div>
+          <label class="im-check" data-hide-tax="none"><input type="checkbox" data-k="tax.inclusive"> Prices already include tax</label>
+          <div class="im-row">
+            <div class="im-f"><span>Discount on total</span>
+              <div class="im-join"><input data-k="discount.value" inputmode="decimal" placeholder="0"><select data-k="discount.type" id="discType"><option value="%">%</option><option value="flat">Amount</option></select></div></div>
+            <label class="im-f"><span>Shipping / delivery</span><input data-k="shipping" inputmode="decimal" placeholder="0"></label>
+          </div>
+          <div class="im-row">
+            <label class="im-f"><span>Other charge label</span><input data-k="adjust.label" placeholder="e.g. Service charge, Advance adjusted"></label>
+            <label class="im-f"><span>Amount <small>(use − to subtract)</small></span><input data-k="adjust.value" inputmode="decimal" placeholder="0"></label>
+          </div>
+          <div class="im-row">
+            <label class="im-f" data-show-type="invoice,proforma,credit"><span>Amount already paid</span><input data-k="paid" inputmode="decimal" placeholder="0"></label>
+            <label class="im-check im-self-end"><input type="checkbox" data-k="settings.round"> Round the total to a whole number</label>
+          </div>
+          <div class="im-sum" id="sumMini" aria-live="polite"></div>
+        </div>
+      </details>
+
+      <!-- Payment / notes -->
+      <details class="im-card">
+        <summary><span class="im-step">6</span>Payment, notes &amp; signature</summary>
+        <div class="im-body">
+          <label class="im-f"><span>Payment details</span><textarea data-k="payment" rows="3" placeholder="Bank: …&#10;Account name: …  Account no.: …&#10;bKash / Nagad / PayPal / UPI: …"></textarea></label>
+          <div class="im-row">
+            <label class="im-f"><span>Payment QR code</span>
+              <select data-k="qr.type" data-re>
+                <option value="none">No QR code</option>
+                <option value="link">Payment link or website</option>
+                <option value="upi">UPI (India), amount filled in</option>
+                <option value="text">Any text (account no., wallet …)</option>
+              </select></label>
+            <label class="im-f" data-show-qr="link,text"><span id="qrValLbl">Link</span><input data-k="qr.value" placeholder="https://…"></label>
+          </div>
+          <div class="im-row" data-show-qr="upi">
+            <label class="im-f"><span>UPI ID</span><input data-k="qr.upi" placeholder="name@bank"></label>
+            <label class="im-f"><span>Payee name</span><input data-k="qr.name"></label>
+          </div>
+          <label class="im-f"><span>Notes</span><textarea data-k="notes" rows="2" placeholder="A thank-you note, delivery details, anything for the client"></textarea></label>
+          <label class="im-f"><span>Terms &amp; conditions</span><textarea data-k="terms" rows="3"></textarea></label>
+
+          <div class="im-f"><span>Signature</span>
+            <div class="im-seg im-seg-4" role="radiogroup" aria-label="Signature">
+              <label><input type="radio" name="signmode" value="none" data-k="sign.mode" data-re><span>None</span></label>
+              <label><input type="radio" name="signmode" value="draw" data-k="sign.mode" data-re><span>Draw</span></label>
+              <label><input type="radio" name="signmode" value="upload" data-k="sign.mode" data-re><span>Upload</span></label>
+              <label><input type="radio" name="signmode" value="type" data-k="sign.mode" data-re><span>Type</span></label>
+            </div>
+          </div>
+          <div data-show-sign="draw" class="im-sigpad">
+            <canvas id="sigCanvas" aria-label="Draw your signature here"></canvas>
+            <div class="im-sig-tools"><span class="im-hint">Sign with your mouse, finger or pen</span><button type="button" class="im-link" id="sigClear">Clear</button></div>
+          </div>
+          <div data-show-sign="upload" class="im-inline">
+            <label class="im-btn im-soft im-file">Upload signature image<input type="file" id="sigInput" accept="image/*"></label>
+            <img id="sigPreview" class="im-sigprev" alt="" hidden>
+          </div>
+          <label class="im-f" data-show-sign="type"><span>Type your name</span><input data-k="sign.text" class="im-script"></label>
+          <div class="im-row" data-hide-sign="none">
+            <label class="im-f"><span>Signed by</span><input data-k="sign.name" placeholder="Name"></label>
+            <label class="im-f"><span>Designation</span><input data-k="sign.title" placeholder="e.g. Managing Director"></label>
+          </div>
+          <div class="im-row">
+            <label class="im-f"><span>Stamp</span>
+              <select data-k="stamp">
+                <option value="auto">Automatic (PAID when fully paid)</option><option value="none">No stamp</option>
+                <option value="paid">PAID</option><option value="unpaid">UNPAID</option><option value="overdue">OVERDUE</option>
+                <option value="draft">DRAFT</option><option value="accepted">ACCEPTED</option><option value="cancelled">CANCELLED</option>
+              </select></label>
+            <label class="im-f"><span>Footer</span><input data-k="footer" placeholder="Thank you for your business!"></label>
+          </div>
+        </div>
+      </details>
+
+      <!-- Design -->
+      <details class="im-card" id="designCard">
+        <summary><span class="im-step">7</span>Design &amp; format</summary>
+        <div class="im-body">
+          <div class="im-sublabel">Template</div>
+          <div class="im-tpls" id="tplGrid"></div>
+          <div class="im-sublabel">Colour</div>
+          <div class="im-swatches" id="swatches">
+            <label class="im-swatch im-swatch-custom" title="Pick any colour"><input type="color" data-k="settings.accent" aria-label="Custom colour"></label>
+          </div>
+          <div class="im-row">
+            <label class="im-f"><span>Font</span><select data-k="settings.font" id="fontSel"></select></label>
+            <label class="im-f"><span>Paper size</span><select data-k="settings.paper"><option value="A4">A4</option><option value="Letter">US Letter</option></select></label>
+          </div>
+          <div class="im-row">
+            <label class="im-f"><span>Number format</span>
+              <select data-k="settings.grouping">
+                <option value="sa">12,34,567.89 (lakh / crore)</option>
+                <option value="intl">1,234,567.89</option>
+                <option value="eu">1.234.567,89</option>
+                <option value="fr">1 234 567,89</option>
+              </select></label>
+            <label class="im-f"><span>Decimals</span><select data-k="settings.decimals"><option value="0">0</option><option value="2">2</option><option value="3">3</option></select></label>
+          </div>
+          <div class="im-row">
+            <label class="im-f"><span>Currency shown as</span>
+              <select data-k="settings.currencyDisplay"><option value="symbol">Symbol (৳, $, €)</option><option value="code">Code (BDT, USD)</option><option value="none">No symbol</option></select></label>
+            <label class="im-f"><span>Custom symbol <small>(optional)</small></span><input data-k="settings.customSymbol" placeholder="e.g. Tk."></label>
+          </div>
+          <div class="im-row">
+            <label class="im-f"><span>Date format</span>
+              <select data-k="settings.dateFmt">
+                <option value="dMy">15 Dec 2026</option><option value="long">December 15, 2026</option>
+                <option value="dmy">15/12/2026</option><option value="mdy">12/15/2026</option><option value="iso">2026-12-15</option>
+              </select></label>
+            <label class="im-f"><span>Amount in words</span>
+              <select data-k="settings.wordsSystem">
+                <option value="off">Don't show</option><option value="sa">Lakh / crore</option><option value="intl">Million / billion</option>
+              </select></label>
+          </div>
+          <div class="im-opts">
+            <label class="im-check"><input type="checkbox" data-k="settings.bnDigits"> Bangla digits (১২৩)</label>
+            <label class="im-check"><input type="checkbox" data-k="settings.showLogo"> Show logo</label>
+            <label class="im-check"><input type="checkbox" data-k="settings.pageNumbers"> Page numbers on multi-page PDFs</label>
+            <label class="im-check"><input type="checkbox" data-k="settings.fitOne"> Squeeze onto one page when it only just spills over</label>
+            <label class="im-check"><input type="checkbox" data-k="settings.remember"> Remember clients &amp; products when I save</label>
+          </div>
+          <div class="im-row">
+            <label class="im-f"><span>PDF quality</span><select data-k="settings.quality"><option value="std">Standard (smaller file)</option><option value="high">High (sharpest print)</option></select></label>
+            <div class="im-f im-self-end"><button type="button" class="im-btn im-soft" id="editLabels">Rename labels on the document…</button></div>
+          </div>
+        </div>
+      </details>
+
+      <p class="im-privacy">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>
+        Everything stays in this browser. Your documents, clients and logo are never uploaded. Use <b>More → Back up all data</b> to move them to another device.
+      </p>
+    </section>
+
+    <!-- ===================== PREVIEW ===================== -->
+    <aside class="im-preview" id="previewPane" aria-label="Live preview">
+      <div class="pv-bar">
+        <span class="pv-pages" id="pageInfo">1 page</span>
+        <div class="pv-zoom" role="group" aria-label="Zoom">
+          <button type="button" data-zoom="-" aria-label="Zoom out">−</button>
+          <button type="button" data-zoom="fit" id="zoomLbl">Fit</button>
+          <button type="button" data-zoom="+" aria-label="Zoom in">+</button>
+        </div>
+      </div>
+      <div class="pv-stage" id="stage">
+        <div class="pv-sizer" id="sizer"><div class="pv-scale" id="scaleBox"><div id="docHost"></div></div></div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<nav class="im-mtabs" aria-label="Switch view">
+  <button type="button" data-view="edit" class="on">Edit</button>
+  <button type="button" data-view="preview">Preview</button>
+  <button type="button" class="im-mpdf" id="btnPdfM">PDF</button>
+</nav>
+
+<!-- Drawer: saved documents / clients / products -->
+<div class="im-drawer" id="drawer" hidden>
+  <div class="im-drawer-bg" data-close></div>
+  <div class="im-drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="im-drawer-head">
+      <h2 id="drawerTitle">My documents</h2>
+      <button type="button" class="im-x im-x-static" data-close aria-label="Close">×</button>
+    </div>
+    <div class="im-tabs" role="tablist">
+      <button type="button" role="tab" data-tab="docs" class="on">Documents</button>
+      <button type="button" role="tab" data-tab="clients">Clients</button>
+      <button type="button" role="tab" data-tab="products">Products</button>
+    </div>
+    <div class="im-drawer-body" id="drawerBody"></div>
+  </div>
+</div>
+
+<div class="im-modal" id="modal" hidden><div class="im-modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></div></div>
+<div class="im-busy" id="busy" hidden><div><span class="im-spin"></span><b id="busyText">Preparing PDF…</b></div></div>
+<div class="im-toast" id="toast" role="status" aria-live="polite"></div>
+<div id="printRoot" aria-hidden="true"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lz-string/1.5.0/lz-string.min.js"></script>
+<script src="script.js"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Extract PDF Pages – Work With Tools</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* Site theme variables: match workwithtool.com. If your site already defines these, delete this :root block. */
+:root{--hd:#1d4ed8;--amber:#f59e0b;--pri:#4f46e5;--pri-d:#4338ca;--bg:#f8fafc;--card:#fff;--tx:#0f172a;--mut:#64748b;--lab:#7c869b;--bd:#e4e8f0;--seg:#f1f3f9;--drop:#f4f6fb;--r:20px;--font:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--font);line-height:1.5}
+/* header (your site layout already provides this; kept here for standalone preview) */
+.hd{background:var(--hd);height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 20px}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:1.1rem;text-decoration:none}
+.logo i{width:34px;height:34px;border-radius:8px;background:var(--amber);display:grid;place-items:center;font-style:normal;font-weight:800;color:#fff}
+.hd nav{display:flex;gap:8px}
+.hb{padding:8px 14px;border-radius:9px;background:#dbe6ff;color:#1e3a8a;font-weight:600;font-size:.95rem;text-decoration:none}
+.hb.w{background:#fff;color:var(--tx)}.hb.p{background:var(--amber);color:#1b1305}
+@media(max-width:620px){.hb:not(.p){display:none}}
+.wrap{max-width:1400px;margin:0 auto;padding:36px 20px 60px}
+h1{font-size:2rem;line-height:1.2;margin:0 0 6px;font-weight:800;letter-spacing:-.02em}
+.sub{margin:0 0 20px;color:var(--mut)}
+.lay{display:grid;grid-template-columns:minmax(0,1fr) 500px;gap:30px;align-items:start}
+@media(max-width:980px){.lay{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--r);margin-bottom:16px}
+.ch{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;font-weight:600;border-bottom:1px solid var(--bd);cursor:pointer;color:#334155}
+.ch svg{transition:.2s;color:var(--lab)}.card.shut .ch svg{transform:rotate(180deg)}.card.shut .ch{border-bottom:0}.card.shut .cb{display:none}
+.cb{padding:12px 20px 18px}
+.row{display:grid;grid-template-columns:120px 1fr;gap:12px;align-items:center;padding:8px 0}
+.row>label{color:var(--lab)}
+.seg{display:flex;flex-wrap:wrap;gap:4px;background:var(--seg);padding:5px;border-radius:12px}
+.seg button{flex:1;border:0;background:transparent;font:inherit;font-weight:500;color:#475569;padding:9px 10px;border-radius:9px;cursor:pointer;white-space:nowrap}
+.seg button:hover{color:var(--pri)}
+.seg button.on{background:#fff;color:var(--pri);box-shadow:0 1px 2px rgba(15,23,42,.08)}
+input[type=text]{width:100%;font:inherit;padding:11px 14px;border:1px solid var(--bd);border-radius:12px;background:#fff;color:var(--tx);outline:0}
+input[type=text]:focus{border-color:var(--pri);box-shadow:0 0 0 3px rgba(79,70,229,.15)}
+input:disabled{background:var(--seg)}
+#drop{border:2px dashed #cbd2e0;border-radius:var(--r);background:var(--drop);padding:64px 20px;text-align:center;cursor:pointer;color:#475569;transition:.15s}
+#drop:hover,#drop.on{border-color:var(--pri);background:#eef0fd}
+#drop svg{color:#8a94a8;margin-bottom:6px}
+#drop b{display:block;font-weight:600;font-size:1.05rem}#drop small{color:var(--lab)}
+.pri,.out{width:100%;font:inherit;font-weight:600;border-radius:12px;padding:15px;cursor:pointer;transition:.15s}
+.pri{border:0;background:var(--pri);color:#fff;font-size:1.02rem}.pri:hover:not(:disabled){background:var(--pri-d)}.pri:disabled{background:#9a97f1;cursor:not-allowed}
+.out{margin-top:12px;border:1px solid var(--bd);background:#fff;color:var(--mut)}.out:hover{border-color:var(--pri);color:var(--pri)}
+.act{padding:20px}.note{color:var(--lab);font-size:.86rem;margin:14px 0 0}
+#msg{min-height:1.3em;font-size:.9rem;color:var(--mut);margin-top:12px}#msg.err{color:#dc2626}
+#work{padding:18px 20px 20px}
+.fb{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:4px}.fb b{word-break:break-all}.fb span{color:var(--lab);font-size:.9rem}
+.hint{color:var(--lab);font-size:.86rem;margin:0 0 14px}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px}
+.pg{cursor:pointer;text-align:center;user-select:none}
+.th{position:relative;border:2px solid var(--bd);border-radius:12px;background:#fff;min-height:140px;display:flex;align-items:center;justify-content:center;overflow:hidden;transition:.12s}
+.th canvas{max-width:100%;height:auto;display:block}
+.pg:hover .th{border-color:#b9bdf5}
+.pg.s .th{border-color:var(--pri);box-shadow:0 0 0 3px rgba(79,70,229,.2)}
+.ck,.ord{position:absolute;top:6px;left:6px;width:24px;height:24px;border-radius:50%;background:var(--pri);color:#fff;font-size:.78rem;font-weight:700;display:none;align-items:center;justify-content:center}
+.pg.s .ck{display:flex}.pg.s.o .ck{display:none}.pg.s.o .ord{display:flex}
+.rt{position:absolute;top:6px;right:6px;border:0;border-radius:8px;padding:2px 8px;font-size:1rem;opacity:0;background:rgba(255,255,255,.95);color:#334155;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.pg:hover .rt,.rt:focus{opacity:1}@media(hover:none){.rt{opacity:1}}
+.lb{font-size:.84rem;color:var(--lab);margin-top:5px}
+</style>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="../assets/site.css">
+<meta name="theme-color" content="#1f4bd8">
+<link rel="canonical" href="https://workwithtool.com/extract-pages/">
+<meta property="og:url" content="https://workwithtool.com/extract-pages/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Extract PDF Pages", "url": "https://workwithtool.com/extract-pages/", "applicationCategory": "Utility", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Pull out just the pages you need into a new PDF."}</script>
+</head>
+<body>
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+
+<main class="wrap">
+  <h1>Extract Pages</h1>
+  <p class="sub">Pick the pages you want and save them as a new PDF. Original quality, everything runs in your browser.</p>
+  <div class="lay">
+    <section>
+      <div id="drop"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>
+        <b>Drag &amp; drop a PDF here, or click to choose</b><small>PDF · paste with Ctrl+V</small>
+        <input id="file" type="file" accept="application/pdf,.pdf" hidden></div>
+      <div id="work" class="card" hidden>
+        <div class="fb"><b id="fn"></b><span id="cnt"></span></div>
+        <p class="hint">Click pages to select them. Shift+click selects a range. Use ⟳ on a page to rotate it in the output.</p>
+        <div id="grid"></div>
+      </div>
+    </section>
+    <aside>
+      <div class="card"><div class="ch">Extract settings <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 15l6-6 6 6"/></svg></div>
+        <div class="cb">
+          <div class="row"><label>Pages</label><input id="rng" type="text" placeholder="e.g. 1-3, 5, 8-" disabled></div>
+          <div class="row"><label>Quick select</label><div class="seg" id="q"><button data-q="all">All</button><button data-q="odd">Odd</button><button data-q="even">Even</button><button data-q="inv">Invert</button><button data-q="none">Clear</button></div></div>
+          <div class="row"><label>Output</label><div class="seg" id="mode"><button class="on" data-v="one">One PDF</button><button data-v="ranges">Per range (ZIP)</button><button data-v="split">Each page (ZIP)</button></div></div>
+          <div class="row"><label>Page order</label><div class="seg" id="ord"><button class="on" data-v="0">Original</button><button data-v="1">My selection order</button></div></div>
+        </div></div>
+      <div class="card act">
+        <button id="go" class="pri" disabled>Extract pages</button>
+        <button id="clr" class="out">Clear all</button>
+        <div id="msg"></div>
+        <p class="note">Your files never leave this device; everything is processed locally.</p>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+const $=s=>document.querySelector(s),grid=$('#grid'),rng=$('#rng'),go=$('#go'),drop=$('#drop'),file=$('#file');
+let pdf,bytes,N=0,sel=[],rot={},last=0,name='document',mode='one',follow=false;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);render(e.target)}}),{rootMargin:'500px'});
+const msg=(t,err)=>{const m=$('#msg');m.textContent=t||'';m.className=err?'err':''};
+const sorted=()=>follow?[...sel]:[...sel].sort((a,b)=>a-b);
+
+function parse(t){const out=[];for(const raw of t.split(',')){const s=raw.trim();if(!s)continue;
+  const m=s.match(/^(\d+)$/)||s.match(/^(\d*)\s*-\s*(\d*)$/);if(!m)return null;
+  let a,b;if(m.length===2){a=b=+m[1]}else{a=m[1]?+m[1]:1;b=m[2]?+m[2]:N}
+  if(a<1||b>N||a>b)return null;for(let i=a;i<=b;i++)out.push(i)}
+  return [...new Set(out)]}
+function toText(arr){const r=[];for(let i=0;i<arr.length;){let j=i;while(arr[j+1]===arr[j]+1)j++;r.push(j>i?arr[i]+'-'+arr[j]:''+arr[i]);i=j+1}return r.join(', ')}
+
+async function load(f){
+  if(!f||!(/pdf/i.test(f.type)||/\.pdf$/i.test(f.name)))return msg('Please choose a PDF file.',1);
+  msg('Reading PDF…');
+  try{bytes=new Uint8Array(await f.arrayBuffer());pdf=await pdfjsLib.getDocument({data:bytes.slice()}).promise}
+  catch(e){return msg(e.name==='PasswordException'?'This PDF is password-protected. Remove the password first, then try again.':'Could not read this PDF. The file may be damaged.',1)}
+  N=pdf.numPages;name=f.name.replace(/\.pdf$/i,'');sel=[];rot={};last=0;
+  $('#fn').textContent=f.name;$('#cnt').textContent=N+(N>1?' pages':' page');
+  grid.innerHTML='';
+  for(let i=1;i<=N;i++){const c=document.createElement('div');c.className='pg';c.dataset.p=i;
+    c.innerHTML='<div class="th"><canvas></canvas><span class="ck">✓</span><span class="ord"></span><button class="rt" title="Rotate">⟳</button></div><div class="lb">'+i+'</div>';
+    grid.append(c);io.observe(c)}
+  drop.hidden=true;$('#work').hidden=false;rng.disabled=false;msg('');refresh();
+}
+async function render(c){
+  const p=+c.dataset.p,pg=await pdf.getPage(p),r=((pg.rotate+(rot[p]||0))%360+360)%360;
+  const w=pg.getViewport({scale:1,rotation:r}).width,v=pg.getViewport({scale:220/w*Math.min(devicePixelRatio||1,2),rotation:r});
+  const cv=c.querySelector('canvas');cv.width=v.width;cv.height=v.height;
+  await pg.render({canvasContext:cv.getContext('2d'),viewport:v}).promise;
+}
+function refresh(fromText){
+  const s=sorted();
+  grid.querySelectorAll('.pg').forEach(c=>{const p=+c.dataset.p,i=s.indexOf(p);
+    c.classList.toggle('s',i>-1);c.classList.toggle('o',i>-1&&follow);c.querySelector('.ord').textContent=i+1});
+  if(!fromText)rng.value=toText(s);
+  go.disabled=!s.length;go.textContent=s.length?'Extract '+s.length+(s.length>1?' pages':' page'):'Extract pages';
+}
+grid.addEventListener('click',e=>{
+  const c=e.target.closest('.pg');if(!c)return;const p=+c.dataset.p;
+  if(e.target.closest('.rt')){rot[p]=((rot[p]||0)+90)%360;render(c);return}
+  if(e.shiftKey&&last){const[a,b]=[Math.min(last,p),Math.max(last,p)];for(let i=a;i<=b;i++)if(!sel.includes(i))sel.push(i)}
+  else{const i=sel.indexOf(p);i>-1?sel.splice(i,1):sel.push(p)}
+  last=p;msg('');refresh();
+});
+rng.addEventListener('input',()=>{const a=parse(rng.value);if(!a){rng.style.borderColor='#dc2626';return}rng.style.borderColor='';sel=a;refresh(true)});
+document.querySelectorAll('#q button').forEach(b=>b.onclick=()=>{if(!pdf)return;
+  const all=[...Array(N)].map((_,i)=>i+1),q=b.dataset.q;
+  sel=q==='all'?all:q==='odd'?all.filter(x=>x%2):q==='even'?all.filter(x=>!(x%2)):q==='inv'?all.filter(x=>!sel.includes(x)):[];refresh()});
+function seg(id,fn){document.querySelectorAll('#'+id+' button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#'+id+' button').forEach(x=>x.classList.remove('on'));b.classList.add('on');fn(b.dataset.v)})}
+seg('mode',v=>mode=v);seg('ord',v=>{follow=v==='1';if(pdf)refresh()});
+document.querySelectorAll('.ch').forEach(h=>h.onclick=()=>h.parentElement.classList.toggle('shut'));
+
+async function build(src,list){
+  const out=await PDFLib.PDFDocument.create();
+  const cp=await out.copyPages(src,list.map(p=>p-1));
+  cp.forEach((pg,i)=>{const r=rot[list[i]]||0;if(r)pg.setRotation(PDFLib.degrees((pg.getRotation().angle+r)%360));out.addPage(pg)});
+  try{const t=src.getTitle();if(t)out.setTitle(t);const a=src.getAuthor();if(a)out.setAuthor(a)}catch(_){}
+  return out.save({useObjectStreams:true});
+}
+function save(blob,fn){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fn;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+go.onclick=async()=>{
+  const pages=sorted();go.disabled=true;msg('Working…');
+  try{
+    const src=await PDFLib.PDFDocument.load(bytes);
+    const groups=mode==='one'?[pages]:mode==='split'?pages.map(p=>[p]):toText(pages).split(', ').map(g=>parse(g));
+    if(groups.length===1){
+      const d=await build(src,groups[0]);save(new Blob([d],{type:'application/pdf'}),name+'-extracted.pdf');
+      msg('Done! '+groups[0].length+' page(s) saved ('+(d.length/1024).toFixed(0)+' KB).');
+    }else{
+      const z=new JSZip();
+      for(let i=0;i<groups.length;i++){msg('Building file '+(i+1)+' of '+groups.length+'…');
+        const g=groups[i],label=mode==='split'?'page-'+g[0]:'pages-'+toText(g).replace(/\s/g,'');
+        z.file(name+'-'+label+'.pdf',await build(src,g))}
+      save(await z.generateAsync({type:'blob'}),name+'-extracted.zip');
+      msg('Done! '+groups.length+' PDF files saved in a ZIP.');
+    }
+  }catch(e){msg('Could not process this PDF (it may be encrypted or damaged). '+(e.message||''),1)}
+  go.disabled=!sel.length;
+};
+$('#clr').onclick=()=>{pdf=null;bytes=null;sel=[];rot={};grid.innerHTML='';rng.value='';rng.disabled=true;file.value='';$('#work').hidden=true;drop.hidden=false;go.disabled=true;go.textContent='Extract pages';msg('')};
+drop.onclick=()=>file.click();file.onchange=()=>load(file.files[0]);
+['dragover','dragenter'].forEach(t=>addEventListener(t,e=>{e.preventDefault();drop.classList.add('on')}));
+['dragleave','drop'].forEach(t=>addEventListener(t,e=>{e.preventDefault();drop.classList.remove('on')}));
+addEventListener('drop',e=>load(e.dataTransfer.files[0]));
+addEventListener('paste',e=>{const f=e.clipboardData&&e.clipboardData.files[0];if(f)load(f)});
+</script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

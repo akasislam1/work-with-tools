@@ -10,7 +10,7 @@
     var o = document.createElement("div");
     o.className = "wt-pause";
     o.setAttribute("role", "alert");
-    o.innerHTML = '<div class="wt-pause-box"><a class="wt-logo" href="/"><span class="wt-mark">W</span>Work With Tools</a>' +
+    o.innerHTML = '<div class="wt-pause-box"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a>' +
       '<h1>' + esc(me.name) + ' is paused</h1>' +
       '<p>' + esc(me.pauseNote || "This tool is temporarily unavailable. Please check back soon.") + '</p>' +
       '<a class="wt-btn" href="/">Browse other tools</a></div>';
@@ -290,7 +290,7 @@
   f.className = "wt-foot";
   f.innerHTML =
     '<div class="wt-foot-in">' +
-      '<div class="wt-foot-brand"><a class="wt-logo" href="/"><span class="wt-mark">W</span>Work With Tools</a><p>' + esc(blurb) + '</p></div>' +
+      '<div class="wt-foot-brand"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><p>' + esc(blurb) + '</p></div>' +
       cats.map(col).join("") +
       '<div><h3>Account</h3><ul><li><a href="/premium/">Premium</a></li><li><a href="/login/">Log in</a></li><li><a href="/login/?mode=signup">Sign up</a></li></ul></div>' +
     '</div><div class="wt-foot-base">© ' + new Date().getFullYear() + ' Work With Tools · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></div>';

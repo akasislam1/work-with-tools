@@ -290,7 +290,7 @@
     var d = /<meta\s+name="description"\s+content="([^"]*)"/i.exec(html);
     return { title: t ? unescHtml(t[1].trim()) : '', desc: d ? unescHtml(d[1]) : '' };
   }
-  var BAR = '<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark">W</span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>\n';
+  var BAR = '<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>\n';
   function wrapToolHtml(html, title, desc) {
     if (html.indexOf('assets/site.css') > -1) return applySeo(html, title, desc); // already wrapped
     html = applySeo(html, title, desc);

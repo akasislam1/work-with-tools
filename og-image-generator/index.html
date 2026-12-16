@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free OG Image Generator & Link Preview Checker (AI optional) | Work With Tools</title>
+<meta name="description" content="Make a 1200×630 Open Graph image from your website link, check your meta tags and preview your link on Facebook, X, LinkedIn, WhatsApp, Discord and Slack. Free, in your browser. Add a free Gemini API key for AI headlines and design review.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free OG Image Generator & Link Preview Checker">
+<meta property="og:description" content="Paste your website link, get a ready-to-share Open Graph image, meta tags and live previews for every social app. AI optional.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- UI font + every font the canvas can use (Bengali-capable: Hind Siliguri, Noto Sans Bengali, Baloo Da 2, Tiro Bangla) -->
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@500;700;800&family=Baloo+Da+2:wght@600;800&family=Tiro+Bangla&family=Inter:wght@400;500;600;800&family=Poppins:wght@500;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@500;700&family=DM+Serif+Display&family=Outfit:wght@500;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+:root{--bg:#eef1f5;--surface:#fff;--ink:#0c1a3a;--ink-soft:#506080;--border:#d9e2f5;--accent:#1f4bd8;--accent-d:#1739a8;--tint:#eef3ff;--ok:#1d7a46;--ok-t:#e8f6ee;--warn:#b36b00;--warn-t:#fff3d9;--bad:#c0392b;--bad-t:#fdecec;--radius:12px;--font:"Hind Siliguri",system-ui,-apple-system,"Segoe UI",sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font-family:var(--font);font-size:15px;line-height:1.5;color:var(--ink);background:var(--bg)}
+.og{max-width:1240px;margin:0 auto;padding:22px 16px 40px}
+h1,h2,h3{font-family:"Bricolage Grotesque",var(--font);letter-spacing:-.02em}
+.og-head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:18px}
+.og-head h1{margin:0;font-size:clamp(1.6rem,3.4vw,2.3rem);line-height:1.1}
+.og-head p{margin:6px 0 0;color:var(--ink-soft);max-width:70ch}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--border);font-size:.82rem;font-weight:600;color:var(--ink-soft)}
+.chip b{color:var(--ok)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.card+.card,.sec{margin-top:16px}
+.card h2{margin:0 0 4px;font-size:1.2rem}
+.card>.sub{margin:0 0 12px;color:var(--ink-soft);font-size:.92rem}
+label,.lbl{font-weight:600;font-size:.88rem}
+input[type=text],input[type=url],input[type=password],input[type=number],textarea,select{width:100%;font:inherit;font-size:.95rem;padding:9px 11px;border:1px solid var(--border);border-radius:9px;background:#fff;color:var(--ink);outline:0}
+textarea{resize:vertical;min-height:62px;line-height:1.4}
+input:focus,textarea:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(31,75,216,.15)}
+input[type=color]{width:100%;height:36px;padding:2px;border:1px solid var(--border);border-radius:8px;background:#fff;cursor:pointer}
+input[type=range]{width:100%;accent-color:var(--accent)}
+input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-weight:600;font-size:.92rem;padding:9px 14px;border-radius:9px;border:1px solid var(--border);background:#fff;color:var(--ink);cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-p{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-p:hover{background:var(--accent-d);color:#fff}
+.btn-ai{background:linear-gradient(135deg,#6d3fd1,#1f4bd8);border:0;color:#fff}
+.btn-ai:hover{filter:brightness(1.08);color:#fff}
+.btn-s{padding:6px 10px;font-size:.84rem}
+.btn.busy{pointer-events:none;opacity:.75}
+.btn.busy::before{content:"";width:13px;height:13px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.f{display:flex;flex-direction:column;gap:5px}
+.hint{margin:0;color:var(--ink-soft);font-size:.82rem}
+.count{font-weight:500;color:var(--ink-soft);font-size:.78rem}
+.count.warn{color:var(--warn)}.count.bad{color:var(--bad)}
+.lblrow{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.check{display:flex;align-items:center;gap:8px;font-weight:500;font-size:.9rem;cursor:pointer}
+
+/* ---------- start card ---------- */
+.start{display:grid;grid-template-columns:1.2fr 1fr auto;gap:12px;align-items:end}
+.start .btn-p{height:42px;padding:0 20px;font-size:1rem}
+.ai{margin-top:12px;border:1px dashed #c8b8f0;border-radius:10px;background:#faf8ff}
+.ai summary{cursor:pointer;padding:10px 12px;font-weight:600;list-style:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ai summary::-webkit-details-marker{display:none}
+.ai summary::before{content:"▸";transition:transform .15s}
+.ai[open] summary::before{transform:rotate(90deg)}
+.ai-body{padding:0 12px 12px;display:grid;grid-template-columns:1.4fr 1fr auto;gap:10px;align-items:end}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;font-size:.75rem;font-weight:700}
+.pill.on{background:var(--ok-t);color:var(--ok)}.pill.off{background:#eee;color:#666}.pill.bad{background:var(--bad-t);color:var(--bad)}
+.keywrap{position:relative}
+.keywrap input{padding-right:58px}
+.keywrap button{position:absolute;right:5px;top:50%;transform:translateY(-50%);border:0;background:var(--tint);color:var(--accent);font:inherit;font-size:.78rem;font-weight:700;border-radius:6px;padding:4px 8px;cursor:pointer}
+.steps{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.86rem}
+.steps li{display:flex;align-items:center;gap:6px;color:var(--ink-soft)}
+.steps li::before{content:"";width:9px;height:9px;border-radius:50%;background:#cfd8ea}
+.steps li.run::before{background:var(--accent);animation:pulse 1s infinite}
+.steps li.done{color:var(--ink)}.steps li.done::before{background:var(--ok)}
+.steps li.fail{color:var(--bad)}.steps li.fail::before{background:var(--bad)}
+@keyframes pulse{50%{opacity:.3}}
+.msg{margin:10px 0 0;padding:9px 12px;border-radius:9px;font-size:.9rem}
+.msg.err{background:var(--bad-t);color:var(--bad)}.msg.info{background:var(--tint);color:var(--accent-d)}.msg.ok{background:var(--ok-t);color:var(--ok)}
+
+/* ---------- editor ---------- */
+.editor{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:16px;align-items:start;margin-top:16px}
+.stagecol{position:sticky;top:10px;display:flex;flex-direction:column;gap:10px}
+.stage{position:relative;border-radius:var(--radius);background:#1b2430 repeating-conic-gradient(#222c3a 0 25%,#1b2430 0 50%) 0 0/22px 22px;padding:14px;display:flex;justify-content:center}
+.cv{position:relative;display:inline-block;max-width:100%;line-height:0}
+.cv canvas{display:block;max-width:100%;max-height:72vh;width:auto;height:auto;border-radius:6px;box-shadow:0 12px 32px -12px rgba(0,0,0,.6)}
+.guides{position:absolute;inset:0;pointer-events:none}
+.guides i{position:absolute;border:2px dashed rgba(255,255,255,.85);box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+.guides span{position:absolute;left:6px;top:4px;font:700 11px/1 system-ui;color:#fff;background:rgba(0,0,0,.55);padding:3px 5px;border-radius:4px}
+.stagebar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.stagebar .row{gap:6px}
+.ideas{display:flex;flex-wrap:wrap;gap:6px}
+.idea{font:inherit;font-size:.86rem;text-align:left;padding:6px 10px;border-radius:9px;border:1px solid var(--border);background:#fff;color:var(--ink);cursor:pointer;max-width:100%}
+.idea small{display:block;color:var(--ink-soft);font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.idea:hover{border-color:var(--accent)}
+.idea.on{border-color:var(--accent);background:var(--tint)}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.tabs{display:flex;border-bottom:1px solid var(--border);background:#f7f9fd}
+.tabs button{flex:1;font:inherit;font-weight:600;font-size:.9rem;padding:11px 6px;border:0;border-bottom:2px solid transparent;background:none;color:var(--ink-soft);cursor:pointer}
+.tabs button[aria-selected=true]{color:var(--accent);border-bottom-color:var(--accent);background:#fff}
+.tabp{padding:14px;display:flex;flex-direction:column;gap:13px;max-height:calc(100vh - 140px);overflow:auto}
+.aibar{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.toggles{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:9px;overflow:hidden}
+.seg button{font:inherit;font-size:.84rem;font-weight:600;padding:6px 11px;border:0;background:#fff;color:var(--ink-soft);cursor:pointer}
+.seg button+button{border-left:1px solid var(--border)}
+.seg button[aria-pressed=true]{background:var(--accent);color:#fff}
+.tpls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tpl{padding:0;border:2px solid transparent;border-radius:9px;background:none;cursor:pointer;text-align:left;font:inherit}
+.tpl canvas{display:block;width:100%;height:auto;border-radius:7px;border:1px solid var(--border)}
+.tpl span{display:block;font-size:.78rem;font-weight:600;padding:3px 2px 0;color:var(--ink-soft)}
+.tpl[aria-pressed=true]{border-color:var(--accent)}
+.tpl[aria-pressed=true] span{color:var(--accent)}
+.pals{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.pal{height:34px;border-radius:8px;border:2px solid transparent;cursor:pointer;padding:0;position:relative;overflow:hidden}
+.pal[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px #fff inset}
+.pal i{position:absolute;right:4px;bottom:4px;width:9px;height:9px;border-radius:50%}
+.pal.brand::after{content:"★";position:absolute;left:4px;top:1px;font-size:11px;color:#fff;text-shadow:0 0 2px #000}
+.colors{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.colors .f{gap:2px}.colors label{font-size:.72rem;font-weight:600;color:var(--ink-soft)}
+.imgrow{display:flex;gap:10px;align-items:center}
+.thumb{width:64px;height:64px;flex:none;border-radius:9px;border:1px solid var(--border);background:#f3f5f9 center/contain no-repeat;display:grid;place-items:center;font-size:.7rem;color:var(--ink-soft)}
+.thumb.wide{width:96px;height:50px;background-size:cover}
+.btns{display:flex;flex-wrap:wrap;gap:6px}
+.size{font-weight:700}
+.box{border:1px solid var(--border);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.box h3{margin:0;font-size:1rem}
+
+/* ---------- variations ---------- */
+.vars{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.var{padding:0;border:1px solid var(--border);border-radius:10px;background:#fff;cursor:pointer;overflow:hidden;text-align:left;font:inherit}
+.var canvas{display:block;width:100%;height:auto}
+.var span{display:block;padding:6px 9px;font-size:.78rem;color:var(--ink-soft);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.var:hover{border-color:var(--accent);box-shadow:0 8px 20px -14px var(--accent)}
+
+/* ---------- checks / audit ---------- */
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.checks li{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:start;padding:8px 10px;border-radius:9px;background:#f7f9fd;font-size:.9rem}
+.checks li::before{content:"✓";display:grid;place-items:center;width:20px;height:20px;border-radius:50%;font-size:.75rem;font-weight:800;background:var(--ok-t);color:var(--ok)}
+.checks li.warn::before{content:"!";background:var(--warn-t);color:var(--warn)}
+.checks li.bad::before{content:"✕";background:var(--bad-t);color:var(--bad)}
+.checks li.info::before{content:"i";background:var(--tint);color:var(--accent)}
+.checks li small{display:block;color:var(--ink-soft);font-size:.8rem}
+.checks li code{font-size:.78rem;background:#e9eef8;padding:0 4px;border-radius:4px;word-break:break-all}
+.score{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.ring{--v:0;--c:var(--ok);width:74px;height:74px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--v)*1%),#e6ebf4 0)}
+.ring b{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#fff;font-size:1.3rem}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.two>*{min-width:0}
+
+/* ---------- social previews ---------- */
+.pv-wrap{padding:16px;border-radius:12px;background:#f0f2f5;transition:background .2s}
+.pv-wrap.dark{background:#18191a}
+.pvs{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:18px}
+.pv h4{margin:0 0 6px;font:700 .78rem/1 system-ui;letter-spacing:.06em;text-transform:uppercase;color:#65676b}
+.dark .pv h4{color:#9aa0a6}
+.pv img{display:block;width:100%;object-fit:cover;background:#ddd}
+.pv-none{display:grid;place-items:center;background:#dfe3ea;color:#6b7280;font:600 13px system-ui;aspect-ratio:1.91/1}
+.dark .pv-none{background:#2a2d31;color:#9aa0a6}
+.cl{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
+.c1{-webkit-line-clamp:1}.c2{-webkit-line-clamp:2}.c3{-webkit-line-clamp:3}
+/* facebook */
+.fb{background:#fff;border:1px solid #dadde1;font-family:Helvetica,Arial,sans-serif}
+.fb img,.fb .pv-none{aspect-ratio:1.91/1}
+.fb .t{padding:10px 12px;background:#f2f3f5;border-top:1px solid #dadde1}
+.fb .d1{font-size:12px;color:#606770;text-transform:uppercase}
+.fb .d2{font-size:16px;font-weight:600;color:#1d2129;margin-top:3px;line-height:20px}
+.fb .d3{font-size:14px;color:#606770;margin-top:3px;line-height:20px}
+.dark .fb{background:#242526;border-color:#3e4042}.dark .fb .t{background:#3a3b3c;border-color:#3e4042}.dark .fb .d2{color:#e4e6eb}.dark .fb .d1,.dark .fb .d3{color:#b0b3b8}
+/* x */
+.xc{font-family:-apple-system,"Segoe UI",Roboto,sans-serif;position:relative;border-radius:16px;overflow:hidden;border:1px solid #cfd9de}
+.xc img,.xc .pv-none{aspect-ratio:1.91/1}
+.xc .lab{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);background:rgba(0,0,0,.77);color:#fff;font-size:13px;padding:2px 6px;border-radius:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xc-from{font:13px -apple-system,"Segoe UI",sans-serif;color:#536471;margin-top:4px}
+.dark .xc{border-color:#2f3336}.dark .xc-from{color:#71767b}
+/* linkedin */
+.li{background:#fff;border:1px solid #e0dfdc;border-radius:8px;overflow:hidden;font-family:-apple-system,"Segoe UI",Roboto,sans-serif}
+.li img,.li .pv-none{aspect-ratio:1.91/1}
+.li .t{padding:10px 12px}.li .d2{font-size:14px;font-weight:600;color:rgba(0,0,0,.9);line-height:1.35}.li .d1{font-size:12px;color:rgba(0,0,0,.6);margin-top:4px}
+.dark .li{background:#1b1f23;border-color:#38434f}.dark .li .d2{color:rgba(255,255,255,.9)}.dark .li .d1{color:rgba(255,255,255,.6)}
+/* whatsapp */
+.wa-bg{background:#efeae2;border-radius:10px;padding:12px}
+.dark .wa-bg{background:#0b141a}
+.wa{max-width:330px;margin-left:auto;background:#d9fdd3;border-radius:8px;padding:4px;font-family:-apple-system,"Segoe UI",Helvetica,sans-serif;box-shadow:0 1px .5px rgba(0,0,0,.13)}
+.wa .in{background:#d1f4cc;border-radius:6px;overflow:hidden}
+.wa img,.wa .pv-none{aspect-ratio:1.91/1}
+.wa .t{padding:6px 9px 8px}.wa .d2{font-size:14px;font-weight:600;color:#111b21}.wa .d3{font-size:13px;color:#667781;margin-top:1px}.wa .d1{font-size:12px;color:#667781;margin-top:2px}
+.wa .u{padding:5px 6px 2px;font-size:14px;color:#027eb5;word-break:break-all}
+.wa .tm{text-align:right;font-size:11px;color:#667781;padding:0 6px 2px}
+.dark .wa{background:#005c4b}.dark .wa .in{background:#025144}.dark .wa .d2{color:#e9edef}.dark .wa .d3,.dark .wa .d1,.dark .wa .tm{color:#aebac1}.dark .wa .u{color:#53bdeb}
+/* discord */
+.dc{background:#2b2d31;border-left:4px solid #1f4bd8;border-radius:4px;padding:10px 14px 14px;font-family:"gg sans","Noto Sans",Helvetica,Arial,sans-serif;max-width:432px}
+.pv-wrap:not(.dark) .dc{background:#f2f3f5}
+.dc .d1{font-size:12px;color:#b5bac1;margin-bottom:4px}.dc .d2{font-size:16px;font-weight:600;color:#00a8fc}.dc .d3{font-size:14px;color:#dbdee1;margin-top:6px;line-height:1.35}
+.pv-wrap:not(.dark) .dc .d1{color:#4e5058}.pv-wrap:not(.dark) .dc .d2{color:#006ce7}.pv-wrap:not(.dark) .dc .d3{color:#313338}
+.dc img,.dc .pv-none{margin-top:12px;border-radius:4px;aspect-ratio:1.91/1}
+/* slack */
+.sl{border-left:4px solid #dddddd;padding:2px 0 2px 12px;font-family:Slack-Lato,Lato,"Helvetica Neue",Helvetica,sans-serif;color:#1d1c1d}
+.sl .d1{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700}
+.sl .d1 img{width:16px;height:16px;border-radius:3px;aspect-ratio:1}
+.sl .d2{font-size:15px;font-weight:700;color:#1264a3;margin-top:2px}.sl .d3{font-size:15px;margin-top:2px;line-height:1.45}
+.sl .big,.sl .pv-none{margin-top:8px;border-radius:8px;max-width:360px;aspect-ratio:1.91/1}
+.dark .sl{color:#d1d2d3;border-color:#4a4b4d}.dark .sl .d2{color:#1d9bd1}
+/* telegram */
+.tg-bg{background:#99c48a linear-gradient(135deg,#a9d39b,#cfe3a5);border-radius:10px;padding:12px}
+.dark .tg-bg{background:#0e1621}
+.tg{max-width:340px;margin-left:auto;background:#effdde;border-radius:12px;padding:7px 9px;font-family:-apple-system,Roboto,sans-serif;font-size:14px}
+.tg .u{color:#168acd;word-break:break-all}
+.tg .q{margin-top:5px;border-left:3px solid #4fae4e;background:rgba(79,174,78,.12);border-radius:4px;padding:5px 8px}
+.tg .d1{font-weight:600;color:#4fae4e}.tg .d2{font-weight:600;color:#000;margin-top:1px}.tg .d3{color:#000;margin-top:1px}
+.tg img,.tg .pv-none{border-radius:6px;margin-top:6px;aspect-ratio:1.91/1}
+.dark .tg{background:#2b5278;color:#fff}.dark .tg .u{color:#7dc3f5}.dark .tg .d2,.dark .tg .d3{color:#fff}.dark .tg .q{border-color:#6ab2f2;background:rgba(106,178,242,.12)}.dark .tg .d1{color:#6ab2f2}
+/* imessage */
+.im{max-width:300px;margin-left:auto;border-radius:18px;overflow:hidden;background:#e9e9eb;font-family:-apple-system,"SF Pro Text",sans-serif}
+.im img,.im .pv-none{aspect-ratio:1.91/1}
+.im .t{padding:8px 12px 10px}.im .d2{font-size:14px;font-weight:600;color:#000;line-height:1.25}.im .d1{font-size:12px;color:#8a8a8e;margin-top:2px}
+.dark .im{background:#26252a}.dark .im .d2{color:#fff}
+/* google */
+.gg{background:#fff;border-radius:10px;padding:14px 16px;font-family:Arial,sans-serif}
+.gg .top{display:flex;align-items:center;gap:10px}
+.gg .fav{width:28px;height:28px;border-radius:50%;background:#f1f3f4;display:grid;place-items:center;overflow:hidden;flex:none}
+.gg .fav img{width:18px;height:18px}
+.gg .nm{font-size:14px;color:#202124}.gg .ul{font-size:12px;color:#4d5156;word-break:break-all}
+.gg .d2{font-size:20px;color:#1a0dab;margin-top:6px;line-height:1.3}.gg .d3{font-size:14px;color:#4d5156;line-height:1.58;margin-top:3px}
+.dark .gg{background:#202124}.dark .gg .nm{color:#dadce0}.dark .gg .ul,.dark .gg .d3{color:#bdc1c6}.dark .gg .d2{color:#99c3ff}.dark .gg .fav{background:#303134}
+
+/* ---------- code ---------- */
+pre.code{margin:0;padding:14px;border-radius:10px;background:#0c1a3a;color:#e6ecff;font:13px/1.55 "JetBrains Mono",ui-monospace,Menlo,monospace;overflow:auto;max-height:420px;white-space:pre}
+.codehead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+
+/* ---------- AI review ---------- */
+.review{display:grid;gap:8px}
+.review .issue{padding:9px 11px;border-radius:9px;background:#faf8ff;border:1px solid #e6defa;font-size:.9rem}
+.review .issue b{display:block}
+
+/* ---------- SEO text ---------- */
+.seo{max-width:860px}
+.seo h2{font-size:1.35rem;margin:26px 0 8px}.seo h3{font-size:1.02rem;margin:16px 0 4px;font-family:var(--font);letter-spacing:0}
+.seo p,.seo li{color:#27365a}
+.seo details{border:1px solid var(--border);border-radius:10px;background:#fff;padding:10px 14px;margin-top:8px}
+.seo summary{cursor:pointer;font-weight:600}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:9999;background:#0c1a3a;color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;box-shadow:0 12px 30px -10px rgba(0,0,0,.5);max-width:calc(100vw - 30px)}
+
+@media (max-width:1000px){.editor{grid-template-columns:1fr}.stagecol{position:static}.tabp{max-height:none}}
+@media (max-width:760px){.start,.ai-body{grid-template-columns:1fr}.two{grid-template-columns:1fr}.pvs{grid-template-columns:1fr}.grid3{grid-template-columns:1fr 1fr}}
+</style>
+<link rel="canonical" href="https://workwithtool.com/og-image-generator/">
+<meta property="og:url" content="https://workwithtool.com/og-image-generator/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "OG Image Generator", "url": "https://workwithtool.com/og-image-generator/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Make a 1200×630 Open Graph image from your website link, check your meta tags and preview your link on Facebook, X, LinkedIn, WhatsApp, Discord and Slack. Free, in your browser. Add a free Gemini API key for AI headlines and design review."}</script>
+</head>
+<body>
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+
+<div class="og">
+  <header class="og-head">
+    <div>
+      <h1>OG Image Generator &amp; Link Preview</h1>
+      <p>Paste your website link and topic. You get a ready-to-share 1200×630 Open Graph image, a meta-tag audit, previews for 9 apps and the code to paste into your site. Add a free Google Gemini key to unlock AI headlines, AI backgrounds and an AI design review.</p>
+    </div>
+    <div class="chips"><span class="chip"><b>●</b> Free</span><span class="chip">No sign-up</span><span class="chip">No watermark</span><span class="chip">Runs in your browser</span></div>
+  </header>
+
+  <!-- ============ 1. Start ============ -->
+  <section class="card" aria-labelledby="startH">
+    <h2 id="startH">1. Your page</h2>
+    <p class="sub">We read your page's title, description, logo, colours and current preview, then design an image for it.</p>
+    <form id="startForm" class="start" novalidate>
+      <div class="f"><label for="inUrl">Website link</label><input id="inUrl" type="url" inputmode="url" placeholder="https://example.com/blog/my-post" autocomplete="url"></div>
+      <div class="f"><label for="inTopic">Topic or headline <span class="count">(optional if you add a link)</span></label><input id="inTopic" type="text" placeholder="e.g. 10 free tools to compress PDF files"></div>
+      <button id="goBtn" class="btn btn-p" type="submit">Generate</button>
+    </form>
+    <div class="row" style="margin-top:10px;gap:14px">
+      <div class="row" style="gap:6px"><span class="lbl">Language</span>
+        <div class="seg" id="langSeg" role="group" aria-label="Output language"><button type="button" data-v="auto" aria-pressed="true">Auto</button><button type="button" data-v="en" aria-pressed="false">English</button><button type="button" data-v="bn" aria-pressed="false">বাংলা</button></div>
+      </div>
+      <span class="hint">Tip: no website yet? Just type a topic.</span>
+    </div>
+
+    <details class="ai" id="aiBox">
+      <summary>✨ AI mode (optional) — use your free Google Gemini API key <span id="aiPill" class="pill off">Off</span></summary>
+      <div class="ai-body">
+        <div class="f"><label for="inKey">Gemini API key</label>
+          <div class="keywrap"><input id="inKey" type="password" placeholder="AIza…" autocomplete="off" spellcheck="false"><button type="button" id="keyEye">Show</button></div>
+        </div>
+        <div class="f"><label for="inModel">Model</label><select id="inModel"><option value="">Auto (best free model)</option></select></div>
+        <button id="keyTest" class="btn" type="button">Check key</button>
+        <label class="check" style="grid-column:1/-1"><input id="keyRemember" type="checkbox"> Remember the key on this device (saved only in this browser)</label>
+        <p class="hint" style="grid-column:1/-1">Get a free key in 1 minute at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>. Your key goes straight from your browser to Google — it is never sent to our server. Without a key, everything except the AI features still works.</p>
+      </div>
+    </details>
+    <ul class="steps" id="steps" hidden></ul>
+    <p id="startMsg" class="msg" hidden></p>
+  </section>
+
+  <!-- ============ 2. Editor ============ -->
+  <section class="editor" id="editor" aria-label="Image editor">
+    <div class="stagecol">
+      <div class="stage"><div class="cv" id="cv"><canvas id="canvas" width="1200" height="630" aria-label="Open Graph image preview"></canvas><div class="guides" id="guides" hidden></div></div></div>
+      <div class="stagebar">
+        <div class="row">
+          <button class="btn btn-s" type="button" id="shuffleBtn" title="New random background and layout details">🎲 Shuffle</button>
+          <button class="btn btn-s" type="button" id="guideBtn" aria-pressed="false" title="Show where apps crop the image">▢ Crop guides</button>
+          <button class="btn btn-s" type="button" id="undoBtn" title="Undo (Ctrl+Z)" disabled>↶ Undo</button>
+          <button class="btn btn-s" type="button" id="redoBtn" title="Redo (Ctrl+Y)" disabled>↷ Redo</button>
+        </div>
+        <div class="row">
+          <span class="hint" id="sizeNote">1200 × 630</span>
+          <button class="btn btn-p btn-s" type="button" id="quickDl">⬇ Download</button>
+        </div>
+      </div>
+      <div id="ideasWrap" hidden>
+        <div class="lblrow" style="margin-bottom:6px"><span class="lbl">Headline ideas — click to use</span><span class="hint" id="ideasSrc"></span></div>
+        <div class="ideas" id="ideas"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-tab="text">Text</button>
+        <button role="tab" aria-selected="false" data-tab="design">Design</button>
+        <button role="tab" aria-selected="false" data-tab="media">Images</button>
+        <button role="tab" aria-selected="false" data-tab="export">Export</button>
+      </div>
+
+      <!-- TEXT -->
+      <div class="tabp" data-panel="text">
+        <div class="aibar">
+          <button class="btn btn-ai" type="button" id="aiWriteBtn">✨ Write with AI</button>
+          <button class="btn" type="button" id="smartBtn">⚡ Smart fill (no AI)</button>
+        </div>
+        <div class="f"><div class="lblrow"><label for="tTitle">Headline on the image</label><span class="count" id="tTitleN"></span></div><textarea id="tTitle" rows="2" data-k="title"></textarea></div>
+        <div class="f"><div class="lblrow"><label for="tSub">Sub-line</label><span class="count" id="tSubN"></span></div><textarea id="tSub" rows="2" data-k="sub"></textarea></div>
+        <div class="grid2">
+          <div class="f"><label for="tBadge">Badge / category</label><input id="tBadge" type="text" data-k="badge" placeholder="Guide, New, Free…"></div>
+          <div class="f"><label for="tEmoji">Icon (emoji)</label><input id="tEmoji" type="text" data-k="emoji" placeholder="🚀" maxlength="8"></div>
+          <div class="f"><label for="tBrand">Brand name</label><input id="tBrand" type="text" data-k="brand"></div>
+          <div class="f"><label for="tDomain">Domain shown</label><input id="tDomain" type="text" data-k="domain" placeholder="example.com"></div>
+        </div>
+        <div class="f"><label for="tAuthor">Author / extra line <span class="count">(editorial, quote, card)</span></label><input id="tAuthor" type="text" data-k="author" placeholder="By Jane Doe · 5 min read"></div>
+        <div class="f"><span class="lbl">Show on image</span>
+          <div class="toggles">
+            <label class="check"><input type="checkbox" data-k="showSub" checked> Sub-line</label>
+            <label class="check"><input type="checkbox" data-k="showBadge" checked> Badge</label>
+            <label class="check"><input type="checkbox" data-k="showLogo" checked> Logo</label>
+            <label class="check"><input type="checkbox" data-k="showBrand" checked> Brand name</label>
+            <label class="check"><input type="checkbox" data-k="showDomain" checked> Domain</label>
+            <label class="check"><input type="checkbox" data-k="showEmoji" checked> Icon</label>
+          </div>
+        </div>
+        <div class="grid2">
+          <div class="f"><label for="tScale">Headline size <span class="count" id="tScaleV"></span></label><input id="tScale" type="range" min="0.6" max="1.4" step="0.05" data-k="scale"></div>
+          <div class="f"><span class="lbl">Align</span><div class="seg" id="alignSeg"><button type="button" data-v="left">Left</button><button type="button" data-v="center">Center</button></div></div>
+        </div>
+        <label class="check"><input type="checkbox" data-k="upper"> UPPERCASE headline</label>
+        <label class="check"><input type="checkbox" data-k="hilite" checked> Highlight key words in accent colour (wrap words in *stars*)</label>
+      </div>
+
+      <!-- DESIGN -->
+      <div class="tabp" data-panel="design" hidden>
+        <div class="f"><span class="lbl">Template</span><div class="tpls" id="tpls"></div></div>
+        <label class="check"><input type="checkbox" id="lockStyle"> Keep my colours &amp; fonts when I change template</label>
+        <div class="f"><span class="lbl">Colours</span><div class="pals" id="pals"></div></div>
+        <div class="colors">
+          <div class="f"><label for="c1">Back 1</label><input id="c1" type="color" data-c="bg1"></div>
+          <div class="f"><label for="c2">Back 2</label><input id="c2" type="color" data-c="bg2"></div>
+          <div class="f"><label for="c3">Accent</label><input id="c3" type="color" data-c="accent"></div>
+          <div class="f"><label for="c4">Text</label><input id="c4" type="color" data-c="text"></div>
+          <div class="f"><label for="c5">Soft text</label><input id="c5" type="color" data-c="muted"></div>
+        </div>
+        <div class="grid2">
+          <div class="f"><label for="dFont">Fonts</label><select id="dFont" data-k="fontPair"></select></div>
+          <div class="f"><label for="dBg">Background</label><select id="dBg" data-k="bgStyle"></select></div>
+        </div>
+        <div class="grid2">
+          <div class="f"><label for="dPat">Pattern strength</label><input id="dPat" type="range" min="0" max="1" step="0.05" data-k="pattern"></div>
+          <div class="f"><label for="dDim">Photo darkening</label><input id="dDim" type="range" min="0" max="0.95" step="0.05" data-k="dim"></div>
+        </div>
+        <label class="check"><input type="checkbox" data-k="noise"> Film grain (looks less "flat")</label>
+        <button class="btn" type="button" id="fixContrast">◐ Auto-fix text contrast</button>
+      </div>
+
+      <!-- IMAGES -->
+      <div class="tabp" data-panel="media" hidden>
+        <div class="box"><h3>Logo</h3>
+          <div class="imgrow"><div class="thumb" id="logoThumb">none</div>
+            <div class="btns"><button class="btn btn-s" type="button" id="logoUp">Upload</button><button class="btn btn-s" type="button" id="logoFav" disabled>Use site icon</button><button class="btn btn-s" type="button" id="logoDel">Remove</button></div></div>
+          <label class="check"><input type="checkbox" data-k="logoRound"> Round logo</label>
+          <input id="logoFile" type="file" accept="image/*" hidden>
+        </div>
+        <div class="box"><h3>Background / side picture</h3>
+          <div class="imgrow"><div class="thumb wide" id="bgThumb">none</div>
+            <div class="btns"><button class="btn btn-s" type="button" id="bgUp">Upload</button><button class="btn btn-s" type="button" id="bgDel">Remove</button></div></div>
+          <div class="btns">
+            <button class="btn btn-s" type="button" id="shotBtn" disabled>📸 Screenshot my site</button>
+            <button class="btn btn-s" type="button" id="ogImgBtn" disabled>Use current og:image</button>
+            <button class="btn btn-s btn-ai" type="button" id="aiBgBtn">✨ AI background</button>
+          </div>
+          <p class="hint">Used by the Photo, Split, Browser and Glass templates. Pictures you upload stay in your browser.</p>
+          <input id="bgFile" type="file" accept="image/*" hidden>
+        </div>
+        <div class="box"><h3>Brand kit</h3>
+          <p class="hint">Save your logo, colours, fonts and template once. Next time they load automatically.</p>
+          <div class="btns"><button class="btn btn-s btn-p" type="button" id="kitSave">Save my brand</button><button class="btn btn-s" type="button" id="kitLoad">Load</button><button class="btn btn-s" type="button" id="kitClear">Forget</button></div>
+        </div>
+      </div>
+
+      <!-- EXPORT -->
+      <div class="tabp" data-panel="export" hidden>
+        <div class="f"><label for="eSize">Size</label><select id="eSize" data-k="size"></select></div>
+        <div class="grid3">
+          <div class="f"><label for="eFmt">Format</label><select id="eFmt" data-k="fmt"><option value="jpeg">JPG (small, recommended)</option><option value="png">PNG (sharpest)</option><option value="webp">WEBP</option></select></div>
+          <div class="f"><label for="eScale">Sharpness</label><select id="eScale" data-k="xScale"><option value="1">1× (standard)</option><option value="2">2× (retina)</option></select></div>
+          <div class="f"><label for="eQ">Quality <span class="count" id="eQv"></span></label><input id="eQ" type="range" min="0.5" max="1" step="0.02" data-k="q"></div>
+        </div>
+        <div class="f"><label for="eName">File name</label><input id="eName" type="text" placeholder="og-image"></div>
+        <p class="hint">File size: <span class="size" id="eBytes">—</span> <span id="eBytesNote"></span></p>
+        <div class="btns">
+          <button class="btn btn-p" type="button" id="dlBtn">⬇ Download</button>
+          <button class="btn" type="button" id="copyBtn">⧉ Copy image</button>
+          <button class="btn" type="button" id="zipBtn">🗂 All sizes (ZIP)</button>
+        </div>
+        <div class="box"><h3>Batch: many headlines at once</h3>
+          <p class="hint">One image per line, same design. Format: <code>Headline | sub-line | badge</code> (sub-line and badge are optional).</p>
+          <textarea id="batchIn" rows="5" placeholder="How to compress a PDF | Free and private | Guide&#10;Merge PDF files in seconds&#10;Best image formats for the web | JPG vs PNG vs WEBP"></textarea>
+          <button class="btn" type="button" id="batchBtn">🗂 Download batch (ZIP)</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. Variations ============ -->
+  <section class="card sec" aria-labelledby="varH">
+    <div class="codehead"><div><h2 id="varH">Ready-made variations</h2><p class="hint">Different layouts, colours and headlines for your page. Click one to edit it.</p></div>
+      <button class="btn" type="button" id="varBtn">🎲 New variations</button></div>
+    <div class="vars" id="vars"></div>
+  </section>
+
+  <!-- ============ 4. Checks ============ -->
+  <section class="two sec">
+    <div class="card">
+      <div class="codehead"><div><h2>Design check</h2><p class="hint">Live checks on the image above.</p></div><button class="btn btn-ai btn-s" type="button" id="reviewBtn">✨ AI design review</button></div>
+      <ul class="checks" id="dChecks"></ul>
+      <div class="review" id="review" hidden></div>
+    </div>
+    <div class="card" id="auditCard">
+      <h2>Your page's meta tags</h2>
+      <div id="auditEmpty"><p class="hint">Add your website link above and press Generate. We check your Open Graph, X (Twitter) and SEO tags and tell you exactly what to fix.</p></div>
+      <div id="audit" hidden>
+        <div class="score"><div class="ring" id="ring"><b id="ringN">0</b></div><div><b id="auditTitle"></b><p class="hint" id="auditUrl"></p></div></div>
+        <ul class="checks" id="aChecks"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 5. Previews ============ -->
+  <section class="card sec" aria-labelledby="pvH">
+    <div class="codehead">
+      <div><h2 id="pvH">How your link will look</h2><p class="hint">Facebook, X, LinkedIn, WhatsApp, Discord, Slack, Telegram, iMessage and Google.</p></div>
+      <div class="row">
+        <div class="seg" id="pvSrc"><button type="button" data-v="new" aria-pressed="true">New design</button><button type="button" data-v="live" aria-pressed="false" disabled>Your live page</button></div>
+        <div class="seg" id="pvMode"><button type="button" data-v="light" aria-pressed="true">Light</button><button type="button" data-v="dark" aria-pressed="false">Dark</button></div>
+      </div>
+    </div>
+    <div class="pv-wrap" id="pvWrap"><div class="pvs" id="pvs"></div></div>
+  </section>
+
+  <!-- ============ 6. Meta tags ============ -->
+  <section class="card sec" aria-labelledby="mtH">
+    <h2 id="mtH">Meta tags for your page</h2>
+    <p class="sub">Upload the image to your site, put its full address below, then paste this code inside <code>&lt;head&gt;</code>.</p>
+    <div class="two">
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div class="f"><div class="lblrow"><label for="mTitle">og:title (link title)</label><span class="count" id="mTitleN"></span></div><input id="mTitle" type="text" data-m="title"></div>
+        <div class="f"><div class="lblrow"><label for="mDesc">og:description</label><span class="count" id="mDescN"></span></div><textarea id="mDesc" rows="3" data-m="desc"></textarea></div>
+        <div class="f"><label for="mUrl">Page URL</label><input id="mUrl" type="url" data-m="url" placeholder="https://example.com/page"></div>
+        <div class="f"><label for="mImg">Image URL (where you will upload it)</label><input id="mImg" type="url" data-m="img" placeholder="https://example.com/og/og-image.png"></div>
+        <div class="grid2">
+          <div class="f"><label for="mSite">Site name</label><input id="mSite" type="text" data-m="site"></div>
+          <div class="f"><label for="mTw">X / Twitter @handle</label><input id="mTw" type="text" data-m="tw" placeholder="@yourbrand"></div>
+          <div class="f"><label for="mType">Type</label><select id="mType" data-m="type"><option>website</option><option>article</option><option>product</option><option>profile</option><option>video.other</option><option>book</option></select></div>
+          <div class="f"><label for="mLoc">Locale</label><select id="mLoc" data-m="locale"><option>en_US</option><option>en_GB</option><option>bn_BD</option><option>bn_IN</option><option>hi_IN</option><option>es_ES</option><option>fr_FR</option><option>de_DE</option><option>ar_AR</option><option>pt_BR</option><option>id_ID</option></select></div>
+        </div>
+        <div class="f"><label for="mAlt">Image alt text</label><input id="mAlt" type="text" data-m="alt"></div>
+      </div>
+      <div>
+        <div class="codehead"><div class="seg" id="codeSeg"><button type="button" data-v="html" aria-pressed="true">HTML</button><button type="button" data-v="next" aria-pressed="false">Next.js</button><button type="button" data-v="nuxt" aria-pressed="false">Nuxt</button><button type="button" data-v="react" aria-pressed="false">React Helmet</button></div>
+          <button class="btn btn-s btn-p" type="button" id="copyCode">Copy code</button></div>
+        <pre class="code" id="code"></pre>
+        <p class="hint" style="margin-top:10px">After publishing, refresh the cached preview: <a href="https://developers.facebook.com/tools/debug/" target="_blank" rel="noopener">Facebook Sharing Debugger</a> · <a href="https://www.linkedin.com/post-inspector/" target="_blank" rel="noopener">LinkedIn Post Inspector</a>. WhatsApp and X refresh on their own after a while.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SEO / help ============ -->
+  <section class="seo sec">
+    <h2>How to make an OG image for your website</h2>
+    <ol>
+      <li><b>Paste your link</b> (and a topic if you like) and press <b>Generate</b>. The tool reads your page, your logo and your brand colour.</li>
+      <li><b>Pick a design.</b> Choose one of the variations or a template, then change the headline, colours, fonts and pictures.</li>
+      <li><b>Check it.</b> The design check warns you about small text, weak contrast and text that gets cropped. The previews show your link in 9 apps.</li>
+      <li><b>Download</b> the 1200×630 image, upload it to your site and paste the meta tags into your page.</li>
+    </ol>
+    <h2>What the free Gemini key adds</h2>
+    <p>With your own Google Gemini API key (free from Google AI Studio) the tool writes click-worthy headlines, a better og:title and og:description in English or Bangla, picks colours and a layout that suit your topic, can paint an AI background, and reviews the finished image like a designer. Your key is used only in your browser.</p>
+    <h2>Questions</h2>
+    <details><summary>What size should an OG image be?</summary><p>1200 × 630 pixels (1.91:1). It looks sharp on Facebook, LinkedIn, X, WhatsApp, Discord and Slack. Keep important text away from the edges, because some apps crop to a square or 2:1.</p></details>
+    <details><summary>How big can the file be?</summary><p>Facebook and X accept several megabytes, but small files load faster and WhatsApp may skip big images. Aim for under 300 KB — use JPG or WEBP with quality around 85% if the PNG is large.</p></details>
+    <details><summary>I changed my image but Facebook still shows the old one.</summary><p>Social apps cache previews. Use a new file name (for example og-image-v2.png) and press "Scrape again" in the Facebook Sharing Debugger.</p></details>
+    <details><summary>Does it work with Bangla text?</summary><p>Yes. Choose Bangla in Language and pick a Bangla font pair (Hind Siliguri, Noto Sans Bengali, Baloo Da 2 or Tiro Bangla). Mixed Bangla and English text renders correctly.</p></details>
+    <details><summary>Is my Gemini API key safe?</summary><p>It is sent only from your browser to Google's API (generativelanguage.googleapis.com). It is stored only if you tick "Remember", and then only in this browser's local storage. You can delete it any time.</p></details>
+  </section>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+<script src="script.js"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

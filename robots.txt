@@ -3,3 +3,6 @@ Allow: /
 Disallow: /admin/
 Disallow: /api/
 Disallow: /login/
+Disallow: /signup/
+
+Sitemap: https://workwithtool.com/sitemap.xml

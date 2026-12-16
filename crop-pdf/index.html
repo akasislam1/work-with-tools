@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crop PDF Online – Trim Margins & Resize Pages | Work With Tools</title>
+<meta name="description" content="Crop PDF pages right in your browser. Trim margins, cut to any size, keep full vector quality. Free, no upload, no sign-up.">
+<style>
+  :root{
+    --brand-blue:#1e3ae8;
+    --brand-blue-dark:#162fc7;
+    --indigo:#4f46e5;
+    --indigo-dark:#4338ca;
+    --orange:#f59e0b;
+    --orange-dark:#d97706;
+    --navy:#0f172a;
+    --ink:#111827;
+    --sub:#6b7280;
+    --line:#e5e7eb;
+    --bg:#f8fafc;
+    --hero-bg:#eef1fd;
+    --card:#ffffff;
+    --danger:#dc2626;
+    --radius:14px;
+    --shadow:0 1px 2px rgba(16,24,40,.04), 0 1px 3px rgba(16,24,40,.06);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);}
+  a{color:inherit;text-decoration:none;}
+  button{font-family:inherit;}
+
+  /* ---------- Header ---------- */
+  header.site-header{
+    background:var(--brand-blue);
+    color:#fff;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 24px;
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;}
+  .brand .mark{
+    width:30px;height:30px;border-radius:9px;background:var(--orange);
+    color:var(--navy);display:flex;align-items:center;justify-content:center;
+    font-weight:900;font-size:16px;
+  }
+  .header-right{display:flex;align-items:center;gap:10px;font-size:14px;}
+  .pill-link{padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.14);font-weight:600;}
+  .pill-link.cta{background:#fff;color:var(--ink);}
+
+  /* ---------- Hero ---------- */
+  .hero{background:var(--hero-bg);padding:28px 24px 22px;}
+  .hero-inner{max-width:1180px;margin:0 auto;}
+  .hero h1{font-size:28px;font-weight:800;margin:0 0 8px;}
+  .hero p{color:var(--sub);margin:0 0 10px;max-width:640px;line-height:1.5;font-size:15px;}
+  .back-link{color:var(--indigo);font-weight:600;font-size:14px;}
+
+  /* ---------- Layout ---------- */
+  main{max-width:1180px;margin:0 auto;padding:22px 24px 60px;display:flex;gap:22px;align-items:flex-start;flex-wrap:wrap;}
+  .workspace{flex:1 1 640px;min-width:320px;}
+  .sidebar{width:300px;flex:0 0 300px;display:flex;flex-direction:column;gap:16px;}
+
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);}
+  .card-pad{padding:16px 18px;}
+
+  /* ---------- Dropzone ---------- */
+  .dropzone{
+    border:2px dashed #c7d2fe;border-radius:var(--radius);background:var(--card);
+    min-height:360px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:10px;cursor:pointer;text-align:center;padding:30px;transition:.15s border-color,.15s background;
+  }
+  .dropzone.drag{border-color:var(--indigo);background:#eef2ff;}
+  .dropzone svg{width:46px;height:46px;color:#a5b4fc;}
+  .dropzone strong{font-size:16px;}
+  .dropzone span{color:var(--sub);font-size:13px;}
+  input[type=file]{display:none;}
+
+  /* ---------- Editor ---------- */
+  .editor-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap;}
+  .seg{display:flex;background:#f1f5f9;border-radius:10px;padding:3px;gap:2px;}
+  .seg button{border:none;background:transparent;padding:7px 11px;border-radius:8px;font-size:13px;font-weight:600;color:var(--sub);cursor:pointer;}
+  .seg button.active{background:var(--indigo);color:#fff;}
+  .icon-btn{border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 10px;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink);display:flex;align-items:center;gap:4px;}
+  .icon-btn:hover{background:#f8fafc;}
+  .icon-btn:disabled{opacity:.4;cursor:not-allowed;}
+  .page-indicator{font-size:13px;font-weight:600;color:var(--sub);min-width:76px;text-align:center;}
+
+  .stage-wrap{background:#eef0f4;border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;align-items:center;justify-content:center;min-height:420px;overflow:auto;}
+  .stage{position:relative;line-height:0;box-shadow:0 2px 14px rgba(0,0,0,.18);}
+  .stage canvas{display:block;max-width:100%;}
+
+  .crop-rect{
+    position:absolute;border:2px solid var(--orange);
+    box-shadow:0 0 0 2000px rgba(15,23,42,.45);
+    cursor:move;touch-action:none;
+  }
+  .crop-rect .handle{
+    position:absolute;width:14px;height:14px;background:#fff;border:2px solid var(--orange);
+    border-radius:50%;touch-action:none;
+  }
+  .handle.nw{left:-8px;top:-8px;cursor:nwse-resize;}
+  .handle.n {left:50%;top:-8px;margin-left:-7px;cursor:ns-resize;}
+  .handle.ne{right:-8px;top:-8px;cursor:nesw-resize;}
+  .handle.e {right:-8px;top:50%;margin-top:-7px;cursor:ew-resize;}
+  .handle.se{right:-8px;bottom:-8px;cursor:nwse-resize;}
+  .handle.s {left:50%;bottom:-8px;margin-left:-7px;cursor:ns-resize;}
+  .handle.sw{left:-8px;bottom:-8px;cursor:nesw-resize;}
+  .handle.w {left:-8px;top:50%;margin-top:-7px;cursor:ew-resize;}
+  .dim-label{
+    position:absolute;top:-26px;left:0;background:var(--navy);color:#fff;font-size:11px;
+    padding:3px 7px;border-radius:6px;font-weight:600;white-space:nowrap;
+  }
+
+  /* thumbnails */
+  .thumbs{display:flex;gap:10px;overflow-x:auto;padding:14px 2px 2px;}
+  .thumb{
+    flex:0 0 auto;width:58px;height:78px;border:2px solid var(--line);border-radius:6px;overflow:hidden;
+    cursor:pointer;position:relative;background:#fff;
+  }
+  .thumb.active{border-color:var(--indigo);}
+  .thumb img{width:100%;height:100%;object-fit:contain;}
+  .thumb .num{position:absolute;bottom:0;right:0;background:rgba(15,23,42,.75);color:#fff;font-size:9px;padding:1px 4px;border-top-left-radius:5px;}
+  .thumb .dot{position:absolute;top:3px;left:3px;width:7px;height:7px;border-radius:50%;background:var(--orange);display:none;}
+  .thumb.custom .dot{display:block;}
+
+  /* ---------- Sidebar groups ---------- */
+  .group-title{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;}
+  .ratio-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 4px;font-size:12.5px;font-weight:600;text-align:center;cursor:pointer;color:var(--ink);}
+  .chip.active{background:#eef2ff;border-color:var(--indigo);color:var(--indigo);}
+  .chip:hover{border-color:#a5b4fc;}
+
+  .margin-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;}
+  .field{display:flex;flex-direction:column;gap:4px;}
+  .field label{font-size:11.5px;color:var(--sub);font-weight:600;}
+  .field input{border:1px solid var(--line);border-radius:8px;padding:7px 9px;font-size:13px;width:100%;}
+  .field input:focus{outline:2px solid #c7d2fe;border-color:var(--indigo);}
+
+  .btn{width:100%;border:none;border-radius:10px;padding:10px 14px;font-weight:700;font-size:13.5px;cursor:pointer;}
+  .btn-indigo{background:var(--indigo);color:#fff;}
+  .btn-indigo:hover{background:var(--indigo-dark);}
+  .btn-ghost{background:#fff;border:1px solid var(--line);color:var(--ink);}
+  .btn-ghost:hover{background:#f8fafc;}
+  .btn-orange{background:var(--orange);color:#1a1200;}
+  .btn-orange:hover{background:var(--orange-dark);}
+  .btn[disabled]{opacity:.5;cursor:not-allowed;}
+  .btn-row{display:flex;gap:8px;}
+
+  .toggle-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;font-weight:600;}
+  .switch{position:relative;width:38px;height:22px;flex:0 0 auto;}
+  .switch input{opacity:0;width:0;height:0;}
+  .slider{position:absolute;inset:0;background:#d1d5db;border-radius:999px;cursor:pointer;transition:.15s;}
+  .slider:before{content:"";position:absolute;width:16px;height:16px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.15s;}
+  .switch input:checked + .slider{background:var(--indigo);}
+  .switch input:checked + .slider:before{transform:translateX(16px);}
+
+  .hint{font-size:11.5px;color:var(--sub);line-height:1.5;margin-top:8px;}
+  .divider{height:1px;background:var(--line);margin:14px 0;}
+
+  .status-banner{display:none;padding:10px 14px;border-radius:10px;font-size:13px;font-weight:600;margin-bottom:14px;}
+  .status-banner.error{display:block;background:#fef2f2;color:var(--danger);border:1px solid #fecaca;}
+  .status-banner.info{display:block;background:#eff6ff;color:#1d4ed8;border:1px solid #bfdbfe;}
+
+  .spinner{width:14px;height:14px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;display:inline-block;animation:spin .7s linear infinite;vertical-align:-2px;margin-right:6px;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+
+  footer.site-footer{background:var(--navy);color:#cbd5e1;padding:34px 24px 18px;margin-top:40px;}
+  .footer-inner{max-width:1180px;margin:0 auto;}
+  .footer-note{color:#94a3b8;font-size:12px;margin-top:18px;border-top:1px solid #1e293b;padding-top:14px;}
+
+  @media (max-width:860px){
+    .sidebar{width:100%;flex:1 1 100%;}
+  }
+</style>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="stylesheet" href="../assets/site.css">
+<meta name="theme-color" content="#1f4bd8">
+<link rel="canonical" href="https://workwithtool.com/crop-pdf/">
+<meta property="og:url" content="https://workwithtool.com/crop-pdf/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Crop PDF", "url": "https://workwithtool.com/crop-pdf/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Crop PDF pages right in your browser. Trim margins, cut to any size, keep full vector quality. Free, no upload, no sign-up."}</script>
+</head>
+<body>
+
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+
+<div class="hero">
+  <div class="hero-inner">
+    <h1>Crop PDF</h1>
+    <p>Trim margins, cut pages to an exact size, or crop every page the way you want — right in your browser. Nothing is uploaded, and your text and images stay full quality, not flattened into a picture.</p>
+    <a class="back-link" href="/">← All tools</a>
+  </div>
+</div>
+
+<main>
+  <div class="workspace">
+
+    <div id="statusBanner" class="status-banner"></div>
+
+    <!-- Dropzone (shown before a file is loaded) -->
+    <div id="dropzone" class="dropzone" tabindex="0">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 16V4m0 0L7 9m5-5l5 5"/><path d="M4 16v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></svg>
+      <strong>Drop a PDF here, or tap to choose</strong>
+      <span>One file at a time · stays on your device</span>
+      <input type="file" id="fileInput" accept="application/pdf">
+    </div>
+
+    <!-- Editor (shown after a file is loaded) -->
+    <div id="editor" style="display:none;">
+      <div class="editor-toolbar">
+        <div class="seg">
+          <button id="prevPage" class="icon-btn" title="Previous page">‹ Prev</button>
+          <span class="page-indicator" id="pageIndicator">Page 1 of 1</span>
+          <button id="nextPage" class="icon-btn" title="Next page">Next ›</button>
+        </div>
+        <div class="seg">
+          <button id="zoomOut" class="icon-btn">−</button>
+          <span class="page-indicator" id="zoomIndicator">100%</span>
+          <button id="zoomIn" class="icon-btn">+</button>
+        </div>
+        <button id="chooseAnother" class="icon-btn">Choose another file</button>
+      </div>
+
+      <div class="stage-wrap" id="stageWrap">
+        <div class="stage" id="stage">
+          <canvas id="pageCanvas"></canvas>
+          <div class="crop-rect" id="cropRect">
+            <div class="dim-label" id="dimLabel"></div>
+            <div class="handle nw" data-dir="nw"></div>
+            <div class="handle n" data-dir="n"></div>
+            <div class="handle ne" data-dir="ne"></div>
+            <div class="handle e" data-dir="e"></div>
+            <div class="handle se" data-dir="se"></div>
+            <div class="handle s" data-dir="s"></div>
+            <div class="handle sw" data-dir="sw"></div>
+            <div class="handle w" data-dir="w"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+  </div>
+
+  <div class="sidebar" id="sidebar" style="display:none;">
+
+    <div class="card card-pad">
+      <div class="group-title">Aspect ratio</div>
+      <div class="ratio-grid">
+        <div class="chip active" data-ratio="free">Free</div>
+        <div class="chip" data-ratio="original">Original</div>
+        <div class="chip" data-ratio="1:1">1:1</div>
+        <div class="chip" data-ratio="4:3">4:3</div>
+        <div class="chip" data-ratio="16:9">16:9</div>
+        <div class="chip" data-ratio="9:16">9:16</div>
+        <div class="chip" data-ratio="a4">A4</div>
+        <div class="chip" data-ratio="letter">Letter</div>
+        <div class="chip" data-ratio="3:2">3:2</div>
+      </div>
+    </div>
+
+    <div class="card card-pad">
+      <div class="group-title">Margins (mm)</div>
+      <div class="margin-grid">
+        <div class="field"><label>Top</label><input type="number" id="mTop" min="0" value="0"></div>
+        <div class="field"><label>Bottom</label><input type="number" id="mBottom" min="0" value="0"></div>
+        <div class="field"><label>Left</label><input type="number" id="mLeft" min="0" value="0"></div>
+        <div class="field"><label>Right</label><input type="number" id="mRight" min="0" value="0"></div>
+      </div>
+      <button id="applyMargins" class="btn btn-ghost">Apply margins</button>
+      <div class="hint">Cuts an exact distance from every edge of the current page size — precise to the millimetre.</div>
+    </div>
+
+    <div class="card card-pad">
+      <div class="group-title">Smart crop</div>
+      <button id="autoDetect" class="btn btn-ghost">✨ Auto-trim white margins</button>
+      <div class="hint">Scans the page and fits the crop box to the actual content, skipping blank space.</div>
+    </div>
+
+    <div class="card card-pad">
+      <div class="group-title">Pages</div>
+      <div class="toggle-row">
+        <span>Set a different crop per page</span>
+        <label class="switch"><input type="checkbox" id="perPageToggle"><span class="slider"></span></label>
+      </div>
+      <div class="hint" id="perPageHint">Off: one crop box is applied to every page. On: adjust each page separately — pages with a custom crop are marked with a dot below.</div>
+      <div class="divider"></div>
+      <button id="resetCrop" class="btn btn-ghost">Reset this page</button>
+    </div>
+
+    <div class="card card-pad">
+      <div class="group-title">Output</div>
+      <div class="hint" style="margin-top:0;margin-bottom:10px;">We only move the page's crop box — your original vector text, fonts and images are left untouched, so there's no quality loss.</div>
+      <button id="downloadBtn" class="btn btn-orange" disabled>Download cropped PDF</button>
+    </div>
+  </div>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
+<script>
+(function(){
+  "use strict";
+  pdfjsLib.GlobalWorkerOptions.workerSrc = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  const MM_PER_PT = 25.4/72; // 1 pt = 25.4/72 mm
+  const PT_PER_MM = 72/25.4;
+
+  // ---------- DOM ----------
+  const dropzone = document.getElementById('dropzone');
+  const fileInput = document.getElementById('fileInput');
+  const editor = document.getElementById('editor');
+  const sidebar = document.getElementById('sidebar');
+  const statusBanner = document.getElementById('statusBanner');
+  const stageWrap = document.getElementById('stageWrap');
+  const stage = document.getElementById('stage');
+  const canvas = document.getElementById('pageCanvas');
+  const ctx = canvas.getContext('2d');
+  const cropRectEl = document.getElementById('cropRect');
+  const dimLabel = document.getElementById('dimLabel');
+  const pageIndicator = document.getElementById('pageIndicator');
+  const zoomIndicator = document.getElementById('zoomIndicator');
+  const thumbsEl = document.getElementById('thumbs');
+  const perPageToggle = document.getElementById('perPageToggle');
+  const downloadBtn = document.getElementById('downloadBtn');
+
+  // ---------- State ----------
+  let originalBytes = null;     // ArrayBuffer of the loaded file (kept for pdf-lib)
+  let originalName = 'document';
+  let pdfDoc = null;            // pdfjs document
+  let numPages = 0;
+  let currentPage = 1;
+  let scale = 1.2;
+  let pageSizeCache = {};       // pageNum -> {w,h} in pt
+  let globalRect = {x:0,y:0,w:1,h:1}; // fraction-based, top-left origin
+  let overrides = {};           // pageNum -> rect (only when per-page mode used)
+  let perPageMode = false;
+  let currentRatio = 'free';
+  let renderToken = 0;
+  let thumbCache = {};
+
+  function showStatus(msg, type){
+    statusBanner.className = 'status-banner ' + (type||'info');
+    statusBanner.textContent = msg;
+    statusBanner.style.display = 'block';
+  }
+  function clearStatus(){ statusBanner.style.display='none'; }
+
+  function getRect(pageNum){
+    return (perPageMode && overrides[pageNum]) ? overrides[pageNum] : globalRect;
+  }
+  function setRect(pageNum, rect){
+    if(perPageMode){ overrides[pageNum] = rect; }
+    else { globalRect = rect; }
+    paintRect();
+    updateThumbDots();
+  }
+
+  // ---------- File loading ----------
+  function openFile(file){
+    if(!file) return;
+    if(file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')){
+      showStatus('That does not look like a PDF file. Please choose a .pdf file.', 'error');
+      return;
+    }
+    clearStatus();
+    const reader = new FileReader();
+    reader.onload = function(e){
+      originalBytes = e.target.result;
+      originalName = file.name.replace(/\.pdf$/i,'');
+      loadIntoViewer(originalBytes.slice(0));
+    };
+    reader.onerror = function(){ showStatus('Could not read that file.', 'error'); };
+    reader.readAsArrayBuffer(file);
+  }
+
+  function loadIntoViewer(bytes){
+    numPages = 0; currentPage = 1; globalRect = {x:0,y:0,w:1,h:1}; overrides = {}; pageSizeCache = {}; thumbCache = {};
+    perPageMode = false; perPageToggle.checked = false; currentRatio='free'; setActiveChip('free');
+
+    function attempt(password){
+      const loadingTask = pdfjsLib.getDocument({ data: bytes.slice(0), password: password });
+      loadingTask.onPassword = function(updatePassword, reason){
+        const pw = prompt(reason === pdfjsLib.PasswordResponses.INCORRECT_PASSWORD ?
+          'Wrong password. Try again:' : 'This PDF is password protected. Enter the password:');
+        if(pw === null){ showStatus('A password is needed to open this PDF.', 'error'); return; }
+        updatePassword(pw);
+      };
+      loadingTask.promise.then(function(doc){
+        pdfDoc = doc;
+        numPages = doc.numPages;
+        dropzone.style.display = 'none';
+        editor.style.display = 'block';
+        sidebar.style.display = 'flex';
+        downloadBtn.disabled = false;
+        renderPage(1);
+        buildThumbs();
+      }).catch(function(err){
+        console.error(err);
+        showStatus('Could not open this PDF (' + (err && err.message ? err.message : 'unknown error') + ').', 'error');
+      });
+    }
+    attempt();
+  }
+
+  // ---------- Rendering ----------
+  function renderPage(num){
+    if(!pdfDoc) return;
+    currentPage = Math.max(1, Math.min(numPages, num));
+    const myToken = ++renderToken;
+    pdfDoc.getPage(currentPage).then(function(page){
+      if(myToken !== renderToken) return;
+      const viewportBase = page.getViewport({scale:1});
+      pageSizeCache[currentPage] = {w: viewportBase.width, h: viewportBase.height};
+      const viewport = page.getViewport({scale: scale});
+      canvas.width = viewport.width;
+      canvas.height = viewport.height;
+      stage.style.width = viewport.width + 'px';
+      stage.style.height = viewport.height + 'px';
+      const renderTask = page.render({canvasContext: ctx, viewport: viewport});
+      renderTask.promise.then(function(){
+        if(myToken !== renderToken) return;
+        paintRect();
+      });
+      pageIndicator.textContent = 'Page ' + currentPage + ' of ' + numPages;
+      zoomIndicator.textContent = Math.round(scale/1.2*100) + '%';
+      highlightThumb();
+    });
+  }
+
+  function paintRect(){
+    const r = getRect(currentPage);
+    cropRectEl.style.left = (r.x*100) + '%';
+    cropRectEl.style.top = (r.y*100) + '%';
+    cropRectEl.style.width = (r.w*100) + '%';
+    cropRectEl.style.height = (r.h*100) + '%';
+    const sz = pageSizeCache[currentPage] || {w:0,h:0};
+    const wmm = (r.w*sz.w*MM_PER_PT).toFixed(0);
+    const hmm = (r.h*sz.h*MM_PER_PT).toFixed(0);
+    dimLabel.textContent = wmm + ' × ' + hmm + ' mm';
+  }
+
+  // ---------- Thumbnails ----------
+  function buildThumbs(){
+    thumbsEl.innerHTML = '';
+    for(let i=1;i<=numPages;i++){
+      const d = document.createElement('div');
+      d.className = 'thumb'; d.dataset.page = i;
+      const num = document.createElement('div'); num.className='num'; num.textContent = i;
+      d.appendChild(num);
+      const dot = document.createElement('div'); dot.className='dot'; d.appendChild(dot);
+      d.addEventListener('click', function(){ renderPage(i); });
+      thumbsEl.appendChild(d);
+      renderThumbImage(i, d);
+    }
+    highlightThumb();
+  }
+  function renderThumbImage(num, container){
+    if(thumbCache[num]){ insertThumbImg(container, thumbCache[num]); return; }
+    pdfDoc.getPage(num).then(function(page){
+      const vp = page.getViewport({scale:0.22});
+      const c = document.createElement('canvas');
+      c.width = vp.width; c.height = vp.height;
+      const cctx = c.getContext('2d');
+      page.render({canvasContext:cctx, viewport:vp}).promise.then(function(){
+        const url = c.toDataURL();
+        thumbCache[num] = url;
+        insertThumbImg(container, url);
+      });
+    });
+  }
+  function insertThumbImg(container, url){
+    if(container.querySelector('img')) return;
+    const img = document.createElement('img'); img.src = url;
+    container.appendChild(img);
+  }
+  function highlightThumb(){
+    thumbsEl.querySelectorAll('.thumb').forEach(function(el){
+      el.classList.toggle('active', Number(el.dataset.page) === currentPage);
+    });
+  }
+  function updateThumbDots(){
+    thumbsEl.querySelectorAll('.thumb').forEach(function(el){
+      const p = Number(el.dataset.page);
+      el.classList.toggle('custom', perPageMode && !!overrides[p]);
+    });
+  }
+
+  // ---------- Drag / resize crop box ----------
+  let dragState = null;
+  function fracFromEvent(e){
+    const b = stage.getBoundingClientRect();
+    return { x:(e.clientX-b.left)/b.width, y:(e.clientY-b.top)/b.height };
+  }
+  cropRectEl.addEventListener('pointerdown', function(e){
+    if(e.target.classList.contains('handle')) return;
+    e.preventDefault();
+    const start = fracFromEvent(e);
+    const r = Object.assign({}, getRect(currentPage));
+    dragState = {mode:'move', startX:start.x, startY:start.y, rect:r};
+    cropRectEl.setPointerCapture(e.pointerId);
+  });
+  cropRectEl.querySelectorAll('.handle').forEach(function(h){
+    h.addEventListener('pointerdown', function(e){
+      e.preventDefault(); e.stopPropagation();
+      const start = fracFromEvent(e);
+      const r = Object.assign({}, getRect(currentPage));
+      dragState = {mode:'resize', dir:h.dataset.dir, startX:start.x, startY:start.y, rect:r};
+      cropRectEl.setPointerCapture(e.pointerId);
+    });
+  });
+  window.addEventListener('pointermove', function(e){
+    if(!dragState) return;
+    const cur = fracFromEvent(e);
+    const dx = cur.x - dragState.startX, dy = cur.y - dragState.startY;
+    let r = Object.assign({}, dragState.rect);
+    const min = 0.03;
+    if(dragState.mode === 'move'){
+      r.x = clamp(dragState.rect.x + dx, 0, 1-r.w);
+      r.y = clamp(dragState.rect.y + dy, 0, 1-r.h);
+    } else {
+      const dir = dragState.dir;
+      let x0=dragState.rect.x, y0=dragState.rect.y, x1=dragState.rect.x+dragState.rect.w, y1=dragState.rect.y+dragState.rect.h;
+      if(dir.includes('w')) x0 = clamp(x0+dx,0,x1-min);
+      if(dir.includes('e')) x1 = clamp(x1+dx,x0+min,1);
+      if(dir.includes('n')) y0 = clamp(y0+dy,0,y1-min);
+      if(dir.includes('s')) y1 = clamp(y1+dy,y0+min,1);
+      if(currentRatio !== 'free'){
+        const ratio = getRatioValue();
+        if(ratio){
+          const sz = pageSizeCache[currentPage];
+          // keep width driving height for corner/vertical handles, else keep height driving width
+          if(dir==='e'||dir==='w'){
+            const wPt = (x1-x0)*sz.w; const hPt = wPt/ratio;
+            const hFrac = hPt/sz.h;
+            y1 = y0 + hFrac;
+            if(y1>1){ y1=1; y0=1-hFrac; }
+          } else {
+            const hPt = (y1-y0)*sz.h; const wPt = hPt*ratio;
+            const wFrac = wPt/sz.w;
+            if(dir.includes('w')) x0 = x1-wFrac; else x1 = x0+wFrac;
+          }
+        }
+      }
+      r = {x:x0,y:y0,w:x1-x0,h:y1-y0};
+    }
+    setRect(currentPage, r);
+  });
+  window.addEventListener('pointerup', function(){ dragState = null; });
+
+  function clamp(v,min,max){ return Math.max(min, Math.min(max, v)); }
+
+  // ---------- Aspect ratio ----------
+  function getRatioValue(){
+    switch(currentRatio){
+      case 'free': return null;
+      case 'original': return null;
+      case '1:1': return 1;
+      case '4:3': return 4/3;
+      case '16:9': return 16/9;
+      case '9:16': return 9/16;
+      case '3:2': return 3/2;
+      case 'a4': return 595.28/841.89;
+      case 'letter': return 612/792;
+      default: return null;
+    }
+  }
+  function setActiveChip(ratio){
+    document.querySelectorAll('.chip').forEach(function(c){
+      c.classList.toggle('active', c.dataset.ratio === ratio);
+    });
+  }
+  document.querySelectorAll('.chip').forEach(function(chip){
+    chip.addEventListener('click', function(){
+      currentRatio = chip.dataset.ratio;
+      setActiveChip(currentRatio);
+      if(!pdfDoc) return;
+      const sz = pageSizeCache[currentPage];
+      if(currentRatio === 'original'){
+        setRect(currentPage, {x:0,y:0,w:1,h:1});
+        return;
+      }
+      const ratio = getRatioValue();
+      if(!ratio) return; // free: leave rect as-is
+      let targetRatio = ratio;
+      // page-physical-size target for paper presets: fit centered, not just reshape current box
+      let wFrac, hFrac;
+      const pageRatio = sz.w/sz.h;
+      if(targetRatio > pageRatio){
+        wFrac = 1; hFrac = (sz.w/targetRatio)/sz.h;
+      } else {
+        hFrac = 1; wFrac = (sz.h*targetRatio)/sz.w;
+      }
+      wFrac = clamp(wFrac,0.05,1); hFrac = clamp(hFrac,0.05,1);
+      const r = {x:(1-wFrac)/2, y:(1-hFrac)/2, w:wFrac, h:hFrac};
+      setRect(currentPage, r);
+    });
+  });
+
+  // ---------- Margins ----------
+  document.getElementById('applyMargins').addEventListener('click', function(){
+    if(!pdfDoc) return;
+    const sz = pageSizeCache[currentPage];
+    const top = (parseFloat(document.getElementById('mTop').value)||0) * PT_PER_MM;
+    const bottom = (parseFloat(document.getElementById('mBottom').value)||0) * PT_PER_MM;
+    const left = (parseFloat(document.getElementById('mLeft').value)||0) * PT_PER_MM;
+    const right = (parseFloat(document.getElementById('mRight').value)||0) * PT_PER_MM;
+    const xFrac = clamp(left/sz.w, 0, 0.98);
+    const wFrac = clamp(1 - (left+right)/sz.w, 0.02, 1-xFrac);
+    const yFrac = clamp(top/sz.h, 0, 0.98);
+    const hFrac = clamp(1 - (top+bottom)/sz.h, 0.02, 1-yFrac);
+    currentRatio = 'free'; setActiveChip('free');
+    setRect(currentPage, {x:xFrac,y:yFrac,w:wFrac,h:hFrac});
+  });
+
+  // ---------- Auto-detect content ----------
+  document.getElementById('autoDetect').addEventListener('click', function(){
+    if(!pdfDoc) return;
+    clearStatus();
+    pdfDoc.getPage(currentPage).then(function(page){
+      const vp = page.getViewport({scale:2});
+      const c = document.createElement('canvas');
+      c.width = vp.width; c.height = vp.height;
+      const cctx = c.getContext('2d');
+      cctx.fillStyle = '#fff'; cctx.fillRect(0,0,c.width,c.height);
+      page.render({canvasContext:cctx, viewport:vp}).promise.then(function(){
+        const data = cctx.getImageData(0,0,c.width,c.height).data;
+        const threshold = 250;
+        let minX=c.width, minY=c.height, maxX=0, maxY=0, found=false;
+        const step = 2; // sample every 2px for speed
+        for(let y=0;y<c.height;y+=step){
+          for(let x=0;x<c.width;x+=step){
+            const idx = (y*c.width+x)*4;
+            const r=data[idx], g=data[idx+1], b=data[idx+2], a=data[idx+3];
+            if(a>10 && (r<threshold || g<threshold || b<threshold)){
+              found = true;
+              if(x<minX)minX=x; if(x>maxX)maxX=x; if(y<minY)minY=y; if(y>maxY)maxY=y;
+            }
+          }
+        }
+        if(!found){ showStatus('No content found to trim to on this page.', 'info'); return; }
+        const padPx = 6;
+        minX=Math.max(0,minX-padPx); minY=Math.max(0,minY-padPx);
+        maxX=Math.min(c.width,maxX+padPx); maxY=Math.min(c.height,maxY+padPx);
+        const r = { x:minX/c.width, y:minY/c.height, w:(maxX-minX)/c.width, h:(maxY-minY)/c.height };
+        currentRatio='free'; setActiveChip('free');
+        setRect(currentPage, r);
+      });
+    });
+  });
+
+  // ---------- Per-page toggle ----------
+  perPageToggle.addEventListener('change', function(){
+    perPageMode = this.checked;
+    document.getElementById('perPageHint').textContent = perPageMode ?
+      'On: this page’s crop box is independent. Pages without a custom crop yet use the shared box.' :
+      'Off: one crop box is applied to every page. On: adjust each page separately — pages with a custom crop are marked with a dot below.';
+    updateThumbDots();
+  });
+  document.getElementById('resetCrop').addEventListener('click', function(){
+    if(perPageMode){ delete overrides[currentPage]; }
+    else { globalRect = {x:0,y:0,w:1,h:1}; }
+    currentRatio='free'; setActiveChip('free');
+    paintRect(); updateThumbDots();
+  });
+
+  // ---------- Navigation / zoom ----------
+  document.getElementById('prevPage').addEventListener('click', function(){ renderPage(currentPage-1); });
+  document.getElementById('nextPage').addEventListener('click', function(){ renderPage(currentPage+1); });
+  document.getElementById('zoomIn').addEventListener('click', function(){ scale = Math.min(3.6, scale+0.24); renderPage(currentPage); });
+  document.getElementById('zoomOut').addEventListener('click', function(){ scale = Math.max(0.5, scale-0.24); renderPage(currentPage); });
+
+  // ---------- File input wiring ----------
+  dropzone.addEventListener('click', function(){ fileInput.click(); });
+  dropzone.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' ') fileInput.click(); });
+  fileInput.addEventListener('change', function(){ openFile(this.files[0]); });
+  ['dragenter','dragover'].forEach(function(ev){
+    dropzone.addEventListener(ev, function(e){ e.preventDefault(); dropzone.classList.add('drag'); });
+  });
+  ['dragleave','drop'].forEach(function(ev){
+    dropzone.addEventListener(ev, function(e){ e.preventDefault(); dropzone.classList.remove('drag'); });
+  });
+  dropzone.addEventListener('drop', function(e){
+    const f = e.dataTransfer.files && e.dataTransfer.files[0];
+    openFile(f);
+  });
+  document.getElementById('chooseAnother').addEventListener('click', function(){
+    editor.style.display='none'; sidebar.style.display='none'; dropzone.style.display='flex';
+    fileInput.value=''; clearStatus();
+  });
+
+  // ---------- Export ----------
+  downloadBtn.addEventListener('click', async function(){
+    if(!originalBytes) return;
+    downloadBtn.disabled = true;
+    const originalLabel = downloadBtn.textContent;
+    downloadBtn.innerHTML = '<span class="spinner"></span>Cropping…';
+    try{
+      const { PDFDocument } = PDFLib;
+      const srcDoc = await PDFDocument.load(originalBytes.slice(0));
+      const pages = srcDoc.getPages();
+      for(let i=0;i<pages.length;i++){
+        const pageNum = i+1;
+        const r = (perPageMode && overrides[pageNum]) ? overrides[pageNum] : globalRect;
+        const page = pages[i];
+        const w = page.getWidth(), h = page.getHeight();
+        const xMin = r.x*w;
+        const xMax = (r.x+r.w)*w;
+        const yMax = h - r.y*h;
+        const yMin = h - (r.y+r.h)*h;
+        const box = [xMin, yMin, xMax-xMin, yMax-yMin];
+        page.setCropBox(box[0], box[1], box[2], box[3]);
+        page.setMediaBox(box[0], box[1], box[2], box[3]);
+        try{ page.setTrimBox(box[0], box[1], box[2], box[3]); }catch(e){}
+        try{ page.setBleedBox(box[0], box[1], box[2], box[3]); }catch(e){}
+      }
+      const outBytes = await srcDoc.save();
+      const blob = new Blob([outBytes], {type:'application/pdf'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = originalName + '-cropped.pdf';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+      showStatus('Your cropped PDF has been downloaded.', 'info');
+    }catch(err){
+      console.error(err);
+      showStatus('Something went wrong while cropping this PDF: ' + (err && err.message ? err.message : err), 'error');
+    }finally{
+      downloadBtn.disabled = false;
+      downloadBtn.textContent = originalLabel;
+    }
+  });
+
+})();
+</script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

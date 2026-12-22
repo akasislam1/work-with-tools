@@ -31,7 +31,9 @@
       const px = Math.min(W, H) * t.size / 100, f = FONT[t.font], str = t.caps ? t.text.toUpperCase() : t.text; x.font = f[0] + " " + px + "px " + f[1]; x.textAlign = "center"; x.textBaseline = "alphabetic"; x.lineJoin = "round";
       if (!str.trim()) { t.box = null; return; }
       const ls = lines(x, str, W * WRAP), lh = px * 1.16, h = lh * ls.length, w = Math.max(...ls.map((l) => x.measureText(l).width)), pad = px * 0.12;
-      const cx = PK.clamp(t.x * W, Math.min(W / 2, w / 2 + pad), Math.max(W / 2, W - w / 2 - pad)), cy = PK.clamp(t.y * H, Math.min(H / 2, h / 2 + pad / 2), Math.max(H / 2, H - h / 2 - pad / 2)); // always inside the picture
+      const m0 = x.measureText(ls[0]), m1 = x.measureText(ls[ls.length - 1]), out = pad / 3 + px * t.thick / 120; // Bangla signs reach far above and below the line, so the real letter height is used
+      const top = Math.max(h / 2, h / 2 - lh * 0.82 + m0.actualBoundingBoxAscent + out), low = Math.min(H - h / 2, H - h / 2 + lh * 0.18 - m1.actualBoundingBoxDescent - out);
+      const cx = PK.clamp(t.x * W, Math.min(W / 2, w / 2 + pad), Math.max(W / 2, W - w / 2 - pad)), cy = PK.clamp(t.y * H, Math.min(H / 2, top), Math.max(H / 2, low)); // always inside the picture
       t.box = { x: (cx - w / 2) / W, y: (cy - h / 2) / H, w: w / W, h: h / H, cx: cx / W, cy: cy / H };
       const line = (i) => cy - h / 2 + lh * i + lh * 0.82;
       if (t.thick) { x.strokeStyle = t.edge; x.lineWidth = px * t.thick / 60; ls.forEach((l, i) => x.strokeText(l, cx, line(i))); }

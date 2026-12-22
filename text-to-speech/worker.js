@@ -10,7 +10,7 @@ async function fetchFile(url, onBytes) {
   const b = new Blob(parts); if (cache) try { await cache.put(url, new Response(b, { headers: { "content-type": "application/octet-stream" } })); } catch (e) { /* no room: it is downloaded again next time */ } return b.arrayBuffer();
 }
 async function load(v) {
-  if (ready.id === v.id) return; const total = v.bytes + 18.5e6, got = [0, 0], tell = (i) => (n) => { got[i] = n; postMessage({ type: "load", p: Math.min(1, (got[0] + got[1]) / total) }); };
+  if (ready.id === v.id) return; const total = v.bytes + 18485010, got = [0, 0], tell = (i) => (n) => { got[i] = n; postMessage({ type: "load", p: Math.min(1, (got[0] + got[1]) / total) }); };
   if (!self.ort) { importScripts(ORT + "ort.wasm.min.js"); ort.env.wasm.wasmPaths = ORT; ort.env.wasm.numThreads = 1; }
   const [wasm, model, conf] = await Promise.all([espeak ? null : fetchFile(ESPEAK + "espeak-ng.wasm", tell(1)), fetchFile(VOICES + v.path, tell(0)), fetchFile(VOICES + v.path + ".json", () => {})]);
   if (!espeak) espeak = { make: (await import(ESPEAK + "espeak-ng.js")).default, mod: await WebAssembly.compile(wasm) };

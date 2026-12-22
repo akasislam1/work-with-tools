@@ -3,7 +3,7 @@
   const { $, el } = PK, res = MK.result($("result")), LIMIT = 10000, synth = window.speechSynthesis;
   const V = [
     { id: "bn", name: "Bangla, woman", lang: "bn", path: "bn/bn_BD/google/medium/bn_BD-google-medium.onnx", bytes: 76782515, speaker: 15 }, { id: "bn", name: "Bangla, man 1", lang: "bn", path: "bn/bn_BD/google/medium/bn_BD-google-medium.onnx", bytes: 76782515, speaker: 1 }, { id: "bn", name: "Bangla, man 2", lang: "bn", path: "bn/bn_BD/google/medium/bn_BD-google-medium.onnx", bytes: 76782515, speaker: 4 },
-    { id: "kristin", name: "English (US), woman", lang: "en", path: "en/en_US/kristin/medium/en_US-kristin-medium.onnx", bytes: 63531379 }, { id: "john", name: "English (US), man", lang: "en", path: "en/en_US/john/medium/en_US-john-medium.onnx", bytes: 63531379 }, { id: "cori", name: "English (UK), woman", lang: "en", path: "en/en_GB/cori/medium/en_GB-cori-medium.onnx", bytes: 63531379 }
+    { id: "kristin", name: "English (US), woman", lang: "en", path: "en/en_US/kristin/medium/en_US-kristin-medium.onnx", bytes: 63531379 }, { id: "john", name: "English (US), man", lang: "en", path: "en/en_US/john/medium/en_US-john-medium.onnx", bytes: 63531379 }, { id: "cori", name: "English (UK), woman", lang: "en", path: "en/en_GB/cori/medium/en_GB-cori-medium.onnx", bytes: 63221984 }
   ];
   let worker = null, n = 0, live = null, chosen = false, chosenDev = false; const mode = PK.seg($("mode"), changed);
   V.forEach((v, i) => $("voice").append(new Option(v.name, i)));

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mute Video – Remove the Sound from a Video | Work With Tools</title>
+<meta name="description" content="Remove the sound from a whole video, or silence only one part of it. The picture keeps its full quality. Free, no watermark and no upload.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="Mute Video – Remove the Sound from a Video">
+<meta property="og:description" content="Remove the sound from a whole video, or silence only one part of it. The picture keeps its full quality. Free, no watermark and no upload.">
+<meta property="og:url" content="https://workwithtool.com/mute-video/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://workwithtool.com/mute-video/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Mute Video","url":"https://workwithtool.com/mute-video/","applicationCategory":"MultimediaApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Remove the sound from a whole video, or silence only one part of it. The picture keeps its full quality. Free, no watermark and no upload."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I remove the sound from a video?","acceptedAnswer":{"@type":"Answer","text":"Add the video, press Mute video and download it. This takes a few seconds, even for long videos."}},{"@type":"Question","name":"Can I silence only one word or one part?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose One part and drag the handles over it. The rest of the sound stays."}},{"@type":"Question","name":"Does the picture quality change?","acceptedAnswer":{"@type":"Answer","text":"No. The picture is copied as it is."}},{"@type":"Question","name":"Can the removed sound be brought back?","acceptedAnswer":{"@type":"Answer","text":"Not from the new file. The sound is really taken out of it, not only turned down. Your original file is not changed."}},{"@type":"Question","name":"Which videos work?","acceptedAnswer":{"@type":"Answer","text":"MP4, MOV, WebM, MKV and TS, up to 2 GB. The new file has the same type where possible."}},{"@type":"Question","name":"Is my video uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Everything is done in your browser."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/media-tools.css?v=1">
+<script type="importmap">{"imports":{"mediabunny":"https://cdn.jsdelivr.net/npm/mediabunny@1.66.8/dist/bundles/mediabunny.min.mjs"}}</script>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>Mute Video</h1>
+  <p>Remove the sound from a video, or from one part of it.</p>
+</header>
+
+<main class="pk">
+  <label id="drop" class="tp-drop tp-shrink" for="file" tabindex="0"><i class="tp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5"/><path d="M12 20v-8M8.8 14.8 12 11.6l3.2 3.2"/></svg></i>
+    <p class="tp-t">Drop a video here, or click to choose</p>
+    <p class="tp-hint">MP4, MOV, WebM, MKV · up to 2 GB</p>
+  </label>
+  <input type="file" id="file" accept="video/*,.mp4,.m4v,.mov,.webm,.mkv,.ts,.mts,.3gp" hidden>
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div id="work" class="pk-work" hidden>
+    <div class="mk-view">
+      <div class="pk-card mk-view"><video id="med" controls playsinline preload="auto"></video><p class="pk-note" id="noplay" hidden>Your browser cannot play this file here, but the tool can still work on it.</p><p class="pk-note" id="about"></p><div id="pickbox" class="mk-view" hidden><div class="mk-pick" id="pick"></div><div><button type="button" class="pk-btn" id="play">Play the selection</button></div></div></div>
+      <div class="pk-card mk-view" id="result" hidden></div>
+    </div>
+    <div class="pk-side">
+      <div class="pk-card">
+        <div class="pk-f"><span class="pk-lbl">Remove the sound from</span><div class="pk-seg" id="mode" role="group" aria-label="Remove the sound from"><button data-v="all" class="on">The whole video</button><button data-v="part">One part</button></div><small id="hint"></small></div>
+      </div>
+      <div class="pk-card">
+        <button type="button" class="pk-main" id="run">Mute video</button>
+        <button type="button" class="pk-btn" id="clear">Start over</button>
+        <p class="pk-note">Your file stays on this device.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>How do I remove the sound from a video?</summary><p>Add the video, press Mute video and download it. This takes a few seconds, even for long videos.</p></details>
+  <details><summary>Can I silence only one word or one part?</summary><p>Yes. Choose One part and drag the handles over it. The rest of the sound stays.</p></details>
+  <details><summary>Does the picture quality change?</summary><p>No. The picture is copied as it is.</p></details>
+  <details><summary>Can the removed sound be brought back?</summary><p>Not from the new file. The sound is really taken out of it, not only turned down. Your original file is not changed.</p></details>
+  <details><summary>Which videos work?</summary><p>MP4, MOV, WebM, MKV and TS, up to 2 GB. The new file has the same type where possible.</p></details>
+  <details><summary>Is my video uploaded?</summary><p>No. Everything is done in your browser.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="../assets/media-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

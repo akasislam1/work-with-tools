@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video to MP3 – Save the Sound of a Video | Work With Tools</title>
+<meta name="description" content="Turn MP4, MOV, WebM and MKV videos into MP3, M4A or WAV. Many files at once, up to 320 kbps. Free, with no upload, in your browser.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="Video to MP3 – Save the Sound of a Video">
+<meta property="og:description" content="Turn MP4, MOV, WebM and MKV videos into MP3, M4A or WAV. Many files at once, up to 320 kbps. Free, with no upload, in your browser.">
+<meta property="og:url" content="https://workwithtool.com/video-to-mp3/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://workwithtool.com/video-to-mp3/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Video to MP3 Converter","url":"https://workwithtool.com/video-to-mp3/","applicationCategory":"MultimediaApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Turn MP4, MOV, WebM and MKV videos into MP3, M4A or WAV. Many files at once, up to 320 kbps. Free, with no upload, in your browser."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I get the sound out of a video?","acceptedAnswer":{"@type":"Answer","text":"Add the video, press Convert and save the MP3. The video itself is not changed."}},{"@type":"Question","name":"Which quality should I choose?","acceptedAnswer":{"@type":"Answer","text":"192 kbps suits most music and talks. 320 kbps is the best MP3 quality. A higher number cannot add detail that the video does not have."}},{"@type":"Question","name":"Can I convert many videos at once?","acceptedAnswer":{"@type":"Answer","text":"Yes, up to 30. You can then download them one by one or together in a ZIP file."}},{"@type":"Question","name":"Can I save only a part?","acceptedAnswer":{"@type":"Answer","text":"Yes. With one video in the list, write the start and end time, such as 0:30 and 1:45."}},{"@type":"Question","name":"Can I paste a YouTube link?","acceptedAnswer":{"@type":"Answer","text":"No. This tool works with video files that are already on your device."}},{"@type":"Question","name":"Which videos work?","acceptedAnswer":{"@type":"Answer","text":"MP4, MOV, WebM, MKV and TS. AVI and WMV do not work. Some films have Dolby or DTS sound, which most browsers cannot read."}},{"@type":"Question","name":"Are my videos uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Everything is done in your browser, so large videos do not use your internet data."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/media-tools.css?v=1">
+<script type="importmap">{"imports":{"mediabunny":"https://cdn.jsdelivr.net/npm/mediabunny@1.66.8/dist/bundles/mediabunny.min.mjs"}}</script>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>Video to MP3</h1>
+  <p>Save the sound of your videos as MP3, M4A or WAV.</p>
+</header>
+
+<main class="pk">
+  <label id="drop" class="tp-drop tp-shrink" for="file" tabindex="0"><i class="tp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5"/><path d="M12 20v-8M8.8 14.8 12 11.6l3.2 3.2"/></svg></i>
+    <p class="tp-t">Drop videos here, or click to choose</p>
+    <p class="tp-hint">MP4, MOV, WebM, MKV · up to 30 files, 2 GB each</p>
+  </label>
+  <input type="file" id="file" accept="video/*,.mp4,.m4v,.mov,.webm,.mkv,.ts,.mts,.3gp" multiple hidden>
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <ul id="list" class="pk-list"></ul>
+  <div id="work" class="pk-card" style="margin-top:14px;display:grid;gap:14px" hidden>
+    <div class="pk-f"><span class="pk-lbl">Save as</span><div class="pk-seg" id="format" role="group" aria-label="Save as"><button data-v="mp3" class="on">MP3</button><button data-v="m4a">M4A</button><button data-v="wav">WAV</button></div></div>
+    <div class="pk-two">
+      <div class="pk-f" id="qbox"><label for="kbps">Quality</label><select id="kbps"><option value="320">320 kbps (best)</option><option value="192" selected>192 kbps (good)</option><option value="128">128 kbps (small)</option><option value="64">64 kbps (speech)</option></select></div>
+      <div class="pk-f"><label for="ch">Channels</label><select id="ch"><option value="0">Same as the video</option><option value="1">Mono (smaller)</option></select></div>
+    </div>
+    <div class="pk-f" id="part"><span class="pk-lbl">Part to save</span><div class="pk-two"><input type="text" id="from" aria-label="Start" placeholder="Start, for example 0:30" autocomplete="off"><input type="text" id="to" aria-label="End" placeholder="End, for example 1:45" autocomplete="off"></div><small>Leave both empty to save everything.</small></div>
+    <button type="button" class="pk-main" id="run">Convert</button>
+    <div class="pk-row"><button type="button" class="pk-btn" id="all" hidden>Download all (ZIP)</button><button type="button" class="pk-btn" id="clear">Remove all files</button></div>
+    <p class="pk-note">Your files stay on this device.</p>
+  </div>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>How do I get the sound out of a video?</summary><p>Add the video, press Convert and save the MP3. The video itself is not changed.</p></details>
+  <details><summary>Which quality should I choose?</summary><p>192 kbps suits most music and talks. 320 kbps is the best MP3 quality. A higher number cannot add detail that the video does not have.</p></details>
+  <details><summary>Can I convert many videos at once?</summary><p>Yes, up to 30. You can then download them one by one or together in a ZIP file.</p></details>
+  <details><summary>Can I save only a part?</summary><p>Yes. With one video in the list, write the start and end time, such as 0:30 and 1:45.</p></details>
+  <details><summary>Can I paste a YouTube link?</summary><p>No. This tool works with video files that are already on your device.</p></details>
+  <details><summary>Which videos work?</summary><p>MP4, MOV, WebM, MKV and TS. AVI and WMV do not work. Some films have Dolby or DTS sound, which most browsers cannot read.</p></details>
+  <details><summary>Are my videos uploaded?</summary><p>No. Everything is done in your browser, so large videos do not use your internet data.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="../assets/media-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

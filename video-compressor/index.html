@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compress Video – Make a Video File Smaller | Work With Tools</title>
+<meta name="description" content="Make a video smaller for WhatsApp, email or Discord. Choose a quality or an exact size in MB. Free, no watermark, no upload, in your browser.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="Compress Video – Make a Video File Smaller">
+<meta property="og:description" content="Make a video smaller for WhatsApp, email or Discord. Choose a quality or an exact size in MB. Free, no watermark, no upload, in your browser.">
+<meta property="og:url" content="https://workwithtool.com/video-compressor/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://workwithtool.com/video-compressor/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Video Compressor","url":"https://workwithtool.com/video-compressor/","applicationCategory":"MultimediaApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Make a video smaller for WhatsApp, email or Discord. Choose a quality or an exact size in MB. Free, no watermark, no upload, in your browser."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I make a video smaller?","acceptedAnswer":{"@type":"Answer","text":"Add the video, choose Good quality and press Compress video. You can watch the result before you download it."}},{"@type":"Question","name":"How do I get a video under a certain size?","acceptedAnswer":{"@type":"Answer","text":"Choose File size and write the size in MB. The tool aims a little below that number. If the video is long, the picture is made smaller so that it still looks clear."}},{"@type":"Question","name":"Will the quality get worse?","acceptedAnswer":{"@type":"Answer","text":"A little. A smaller file holds less detail. High quality is hard to tell from the original on most screens."}},{"@type":"Question","name":"Why did my video not get much smaller?","acceptedAnswer":{"@type":"Answer","text":"It may already be compressed well. Choose a lower quality, a smaller picture size or fewer pictures per second."}},{"@type":"Question","name":"How long does it take?","acceptedAnswer":{"@type":"Answer","text":"It depends on your device and the length of the video. Keep this tab open and in front until it is done."}},{"@type":"Question","name":"What file do I get?","acceptedAnswer":{"@type":"Answer","text":"An MP4 file that plays on phones, computers and social apps. Some browsers cannot write H.264, and then the MP4 uses VP9 or AV1."}},{"@type":"Question","name":"Is my video uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. It is compressed in your browser, and there is no watermark."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/media-tools.css?v=1">
+<script type="importmap">{"imports":{"mediabunny":"https://cdn.jsdelivr.net/npm/mediabunny@1.66.8/dist/bundles/mediabunny.min.mjs"}}</script>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>Compress Video</h1>
+  <p>Make a video small enough to send or upload.</p>
+</header>
+
+<main class="pk">
+  <label id="drop" class="tp-drop tp-shrink" for="file" tabindex="0"><i class="tp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5"/><path d="M12 20v-8M8.8 14.8 12 11.6l3.2 3.2"/></svg></i>
+    <p class="tp-t">Drop a video here, or click to choose</p>
+    <p class="tp-hint">MP4, MOV, WebM, MKV · up to 2 GB</p>
+  </label>
+  <input type="file" id="file" accept="video/*,.mp4,.m4v,.mov,.webm,.mkv,.ts,.mts,.3gp" hidden>
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div id="work" class="pk-work" hidden>
+    <div class="mk-view">
+      <div class="pk-card mk-view"><video id="med" controls playsinline preload="auto"></video><p class="pk-note" id="noplay" hidden>Your browser cannot play this file here, but the tool can still work on it.</p><p class="pk-note" id="about"></p></div>
+      <div class="pk-card mk-view" id="result" hidden></div>
+    </div>
+    <div class="pk-side">
+      <div class="pk-card">
+        <div class="pk-f"><span class="pk-lbl">Make it smaller by</span><div class="pk-seg" id="mode" role="group" aria-label="Make it smaller by"><button data-v="level" class="on">Quality</button><button data-v="size">File size</button></div></div>
+        <div class="pk-f" id="levelbox"><label for="level">Quality</label><select id="level"><option value="0.7">High quality, a little smaller</option><option value="0.4" selected>Good quality, much smaller</option><option value="0.2">Lower quality, very small</option></select></div>
+        <div class="pk-f" id="sizebox" hidden><label for="mb">Largest size in MB</label><input type="number" id="mb" min="0.5" max="2000" step="any" value="10" inputmode="decimal"><div class="pk-row"><button type="button" class="pk-btn sm" data-mb="10">10 MB</button><button type="button" class="pk-btn sm" data-mb="16">16 MB</button><button type="button" class="pk-btn sm" data-mb="25">25 MB</button><button type="button" class="pk-btn sm" data-mb="100">100 MB</button></div></div>
+        <div class="pk-two">
+          <div class="pk-f"><label for="res">Picture size</label><select id="res"><option value="auto">Automatic</option><option value="0">Same as now</option><option value="1080">1080p</option><option value="720">720p</option><option value="480">480p</option><option value="360">360p</option></select></div>
+          <div class="pk-f"><label for="fps">Pictures per second</label><select id="fps"><option value="0">Same as now</option><option value="30">30</option><option value="24">24</option><option value="15">15</option></select></div>
+        </div>
+        <label class="pk-check"><input type="checkbox" id="mute"><span>Remove the sound</span></label>
+        <p class="pk-note" id="guess" role="status"></p>
+      </div>
+      <div class="pk-card">
+        <button type="button" class="pk-main" id="run">Compress video</button>
+        <button type="button" class="pk-btn" id="clear">Start over</button>
+        <p class="pk-note">Your file stays on this device.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>How do I make a video smaller?</summary><p>Add the video, choose Good quality and press Compress video. You can watch the result before you download it.</p></details>
+  <details><summary>How do I get a video under a certain size?</summary><p>Choose File size and write the size in MB. The tool aims a little below that number. If the video is long, the picture is made smaller so that it still looks clear.</p></details>
+  <details><summary>Will the quality get worse?</summary><p>A little. A smaller file holds less detail. High quality is hard to tell from the original on most screens.</p></details>
+  <details><summary>Why did my video not get much smaller?</summary><p>It may already be compressed well. Choose a lower quality, a smaller picture size or fewer pictures per second.</p></details>
+  <details><summary>How long does it take?</summary><p>It depends on your device and the length of the video. Keep this tab open and in front until it is done.</p></details>
+  <details><summary>What file do I get?</summary><p>An MP4 file that plays on phones, computers and social apps. Some browsers cannot write H.264, and then the MP4 uses VP9 or AV1.</p></details>
+  <details><summary>Is my video uploaded?</summary><p>No. It is compressed in your browser, and there is no watermark.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="../assets/media-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

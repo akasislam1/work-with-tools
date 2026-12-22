@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audio Converter – MP3, M4A, WAV, OGG and FLAC | Work With Tools</title>
+<meta name="description" content="Convert audio files to MP3, M4A, WAV, OGG or FLAC. Many files at once, with quality, channels and sample rate. Free, with no upload.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="Audio Converter – MP3, M4A, WAV, OGG and FLAC">
+<meta property="og:description" content="Convert audio files to MP3, M4A, WAV, OGG or FLAC. Many files at once, with quality, channels and sample rate. Free, with no upload.">
+<meta property="og:url" content="https://workwithtool.com/audio-converter/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://workwithtool.com/audio-converter/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Audio Converter","url":"https://workwithtool.com/audio-converter/","applicationCategory":"MultimediaApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Convert audio files to MP3, M4A, WAV, OGG or FLAC. Many files at once, with quality, channels and sample rate. Free, with no upload."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which format should I choose?","acceptedAnswer":{"@type":"Answer","text":"MP3 plays everywhere. M4A sounds a little better at the same size. WAV is for editing. FLAC keeps every detail in a smaller file than WAV. OGG (Opus) is very small and good for websites and apps."}},{"@type":"Question","name":"Does converting MP3 to WAV or FLAC make it sound better?","acceptedAnswer":{"@type":"Answer","text":"No. Detail that MP3 left out does not come back. The file only gets larger."}},{"@type":"Question","name":"Will I lose quality?","acceptedAnswer":{"@type":"Answer","text":"Going to WAV or FLAC loses nothing you can hear. MP3, M4A and OGG leave out some detail, so choose 192 kbps or more for music."}},{"@type":"Question","name":"Are the title, artist and cover kept?","acceptedAnswer":{"@type":"Answer","text":"Yes, when the new format has a place for them."}},{"@type":"Question","name":"Can I convert WhatsApp voice messages?","acceptedAnswer":{"@type":"Answer","text":"Yes. They are usually OPUS or OGG files. Add them and choose MP3."}},{"@type":"Question","name":"Can I convert many files at once?","acceptedAnswer":{"@type":"Answer","text":"Yes, up to 30, and you can download them together in a ZIP file."}},{"@type":"Question","name":"Are my files uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Everything is done in your browser."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/media-tools.css?v=1">
+<script type="importmap">{"imports":{"mediabunny":"https://cdn.jsdelivr.net/npm/mediabunny@1.66.8/dist/bundles/mediabunny.min.mjs"}}</script>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>Audio Converter</h1>
+  <p>Change audio files to MP3, M4A, WAV, OGG or FLAC.</p>
+</header>
+
+<main class="pk">
+  <label id="drop" class="tp-drop tp-shrink" for="file" tabindex="0"><i class="tp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5"/><path d="M12 20v-8M8.8 14.8 12 11.6l3.2 3.2"/></svg></i>
+    <p class="tp-t">Drop audio files here, or click to choose</p>
+    <p class="tp-hint">MP3, M4A, WAV, OGG, FLAC, AAC, WebM · up to 30 files</p>
+  </label>
+  <input type="file" id="file" accept="audio/*,.mp3,.m4a,.m4b,.wav,.ogg,.oga,.opus,.flac,.aac,.webm,.weba,.aif,.aiff,.mp4,.3gp" multiple hidden>
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <ul id="list" class="pk-list"></ul>
+  <div id="work" class="pk-card" style="margin-top:14px;display:grid;gap:14px" hidden>
+    <div class="pk-f"><span class="pk-lbl">Convert to</span><div class="pk-seg" id="format" role="group" aria-label="Convert to"><button data-v="mp3" class="on">MP3</button><button data-v="m4a">M4A</button><button data-v="wav">WAV</button><button data-v="ogg">OGG</button><button data-v="flac">FLAC</button></div><small id="about"></small></div>
+    <div class="pk-f" id="qbox"><label for="kbps">Quality</label><select id="kbps"><option value="320">320 kbps (best)</option><option value="256">256 kbps</option><option value="192" selected>192 kbps (good)</option><option value="128">128 kbps (small)</option><option value="96">96 kbps</option><option value="64">64 kbps (speech)</option></select></div>
+    <div class="pk-two">
+      <div class="pk-f"><label for="ch">Channels</label><select id="ch"><option value="0">Same as the file</option><option value="2">Stereo</option><option value="1">Mono</option></select></div>
+      <div class="pk-f"><label for="rate">Sample rate</label><select id="rate"><option value="0">Same as the file</option><option value="48000">48,000 Hz</option><option value="44100">44,100 Hz (CD)</option><option value="22050">22,050 Hz</option><option value="16000">16,000 Hz (speech)</option></select></div>
+    </div>
+    <button type="button" class="pk-main" id="run">Convert</button>
+    <div class="pk-row"><button type="button" class="pk-btn" id="all" hidden>Download all (ZIP)</button><button type="button" class="pk-btn" id="clear">Remove all files</button></div>
+    <p class="pk-note">Your files stay on this device.</p>
+  </div>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>Which format should I choose?</summary><p>MP3 plays everywhere. M4A sounds a little better at the same size. WAV is for editing. FLAC keeps every detail in a smaller file than WAV. OGG (Opus) is very small and good for websites and apps.</p></details>
+  <details><summary>Does converting MP3 to WAV or FLAC make it sound better?</summary><p>No. Detail that MP3 left out does not come back. The file only gets larger.</p></details>
+  <details><summary>Will I lose quality?</summary><p>Going to WAV or FLAC loses nothing you can hear. MP3, M4A and OGG leave out some detail, so choose 192 kbps or more for music.</p></details>
+  <details><summary>Are the title, artist and cover kept?</summary><p>Yes, when the new format has a place for them.</p></details>
+  <details><summary>Can I convert WhatsApp voice messages?</summary><p>Yes. They are usually OPUS or OGG files. Add them and choose MP3.</p></details>
+  <details><summary>Can I convert many files at once?</summary><p>Yes, up to 30, and you can download them together in a ZIP file.</p></details>
+  <details><summary>Are my files uploaded?</summary><p>No. Everything is done in your browser.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="../assets/media-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

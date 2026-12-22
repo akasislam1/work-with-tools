@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circle Crop and Round Corners – Cut Photos into a Circle, Free | Work With Tools</title>
+<meta name="description" content="Cut a photo into a circle, heart, star or hexagon, or give it round corners. See-through PNG, border and background color. Many photos at once, free in your browser.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="Circle Crop and Round Corners – Cut Photos into a Circle, Free">
+<meta property="og:description" content="Cut a photo into a circle, heart, star or hexagon, or give it round corners. See-through PNG, border and background color. Many photos at once, free in your browser.">
+<meta property="og:url" content="https://workwithtool.com/circle-crop/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://workwithtool.com/circle-crop/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Circle Crop & Round Corners","url":"https://workwithtool.com/circle-crop/","applicationCategory":"MultimediaApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Cut a photo into a circle, heart, star or hexagon, or give it round corners. See-through PNG, border and background color. Many photos at once, free in your browser."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I crop a photo into a circle?","acceptedAnswer":{"@type":"Answer","text":"Add the photo and keep Circle chosen. Drag the photo and use Zoom until it sits well, then press Download PNG."}},{"@type":"Question","name":"How do I make only the corners round?","acceptedAnswer":{"@type":"Answer","text":"Choose Round corners and set Roundness. You can also turn off single corners, for example to round only the top."}},{"@type":"Question","name":"Will the outside be see-through?","acceptedAnswer":{"@type":"Answer","text":"Yes, in PNG and WebP. JPG cannot be see-through, so the outside becomes white or the color you pick."}},{"@type":"Question","name":"Why does my picture look square in some apps?","acceptedAnswer":{"@type":"Answer","text":"Every picture file is a rectangle. The outside of your shape is see-through, but some apps show it as white or black."}},{"@type":"Question","name":"Can I do many photos at once?","acceptedAnswer":{"@type":"Answer","text":"Yes. The shape, border and size are used for all photos. Click a photo in the list to set its own position and zoom."}},{"@type":"Question","name":"Are my photos uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. The photos are cut in your browser and stay on your device."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<style>
+.cc-stage{width:fit-content;max-width:100%;margin:0 auto;cursor:grab;background:repeating-conic-gradient(#e6ecf8 0 25%,#fff 0 50%) 0 0/18px 18px}
+.cc-stage:active{cursor:grabbing}
+.pk .cc-stage canvas{width:auto;max-width:100%;max-height:min(62vh,520px)}
+</style>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>Circle Crop &amp; Round Corners</h1>
+  <p>Cut a photo into a circle or another shape, or make its corners round.</p>
+</header>
+
+<main class="pk">
+  <label id="drop" class="tp-drop tp-shrink" for="file" tabindex="0"><i class="tp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5"/><path d="M12 20v-8M8.8 14.8 12 11.6l3.2 3.2"/></svg></i>
+    <p class="tp-t">Drop photos here, or click to choose</p>
+    <p class="tp-hint">JPG, PNG, WebP · many at once</p>
+  </label>
+  <input type="file" id="file" accept="image/*" multiple hidden>
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div id="work" class="pk-work" hidden>
+    <div>
+      <div class="pk-card"><div class="pk-stage cc-stage" id="stage" tabindex="0" role="application" aria-label="Preview. Drag to move the photo, or use the arrow keys."><canvas id="view"></canvas></div><p class="pk-note" id="cap" style="margin-top:10px;text-align:center" aria-live="polite"></p></div>
+      <ul id="list" class="pk-list tp-list"></ul>
+    </div>
+    <div class="pk-side">
+      <div class="pk-card">
+        <div class="pk-f"><span class="pk-lbl">Shape</span><div class="pk-seg" id="shape" role="group" aria-label="Shape"><button data-v="circle" class="on">Circle</button><button data-v="round">Round corners</button><button data-v="oval">Oval</button><button data-v="heart">Heart</button><button data-v="star">Star</button><button data-v="hexagon">Hexagon</button></div></div>
+        <div class="pk-f" data-on="round"><div class="pk-row sp"><label for="rad">Roundness</label><output class="pk-val" id="radV" for="rad"></output></div><input type="range" id="rad" min="1" max="50" value="12"></div>
+        <div class="pk-f" data-on="round"><span class="pk-lbl">Round these corners</span><div class="pk-two"><label class="pk-check"><input type="checkbox" id="c0" checked><span>Top left</span></label><label class="pk-check"><input type="checkbox" id="c1" checked><span>Top right</span></label><label class="pk-check"><input type="checkbox" id="c3" checked><span>Bottom left</span></label><label class="pk-check"><input type="checkbox" id="c2" checked><span>Bottom right</span></label></div></div>
+        <div class="pk-f"><div class="pk-row sp"><label for="zoom">Zoom</label><output class="pk-val" id="zoomV" for="zoom"></output></div><input type="range" id="zoom" min="1" max="5" step="0.01" value="1"></div>
+      </div>
+      <div class="pk-card">
+        <div class="pk-f"><div class="pk-row sp"><label for="edge">Border</label><output class="pk-val" id="edgeV" for="edge"></output></div><input type="range" id="edge" min="0" max="12" step="0.5" value="0"></div>
+        <div class="pk-f" id="edgeBox" hidden><label for="edgeC">Border color</label><input type="color" id="edgeC" value="#1f4bd8"></div>
+        <label class="pk-check"><input type="checkbox" id="bgOn"><span>Add a background color</span></label>
+        <input type="color" id="bg" value="#ffffff" aria-label="Background color" hidden>
+        <div class="pk-f"><label for="size">Size</label><select id="size"><option value="0">Same as the photo</option><option value="256">256 px</option><option value="512">512 px</option><option value="1080">1080 px</option><option value="2048">2048 px</option></select></div>
+        <div class="pk-f"><span class="pk-lbl">Save as</span><div class="pk-seg" id="fmt" role="group" aria-label="Save as"><button data-v="image/png" class="on">PNG</button><button data-v="image/webp">WebP</button><button data-v="image/jpeg">JPG</button></div></div>
+      </div>
+      <div class="pk-card">
+        <button type="button" class="pk-main" id="run">Download PNG</button>
+        <button type="button" class="pk-btn" id="clear">Remove all</button>
+        <p class="pk-note">Your photos stay on this device.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>How do I crop a photo into a circle?</summary><p>Add the photo and keep Circle chosen. Drag the photo and use Zoom until it sits well, then press Download PNG.</p></details>
+  <details><summary>How do I make only the corners round?</summary><p>Choose Round corners and set Roundness. You can also turn off single corners, for example to round only the top.</p></details>
+  <details><summary>Will the outside be see-through?</summary><p>Yes, in PNG and WebP. JPG cannot be see-through, so the outside becomes white or the color you pick.</p></details>
+  <details><summary>Why does my picture look square in some apps?</summary><p>Every picture file is a rectangle. The outside of your shape is see-through, but some apps show it as white or black.</p></details>
+  <details><summary>Can I do many photos at once?</summary><p>Yes. The shape, border and size are used for all photos. Click a photo in the list to set its own position and zoom.</p></details>
+  <details><summary>Are my photos uploaded?</summary><p>No. The photos are cut in your browser and stay on your device.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="script.js?v=1"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UUID Generator – Make v4 and v7 UUIDs in Bulk | Work With Tools</title>
+<meta name="description" content="Make one UUID (GUID) or 10,000 at once. Random v4, time-ordered v7, or v5 from a name. Check any UUID and see its version and time. Free.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="UUID Generator – Make v4 and v7 UUIDs in Bulk">
+<meta property="og:description" content="Make one UUID (GUID) or 10,000 at once. Random v4, time-ordered v7, or v5 from a name. Check any UUID and see its version and time. Free.">
+<meta property="og:url" content="https://workwithtool.com/uuid-generator/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://workwithtool.com/uuid-generator/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"UUID Generator","url":"https://workwithtool.com/uuid-generator/","applicationCategory":"DeveloperApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Make one UUID (GUID) or 10,000 at once. Random v4, time-ordered v7, or v5 from a name. Check any UUID and see its version and time. Free."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a UUID?","acceptedAnswer":{"@type":"Answer","text":"An ID of 32 letters and digits that is different every time, so two computers can make IDs without asking each other. Microsoft calls it a GUID. They are the same thing."}},{"@type":"Question","name":"Should I use version 4 or version 7?","acceptedAnswer":{"@type":"Answer","text":"Version 4 is fully random and right for most uses. Version 7 starts with the time, so new ones sort last. That keeps large databases faster. But anyone can read from it when it was made."}},{"@type":"Question","name":"Can the same UUID come twice?","acceptedAnswer":{"@type":"Answer","text":"In practice, no. Version 4 has 122 random bits. You would need to make about a billion each second for 86 years to have a 50% chance of one repeat."}},{"@type":"Question","name":"Can I use a UUID as a password or secret key?","acceptedAnswer":{"@type":"Answer","text":"Better not. Use a password made for that. A UUID is for naming things, and version 7 is partly easy to guess."}},{"@type":"Question","name":"What is version 5 for?","acceptedAnswer":{"@type":"Answer","text":"The same name always gives the same UUID. This is useful when two systems must make the same ID for one thing."}},{"@type":"Question","name":"Are the UUIDs made here saved?","acceptedAnswer":{"@type":"Answer","text":"No. They are made in your browser with its secure random numbers, and we never see them."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/text-tools.css?v=1">
+<style>
+.uu-l{display:grid;gap:16px;min-width:0}
+.uu-one{padding:18px 12px;border-radius:12px;background:#eef3ff;font:700 clamp(.82rem,3.6vw,1.5rem)/1.3 ui-monospace,Consolas,monospace;text-align:center;overflow-wrap:anywhere}
+.pk #out{min-height:260px;font-family:ui-monospace,Consolas,monospace;font-size:.92rem;white-space:pre;overflow:auto}
+.uu-t{width:100%;border-collapse:collapse;font-size:.93rem}.uu-t td{padding:6px 0;border-top:1px solid #e3eafa;overflow-wrap:anywhere}.uu-t td:first-child{width:96px;color:#506080}
+</style>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>UUID Generator</h1>
+  <p>Make one UUID or thousands, and check the ones you have.</p>
+</header>
+
+<main class="pk">
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div class="pk-work" style="margin-top:4px">
+    <div class="uu-l">
+      <div class="pk-card" style="display:grid;gap:12px"><div class="uu-one" id="one"></div><div class="pk-row"><button type="button" class="pk-main" id="copyOne" style="flex:1;width:auto">Copy</button><button type="button" class="pk-btn" id="again" style="min-height:52px;border-radius:999px;padding:0 24px">New one</button></div></div>
+      <div class="pk-card"><div class="tk-head"><label for="out">List</label><button type="button" class="pk-btn sm" data-do="copy" data-for="out">Copy all</button><button type="button" class="pk-btn sm" data-do="save" data-for="out">Save</button></div><textarea id="out" readonly spellcheck="false"></textarea></div>
+    </div>
+    <div class="pk-side" style="position:static">
+      <div class="pk-card">
+        <div class="pk-f"><label for="ver">Kind</label><select id="ver"><option value="4">Version 4 (random)</option><option value="7">Version 7 (random, in order of time)</option><option value="5">Version 5 (always the same for one name)</option><option value="0">Nil (all zeros)</option></select><small id="about"></small></div>
+        <div id="v5" class="pk-f" hidden><label for="space">Kind of name</label><select id="space"><option value="6ba7b810-9dad-11d1-80b4-00c04fd430c8">Domain, such as example.com</option><option value="6ba7b811-9dad-11d1-80b4-00c04fd430c8">Link (URL)</option><option value="6ba7b812-9dad-11d1-80b4-00c04fd430c8">OID</option><option value="own">My own UUID</option></select><input type="text" id="own" placeholder="Your UUID" aria-label="Your own namespace UUID" hidden spellcheck="false"><label for="names">Names, one on each line</label><textarea id="names" style="min-height:90px" spellcheck="false">example.com</textarea></div>
+        <div class="pk-f" id="manyRow"><label for="many">How many in the list</label><input type="number" id="many" value="10" min="1" max="10000"></div>
+        <label class="pk-check"><input type="checkbox" id="up"><span>Capital letters</span></label>
+        <label class="pk-check"><input type="checkbox" id="bare"><span>Without hyphens</span></label>
+        <div class="pk-f"><label for="wrap">Around each one</label><select id="wrap"><option value="">Nothing</option><option value='"",'>"…", for code</option><option value="'',">'…', for SQL</option><option value="{}">{…}</option></select></div>
+      </div>
+      <div class="pk-card"><h2>Check a UUID</h2><input type="text" id="test" placeholder="Paste a UUID" aria-label="UUID to check" autocomplete="off" spellcheck="false"><p class="pk-msg" id="res" role="status" hidden></p><table class="uu-t"><tbody id="facts"></tbody></table></div>
+    </div>
+  </div>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>What is a UUID?</summary><p>An ID of 32 letters and digits that is different every time, so two computers can make IDs without asking each other. Microsoft calls it a GUID. They are the same thing.</p></details>
+  <details><summary>Should I use version 4 or version 7?</summary><p>Version 4 is fully random and right for most uses. Version 7 starts with the time, so new ones sort last. That keeps large databases faster. But anyone can read from it when it was made.</p></details>
+  <details><summary>Can the same UUID come twice?</summary><p>In practice, no. Version 4 has 122 random bits. You would need to make about a billion each second for 86 years to have a 50% chance of one repeat.</p></details>
+  <details><summary>Can I use a UUID as a password or secret key?</summary><p>Better not. Use a password made for that. A UUID is for naming things, and version 7 is partly easy to guess.</p></details>
+  <details><summary>What is version 5 for?</summary><p>The same name always gives the same UUID. This is useful when two systems must make the same ID for one thing.</p></details>
+  <details><summary>Are the UUIDs made here saved?</summary><p>No. They are made in your browser with its secure random numbers, and we never see them.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="../assets/text-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

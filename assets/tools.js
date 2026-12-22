@@ -2,7 +2,7 @@
 window.SITE = {
   "siteUrl": "",
   "heroTitle": "Image, PDF and document tools that run in your browser",
-  "heroText": "Compress, convert, sign, extract and generate — over 70 free tools that work right in your browser. No sign-up needed.",
+  "heroText": "Compress, convert, sign, extract and generate — over 80 free tools that work right in your browser. No sign-up needed.",
   "footerText": "Free image, PDF and document tools that run in your browser."
 };
 window.TOOL_CATS = [
@@ -45,8 +45,14 @@ window.TOOL_CATS = [
   {
     "id": "marketing-seo",
     "title": "Marketing & SEO tools",
-    "blurb": "Meta tags, schema, sitemaps, Google previews and campaign links.",
+    "blurb": "Meta tags, schema, sitemaps, Google previews, WhatsApp links and email signatures.",
     "color": "amber"
+  },
+  {
+    "id": "developer",
+    "title": "Developer tools",
+    "blurb": "Format, convert, encode and test data and code.",
+    "color": "green"
   },
   {
     "id": "design-generators",
@@ -694,6 +700,78 @@ window.TOOLS = [
     "desc": "Turn a list of links into a sitemap.xml file.",
     "kw": "xml sitemap generator google search console urls links seo",
     "icon": "<rect x=\"9\" y=\"3\" width=\"6\" height=\"5\" rx=\"1\"/><rect x=\"3\" y=\"16\" width=\"6\" height=\"5\" rx=\"1\"/><rect x=\"15\" y=\"16\" width=\"6\" height=\"5\" rx=\"1\"/><path d=\"M12 8v4M6 16v-4h12v4\"/>"
+  },
+  {
+    "slug": "whatsapp-link-generator",
+    "cat": "marketing-seo",
+    "name": "WhatsApp Link Generator",
+    "status": "live",
+    "desc": "Make a wa.me link with a ready message, and its QR code.",
+    "kw": "whatsapp link generator wa.me click to chat message qr code button business",
+    "icon": "<path d=\"M4 20l1.3-4A8 8 0 1 1 8 18.8z\"/><path d=\"M9 12h6M12 9v6\"/>"
+  },
+  {
+    "slug": "email-signature-generator",
+    "cat": "marketing-seo",
+    "name": "Email Signature Generator",
+    "status": "live",
+    "desc": "Make an email signature for Gmail, Outlook or Apple Mail.",
+    "kw": "email signature generator gmail outlook html footer business card",
+    "icon": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"2\"/><path d=\"M6.5 14c1.5-4 3-4 3-1.5s1.5 2 2.5.5 1.5 1 3 1H18\"/><path d=\"M6.5 16.5h11\"/>"
+  },
+  {
+    "slug": "json-formatter",
+    "cat": "developer",
+    "name": "JSON Formatter",
+    "status": "live",
+    "desc": "Format, check and repair JSON, or shrink it.",
+    "kw": "json formatter validator beautify minify pretty print tree repair fix viewer",
+    "icon": "<path d=\"M8 4H6.5A1.5 1.5 0 0 0 5 5.5v4L3 12l2 2.5v4A1.5 1.5 0 0 0 6.5 20H8M16 4h1.5A1.5 1.5 0 0 1 19 5.5v4l2 2.5-2 2.5v4a1.5 1.5 0 0 1-1.5 1.5H16\"/><path d=\"M9.5 12h.01M12 12h.01M14.5 12h.01\"/>"
+  },
+  {
+    "slug": "csv-to-json",
+    "cat": "developer",
+    "name": "CSV to JSON",
+    "status": "live",
+    "desc": "Change CSV or Excel rows to JSON, and back.",
+    "kw": "csv to json converter excel tsv json to csv table export",
+    "icon": "<path d=\"M3 5h8v14H3zM3 9.7h8M3 14.3h8M7 5v14\"/><path d=\"M14 12h7M18 9l3 3-3 3\"/>"
+  },
+  {
+    "slug": "base64-encoder-decoder",
+    "cat": "developer",
+    "name": "Base64 Encoder & Decoder",
+    "status": "live",
+    "desc": "Change text, pictures and files to Base64, and back.",
+    "kw": "base64 encode decode image data uri file text",
+    "icon": "<rect x=\"4\" y=\"11\" width=\"16\" height=\"9\" rx=\"2\"/><path d=\"M8 11V8a4 4 0 0 1 7.5-2\"/><path d=\"M8.5 15.5h7\"/>"
+  },
+  {
+    "slug": "url-encoder-decoder",
+    "cat": "developer",
+    "name": "URL Encoder & Decoder",
+    "status": "live",
+    "desc": "Make links with % codes readable, or encode text.",
+    "kw": "url encode decode percent encoding uri link query string utm fbclid tracking",
+    "icon": "<path d=\"M6 18 18 6\"/><circle cx=\"7\" cy=\"7\" r=\"2.5\"/><circle cx=\"17\" cy=\"17\" r=\"2.5\"/>"
+  },
+  {
+    "slug": "regex-tester",
+    "cat": "developer",
+    "name": "Regex Tester",
+    "status": "live",
+    "desc": "Test a regular expression and see every match in color.",
+    "kw": "regex tester regular expression javascript pattern match replace regexp",
+    "icon": "<path d=\"M14 4v8M10.5 6l7 4M17.5 6l-7 4\"/><circle cx=\"6\" cy=\"18\" r=\"1.6\"/><path d=\"M12 19h8\"/>"
+  },
+  {
+    "slug": "uuid-generator",
+    "cat": "developer",
+    "name": "UUID Generator",
+    "status": "live",
+    "desc": "Make one UUID (GUID) or thousands at once.",
+    "kw": "uuid guid generator v4 v7 v5 random unique id bulk",
+    "icon": "<rect x=\"3\" y=\"6\" width=\"18\" height=\"12\" rx=\"2.5\"/><path d=\"M7 10v4M10.5 10v4M10.5 10h1.5a2 2 0 0 1 0 4h-1.5M16.5 10v4\"/>"
   },
   {
     "slug": "qr-code-generator",

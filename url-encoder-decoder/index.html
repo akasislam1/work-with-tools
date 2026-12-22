@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>URL Encode and Decode – Read Long and Bangla Links | Work With Tools</title>
+<meta name="description" content="Turn %E0%A6 codes in a link back into Bangla, or encode text for a link. See every part of a long URL in a table and change it. Free.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="URL Encode and Decode – Read Long and Bangla Links">
+<meta property="og:description" content="Turn %E0%A6 codes in a link back into Bangla, or encode text for a link. See every part of a long URL in a table and change it. Free.">
+<meta property="og:url" content="https://workwithtool.com/url-encoder-decoder/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://workwithtool.com/url-encoder-decoder/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"URL Encoder & Decoder","url":"https://workwithtool.com/url-encoder-decoder/","applicationCategory":"DeveloperApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Turn %E0%A6 codes in a link back into Bangla, or encode text for a link. See every part of a long URL in a table and change it. Free."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why do Bangla links turn into % codes?","acceptedAnswer":{"@type":"Answer","text":"A link can only hold English letters, numbers and a few signs. Browsers write other letters as codes, so “বাংলা” becomes %E0%A6%AC and so on. Decode shows the Bangla again."}},{"@type":"Question","name":"What is the difference between the two kinds of encoding?","acceptedAnswer":{"@type":"Answer","text":"“Text to put inside a link” also encodes signs such as / ? & and =, so the text cannot break the link. “A whole link” leaves those as they are, so the link still works."}},{"@type":"Question","name":"Should a space be %20 or +?","acceptedAnswer":{"@type":"Answer","text":"Both are used. %20 works everywhere in a link. The + sign only means a space in the part after the question mark."}},{"@type":"Question","name":"What does “Remove tracking” do?","acceptedAnswer":{"@type":"Answer","text":"It takes out parts such as utm_source, fbclid and gclid, which only tell a website where you came from. The page stays the same."}},{"@type":"Question","name":"Can I convert many links at once?","acceptedAnswer":{"@type":"Answer","text":"Yes. Put one on each line. The table shows only when there is one link."}},{"@type":"Question","name":"Is my link sent anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. It is changed in your browser, and the link is not opened."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/text-tools.css?v=1">
+<style>
+.pk textarea{min-height:200px;overflow-wrap:anywhere;font-size:.95rem}
+.ue-top{display:flex;gap:12px 18px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.ue-top .pk-seg{flex:1 1 240px}
+.ue-p{width:100%;border-collapse:collapse;font-size:.93rem}
+.ue-p td{padding:6px;border-top:1px solid #e3eafa;vertical-align:middle}.ue-p tr:first-child td{border-top:0}
+.ue-p td:first-child{width:30%}.ue-p td:last-child{width:44px}
+</style>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>URL Encoder and Decoder</h1>
+  <p>Make links with % codes readable, or encode text so it is safe in a link.</p>
+</header>
+
+<main class="pk">
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div class="pk-card ue-top">
+    <div class="pk-seg" id="dir" role="group" aria-label="Direction"><button data-v="dec" class="on">Decode</button><button data-v="enc">Encode</button></div>
+    <label class="pk-row enc" for="how" hidden><span class="pk-lbl">What is it?</span><select id="how" style="width:auto"><option value="part">Text to put inside a link</option><option value="all">A whole link</option></select></label>
+    <label class="pk-check"><input type="checkbox" id="plus" checked><span id="plusT">Read + as a space</span></label>
+  </div>
+  <div class="tk-pair">
+    <div class="pk-card"><div class="tk-head"><label for="text">Encoded</label><button type="button" class="pk-btn sm" data-do="paste" data-for="text">Paste</button><button type="button" class="pk-btn sm" data-do="open" data-for="text">Open file</button><button type="button" class="pk-btn sm" data-do="clear" data-for="text">Clear</button></div><textarea id="text" autofocus spellcheck="false"></textarea></div>
+    <div class="pk-card"><div class="tk-head"><label for="out">Decoded</label><button type="button" class="pk-btn sm" data-do="copy" data-for="out">Copy</button><button type="button" class="pk-btn sm" data-do="save" data-for="out">Save</button></div><textarea id="out" readonly spellcheck="false"></textarea><div class="pk-row sp" style="margin-top:8px"><span class="pk-note" id="info" role="status"></span><button type="button" class="pk-btn sm" id="swap">Convert back</button></div></div>
+  </div>
+  <div class="pk-card" id="partsBox" style="margin-top:16px;display:grid;gap:12px" hidden>
+    <div class="pk-row sp"><h2>Parts of the link</h2><button type="button" class="pk-btn sm" id="clean" hidden>Remove tracking</button></div>
+    <p class="pk-note" id="base" style="overflow-wrap:anywhere"></p>
+    <table class="ue-p"><tbody id="parts"></tbody></table>
+    <div class="pk-f"><div class="tk-head" style="margin:0"><label for="made">New link</label><button type="button" class="pk-btn sm" data-do="copy" data-for="made">Copy</button></div><textarea id="made" readonly spellcheck="false" style="min-height:80px"></textarea></div>
+  </div>
+  <input type="file" id="file" accept=".txt,.csv,.tsv,.md,.log,.json,.srt,.html,.xml,.css,.js,text/*" hidden>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>Why do Bangla links turn into % codes?</summary><p>A link can only hold English letters, numbers and a few signs. Browsers write other letters as codes, so “বাংলা” becomes %E0%A6%AC and so on. Decode shows the Bangla again.</p></details>
+  <details><summary>What is the difference between the two kinds of encoding?</summary><p>“Text to put inside a link” also encodes signs such as / ? & and =, so the text cannot break the link. “A whole link” leaves those as they are, so the link still works.</p></details>
+  <details><summary>Should a space be %20 or +?</summary><p>Both are used. %20 works everywhere in a link. The + sign only means a space in the part after the question mark.</p></details>
+  <details><summary>What does “Remove tracking” do?</summary><p>It takes out parts such as utm_source, fbclid and gclid, which only tell a website where you came from. The page stays the same.</p></details>
+  <details><summary>Can I convert many links at once?</summary><p>Yes. Put one on each line. The table shows only when there is one link.</p></details>
+  <details><summary>Is my link sent anywhere?</summary><p>No. It is changed in your browser, and the link is not opened.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="../assets/text-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

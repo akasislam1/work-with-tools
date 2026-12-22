@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WhatsApp Link Generator – wa.me Link, QR Code and Button | Work With Tools</title>
+<meta name="description" content="Make a WhatsApp link that opens a chat with you, with a message already written. Get a QR code and a button for your website too. Free, no sign-up.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="WhatsApp Link Generator – wa.me Link, QR Code and Button">
+<meta property="og:description" content="Make a WhatsApp link that opens a chat with you, with a message already written. Get a QR code and a button for your website too. Free, no sign-up.">
+<meta property="og:url" content="https://workwithtool.com/whatsapp-link-generator/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://workwithtool.com/whatsapp-link-generator/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"WhatsApp Link Generator","url":"https://workwithtool.com/whatsapp-link-generator/","applicationCategory":"BusinessApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Make a WhatsApp link that opens a chat with you, with a message already written. Get a QR code and a button for your website too. Free, no sign-up."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I use the link?","acceptedAnswer":{"@type":"Answer","text":"Put it in your Facebook page, Instagram bio, website or ad. When someone taps it, WhatsApp opens a chat with you. They do not have to save your number first."}},{"@type":"Question","name":"How do I write my number?","acceptedAnswer":{"@type":"Answer","text":"Choose your country and type the number as you normally do, such as 01712 345678. We add the country code and take out the first 0."}},{"@type":"Question","name":"Can I make a link without a number?","acceptedAnswer":{"@type":"Answer","text":"Yes. Leave the number empty and write a message. The person then chooses who to send it to, which is good for “Share on WhatsApp”."}},{"@type":"Question","name":"The link says the number is not on WhatsApp. Why?","acceptedAnswer":{"@type":"Answer","text":"Check that the number is right, that the right country is chosen, and that WhatsApp is set up on that number. We cannot check this for you."}},{"@type":"Question","name":"Does the link stop working after some time?","acceptedAnswer":{"@type":"Answer","text":"No. It is a normal wa.me link from WhatsApp, so it works as long as your number is on WhatsApp. It does not pass through our website."}},{"@type":"Question","name":"Is my number saved?","acceptedAnswer":{"@type":"Answer","text":"No. Everything is made in your browser."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/text-tools.css?v=1">
+<style>
+.wl-l{display:grid;gap:16px;min-width:0}.wl-l .pk-card{display:grid;gap:14px}
+.pk #msgText{min-height:130px}
+.wl-num{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:10px}
+.wl-out{padding:12px;border-radius:12px;background:#eef3ff;font-weight:600;overflow-wrap:anywhere;max-height:150px;overflow:auto}
+.wl-chat{padding:16px;border-radius:12px;background:#e9e1d6}
+.wl-chat p{width:fit-content;max-width:92%;margin:0 0 0 auto;padding:8px 11px;border-radius:10px 0 10px 10px;background:#d9fdd3;color:#111b21;font-size:.94rem;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.wl-chat code{font-family:ui-monospace,Consolas,monospace;font-size:.88em}
+.wl-qr{display:grid;justify-items:center;gap:10px}.wl-qr canvas{width:200px;height:200px;border:1px solid #d9e2f5;border-radius:10px}
+.pk #btnCode{min-height:110px;font-family:ui-monospace,Consolas,monospace;font-size:.84rem}
+@media (max-width:480px){.wl-num{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>WhatsApp Link Generator</h1>
+  <p>Make a link that opens a WhatsApp chat with you, with a message already written.</p>
+</header>
+
+<main class="pk">
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div class="pk-work" style="margin-top:4px">
+    <div class="wl-l">
+      <div class="pk-card">
+        <div class="pk-f"><label for="phone">WhatsApp number</label><div class="wl-num"><select id="land" aria-label="Country"></select><input type="text" id="phone" inputmode="tel" autocomplete="tel" placeholder="01712 345678" autofocus></div><small id="full" role="status"></small></div>
+        <div class="pk-f"><label for="msgText">Message (optional)</label><textarea id="msgText" placeholder="Hello! I want to know about "></textarea><div class="pk-row"><button type="button" class="pk-btn sm" data-wrap="*"><b>Bold</b></button><button type="button" class="pk-btn sm" data-wrap="_"><i>Italic</i></button><button type="button" class="pk-btn sm" data-wrap="~"><s>Strike</s></button><select id="ready" aria-label="Ready messages" style="flex:1 1 180px;width:auto;height:34px;font-size:.9rem"><option value="">Ready messages</option></select></div></div>
+      </div>
+      <div class="pk-card"><h2>What the customer sees</h2><div class="wl-chat"><p id="chat"></p></div><p class="pk-note">The message waits in the box. It is sent only when the customer presses send.</p></div>
+    </div>
+    <div class="pk-side" style="position:static">
+      <div class="pk-card"><h2>Your link</h2><div class="wl-out" id="link"></div><button type="button" class="pk-main" id="copy" disabled>Copy link</button><a class="pk-btn" id="try" target="_blank" rel="noopener">Open and test</a></div>
+      <div class="pk-card wl-qr" id="qrBox" hidden><h2>QR code</h2><canvas id="qr" role="img" aria-label="QR code of the link"></canvas><div class="pk-row"><button type="button" class="pk-btn sm" id="png">Save PNG</button><button type="button" class="pk-btn sm" id="svg">Save SVG</button></div></div>
+      <div class="pk-card" id="btnBox" hidden><div class="tk-head" style="margin:0"><label for="btnCode">Button for your website</label><button type="button" class="pk-btn sm" data-do="copy" data-for="btnCode">Copy</button></div><div class="pk-f"><label for="btnText">Text on the button</label><input type="text" id="btnText" value="Chat on WhatsApp" autocomplete="off"></div><div id="btnShow"></div><textarea id="btnCode" readonly spellcheck="false"></textarea></div>
+    </div>
+  </div>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>How do I use the link?</summary><p>Put it in your Facebook page, Instagram bio, website or ad. When someone taps it, WhatsApp opens a chat with you. They do not have to save your number first.</p></details>
+  <details><summary>How do I write my number?</summary><p>Choose your country and type the number as you normally do, such as 01712 345678. We add the country code and take out the first 0.</p></details>
+  <details><summary>Can I make a link without a number?</summary><p>Yes. Leave the number empty and write a message. The person then chooses who to send it to, which is good for “Share on WhatsApp”.</p></details>
+  <details><summary>The link says the number is not on WhatsApp. Why?</summary><p>Check that the number is right, that the right country is chosen, and that WhatsApp is set up on that number. We cannot check this for you.</p></details>
+  <details><summary>Does the link stop working after some time?</summary><p>No. It is a normal wa.me link from WhatsApp, so it works as long as your number is on WhatsApp. It does not pass through our website.</p></details>
+  <details><summary>Is my number saved?</summary><p>No. Everything is made in your browser.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="../assets/text-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

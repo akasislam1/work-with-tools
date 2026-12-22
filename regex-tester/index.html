@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regex Tester – Test JavaScript Regular Expressions Live | Work With Tools</title>
+<meta name="description" content="Test a regular expression and see every match in color, with its groups. Try a replacement, use ready patterns and a short guide. Works with Bangla.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="Regex Tester – Test JavaScript Regular Expressions Live">
+<meta property="og:description" content="Test a regular expression and see every match in color, with its groups. Try a replacement, use ready patterns and a short guide. Works with Bangla.">
+<meta property="og:url" content="https://workwithtool.com/regex-tester/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://workwithtool.com/regex-tester/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Regex Tester","url":"https://workwithtool.com/regex-tester/","applicationCategory":"DeveloperApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Test a regular expression and see every match in color, with its groups. Try a replacement, use ready patterns and a short guide. Works with Bangla."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a regular expression?","acceptedAnswer":{"@type":"Answer","text":"A short pattern that describes text, such as “five digits” or “anything that looks like an email”. Programs and editors use it to find, check and replace text."}},{"@type":"Question","name":"Which kind of regex is this?","acceptedAnswer":{"@type":"Answer","text":"JavaScript, as your browser runs it. Most patterns also work in Python, PHP and Java, but a few parts differ, such as named groups, which Python writes as (?P&lt;name&gt;...)."}},{"@type":"Question","name":"Why does it only find the first match?","acceptedAnswer":{"@type":"Answer","text":"The g flag is off. Turn on “Find all”."}},{"@type":"Question","name":"Why does \\w or \\b not work with Bangla?","acceptedAnswer":{"@type":"Answer","text":"In JavaScript those only know English letters. Turn on the u flag and use \\p{L} for a letter and \\p{M} for a vowel sign, so [\\p{L}\\p{M}]+ finds whole Bangla words."}},{"@type":"Question","name":"It says the pattern is too slow. Why?","acceptedAnswer":{"@type":"Answer","text":"Some patterns, such as (a+)+$, can try millions of ways on a longer text. We stop after 3 seconds so your browser does not freeze. In a real website, such a pattern can hang the page."}},{"@type":"Question","name":"Is my text sent anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The test runs in your browser."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/text-tools.css?v=1">
+<style>
+.rx-in{display:flex;align-items:center;gap:6px;font-family:ui-monospace,Consolas,monospace}
+.pk .rx-in input{font-family:inherit;font-size:1rem}.pk .rx-in #flags{flex:none;width:90px}
+.rx-in span{color:#506080;font-size:1.2rem}
+.rx-fl{display:flex;flex-wrap:wrap;gap:8px 16px}
+.rx-view{min-height:120px;max-height:420px;overflow:auto;margin:0;padding:12px;border:1px solid #c3d0ec;border-radius:10px;background:#fff;font:1rem/1.7 "Instrument Sans","Noto Sans Bengali",sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.rx-view mark{padding:2px 0;border-radius:3px;background:#ffe08a;color:inherit}.rx-view mark.b{background:#b9dcff}.rx-view mark.e{padding:2px 1px;background:#ff9d8a}
+.rx-l{display:grid;gap:16px;min-width:0}.rx-l .pk-card{display:grid;gap:12px}
+.rx-m{display:grid;gap:8px;margin:0;padding:0;list-style:none;font-size:.92rem;max-height:460px;overflow:auto}
+.rx-m li{padding:8px 10px;border-radius:10px;background:#eef3ff;overflow-wrap:anywhere}.rx-m code,.rx-g code{font-family:ui-monospace,Consolas,monospace;font-size:.92em}.rx-m div{color:#506080}
+.rx-g{width:100%;border-collapse:collapse;font-size:.9rem}.rx-g td{padding:5px 6px 5px 0;border-top:1px solid #e3eafa;vertical-align:top}.rx-g td:first-child{white-space:nowrap}
+.pk .rx-l textarea{min-height:150px}
+.pk details>summary{cursor:pointer;font-weight:700}
+</style>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>Regex Tester</h1>
+  <p>Write a regular expression and see what it finds as you type.</p>
+</header>
+
+<main class="pk">
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div class="pk-work" style="margin-top:4px">
+    <div class="rx-l">
+      <div class="pk-card">
+        <div class="pk-f"><label for="re">Regular expression</label><div class="rx-in"><span>/</span><input type="text" id="re" autocomplete="off" autocapitalize="off" spellcheck="false" autofocus><span>/</span><input type="text" id="flags" value="g" aria-label="Flags" autocomplete="off" autocapitalize="off" spellcheck="false"></div></div>
+        <div class="rx-fl" id="fl"></div>
+        <div class="pk-row"><select id="ready" aria-label="Ready patterns" style="flex:1 1 200px;width:auto"><option value="">Ready patterns</option></select><button type="button" class="pk-btn" id="copyRe">Copy regex</button></div>
+      </div>
+      <div class="pk-card"><div class="tk-head" style="margin:0"><label for="text">Text to search</label><button type="button" class="pk-btn sm" data-do="paste" data-for="text">Paste</button><button type="button" class="pk-btn sm" data-do="open" data-for="text">Open file</button><button type="button" class="pk-btn sm" data-do="clear" data-for="text">Clear</button></div><textarea id="text" spellcheck="false"></textarea><div class="pk-row sp"><b id="count" role="status"></b><span class="pk-note" id="time"></span></div><pre class="rx-view" id="view" tabindex="0" aria-label="Text with matches in color"></pre></div>
+      <div class="pk-card"><div class="pk-f"><label for="rep">Replace with (optional)</label><input type="text" id="rep" autocomplete="off" spellcheck="false" placeholder="$1"><small>$1 is the first group, $&amp; is the whole match, and \n is a new line.</small></div><div id="repBox" hidden><div class="tk-head"><label for="out">Result</label><button type="button" class="pk-btn sm" data-do="copy" data-for="out">Copy</button><button type="button" class="pk-btn sm" data-do="save" data-for="out">Save</button></div><textarea id="out" readonly spellcheck="false"></textarea></div></div>
+    </div>
+    <div class="pk-side" style="position:static">
+      <div class="pk-card"><div class="pk-row sp"><h2>Matches</h2><button type="button" class="pk-btn sm" id="copyAll">Copy all</button></div><ul class="rx-m" id="list"></ul></div>
+      <div class="pk-card"><details open><summary>Short guide</summary><table class="rx-g" style="margin-top:10px"><tbody id="guide"></tbody></table></details></div>
+    </div>
+  </div>
+  <input type="file" id="file" accept=".txt,.csv,.tsv,.md,.log,.json,.srt,.html,.xml,.css,.js,text/*" hidden>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>What is a regular expression?</summary><p>A short pattern that describes text, such as “five digits” or “anything that looks like an email”. Programs and editors use it to find, check and replace text.</p></details>
+  <details><summary>Which kind of regex is this?</summary><p>JavaScript, as your browser runs it. Most patterns also work in Python, PHP and Java, but a few parts differ, such as named groups, which Python writes as (?P&lt;name&gt;...).</p></details>
+  <details><summary>Why does it only find the first match?</summary><p>The g flag is off. Turn on “Find all”.</p></details>
+  <details><summary>Why does \w or \b not work with Bangla?</summary><p>In JavaScript those only know English letters. Turn on the u flag and use \p{L} for a letter and \p{M} for a vowel sign, so [\p{L}\p{M}]+ finds whole Bangla words.</p></details>
+  <details><summary>It says the pattern is too slow. Why?</summary><p>Some patterns, such as (a+)+$, can try millions of ways on a longer text. We stop after 3 seconds so your browser does not freeze. In a real website, such a pattern can hang the page.</p></details>
+  <details><summary>Is my text sent anywhere?</summary><p>No. The test runs in your browser.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="../assets/text-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

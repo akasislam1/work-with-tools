@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSV to JSON Converter – and JSON to CSV for Excel | Work With Tools</title>
+<meta name="description" content="Change CSV or Excel rows to JSON, or JSON to a CSV that opens in Excel. Phone numbers keep their first 0 and Bangla stays right. Nothing is uploaded.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="CSV to JSON Converter – and JSON to CSV for Excel">
+<meta property="og:description" content="Change CSV or Excel rows to JSON, or JSON to a CSV that opens in Excel. Phone numbers keep their first 0 and Bangla stays right. Nothing is uploaded.">
+<meta property="og:url" content="https://workwithtool.com/csv-to-json/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://workwithtool.com/csv-to-json/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"CSV to JSON Converter","url":"https://workwithtool.com/csv-to-json/","applicationCategory":"DeveloperApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Change CSV or Excel rows to JSON, or JSON to a CSV that opens in Excel. Phone numbers keep their first 0 and Bangla stays right. Nothing is uploaded."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I convert an Excel file?","acceptedAnswer":{"@type":"Answer","text":"Select the cells in Excel or Google Sheets, copy them and paste them here. Or save the sheet as CSV and open that file."}},{"@type":"Question","name":"Do phone numbers keep their first 0?","acceptedAnswer":{"@type":"Answer","text":"Yes. A value such as 01712345678 stays text in the JSON. Very long numbers stay text too, so no digit changes."}},{"@type":"Question","name":"What happens to lists and objects inside JSON?","acceptedAnswer":{"@type":"Answer","text":"In CSV, an object becomes several columns, such as address.city. A list of simple values goes into one cell with commas. Other lists are written in the cell as JSON."}},{"@type":"Question","name":"Will Bangla open correctly in Excel?","acceptedAnswer":{"@type":"Answer","text":"Yes. The saved CSV has a mark that tells Excel it is Unicode. But Excel itself may hide a first 0 when it opens a CSV. To keep it, use Data, then From Text/CSV, and choose Text for that column."}},{"@type":"Question","name":"Why is a cell with commas in quotes?","acceptedAnswer":{"@type":"Answer","text":"That is how CSV shows that the comma belongs to the text. We read and write such cells correctly, also with line breaks inside."}},{"@type":"Question","name":"Is my data uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. It is converted in your browser."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/text-tools.css?v=1">
+<style>
+.pk textarea{font-family:ui-monospace,Consolas,"Noto Sans Bengali",monospace;font-size:.88rem;min-height:380px;white-space:pre;overflow:auto}
+.cj-top{display:flex;gap:12px 18px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.cj-top .pk-seg{flex:1 1 280px}.cj-top select{width:auto}
+</style>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>CSV to JSON Converter</h1>
+  <p>Change CSV or copied Excel rows to JSON, or JSON back to CSV.</p>
+</header>
+
+<main class="pk">
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div class="pk-card cj-top">
+    <div class="pk-seg" id="dir" role="group" aria-label="Direction"><button data-v="c2j" class="on">CSV to JSON</button><button data-v="j2c">JSON to CSV</button></div>
+    <label class="pk-row" for="sep"><span class="pk-lbl">Between columns</span><select id="sep"><option value="auto">Find it for me</option><option value=",">Comma ,</option><option value=";">Semicolon ;</option><option value="&#9;">Tab</option><option value="|">Line |</option></select></label>
+    <label class="pk-row c2j" for="shape"><span class="pk-lbl">Result</span><select id="shape"><option value="obj">List of objects</option><option value="arr">List of rows</option><option value="nl">One object on each line</option></select></label>
+    <label class="pk-check c2j"><input type="checkbox" id="first" checked><span>First row has the names</span></label>
+    <label class="pk-check c2j"><input type="checkbox" id="types" checked><span>Numbers and true or false without quotes</span></label>
+  </div>
+  <div class="tk-pair">
+    <div class="pk-card"><div class="tk-head"><label for="text">CSV</label><button type="button" class="pk-btn sm" data-do="paste" data-for="text">Paste</button><button type="button" class="pk-btn sm" data-do="open" data-for="text">Open file</button><button type="button" class="pk-btn sm" data-do="clear" data-for="text">Clear</button></div><textarea id="text" autofocus spellcheck="false"></textarea><div class="pk-row" style="margin-top:8px"><button type="button" class="pk-btn sm" id="sample">Try an example</button></div></div>
+    <div class="pk-card"><div class="tk-head"><label for="out">JSON</label><button type="button" class="pk-btn sm" data-do="copy" data-for="out">Copy</button></div><textarea id="out" readonly spellcheck="false"></textarea><div class="pk-row sp" style="margin-top:8px"><span class="pk-note" id="info" role="status"></span><button type="button" class="pk-btn sm" id="save">Save file</button></div></div>
+  </div>
+  <input type="file" id="file" accept=".txt,.csv,.tsv,.md,.log,.json,.srt,.html,.xml,.css,.js,text/*" hidden>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>How do I convert an Excel file?</summary><p>Select the cells in Excel or Google Sheets, copy them and paste them here. Or save the sheet as CSV and open that file.</p></details>
+  <details><summary>Do phone numbers keep their first 0?</summary><p>Yes. A value such as 01712345678 stays text in the JSON. Very long numbers stay text too, so no digit changes.</p></details>
+  <details><summary>What happens to lists and objects inside JSON?</summary><p>In CSV, an object becomes several columns, such as address.city. A list of simple values goes into one cell with commas. Other lists are written in the cell as JSON.</p></details>
+  <details><summary>Will Bangla open correctly in Excel?</summary><p>Yes. The saved CSV has a mark that tells Excel it is Unicode. But Excel itself may hide a first 0 when it opens a CSV. To keep it, use Data, then From Text/CSV, and choose Text for that column.</p></details>
+  <details><summary>Why is a cell with commas in quotes?</summary><p>That is how CSV shows that the comma belongs to the text. We read and write such cells correctly, also with line breaks inside.</p></details>
+  <details><summary>Is my data uploaded?</summary><p>No. It is converted in your browser.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="../assets/text-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

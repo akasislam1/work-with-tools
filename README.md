@@ -6,7 +6,7 @@ Free image, PDF and document tools that run entirely in the browser (no uploads,
 
 This is the complete, merged project — ready to push to GitHub and deploy on Vercel as-is.
 
-- 76 live tools (each its own top-level folder, e.g. `/crop-photo/`, `/sign-pdf/`)
+- 84 live tools (each its own top-level folder, e.g. `/crop-photo/`, `/sign-pdf/`)
 - `index.html` — homepage (search + category filter + tool grid), driven by `assets/tools.js`
 - `assets/` — shared CSS/JS, the site's logo/icons, and per-tool CSS
 - `api/` — Vercel serverless functions (accounts, premium/usage limits, admin, OG-image fetch helper)
@@ -36,8 +36,8 @@ This is the complete, merged project — ready to push to GitHub and deploy on V
 
 - The newest tools (resize-photo, passport-photo, heic-to-jpg, photo-collage, blur-photo, protect-pdf, rotate-image, photo-filters, remove-exif, favicon-generator, svg-to-png, gif-maker, meme-maker, circle-crop, redact-pdf, pdf-metadata, pdf-to-text, text-to-pdf, grayscale-pdf, n-up-pdf) share `assets/photo-kit.js` and `assets/css/photo-tools.css`. The last six also use `assets/pdf-kit.js`.
 - The video and audio tools (video-to-mp3, video-trimmer, video-compressor, mute-video, audio-cutter, audio-converter, screen-recorder, voice-recorder, text-to-speech) also share `assets/media-kit.js` and `assets/css/media-tools.css`. They use Mediabunny 1.66.8 (MPL-2.0) from jsDelivr, and each page has an import map that says where it is.
-- The text tools (word-counter, case-converter, remove-duplicate-lines, text-compare, lorem-ipsum-generator, text-to-speech, bijoy-to-unicode, schema-generator, serp-preview, keyword-density-checker, robots-txt-generator, sitemap-generator, barcode-generator) share `assets/text-kit.js` and `assets/css/text-tools.css`.
-- bijoy-to-unicode loads @kovapdf/bijoy-unicode (MIT) and barcode-generator loads JsBarcode (MIT) from jsDelivr.
+- The text tools (word-counter, case-converter, remove-duplicate-lines, text-compare, lorem-ipsum-generator, text-to-speech, bijoy-to-unicode, schema-generator, serp-preview, keyword-density-checker, robots-txt-generator, sitemap-generator, barcode-generator, whatsapp-link-generator, email-signature-generator, json-formatter, csv-to-json, base64-encoder-decoder, url-encoder-decoder, regex-tester, uuid-generator) share `assets/text-kit.js` and `assets/css/text-tools.css`.
+- bijoy-to-unicode loads @kovapdf/bijoy-unicode (MIT) and barcode-generator loads JsBarcode (MIT) from jsDelivr. whatsapp-link-generator loads qrcode-generator (MIT) from there too.
 - The AI bot list in `robots-txt-generator/script.js` and the pixel limits in `serp-preview/script.js` were checked in December 2026. Both change over time.
 - text-to-speech loads Piper voices from Hugging Face, onnxruntime-web (MIT) and espeak-ng (GPL-3.0) from jsDelivr when someone makes a sound file. The Bangla voice is based on recordings under CC BY-SA 4.0, and the page says so.
 - The original 17 tools got an automated audit (broken links, duplicate IDs, orphaned script references, JS syntax) with one real bug found and fixed (see above); a full manual click-through in a browser before/after going live is still worth doing.

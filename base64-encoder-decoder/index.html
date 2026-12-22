@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Base64 Encode and Decode – Text, Images and Files | Work With Tools</title>
+<meta name="description" content="Change text, pictures or files to Base64 and back. Bangla and emoji come out right. Get data links for HTML and CSS. Nothing is uploaded.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="Base64 Encode and Decode – Text, Images and Files">
+<meta property="og:description" content="Change text, pictures or files to Base64 and back. Bangla and emoji come out right. Get data links for HTML and CSS. Nothing is uploaded.">
+<meta property="og:url" content="https://workwithtool.com/base64-encoder-decoder/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://workwithtool.com/base64-encoder-decoder/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Base64 Encoder & Decoder","url":"https://workwithtool.com/base64-encoder-decoder/","applicationCategory":"DeveloperApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Change text, pictures or files to Base64 and back. Bangla and emoji come out right. Get data links for HTML and CSS. Nothing is uploaded."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Base64?","acceptedAnswer":{"@type":"Answer","text":"A way to write any data with only letters, numbers and a few signs. It is used in emails, web pages and APIs where only plain text can be sent."}},{"@type":"Question","name":"Is Base64 a way to hide or lock data?","acceptedAnswer":{"@type":"Answer","text":"No. Anyone can decode it in a second. Do not use it to protect passwords."}},{"@type":"Question","name":"How do I put a picture in HTML or CSS?","acceptedAnswer":{"@type":"Answer","text":"Choose the picture and keep “As a data link” on. Then use the result as the src of an img tag, or inside url() in CSS. It suits small icons, because the text is about a third larger than the file."}},{"@type":"Question","name":"Why do I see strange signs after decoding?","acceptedAnswer":{"@type":"Answer","text":"The Base64 may hold a file, not text. When we know the kind, such as PNG or PDF, you can save it as a file here."}},{"@type":"Question","name":"Can it decode a data link or link-safe Base64?","acceptedAnswer":{"@type":"Answer","text":"Yes. Both are found automatically, and missing = signs at the end are no problem."}},{"@type":"Question","name":"How large can the file be?","acceptedAnswer":{"@type":"Answer","text":"Up to 20 MB. It is read in your browser and not uploaded."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/text-tools.css?v=1">
+<style>
+.pk #b64,.pk .mono{font-family:ui-monospace,Consolas,monospace;font-size:.88rem;word-break:break-all}
+.b6-top{display:flex;gap:12px 18px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.b6-top .pk-seg{flex:1 1 260px}
+.b6-file{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px;padding:12px;border-radius:12px;background:#eef3ff}
+.b6-file img{max-width:160px;max-height:120px;border-radius:8px;background:repeating-conic-gradient(#e6ecf8 0 25%,#fff 0 50%) 0 0/16px 16px}
+.b6-file p{flex:1;margin:0;min-width:140px;overflow-wrap:anywhere}
+</style>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>Base64 Encoder and Decoder</h1>
+  <p>Change text, pictures and files to Base64, or back again.</p>
+</header>
+
+<main class="pk">
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div class="pk-card b6-top">
+    <div class="pk-seg" id="dir" role="group" aria-label="Direction"><button data-v="enc" class="on">Encode</button><button data-v="dec">Decode</button></div>
+    <label class="pk-check enc"><input type="checkbox" id="safe"><span>Safe for links (- and _ in place of + and /)</span></label>
+    <label class="pk-check enc"><input type="checkbox" id="wrap"><span>New line after 76 characters</span></label>
+    <label class="pk-check enc" id="uriRow" hidden><input type="checkbox" id="uri" checked><span>As a data link for HTML and CSS</span></label>
+  </div>
+  <div class="tk-pair">
+    <div class="pk-card"><div class="tk-head"><label for="text">Text</label><button type="button" class="pk-btn sm" data-do="paste" data-for="text">Paste</button><button type="button" class="pk-btn sm" id="pick">Choose a file</button><button type="button" class="pk-btn sm" data-do="clear" data-for="text">Clear</button></div><textarea id="text" autofocus spellcheck="false"></textarea><div class="b6-file" id="from" hidden><p></p><button type="button" class="pk-btn sm" id="drop">Remove file</button></div></div>
+    <div class="pk-card"><div class="tk-head"><label for="out">Base64</label><button type="button" class="pk-btn sm" data-do="copy" data-for="out">Copy</button></div><textarea id="out" class="mono" readonly spellcheck="false"></textarea><div class="b6-file" id="got" hidden><img id="img" alt="" hidden><p></p><button type="button" class="pk-btn sm" id="saveFile">Save file</button></div><div class="pk-row sp" style="margin-top:8px"><span class="pk-note" id="info" role="status"></span><span class="pk-row"><button type="button" class="pk-btn sm" id="save">Save as text</button><button type="button" class="pk-btn sm" id="swap">Convert back</button></span></div></div>
+  </div>
+  <input type="file" id="file" hidden>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>What is Base64?</summary><p>A way to write any data with only letters, numbers and a few signs. It is used in emails, web pages and APIs where only plain text can be sent.</p></details>
+  <details><summary>Is Base64 a way to hide or lock data?</summary><p>No. Anyone can decode it in a second. Do not use it to protect passwords.</p></details>
+  <details><summary>How do I put a picture in HTML or CSS?</summary><p>Choose the picture and keep “As a data link” on. Then use the result as the src of an img tag, or inside url() in CSS. It suits small icons, because the text is about a third larger than the file.</p></details>
+  <details><summary>Why do I see strange signs after decoding?</summary><p>The Base64 may hold a file, not text. When we know the kind, such as PNG or PDF, you can save it as a file here.</p></details>
+  <details><summary>Can it decode a data link or link-safe Base64?</summary><p>Yes. Both are found automatically, and missing = signs at the end are no problem.</p></details>
+  <details><summary>How large can the file be?</summary><p>Up to 20 MB. It is read in your browser and not uploaded.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="../assets/text-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

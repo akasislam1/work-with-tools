@@ -283,7 +283,7 @@
     var d = S.devices;
     if (!d || !d.list || !d.list.length) return null;
     return h('div', { class: 'pm-card' }, h('h2', { text: 'Your devices' }),
-      d.max ? h('p', { class: 'pm-muted pm-small', text: 'Your Premium plan can be signed in on up to ' + d.max + ' devices at once. If you log in on one more, the device you used least is signed out.' })
+      d.max ? h('p', { class: 'pm-muted pm-small', text: 'Your Premium plan can be signed in on up to ' + d.max + ' devices at once. If you log in on one more, the device you used least is signed out.' + (S.auth && S.auth.maxNewDevices > 0 ? ' You can add up to ' + S.auth.maxNewDevices + ' new devices in any 30 days. A cleared browser or a private window counts as a new device.' : '') })
             : h('p', { class: 'pm-muted pm-small', text: 'These are the browsers and phones where you are signed in.' }),
       h('ul', { class: 'pm-list' }, d.list.map(function (x) {
         return h('li', null, h('div', { class: 'pm-row' },

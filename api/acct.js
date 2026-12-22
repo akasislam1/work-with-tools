@@ -2,7 +2,7 @@
    One file on purpose. Everything is stored in the same Upstash Redis database used for analytics.
 
    Visitors / members : plans, me, signup, login, logout, use, methods, pay, mypay
-   Admin (owner only) : a_cfg, a_savecfg, a_pay, proof, a_decide, a_users, a_grant, a_revoke, a_resetpw, a_testmail */
+   Admin (owner only) : a_cfg, a_savecfg, a_pay, proof, a_decide, a_users, a_grant, a_revoke, a_resetpw, a_signout, a_devreset, a_testmail */
 const crypto = require('crypto');
 const util = require('util');
 const L = require('./_lib');
@@ -21,7 +21,9 @@ const DEFAULTS = {
   limits: { maxFilesBatch: 20, maxFileMB: 25 },
   quota: { tz: 6, ipFactor: 5, def: { guest: 3, free: 20, premium: -1 }, tools: {} }, // files per tool per day: -1 = unlimited, 0 = not allowed
   plans: { monthly: { label: 'Monthly', price: '4.99', days: 30 }, yearly: { label: 'Yearly', price: '39.99', days: 365 } },
-  security: { maxDevices: 2 }, // devices a Premium account can be signed in on at once (0 = no limit)
+  /* maxDevices: devices a Premium account can be signed in on at once. maxNewDevices: devices it has not used before that it can add in any 30 days,
+     so that a shared password cannot be passed around. 0 = no limit for either. */
+  security: { maxDevices: 2, maxNewDevices: 5 },
   methods: [], intro: '', notifyEmail: '', contact: ''
 };
 /* Tools with their own starting limits. They apply until a row for the tool is saved in /admin/ > Premium. */
@@ -48,7 +50,11 @@ function cleanCfg(c) {
     const n = Number(v);
     return Number.isFinite(n) ? Math.min(100000, Math.max(0, Math.round(n))) : d;
   };
-  out.security = { maxDevices: num(c.security && c.security.maxDevices, DEFAULTS.security.maxDevices, 0, 20) };
+  const sec = c.security || {};
+  out.security = {
+    maxDevices: num(sec.maxDevices, DEFAULTS.security.maxDevices, 0, 20),
+    maxNewDevices: num(sec.maxNewDevices, DEFAULTS.security.maxNewDevices, 0, 100)
+  };
   const q = c.quota || {}, qd = q.def || {};
   out.quota = {
     tz: num(q.tz, DEFAULTS.quota.tz, -12, 14),
@@ -123,7 +129,7 @@ const memberKey = (cfg, user, slug) => 'wt:qa:' + dayKey(cfg) + ':' + sha(user.e
 const guestKey = (cfg, gid, slug) => 'wt:q:' + dayKey(cfg) + ':d:' + gid + ':' + slug;
 const netKey = (cfg, req, slug) => 'wt:q:' + dayKey(cfg) + ':i:' + sha(secret() + '|' + ipOf(req)).slice(0, 20) + ':' + slug;
 const publicQuota = (cfg) => ({ def: cfg.quota.def, tz: tzLabel(cfg) });
-const publicAuth = (cfg) => ({ google: process.env.GOOGLE_CLIENT_ID || '', verifyEmail: !!mailProvider(), maxDevices: cfg.security.maxDevices });
+const publicAuth = (cfg) => ({ google: process.env.GOOGLE_CLIENT_ID || '', verifyEmail: !!mailProvider(), maxDevices: cfg.security.maxDevices, maxNewDevices: cfg.security.maxNewDevices });
 
 /* ------------------------------------------------------------------ helpers */
 const bad = (res, status, message, code) => L.send(res, status, { code: code || 'error', message });
@@ -202,11 +208,44 @@ async function trimSessions(cfg, user, keepSid) {
   if (victims.length) await run(victims.flatMap((v) => [['HDEL', sessKey(user.email), v.sid], ['SET', 'wt:kick:' + v.sid, 'device', 'EX', 2592000]]));
   return victims.length;
 }
-async function startSession(req, cfg, user) {
+/* ---- new devices per 30 days ----
+   Each browser gets a random id in a long-lived cookie, and every Premium account has a list of the ids it was used on. A device on the list can
+   always log in again. A device that is not on it uses up one of the account's new devices, and is refused when there are none left.
+   A device stays on the list until it has not logged in for a year. */
+const NEW_WINDOW = 30 * DAY, FORGET_AFTER = 365 * DAY;
+const knownKey = (email) => 'wt:devs:' + sha(email).slice(0, 24);
+const devCookie = (id) => 'wt_dev=' + id + '; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=34560000';
+function deviceId(req) {
+  const c = cookiesOf(req).wt_dev;
+  return /^[a-f0-9]{32}$/.test(c || '') ? c : crypto.randomBytes(16).toString('hex');
+}
+async function knownDevices(email) {
+  const flat = (await one(['HGETALL', knownKey(email)])) || [], out = [];
+  for (let i = 0; i + 1 < flat.length; i += 2) { let v = {}; try { v = JSON.parse(flat[i + 1]); } catch (e) { v = {}; } out.push({ id: flat[i], f: v.f || 0, l: v.l || 0 }); }
+  return out;
+}
+/* Returns { ok: true } or { ok: false, free: time when the next new device is allowed }. */
+async function admitDevice(cfg, user, dev) {
+  const max = cfg.security.maxNewDevices;
+  if (!max || !isPremium(user)) return { ok: true };
+  const key = knownKey(user.email), now = Date.now(), before = await knownDevices(user.email);
+  const old = before.filter((x) => x.l < now - FORGET_AFTER), known = before.filter((x) => x.id === dev && x.l >= now - FORGET_AFTER)[0];
+  const cmds = old.map((x) => ['HDEL', key, x.id]);
+  cmds.push(['HSET', key, dev, JSON.stringify({ f: known ? known.f : now, l: now })], ['EXPIRE', key, 400 * 86400]);
+  await run(cmds);
+  if (known) return { ok: true };
+  /* counted after adding, so that several log-ins at the same moment cannot all slip through */
+  const recent = (await knownDevices(user.email)).filter((x) => x.f > now - NEW_WINDOW);
+  if (recent.length <= max) return { ok: true };
+  await one(['HDEL', key, dev]);
+  const times = recent.filter((x) => x.id !== dev).map((x) => x.f).sort((a, b) => b - a);
+  return { ok: false, free: times[max - 1] + NEW_WINDOW };
+}
+async function startSession(req, cfg, user, dev) {
   const sid = crypto.randomBytes(12).toString('hex'), key = sessKey(user.email), now = Date.now();
   await run([['HSET', key, sid, JSON.stringify({ c: now, l: now, u: devLabel(req.headers['user-agent']) })], ['EXPIRE', key, 32 * 86400]]);
   const signedOut = await trimSessions(cfg, user, sid);
-  return { cookie: [sessionCookie(makeToken(user.email, sid), 30 * 24 * 3600), inCookie(true)], signedOut };
+  return { cookie: [sessionCookie(makeToken(user.email, sid), 30 * 24 * 3600), inCookie(true), devCookie(dev)], signedOut };
 }
 async function currentUser(req) {
   const t = readToken(req);
@@ -431,7 +470,13 @@ module.exports = async (req, res) => {
       const ipk = sha(secret() + '|ip|' + ipOf(req)).slice(0, 20);
       const loadUser = async (e) => { const raw = validEmail(e) ? await one(['GET', 'wt:user:' + e]) : null; try { return raw ? JSON.parse(raw) : null; } catch (x) { return null; } };
       const finish = async (user, extra) => {
-        const st = await startSession(req, cfg, user);
+        const dev = deviceId(req), adm = await admitDevice(cfg, user, dev);
+        if (!adm.ok) {
+          return bad(res, 403, 'This Premium account has already been used on ' + cfg.security.maxNewDevices + ' new devices in the last 30 days, so it cannot be opened on another new one until ' +
+            new Date(adm.free + cfg.quota.tz * 3600000).toISOString().slice(0, 10) + '. You can still log in on a device you have used before.' +
+            (cfg.contact ? ' If you lost or changed your device, write to ' + cfg.contact + '.' : ' If you lost or changed your device, please contact us.'), 'devices');
+        }
+        const st = await startSession(req, cfg, user, dev);
         return L.send(res, 200, Object.assign({ user: publicUser(user), signedOutOthers: st.signedOut }, extra || {}), { 'Set-Cookie': st.cookie });
       };
       const mailOn = !!mailProvider();
@@ -679,6 +724,13 @@ module.exports = async (req, res) => {
       const email = normEmail(body.email);
       if (!validEmail(email)) return bad(res, 400, 'Bad email');
       await one(['DEL', sessKey(email)]);
+      return L.send(res, 200, { ok: true });
+    }
+    if (action === 'a_devreset') { // the member may add new devices again (lost phone, cleared cookies)
+      if (!admin(req, res, true)) return;
+      const email = normEmail(body.email);
+      if (!validEmail(email)) return bad(res, 400, 'Bad email');
+      await one(['DEL', knownKey(email)]);
       return L.send(res, 200, { ok: true });
     }
     if (action === 'a_testmail') {

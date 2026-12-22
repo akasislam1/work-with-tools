@@ -795,10 +795,12 @@
       statusBox);
 
     /* --- sign-in and devices --- */
-    var Sec = E.security || (E.security = { maxDevices: 2 });
+    var Sec = E.security || (E.security = { maxDevices: 2, maxNewDevices: 5 });
     root.append(h('div', { class: 'card' }, h('h3', { text: 'Sign-in and devices' }),
       input('Devices at once for one Premium account', Sec, 'maxDevices', { type: 'number', min: '0', max: '20' },
         '2 means a Premium account can be signed in on 2 phones or browsers at the same time. When someone logs in on a third, the one used least is signed out and told why. 0 = no limit. Free accounts are not limited. Press "Save Premium settings" to apply.'),
+      input('New devices one Premium account can add in 30 days', Sec, 'maxNewDevices', { type: 'number', min: '0', max: '100' },
+        'Stops people from passing one password around. A device the account has used before can always log in again. A new one is refused when the number is used up. A cleared browser or a private window counts as new. 0 = no limit. If a real customer gets stuck, press "Allow new devices" next to their name under Members.'),
       h('details', { class: 'help' }, h('summary', { text: 'How to turn on "Continue with Google" (free, about 10 minutes)' }),
         h('ol', { class: 'steps' },
           h('li', { text: 'Open console.cloud.google.com, create a project, then go to APIs & Services, OAuth consent screen. Choose "External", fill in the app name and your email, and add your website\'s Privacy Policy (/privacy/) and Terms (/terms/) pages. Then press "Publish app" so that everyone can sign in, not only test users.' }),
@@ -868,6 +870,10 @@
                 if (!confirm('Sign ' + u.email + ' out of all devices?')) return;
                 acct('a_signout', { email: u.email }).then(function () { notify('Signed out everywhere.', 'ok'); }).catch(function (e) { notify(e.message, 'err'); });
               } }),
+              prem ? h('button', { type: 'button', class: 'btn small', text: 'Allow new devices', onclick: function () {
+                if (!confirm('Let ' + u.email + ' log in on new devices again? Their count for the last 30 days starts from zero.')) return;
+                acct('a_devreset', { email: u.email }).then(function () { notify('Done. They can log in on a new device now.', 'ok'); }).catch(function (e) { notify(e.message, 'err'); });
+              } }) : null,
               h('button', { type: 'button', class: 'btn small', text: 'Reset password', onclick: function () {
                 if (!confirm('Make a temporary password for ' + u.email + '? Their old password will stop working.')) return;
                 acct('a_resetpw', { email: u.email }).then(function (d) { prompt('Temporary password for ' + u.email + ' (copy it and send it to them):', d.temp); }).catch(function (e) { notify(e.message, 'err'); });

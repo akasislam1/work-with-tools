@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo Collage Maker – Join 2 to 12 Photos in One Picture | Work With Tools</title>
+<meta name="description" content="Put 2 to 12 photos into one picture. Pick a layout, set the shape, spacing, round corners and color, then download as JPG or PNG. Free, no watermark, in your browser.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="Photo Collage Maker – Join 2 to 12 Photos in One Picture">
+<meta property="og:description" content="Put 2 to 12 photos into one picture. Pick a layout, set the shape, spacing, round corners and color, then download as JPG or PNG. Free, no watermark, in your browser.">
+<meta property="og:url" content="https://workwithtool.com/photo-collage/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://workwithtool.com/photo-collage/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Photo Collage Maker","url":"https://workwithtool.com/photo-collage/","applicationCategory":"MultimediaApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Put 2 to 12 photos into one picture. Pick a layout, set the shape, spacing, round corners and color, then download as JPG or PNG. Free, no watermark, in your browser."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I put two photos side by side?","acceptedAnswer":{"@type":"Answer","text":"Add both photos. The first layout already places them side by side. Pick another layout to stack them instead."}},{"@type":"Question","name":"How do I change the order of the photos?","acceptedAnswer":{"@type":"Answer","text":"Drag one photo onto another and let go. The two change places."}},{"@type":"Question","name":"A face is cut off. How do I fix it?","acceptedAnswer":{"@type":"Answer","text":"Click that photo and drag it inside its frame until the face shows. Use the zoom slider if you want it closer."}},{"@type":"Question","name":"Which shape should I choose for Instagram or Facebook?","acceptedAnswer":{"@type":"Answer","text":"Square 1:1 or Portrait 4:5 for a post, and Story 9:16 for a story or reel."}},{"@type":"Question","name":"Can I print the collage?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose Landscape 3:2 for a 6 × 4 inch print or A4 page for a full sheet, and set the longest side to 3000 px or more."}},{"@type":"Question","name":"Is there a watermark?","acceptedAnswer":{"@type":"Answer","text":"No. The picture you download has only your photos in it."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<style>
+.pc-stage{margin:0 auto;cursor:grab;background:none}
+.pc-stage.move{cursor:grabbing}
+.pc-lay{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:8px}
+.pc-lay button{padding:5px;border:1px solid #c3d0ec;border-radius:10px;background:#fff;cursor:pointer}
+.pc-lay button.on{border-color:#1f4bd8;box-shadow:0 0 0 1px #1f4bd8;background:#eef3ff}
+.pc-lay svg{display:block;width:100%;aspect-ratio:1;fill:#9db2ea}
+.pc-lay .on svg{fill:#1f4bd8}
+</style>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>Photo Collage Maker</h1>
+  <p>Put 2 to 12 photos into one picture. No watermark.</p>
+</header>
+
+<main class="pk">
+  <label id="drop" class="tp-drop tp-shrink" for="file" tabindex="0"><i class="tp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5"/><path d="M12 20v-8M8.8 14.8 12 11.6l3.2 3.2"/></svg></i>
+    <p class="tp-t">Drop your photos here, or click to choose</p>
+    <p class="tp-hint">JPG, PNG, WebP · 2 to 12 photos · paste with Ctrl+V</p>
+  </label>
+  <input type="file" id="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div id="work" class="pk-work" hidden>
+    <div class="pk-card">
+      <div id="stage" class="pk-stage pc-stage" tabindex="0" role="application" aria-label="Your collage. Click a photo to select it, drag to move it inside its frame, or drag it onto another photo to swap them."><canvas id="view"></canvas></div>
+      <p class="pk-note" id="tip" style="text-align:center;margin-top:10px">Drag a photo to move it in its frame. Drag it onto another photo to swap them.</p>
+      <div id="one" hidden style="margin-top:12px">
+        <div class="pk-f"><label for="zoom">Zoom the selected photo</label><input type="range" id="zoom" min="100" max="400" value="100"></div>
+        <div class="pk-row" style="margin-top:8px"><button type="button" class="pk-btn sm" id="turn">Rotate</button><button type="button" class="pk-btn sm" id="flip">Flip</button><button type="button" class="pk-btn sm" id="swap">Change photo</button><button type="button" class="pk-btn sm" id="del">Remove</button></div>
+        <input type="file" id="file2" accept="image/jpeg,image/png,image/webp" hidden>
+      </div>
+    </div>
+    <div class="pk-side">
+      <div class="pk-card">
+        <span class="pk-lbl">Layout</span><div class="pc-lay" id="lay" role="group" aria-label="Layout"></div>
+        <div class="pk-f"><label for="shape">Shape</label><select id="shape"><option value="1:1">Square 1:1</option><option value="4:5">Portrait 4:5</option><option value="3:4">Portrait 3:4</option><option value="9:16">Story 9:16</option><option value="4:3">Landscape 4:3</option><option value="3:2">Landscape 3:2 (6 × 4 inch print)</option><option value="16:9">Wide 16:9</option><option value="210:297">A4 page</option></select></div>
+        <div class="pk-f"><div class="pk-row sp"><label for="gap">Space between photos</label><output class="pk-val" id="gapOut"></output></div><input type="range" id="gap" min="0" max="60" value="12"></div>
+        <div class="pk-f"><div class="pk-row sp"><label for="edge">Outer border</label><output class="pk-val" id="edgeOut"></output></div><input type="range" id="edge" min="0" max="100" value="12"></div>
+        <div class="pk-f"><div class="pk-row sp"><label for="round">Round corners</label><output class="pk-val" id="roundOut"></output></div><input type="range" id="round" min="0" max="100" value="0"></div>
+        <div class="pk-row sp"><label class="pk-lbl" for="color">Background color</label><input type="color" id="color" value="#ffffff"></div>
+      </div>
+      <div class="pk-card">
+        <div class="pk-two">
+          <div class="pk-f"><label for="size">Longest side</label><select id="size"><option value="1080">1080 px</option><option value="2048" selected>2048 px</option><option value="3000">3000 px</option><option value="4096">4096 px</option></select></div>
+          <div class="pk-f"><label for="fmt">Save as</label><select id="fmt"><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></div>
+        </div>
+        <button type="button" class="pk-main" id="run">Download collage</button>
+        <button type="button" class="pk-btn" id="clear">Remove all photos</button>
+        <p class="pk-note" id="outNote"></p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>How do I put two photos side by side?</summary><p>Add both photos. The first layout already places them side by side. Pick another layout to stack them instead.</p></details>
+  <details><summary>How do I change the order of the photos?</summary><p>Drag one photo onto another and let go. The two change places.</p></details>
+  <details><summary>A face is cut off. How do I fix it?</summary><p>Click that photo and drag it inside its frame until the face shows. Use the zoom slider if you want it closer.</p></details>
+  <details><summary>Which shape should I choose for Instagram or Facebook?</summary><p>Square 1:1 or Portrait 4:5 for a post, and Story 9:16 for a story or reel.</p></details>
+  <details><summary>Can I print the collage?</summary><p>Yes. Choose Landscape 3:2 for a 6 × 4 inch print or A4 page for a full sheet, and set the longest side to 3000 px or more.</p></details>
+  <details><summary>Is there a watermark?</summary><p>No. The picture you download has only your photos in it.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

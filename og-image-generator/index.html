@@ -257,23 +257,22 @@ pre.code{margin:0;padding:14px;border-radius:10px;background:#0c1a3a;color:#e6ec
 <meta property="og:url" content="https://workwithtool.com/og-image-generator/">
 <meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "OG Image Generator", "url": "https://workwithtool.com/og-image-generator/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Make a 1200×630 Open Graph image from your website link, check your meta tags and preview your link on Facebook, X, LinkedIn, WhatsApp, Discord and Slack. Free, in your browser. Add a free Gemini API key for AI headlines and design review."}</script>
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I make an OG image for my website?", "acceptedAnswer": {"@type": "Answer", "text": "Paste your link, add a topic if you like and press Generate. Pick one of the designs, then change the headline, colors, fonts and pictures. Look at the design check. It warns you about small text, weak contrast and text that may be cut off. Download the image, upload it to your site and paste the meta tags into your page."}}, {"@type": "Question", "name": "What size should an OG image be?", "acceptedAnswer": {"@type": "Answer", "text": "1200 × 630 pixels. It looks sharp on Facebook, LinkedIn, X, WhatsApp, Discord and Slack. Keep important words away from the edges, because some apps crop the picture."}}, {"@type": "Question", "name": "How big can the file be?", "acceptedAnswer": {"@type": "Answer", "text": "Aim for under 300 KB. Small files load faster, and WhatsApp may skip big ones. Use JPG or WEBP at about 85 percent quality if the PNG is too large."}}, {"@type": "Question", "name": "I changed my image but Facebook still shows the old one. Why?", "acceptedAnswer": {"@type": "Answer", "text": "Social apps keep an old copy. Give the image a new file name, such as og-image-v2.png, and press Scrape again in the Facebook Sharing Debugger."}}, {"@type": "Question", "name": "What does the Gemini key add?", "acceptedAnswer": {"@type": "Answer", "text": "With your own free key the tool can write headlines and descriptions in English or Bangla, pick colors and a layout, paint a background and review the finished image. Without a key everything else still works."}}, {"@type": "Question", "name": "Is my Gemini key safe?", "acceptedAnswer": {"@type": "Answer", "text": "It is sent only from your browser to Google. It is stored only if you tick Remember, and only in this browser. You can delete it any time."}}, {"@type": "Question", "name": "Does it work with Bangla text?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Choose Bangla in Language and pick a Bangla font pair such as Hind Siliguri or Noto Sans Bengali. Bangla and English can be mixed in one headline."}}]}</script>
 </head>
-<body>
+<body class="tp">
 <div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>OG Image Generator</h1>
+  <p>Make the picture people see when your link is shared.</p>
+</header>
 
 <div class="og">
-  <header class="og-head">
-    <div>
-      <h1>OG Image Generator &amp; Link Preview</h1>
-      <p>Paste your website link and topic. You get a ready-to-share 1200×630 Open Graph image, a meta-tag audit, previews for 9 apps and the code to paste into your site. Add a free Google Gemini key to unlock AI headlines, AI backgrounds and an AI design review.</p>
-    </div>
-    <div class="chips"><span class="chip"><b>●</b> Free</span><span class="chip">No sign-up</span><span class="chip">No watermark</span><span class="chip">Runs in your browser</span></div>
-  </header>
 
   <!-- ============ 1. Start ============ -->
   <section class="card" aria-labelledby="startH">
     <h2 id="startH">1. Your page</h2>
-    <p class="sub">We read your page's title, description, logo, colours and current preview, then design an image for it.</p>
+    <p class="sub">We read the page and design an image for it.</p>
     <form id="startForm" class="start" novalidate>
       <div class="f"><label for="inUrl">Website link</label><input id="inUrl" type="url" inputmode="url" placeholder="https://example.com/blog/my-post" autocomplete="url"></div>
       <div class="f"><label for="inTopic">Topic or headline <span class="count">(optional if you add a link)</span></label><input id="inTopic" type="text" placeholder="e.g. 10 free tools to compress PDF files"></div>
@@ -287,7 +286,7 @@ pre.code{margin:0;padding:14px;border-radius:10px;background:#0c1a3a;color:#e6ec
     </div>
 
     <details class="ai" id="aiBox">
-      <summary>✨ AI mode (optional) — use your free Google Gemini API key <span id="aiPill" class="pill off">Off</span></summary>
+      <summary>AI mode (optional). Use your free Google Gemini key <span id="aiPill" class="pill off">Off</span></summary>
       <div class="ai-body">
         <div class="f"><label for="inKey">Gemini API key</label>
           <div class="keywrap"><input id="inKey" type="password" placeholder="AIza…" autocomplete="off" spellcheck="false"><button type="button" id="keyEye">Show</button></div>
@@ -295,7 +294,7 @@ pre.code{margin:0;padding:14px;border-radius:10px;background:#0c1a3a;color:#e6ec
         <div class="f"><label for="inModel">Model</label><select id="inModel"><option value="">Auto (best free model)</option></select></div>
         <button id="keyTest" class="btn" type="button">Check key</button>
         <label class="check" style="grid-column:1/-1"><input id="keyRemember" type="checkbox"> Remember the key on this device (saved only in this browser)</label>
-        <p class="hint" style="grid-column:1/-1">Get a free key in 1 minute at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>. Your key goes straight from your browser to Google — it is never sent to our server. Without a key, everything except the AI features still works.</p>
+        <p class="hint" style="grid-column:1/-1">Get a free key in 1 minute at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>. Your key goes straight from your browser to Google. It is never sent to our server. Without a key, everything except the AI features still works.</p>
       </div>
     </details>
     <ul class="steps" id="steps" hidden></ul>
@@ -446,37 +445,40 @@ pre.code{margin:0;padding:14px;border-radius:10px;background:#0c1a3a;color:#e6ec
   </section>
 
   <!-- ============ 4. Checks ============ -->
-  <section class="two sec">
-    <div class="card">
-      <div class="codehead"><div><h2>Design check</h2><p class="hint">Live checks on the image above.</p></div><button class="btn btn-ai btn-s" type="button" id="reviewBtn">✨ AI design review</button></div>
+  <details class="tp-fold sec">
+    <summary><span>Design check<small>Live checks on the image above.</small></span></summary>
+    <div>
+      <div class="codehead"><button class="btn btn-ai btn-s" type="button" id="reviewBtn">✨ AI design review</button></div>
       <ul class="checks" id="dChecks"></ul>
       <div class="review" id="review" hidden></div>
     </div>
-    <div class="card" id="auditCard">
-      <h2>Your page's meta tags</h2>
+  </details>
+  <details class="tp-fold sec" id="auditCard">
+    <summary><span>Your page's meta tags<small>See what is missing on the page you linked</small></span></summary>
+    <div>
       <div id="auditEmpty"><p class="hint">Add your website link above and press Generate. We check your Open Graph, X (Twitter) and SEO tags and tell you exactly what to fix.</p></div>
       <div id="audit" hidden>
         <div class="score"><div class="ring" id="ring"><b id="ringN">0</b></div><div><b id="auditTitle"></b><p class="hint" id="auditUrl"></p></div></div>
         <ul class="checks" id="aChecks"></ul>
       </div>
     </div>
-  </section>
+  </details>
 
   <!-- ============ 5. Previews ============ -->
-  <section class="card sec" aria-labelledby="pvH">
+  <details class="tp-fold sec">
+    <summary><span id="pvH">How your link will look<small>Facebook, X, LinkedIn, WhatsApp, Discord, Slack, Telegram, iMessage and Google.</small></span></summary>
     <div class="codehead">
-      <div><h2 id="pvH">How your link will look</h2><p class="hint">Facebook, X, LinkedIn, WhatsApp, Discord, Slack, Telegram, iMessage and Google.</p></div>
       <div class="row">
         <div class="seg" id="pvSrc"><button type="button" data-v="new" aria-pressed="true">New design</button><button type="button" data-v="live" aria-pressed="false" disabled>Your live page</button></div>
         <div class="seg" id="pvMode"><button type="button" data-v="light" aria-pressed="true">Light</button><button type="button" data-v="dark" aria-pressed="false">Dark</button></div>
       </div>
     </div>
     <div class="pv-wrap" id="pvWrap"><div class="pvs" id="pvs"></div></div>
-  </section>
+  </details>
 
   <!-- ============ 6. Meta tags ============ -->
-  <section class="card sec" aria-labelledby="mtH">
-    <h2 id="mtH">Meta tags for your page</h2>
+  <details class="tp-fold sec">
+    <summary><span id="mtH">Meta tags for your page<small>Copy the code for HTML, Next.js, Nuxt or React</small></span></summary>
     <p class="sub">Upload the image to your site, put its full address below, then paste this code inside <code>&lt;head&gt;</code>.</p>
     <div class="two">
       <div style="display:flex;flex-direction:column;gap:10px">
@@ -499,28 +501,22 @@ pre.code{margin:0;padding:14px;border-radius:10px;background:#0c1a3a;color:#e6ec
         <p class="hint" style="margin-top:10px">After publishing, refresh the cached preview: <a href="https://developers.facebook.com/tools/debug/" target="_blank" rel="noopener">Facebook Sharing Debugger</a> · <a href="https://www.linkedin.com/post-inspector/" target="_blank" rel="noopener">LinkedIn Post Inspector</a>. WhatsApp and X refresh on their own after a while.</p>
       </div>
     </div>
-  </section>
+  </details>
 
   <!-- ============ SEO / help ============ -->
-  <section class="seo sec">
-    <h2>How to make an OG image for your website</h2>
-    <ol>
-      <li><b>Paste your link</b> (and a topic if you like) and press <b>Generate</b>. The tool reads your page, your logo and your brand colour.</li>
-      <li><b>Pick a design.</b> Choose one of the variations or a template, then change the headline, colours, fonts and pictures.</li>
-      <li><b>Check it.</b> The design check warns you about small text, weak contrast and text that gets cropped. The previews show your link in 9 apps.</li>
-      <li><b>Download</b> the 1200×630 image, upload it to your site and paste the meta tags into your page.</li>
-    </ol>
-    <h2>What the free Gemini key adds</h2>
-    <p>With your own Google Gemini API key (free from Google AI Studio) the tool writes click-worthy headlines, a better og:title and og:description in English or Bangla, picks colours and a layout that suit your topic, can paint an AI background, and reviews the finished image like a designer. Your key is used only in your browser.</p>
-    <h2>Questions</h2>
-    <details><summary>What size should an OG image be?</summary><p>1200 × 630 pixels (1.91:1). It looks sharp on Facebook, LinkedIn, X, WhatsApp, Discord and Slack. Keep important text away from the edges, because some apps crop to a square or 2:1.</p></details>
-    <details><summary>How big can the file be?</summary><p>Facebook and X accept several megabytes, but small files load faster and WhatsApp may skip big images. Aim for under 300 KB — use JPG or WEBP with quality around 85% if the PNG is large.</p></details>
-    <details><summary>I changed my image but Facebook still shows the old one.</summary><p>Social apps cache previews. Use a new file name (for example og-image-v2.png) and press "Scrape again" in the Facebook Sharing Debugger.</p></details>
-    <details><summary>Does it work with Bangla text?</summary><p>Yes. Choose Bangla in Language and pick a Bangla font pair (Hind Siliguri, Noto Sans Bengali, Baloo Da 2 or Tiro Bangla). Mixed Bangla and English text renders correctly.</p></details>
-    <details><summary>Is my Gemini API key safe?</summary><p>It is sent only from your browser to Google's API (generativelanguage.googleapis.com). It is stored only if you tick "Remember", and then only in this browser's local storage. You can delete it any time.</p></details>
-  </section>
+  
 </div>
 
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>How do I make an OG image for my website?</summary><ol><li>Paste your link, add a topic if you like and press Generate.</li><li>Pick one of the designs, then change the headline, colors, fonts and pictures.</li><li>Look at the design check. It warns you about small text, weak contrast and text that may be cut off.</li><li>Download the image, upload it to your site and paste the meta tags into your page.</li></ol></details>
+  <details><summary>What size should an OG image be?</summary><p>1200 × 630 pixels. It looks sharp on Facebook, LinkedIn, X, WhatsApp, Discord and Slack. Keep important words away from the edges, because some apps crop the picture.</p></details>
+  <details><summary>How big can the file be?</summary><p>Aim for under 300 KB. Small files load faster, and WhatsApp may skip big ones. Use JPG or WEBP at about 85 percent quality if the PNG is too large.</p></details>
+  <details><summary>I changed my image but Facebook still shows the old one. Why?</summary><p>Social apps keep an old copy. Give the image a new file name, such as og-image-v2.png, and press Scrape again in the <a href="https://developers.facebook.com/tools/debug/" target="_blank" rel="noopener">Facebook Sharing Debugger</a>.</p></details>
+  <details><summary>What does the Gemini key add?</summary><p>With your own free key the tool can write headlines and descriptions in English or Bangla, pick colors and a layout, paint a background and review the finished image. Without a key everything else still works.</p></details>
+  <details><summary>Is my Gemini key safe?</summary><p>It is sent only from your browser to Google. It is stored only if you tick Remember, and only in this browser. You can delete it any time.</p></details>
+  <details><summary>Does it work with Bangla text?</summary><p>Yes. Choose Bangla in Language and pick a Bangla font pair such as Hind Siliguri or Noto Sans Bengali. Bangla and English can be mixed in one headline.</p></details>
+</section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
 <script src="script.js"></script>
 <script src="../assets/tools.js"></script>

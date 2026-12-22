@@ -290,28 +290,33 @@
 <meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "PDF to Markdown", "url": "https://workwithtool.com/pdf-to-markdown/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Convert PDF files to clean Markdown — headings, lists, tables, links and images — entirely in your browser. Files are never uploaded."}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<style>
+.tp main{padding-bottom:0}
+.tp main{max-width:900px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is Markdown good for?", "acceptedAnswer": {"@type": "Answer", "text": "It is plain text with simple marks for headings, lists and tables. Notes apps like Obsidian and Notion, GitHub and AI chat tools all read it well."}}, {"@type": "Question", "name": "Why change a PDF to Markdown before giving it to an AI tool?", "acceptedAnswer": {"@type": "Answer", "text": "The text is shorter and the headings and tables stay clear, so the AI has less noise to read. For a chat you can untick Include images to keep the text short."}}, {"@type": "Question", "name": "Does it keep tables and columns?", "acceptedAnswer": {"@type": "Answer", "text": "It looks for both. Tables become Markdown tables, and pages with two columns are read in the right order. Very complex tables may need a small fix by hand."}}, {"@type": "Question", "name": "Can it read a scanned PDF?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if you tick OCR scanned pages. It takes longer, and you should check the words, because reading from an image can make mistakes."}}, {"@type": "Question", "name": "What happens to pictures?", "acceptedAnswer": {"@type": "Answer", "text": "They are placed inside the Markdown file itself, so there are no loose image files. This can make the file large."}}, {"@type": "Question", "name": "Can I convert several PDFs together?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Download each one, all of them as a ZIP, or one merged .md file."}}]}</script>
 </head>
-<body>
+<body class="tp">
 
 <div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>PDF to Markdown</h1>
+  <p>Turn PDFs into clean Markdown text.</p>
+</header>
 
 <main>
-  <span class="eyebrow">🔒 Runs 100% in your browser</span>
-  <h1>PDF to Markdown</h1>
-  <p class="lede">
-    Turn PDFs into clean, structured <b>Markdown</b> — headings, bullet and numbered lists, tables,
-    links and images — without uploading anything anywhere. Everything happens on your device.
-  </p>
 
-  <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose or drop PDF files">
+  <div class="tp-drop tp-shrink dropzone" id="dropzone" tabindex="0" role="button" aria-label="Choose or drop PDF files"><i class="tp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5"/><path d="M12 20v-8M8.8 14.8 12 11.6l3.2 3.2"/></svg></i>
     <h3>Drop PDF files here, or tap to choose</h3>
-    <p>You can select multiple files at once · Nothing leaves your browser</p>
+    <p>You can add several at once</p>
     <input type="file" id="fileInput" accept="application/pdf,.pdf" multiple />
   </div>
 
-  <div class="file-list" id="fileList"></div>
+  <div class="file-list tp-list" id="fileList"></div>
 
-  <details class="options" id="optionsPanel">
+  <details class="options tp-wait" id="optionsPanel">
     <summary>Conversion options <span class="chev">▾</span></summary>
     <div class="opt-grid">
       <div class="opt-row">
@@ -341,7 +346,7 @@
     </div>
   </details>
 
-  <button class="primary-btn" id="convertBtn" disabled>Add a PDF to convert</button>
+  <button class="primary-btn tp-wait" id="convertBtn" disabled>Add a PDF to convert</button>
 
   <div class="overall-progress" id="overallProgress" style="display:none;">
     <div class="file-progress-track"><div class="file-progress-bar" id="overallBar"></div></div>
@@ -358,10 +363,10 @@
         <button class="tab-btn active" id="tabRaw" type="button">Markdown</button>
         <button class="tab-btn" id="tabPreview" type="button">Preview</button>
       </div>
-      <button id="btnCopy" type="button">📋 Copy</button>
-      <button id="btnDownloadMd" type="button">⬇️ Download .md</button>
-      <button id="btnDownloadZip" type="button" style="display:none;">⬇️ Download all (.zip)</button>
-      <button id="btnDownloadMerged" type="button" style="display:none;" class="accent">⬇️ Download merged .md</button>
+      <button id="btnCopy" type="button">Copy</button>
+      <button id="btnDownloadMd" type="button">Download .md</button>
+      <button id="btnDownloadZip" type="button" style="display:none;">Download all (.zip)</button>
+      <button id="btnDownloadMerged" type="button" style="display:none;" class="accent">Download merged .md</button>
     </div>
     <div class="output-box">
       <textarea class="md-raw" id="mdRaw" spellcheck="false"></textarea>
@@ -370,9 +375,17 @@
     <div class="scan-note" id="scanNote" style="display:none;"></div>
   </div>
 
-  <p class="hint">No sign-up. No file size games. Convert as many PDFs as you like — they never leave this tab.</p>
 </main>
 
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>What is Markdown good for?</summary><p>It is plain text with simple marks for headings, lists and tables. Notes apps like Obsidian and Notion, GitHub and AI chat tools all read it well.</p></details>
+  <details><summary>Why change a PDF to Markdown before giving it to an AI tool?</summary><p>The text is shorter and the headings and tables stay clear, so the AI has less noise to read. For a chat you can untick Include images to keep the text short.</p></details>
+  <details><summary>Does it keep tables and columns?</summary><p>It looks for both. Tables become Markdown tables, and pages with two columns are read in the right order. Very complex tables may need a small fix by hand.</p></details>
+  <details><summary>Can it read a scanned PDF?</summary><p>Yes, if you tick OCR scanned pages. It takes longer, and you should check the words, because reading from an image can make mistakes.</p></details>
+  <details><summary>What happens to pictures?</summary><p>They are placed inside the Markdown file itself, so there are no loose image files. This can make the file large.</p></details>
+  <details><summary>Can I convert several PDFs together?</summary><p>Yes. Download each one, all of them as a ZIP, or one merged .md file.</p></details>
+</section>
 <!-- pdf.js (CDN) -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>

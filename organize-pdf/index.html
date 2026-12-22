@@ -232,26 +232,26 @@
 <meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Organize PDF", "url": "https://workwithtool.com/organize-pdf/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Reorder, rotate, delete and merge PDF pages for free, right in your browser. Drag and drop to organize your PDF — nothing is ever uploaded."}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I change the order of PDF pages?", "acceptedAnswer": {"@type": "Answer", "text": "Drag a page to its new place. The page numbers update at once, and Download PDF saves the new order."}}, {"@type": "Question", "name": "Can I mix pages from two PDFs?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Press + Add PDF and the new pages join the same board. You can then drag them between the first ones."}}, {"@type": "Question", "name": "How do I work on several pages together?", "acceptedAnswer": {"@type": "Answer", "text": "Select the pages first, then press Rotate, Duplicate or Delete. The action is used on all of them."}}, {"@type": "Question", "name": "I deleted the wrong page. Can I undo it?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Press Undo in the message that shows after you delete. Your original file is never changed."}}, {"@type": "Question", "name": "When is another tool quicker?", "acceptedAnswer": {"@type": "Answer", "text": "Use Merge PDF to join whole files, and Rotate PDF to turn every page. Come here when you have more than one thing to fix."}}]}</script>
 </head>
-<body>
+<body class="tp">
 
   <div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
-
-  <section class="hero">
-    <div class="inner">
-      <h1>Organize PDF</h1>
-      <p>Reorder, rotate, delete and combine the pages of one or more PDFs by dragging them into place — then download the result. Everything happens in your browser; your files are never uploaded anywhere.</p>
-    </div>
-  </section>
+<header class="tp-head">
+  <h1>Organize PDF</h1>
+  <p>Move, turn, copy and delete PDF pages in one place.</p>
+</header>
 
   <main>
     <div class="error-banner" id="errorBanner"></div>
 
-    <div class="dropzone-card" id="dropzone">
+    <div class="tp-drop dropzone-card" id="dropzone"><i class="tp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5"/><path d="M12 20v-8M8.8 14.8 12 11.6l3.2 3.2"/></svg></i>
       <h2 id="dzTitle">Drop your PDF here</h2>
       <p id="dzSubtitle">or choose one or more files from your computer</p>
       <button class="btn btn-primary" id="chooseBtn" type="button">Choose PDF</button>
-      <div class="hint">Your file never leaves your device.</div>
+      
     </div>
     <input type="file" id="fileInput" accept="application/pdf" multiple />
 
@@ -288,6 +288,14 @@
     <button id="toastAction" type="button" style="display:none;">Undo</button>
   </div>
 
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>How do I change the order of PDF pages?</summary><p>Drag a page to its new place. The page numbers update at once, and Download PDF saves the new order.</p></details>
+  <details><summary>Can I mix pages from two PDFs?</summary><p>Yes. Press + Add PDF and the new pages join the same board. You can then drag them between the first ones.</p></details>
+  <details><summary>How do I work on several pages together?</summary><p>Select the pages first, then press Rotate, Duplicate or Delete. The action is used on all of them.</p></details>
+  <details><summary>I deleted the wrong page. Can I undo it?</summary><p>Yes. Press Undo in the message that shows after you delete. Your original file is never changed.</p></details>
+  <details><summary>When is another tool quicker?</summary><p>Use <a href="/merge-pdf/">Merge PDF</a> to join whole files, and <a href="/rotate-pdf/">Rotate PDF</a> to turn every page. Come here when you have more than one thing to fix.</p></details>
+</section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script>

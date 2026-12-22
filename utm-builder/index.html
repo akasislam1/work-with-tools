@@ -244,18 +244,20 @@
 <meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "UTM Builder", "url": "https://workwithtool.com/utm-builder/", "applicationCategory": "Utility", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free UTM builder for GA4. Build clean campaign URLs, see which GA4 channel each link lands in, use 48 platform presets with dynamic ad macros, bulk-create links, make QR codes and keep a link history. No sign-up, runs in your browser."}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I make a UTM link?", "acceptedAnswer": {"@type": "Answer", "text": "Pick a preset for your platform, or type your own tags. Paste the page you want people to land on. Look at the GA4 channel and the link check, and fix anything that is flagged. Copy the link, copy only the tags for an ad platform, or download a QR code."}}, {"@type": "Question", "name": "What does each UTM parameter mean?", "acceptedAnswer": {"@type": "Answer", "text": "Parameter: What it means: Example. utm_source: The site, platform or list the visitor came from: google, facebook, newsletter. utm_medium: The type of traffic. GA4 uses it to decide the channel: cpc, paid_social, email, social. utm_campaign: The promotion or campaign name: black_friday_2026. utm_id: A campaign ID, used for GA4 cost data import: bf26_001. utm_term: The paid keyword or the audience: running_shoes. utm_content: Which ad or link was clicked when several go to one page: header_button, video_15s. utm_source_platform: The buying platform that sent the traffic: Google Ads, Manual. utm_creative_format: The type of creative: video, display, native. utm_marketing_tactic: The targeting used: remarketing, prospecting."}}, {"@type": "Question", "name": "Why does my traffic show as Unassigned in GA4?", "acceptedAnswer": {"@type": "Answer", "text": "GA4 picks a channel from the source and medium. If the medium is a word it does not know, such as newsletter, qr or influencer, the visit lands in Unassigned. This tool shows the channel first and suggests a medium GA4 understands."}}, {"@type": "Question", "name": "Are UTM tags case-sensitive?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Facebook, facebook and FACEBOOK are three different sources in GA4. Keep the lowercase rule on so your report is not split."}}, {"@type": "Question", "name": "Should I use UTM tags on Google Ads?", "acceptedAnswer": {"@type": "Answer", "text": "Google recommends auto-tagging for Google Ads, because it brings in more data. You can add UTM tags as well, but keep auto-tagging on."}}, {"@type": "Question", "name": "Can I use UTM tags on links inside my own website?", "acceptedAnswer": {"@type": "Answer", "text": "No. They overwrite where the visitor really came from. Use them only on links that point to your site from somewhere else."}}, {"@type": "Question", "name": "What are dynamic macros?", "acceptedAnswer": {"@type": "Answer", "text": "Ad platforms can fill in values when someone clicks, such as {{campaign.name}} on Meta or {keyword} on Google Ads. The presets include them and they are kept exactly as written. Paste the tags only version into the platform's URL parameters or tracking template field."}}, {"@type": "Question", "name": "How is this different from other UTM builders?", "acceptedAnswer": {"@type": "Answer", "text": "Feature: This tool: Typical free builder: Paid UTM tools. Shows the GA4 channel before you publish: Yes: No: No. Warns about emails and phone numbers in links: Yes: No: Rarely. Keeps dynamic ad macros intact: Yes: No, breaks them: Yes. 48 platform presets: Yes: No: Yes. Bulk links, channel matrix and CSV import: Yes, no limit: No: Paid plans. QR codes with colors, styles and logo: Yes: No: Paid plans. Naming rules and allowed values: Yes: No: Paid plans. Link checker and tracking remover: Yes: No: No. Sign-up needed / data sent to a server: No / No: No / Varies: Yes / Yes."}}, {"@type": "Question", "name": "Where are my links saved?", "acceptedAnswer": {"@type": "Answer", "text": "Only in this browser on this device. Use Back up everything on the Naming rules tab to move them to another computer."}}]}</script>
 </head>
-<body>
+<body class="tp">
 <div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>UTM Builder</h1>
+  <p>Make tracking links that Google Analytics reads correctly.</p>
+</header>
 
 <div class="wrap">
-  <header class="top">
-    <h1>UTM Builder</h1>
-    <p class="sub">Build clean, GA4-ready campaign links in seconds. See which GA4 channel each link will land in before you publish, use ready-made presets for 48 platforms and channels, make links in bulk and turn any link into a QR code.</p>
-    <ul class="badges">
-      <li><b>✓</b> 100% free</li><li><b>✓</b> No sign-up</li><li><b>✓</b> Nothing leaves your browser</li><li><b>✓</b> GA4 channel check</li><li><b>✓</b> Bulk + QR + history</li>
-    </ul>
-  </header>
 
   <nav class="tabs" role="tablist" aria-label="UTM builder sections">
     <button role="tab" id="t-build" aria-controls="tab-build" aria-selected="true" data-tab="build">Builder</button>
@@ -561,76 +563,23 @@
   <datalist id="dl_format"><option value="display"><option value="native"><option value="video"><option value="search"><option value="carousel"><option value="story"><option value="reel"></datalist>
   <datalist id="dl_tactic"><option value="prospecting"><option value="remarketing"><option value="retargeting"><option value="lookalike"><option value="brand_awareness"></datalist>
 
-  <!-- ================= GUIDE (SEO) ================= -->
-  <section class="guide">
-    <div class="card">
-      <h2>What makes this UTM builder different</h2>
-      <p>Most UTM builders only glue text onto a URL. This one checks the link the way Google Analytics 4 will read it, so you catch mistakes before you spend money on a campaign.</p>
-      <div class="tblwrap"><table class="t cmp">
-        <thead><tr><th>Feature</th><th>This tool</th><th>Typical free builder</th><th>Paid UTM tools</th></tr></thead>
-        <tbody>
-          <tr><td>Predicts the GA4 channel (Paid Social, Email, Unassigned…)</td><td>✓</td><td>✗</td><td>✗</td></tr>
-          <tr><td>Warns about personal data (emails, phone numbers) in links</td><td>✓</td><td>✗</td><td>Rarely</td></tr>
-          <tr><td>Dynamic ad macros kept intact ({{campaign.name}}, {keyword}, __CAMPAIGN_NAME__)</td><td>✓</td><td>✗ (breaks them)</td><td>✓</td></tr>
-          <tr><td>48 platform presets</td><td>✓</td><td>✗</td><td>✓</td></tr>
-          <tr><td>Bulk links, channel matrix and CSV import</td><td>✓ Unlimited</td><td>✗</td><td>Paid plans</td></tr>
-          <tr><td>QR codes with colors, styles and logo</td><td>✓</td><td>✗</td><td>Paid plans</td></tr>
-          <tr><td>Naming rules and allowed-value lists</td><td>✓</td><td>✗</td><td>Paid plans</td></tr>
-          <tr><td>Link checker and tracking remover</td><td>✓</td><td>✗</td><td>✗</td></tr>
-          <tr><td>Sign-up needed / data sent to a server</td><td>No / No</td><td>No / Varies</td><td>Yes / Yes</td></tr>
-        </tbody>
-      </table></div>
-    </div>
-
-    <div class="card">
-      <h2>UTM parameters explained</h2>
-      <div class="tblwrap"><table class="t params">
-        <thead><tr><th>Parameter</th><th>What it means</th><th>Example</th></tr></thead>
-        <tbody>
-          <tr><td>utm_source</td><td>The site, platform or list the visitor came from.</td><td>google, facebook, newsletter</td></tr>
-          <tr><td>utm_medium</td><td>The type of traffic. GA4 uses it to decide the channel.</td><td>cpc, paid_social, email, social</td></tr>
-          <tr><td>utm_campaign</td><td>The promotion or campaign name.</td><td>black_friday_2026</td></tr>
-          <tr><td>utm_id</td><td>A campaign ID, used for GA4 cost data import.</td><td>bf26_001</td></tr>
-          <tr><td>utm_term</td><td>The paid keyword or the audience.</td><td>running_shoes</td></tr>
-          <tr><td>utm_content</td><td>Which ad or link was clicked when several go to one page.</td><td>header_button, video_15s</td></tr>
-          <tr><td>utm_source_platform</td><td>The buying platform that sent the traffic.</td><td>Google Ads, Manual</td></tr>
-          <tr><td>utm_creative_format</td><td>The type of creative.</td><td>video, display, native</td></tr>
-          <tr><td>utm_marketing_tactic</td><td>The targeting used.</td><td>remarketing, prospecting</td></tr>
-        </tbody>
-      </table></div>
-      <h3>How to use this tool</h3>
-      <ol>
-        <li>Pick a preset for the platform you're promoting on, or type your own tags.</li>
-        <li>Paste the page you want people to land on.</li>
-        <li>Check the GA4 channel and the link check. Fix anything that is flagged.</li>
-        <li>Copy the link, or the tags only for ad platforms, or download a QR code.</li>
-      </ol>
-    </div>
-
-    <div class="card">
-      <h2>Frequently asked questions</h2>
-      <details><summary>Why does my traffic show as "Unassigned" in GA4?</summary><p>GA4 places a visit in a channel using the source and medium. If the medium is something GA4 does not know, such as "newsletter", "qr" or "influencer", the visit lands in "Unassigned". This tool shows the channel before you publish and suggests a medium that GA4 understands.</p></details>
-      <details><summary>Are UTM tags case-sensitive?</summary><p>Yes. "Facebook", "facebook" and "FACEBOOK" are three different sources in GA4. Keep the lowercase rule on to avoid split reports.</p></details>
-      <details><summary>Should I use UTM tags on Google Ads?</summary><p>Google recommends auto-tagging (the gclid parameter) for Google Ads, because it brings in more data. You can still add UTM tags, but keep auto-tagging on as well.</p></details>
-      <details><summary>Can I use UTM tags on links inside my own website?</summary><p>No. UTM tags on internal links start a new session and overwrite where the visitor really came from. Use them only on links that point to your site from somewhere else.</p></details>
-      <details><summary>What are dynamic macros?</summary><p>Ad platforms can fill in values for you when someone clicks, such as {{campaign.name}} on Meta or {keyword} on Google Ads. Our presets include them and the builder keeps them exactly as written. Paste the "tags only" version into the platform's URL parameters or tracking template field.</p></details>
-      <details><summary>Is my data stored anywhere?</summary><p>No. Links, templates and history are saved only in your browser's storage on this device. Use "Back up everything" on the Naming rules tab to move them to another computer.</p></details>
-    </div>
-  </section>
 </div>
 
 <div class="mbar" id="mbar" aria-hidden="true"><button type="button" class="mbar-url" id="mbarView"><span id="mbarUrl"></span></button><button class="btn primary" id="mbarCopy" type="button" tabindex="-1">Copy URL</button></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[
-{"@type":"SoftwareApplication","name":"UTM Builder","url":"https://workwithtool.com/utm-builder/","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free GA4 UTM builder with channel prediction, link check, 40+ presets, bulk builder, QR codes and link history. Runs in the browser."},
-{"@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Why does my traffic show as Unassigned in GA4?","acceptedAnswer":{"@type":"Answer","text":"GA4 places a visit in a channel using the source and medium. If the medium is something GA4 does not know, such as newsletter, qr or influencer, the visit lands in Unassigned."}},
-{"@type":"Question","name":"Are UTM tags case-sensitive?","acceptedAnswer":{"@type":"Answer","text":"Yes. Facebook, facebook and FACEBOOK are three different sources in GA4."}},
-{"@type":"Question","name":"Can I use UTM tags on links inside my own website?","acceptedAnswer":{"@type":"Answer","text":"No. UTM tags on internal links start a new session and overwrite where the visitor really came from."}}
-]}]}
-</script>
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>How do I make a UTM link?</summary><ol><li>Pick a preset for your platform, or type your own tags.</li><li>Paste the page you want people to land on.</li><li>Look at the GA4 channel and the link check, and fix anything that is flagged.</li><li>Copy the link, copy only the tags for an ad platform, or download a QR code.</li></ol></details>
+  <details><summary>What does each UTM parameter mean?</summary><div class="tp-tbl"><table><tr><th>Parameter</th><th>What it means</th><th>Example</th></tr><tr><td>utm_source</td><td>The site, platform or list the visitor came from</td><td>google, facebook, newsletter</td></tr><tr><td>utm_medium</td><td>The type of traffic. GA4 uses it to decide the channel</td><td>cpc, paid_social, email, social</td></tr><tr><td>utm_campaign</td><td>The promotion or campaign name</td><td>black_friday_2026</td></tr><tr><td>utm_id</td><td>A campaign ID, used for GA4 cost data import</td><td>bf26_001</td></tr><tr><td>utm_term</td><td>The paid keyword or the audience</td><td>running_shoes</td></tr><tr><td>utm_content</td><td>Which ad or link was clicked when several go to one page</td><td>header_button, video_15s</td></tr><tr><td>utm_source_platform</td><td>The buying platform that sent the traffic</td><td>Google Ads, Manual</td></tr><tr><td>utm_creative_format</td><td>The type of creative</td><td>video, display, native</td></tr><tr><td>utm_marketing_tactic</td><td>The targeting used</td><td>remarketing, prospecting</td></tr></table></div></details>
+  <details><summary>Why does my traffic show as Unassigned in GA4?</summary><p>GA4 picks a channel from the source and medium. If the medium is a word it does not know, such as newsletter, qr or influencer, the visit lands in Unassigned. This tool shows the channel first and suggests a medium GA4 understands.</p></details>
+  <details><summary>Are UTM tags case-sensitive?</summary><p>Yes. Facebook, facebook and FACEBOOK are three different sources in GA4. Keep the lowercase rule on so your report is not split.</p></details>
+  <details><summary>Should I use UTM tags on Google Ads?</summary><p>Google recommends auto-tagging for Google Ads, because it brings in more data. You can add UTM tags as well, but keep auto-tagging on.</p></details>
+  <details><summary>Can I use UTM tags on links inside my own website?</summary><p>No. They overwrite where the visitor really came from. Use them only on links that point to your site from somewhere else.</p></details>
+  <details><summary>What are dynamic macros?</summary><p>Ad platforms can fill in values when someone clicks, such as {{campaign.name}} on Meta or {keyword} on Google Ads. The presets include them and they are kept exactly as written. Paste the tags only version into the platform's URL parameters or tracking template field.</p></details>
+  <details><summary>How is this different from other UTM builders?</summary><div class="tp-tbl"><table><tr><th>Feature</th><th>This tool</th><th>Typical free builder</th><th>Paid UTM tools</th></tr><tr><td>Shows the GA4 channel before you publish</td><td>Yes</td><td>No</td><td>No</td></tr><tr><td>Warns about emails and phone numbers in links</td><td>Yes</td><td>No</td><td>Rarely</td></tr><tr><td>Keeps dynamic ad macros intact</td><td>Yes</td><td>No, breaks them</td><td>Yes</td></tr><tr><td>48 platform presets</td><td>Yes</td><td>No</td><td>Yes</td></tr><tr><td>Bulk links, channel matrix and CSV import</td><td>Yes, no limit</td><td>No</td><td>Paid plans</td></tr><tr><td>QR codes with colors, styles and logo</td><td>Yes</td><td>No</td><td>Paid plans</td></tr><tr><td>Naming rules and allowed values</td><td>Yes</td><td>No</td><td>Paid plans</td></tr><tr><td>Link checker and tracking remover</td><td>Yes</td><td>No</td><td>No</td></tr><tr><td>Sign-up needed / data sent to a server</td><td>No / No</td><td>No / Varies</td><td>Yes / Yes</td></tr></table></div></details>
+  <details><summary>Where are my links saved?</summary><p>Only in this browser on this device. Use Back up everything on the Naming rules tab to move them to another computer.</p></details>
+</section>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="script.js"></script>
 <script src="../assets/tools.js"></script>

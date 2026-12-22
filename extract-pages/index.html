@@ -3,7 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Extract PDF Pages – Work With Tools</title>
+<title>Extract PDF Pages Online: Save Only the Pages You Need | Work With Tools</title>
+<meta name="description" content="Pick the pages you want from a PDF and save them as one file, by range or one by one. Free, private and runs in your browser.">
+<meta property="og:title" content="Extract PDF Pages Online: Save Only the Pages You Need | Work With Tools">
+<meta property="og:description" content="Pick the pages you want from a PDF and save them as one file, by range or one by one. Free, private and runs in your browser.">
+<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
@@ -71,18 +75,35 @@ input:disabled{background:var(--seg)}
 <meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Extract PDF Pages", "url": "https://workwithtool.com/extract-pages/", "applicationCategory": "Utility", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Pull out just the pages you need into a new PDF."}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<style>
+.lay:has(#work[hidden]){grid-template-columns:1fr}
+.lay:has(#work[hidden])>aside{display:none}
+.lay:not(:has(#work[hidden])) #drop{padding:18px 20px!important}
+.lay:not(:has(#work[hidden])) .tp-ico{display:none}
+#msg{margin:12px 0;text-align:center}
+@media(min-width:981px){.lay{grid-template-columns:minmax(0,1fr) 480px}.lay>aside{position:sticky;top:16px}}
+.tp .pri:disabled{opacity:.45}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I type the pages I need?", "acceptedAnswer": {"@type": "Answer", "text": "Use commas and hyphens. 1-3, 5 takes pages 1, 2, 3 and 5. A range with no end, like 8-, takes everything from page 8 to the last page."}}, {"@type": "Question", "name": "Can I choose the order of the pages?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Set Page order to My selection order and click the pages in the order you want them."}}, {"@type": "Question", "name": "Can I get each page as its own file?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Under Output choose Each page (ZIP). Per range (ZIP) makes one PDF for each range you typed."}}, {"@type": "Question", "name": "How do I pick only odd or even pages?", "acceptedAnswer": {"@type": "Answer", "text": "Press Odd or Even next to Quick select. This helps when you print on both sides by hand."}}, {"@type": "Question", "name": "Can I turn a page before saving?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Use the ⟳ button on the page. Only that page is turned in the new file."}}, {"@type": "Question", "name": "Are links and quality kept?", "acceptedAnswer": {"@type": "Answer", "text": "Pages are copied at their original quality. Links to web pages normally stay, but a link to a page you did not take has nowhere to go."}}]}</script>
 </head>
-<body>
+<body class="tp">
 <div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>Extract PDF Pages</h1>
+  <p>Save only the pages you want as a new PDF.</p>
+</header>
 
 <main class="wrap">
-  <h1>Extract Pages</h1>
-  <p class="sub">Pick the pages you want and save them as a new PDF. Original quality, everything runs in your browser.</p>
   <div class="lay">
     <section>
-      <div id="drop"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3"/></svg>
+      <div id="drop" class="tp-drop"><i class="tp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5"/><path d="M12 20v-8M8.8 14.8 12 11.6l3.2 3.2"/></svg></i>
         <b>Drag &amp; drop a PDF here, or click to choose</b><small>PDF · paste with Ctrl+V</small>
         <input id="file" type="file" accept="application/pdf,.pdf" hidden></div>
+      <div id="msg" role="status"></div>
       <div id="work" class="card" hidden>
         <div class="fb"><b id="fn"></b><span id="cnt"></span></div>
         <p class="hint">Click pages to select them. Shift+click selects a range. Use ⟳ on a page to rotate it in the output.</p>
@@ -100,13 +121,22 @@ input:disabled{background:var(--seg)}
       <div class="card act">
         <button id="go" class="pri" disabled>Extract pages</button>
         <button id="clr" class="out">Clear all</button>
-        <div id="msg"></div>
+        
         <p class="note">Your files never leave this device; everything is processed locally.</p>
       </div>
     </aside>
   </div>
 </main>
 
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>How do I type the pages I need?</summary><p>Use commas and hyphens. 1-3, 5 takes pages 1, 2, 3 and 5. A range with no end, like 8-, takes everything from page 8 to the last page.</p></details>
+  <details><summary>Can I choose the order of the pages?</summary><p>Yes. Set Page order to My selection order and click the pages in the order you want them.</p></details>
+  <details><summary>Can I get each page as its own file?</summary><p>Yes. Under Output choose Each page (ZIP). Per range (ZIP) makes one PDF for each range you typed.</p></details>
+  <details><summary>How do I pick only odd or even pages?</summary><p>Press Odd or Even next to Quick select. This helps when you print on both sides by hand.</p></details>
+  <details><summary>Can I turn a page before saving?</summary><p>Yes. Use the ⟳ button on the page. Only that page is turned in the new file.</p></details>
+  <details><summary>Are links and quality kept?</summary><p>Pages are copied at their original quality. Links to web pages normally stay, but a link to a page you did not take has nowhere to go.</p></details>
+</section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>

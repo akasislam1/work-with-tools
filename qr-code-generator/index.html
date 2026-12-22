@@ -204,16 +204,18 @@
 <meta property="og:url" content="https://workwithtool.com/qr-code-generator/">
 <meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do these QR codes expire?", "acceptedAnswer": {"@type": "Answer", "text": "No. The link or text is stored inside the code itself, so it works as long as your page is online. That also means you cannot change where it points after you print it."}}, {"@type": "Question", "name": "How do I make a QR code for Wi-Fi?", "acceptedAnswer": {"@type": "Answer", "text": "Choose Wi-Fi, type the network name and password and download the code. Guests scan it and join without typing."}}, {"@type": "Question", "name": "Which file should I use for printing?", "acceptedAnswer": {"@type": "Answer", "text": "Use SVG or PDF for flyers, signs and packaging, because they stay sharp at any size. PNG at 2048 pixels is fine for most small prints."}}, {"@type": "Question", "name": "How big should a printed QR code be?", "acceptedAnswer": {"@type": "Answer", "text": "At least 2 × 2 cm on something people hold. For a poster, make it about one tenth of the distance people scan from, so 20 cm for a code read from 2 metres."}}, {"@type": "Question", "name": "Will it still scan with my logo in the middle?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if the logo is not too large. Set error correction to High and watch the scan test under the preview. It reads your design live and tells you if something is wrong."}}, {"@type": "Question", "name": "Can I make many QR codes at once?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Open the bulk section, paste one link per line or load a CSV file, and download them all as a ZIP."}}, {"@type": "Question", "name": "Is my Wi-Fi password or contact data sent anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. The code is made on your device."}}]}</script>
 </head>
-<body>
+<body class="tp">
 <div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>QR Code Generator</h1>
+  <p>Make a QR code with your logo and colors.</p>
+</header>
 
 <div class="container">
-  <header class="app-header">
-    <h1>Free QR Code Generator</h1>
-    <p>Create QR codes with your logo, brand colors, custom shapes and frames. Download in high resolution PNG, SVG, PDF, JPG or WEBP. Everything runs in your browser.</p>
-    <div class="badges"><span>No sign-up</span><span>No watermark</span><span>Never expires</span><span>Built-in scan test</span><span>Bulk ZIP export</span></div>
-  </header>
 
   <div class="layout">
     <div>
@@ -348,10 +350,10 @@
       </section>
 
       <!-- Bulk -->
-      <section class="panel" id="bulk">
-        <div class="panel-body">
-          <h2><span class="step">3</span>Bulk: make many QR codes at once <span class="muted">(optional)</span></h2>
-          <p class="muted" style="margin-top:-6px">One item per line. Every code uses the design above and they all download together as a ZIP file.</p>
+      <details class="panel tp-fold" id="bulk">
+        <summary><span>Make many QR codes at once<small>Paste a list and get one ZIP file</small></span></summary>
+        <div>
+          <p class="muted">One item per line. Every code uses the design above and they all download together as a ZIP file.</p>
           <div class="bulk-grid">
             <div class="field">
               <label for="bulkText">Links or text (one per line)</label>
@@ -375,7 +377,7 @@
             </div>
           </div>
         </div>
-      </section>
+      </details>
     </div>
 
     <!-- Preview -->
@@ -415,29 +417,18 @@
     </aside>
   </div>
 
-  <section class="info">
-    <div class="panel"><div class="panel-body">
-      <h2>Why this QR code generator?</h2>
-      <ul>
-        <li><b>Free forever, no watermark.</b> Codes are static, so they work for as long as the link works. No account, no expiry.</li>
-        <li><b>Private.</b> Your links, Wi-Fi passwords and contact details are never uploaded. The code is made on your device.</li>
-        <li><b>Built-in scan test.</b> Every design is decoded live, so you know it scans before you print it.</li>
-        <li><b>Print-ready files.</b> True vector SVG and PDF, and PNG up to 8192 px, with transparent background support.</li>
-        <li><b>Your brand.</b> Logo, gradients, 9 body patterns, 6 corner styles and frames with your own call to action.</li>
-        <li><b>Bulk export.</b> Hundreds of codes from a list or CSV, downloaded as one ZIP.</li>
-      </ul>
-    </div></div>
-    <div class="panel"><div class="panel-body faq">
-      <h2>Questions</h2>
-      <details><summary>Do these QR codes expire?</summary><p>No. The information is stored inside the code itself, so it keeps working forever. There is no redirect server that can be switched off.</p></details>
-      <details><summary>Can I change the link after printing?</summary><p>Not for a static code. If you think the address may change, point the code to a page on your own site that you can update or redirect later.</p></details>
-      <details><summary>What size should I print it?</summary><p>At least 2 × 2 cm for close scanning. A simple rule: the code should be about one tenth of the scanning distance, so a poster read from 2 m away needs a code about 20 cm wide.</p></details>
-      <details><summary>Will a logo stop it from scanning?</summary><p>Not if it is sized well. The tool switches to high error correction when you add a logo and tests the result. Keep the scan check green.</p></details>
-      <details><summary>Which file should I use?</summary><p>SVG or PDF for printing and design software, PNG for websites and documents, JPG when transparency is not supported.</p></details>
-    </div></div>
-  </section>
-</div>
+  </div>
 
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>Do these QR codes expire?</summary><p>No. The link or text is stored inside the code itself, so it works as long as your page is online. That also means you cannot change where it points after you print it.</p></details>
+  <details><summary>How do I make a QR code for Wi-Fi?</summary><p>Choose Wi-Fi, type the network name and password and download the code. Guests scan it and join without typing.</p></details>
+  <details><summary>Which file should I use for printing?</summary><p>Use SVG or PDF for flyers, signs and packaging, because they stay sharp at any size. PNG at 2048 pixels is fine for most small prints.</p></details>
+  <details><summary>How big should a printed QR code be?</summary><p>At least 2 × 2 cm on something people hold. For a poster, make it about one tenth of the distance people scan from, so 20 cm for a code read from 2 metres.</p></details>
+  <details><summary>Will it still scan with my logo in the middle?</summary><p>Yes, if the logo is not too large. Set error correction to High and watch the scan test under the preview. It reads your design live and tells you if something is wrong.</p></details>
+  <details><summary>Can I make many QR codes at once?</summary><p>Yes. Open the bulk section, paste one link per line or load a CSV file, and download them all as a ZIP.</p></details>
+  <details><summary>Is my Wi-Fi password or contact data sent anywhere?</summary><p>No. The code is made on your device.</p></details>
+</section>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Free QR Code Generator","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Create QR codes with logo, colors, gradients, frames and custom shapes. Download PNG, SVG, PDF, JPG or WEBP. Built-in scan test and bulk ZIP export."}
 </script>

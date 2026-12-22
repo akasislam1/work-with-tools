@@ -116,28 +116,29 @@
 <meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Rotate PDF", "url": "https://workwithtool.com/rotate-pdf/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Rotate one page or every page of a PDF and download it. Free, private and runs in your browser."}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I rotate just one page?", "acceptedAnswer": {"@type": "Answer", "text": "Open the PDF and use the rotate button on that page only. The other pages stay as they are."}}, {"@type": "Question", "name": "How do I turn the whole document?", "acceptedAnswer": {"@type": "Answer", "text": "Press Rotate all pages. Each press turns every page by 90 degrees, so press twice for pages that are upside down."}}, {"@type": "Question", "name": "Will the pages stay rotated for other people?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The turn is saved in the new PDF. Rotating inside a PDF reader often changes only your own view, which is why the file looks wrong again later."}}, {"@type": "Question", "name": "Does rotating lower the quality?", "acceptedAnswer": {"@type": "Answer", "text": "No. Only the direction of the page changes. Text and pictures are not touched."}}, {"@type": "Question", "name": "My scan is a little tilted, not sideways. Can this fix it?", "acceptedAnswer": {"@type": "Answer", "text": "No. This tool turns pages in steps of 90 degrees. For a tilted photo of a page, use Scan to PDF, which can straighten it."}}]}</script>
 </head>
-<body>
+<body class="tp">
 <div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>Rotate PDF</h1>
+  <p>Turn pages the right way up and save them that way.</p>
+</header>
 
   <div class="container">
-    <header class="app-header">
-      <div>
-        <h1 data-i18n="title"></h1>
-        <p data-i18n="subtitle"></p>
-      </div>
-      <button class="btn" id="langToggle" style="display:none" aria-hidden="true" tabindex="-1" type="button"></button>
-    </header>
+    <button class="btn" id="langToggle" style="display:none" aria-hidden="true" tabindex="-1" type="button"></button>
 
     <!-- Upload view -->
     <section id="uploadView">
-      <div class="dropzone" id="dropzone" tabindex="0" role="button">
-        <h2 data-i18n="dropTitle"></h2>
-        <p data-i18n="dropHint"></p>
-        <button class="btn btn-primary" id="chooseBtn" type="button" data-i18n="chooseFile"></button>
+      <div class="tp-drop dropzone" id="dropzone" tabindex="0" role="button"><i class="tp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5"/><path d="M12 20v-8M8.8 14.8 12 11.6l3.2 3.2"/></svg></i>
+        <h2 data-i18n="dropTitle">Drop your PDF here</h2>
+        <p data-i18n="dropHint">or choose a file from your computer</p>
+        <button class="btn btn-primary" id="chooseBtn" type="button" data-i18n="chooseFile">Choose PDF</button>
         <input type="file" id="fileInput" accept="application/pdf,.pdf" hidden>
       </div>
-      <p class="note" data-i18n="privacyNote"></p>
+      
     </section>
 
     <div id="errorBox" class="message hidden" role="alert"></div>
@@ -150,9 +151,9 @@
           <div class="file-meta" id="fileMeta"></div>
         </div>
         <div class="toolbar-actions">
-          <button class="btn" id="rotateAllBtn" type="button" data-i18n="rotateAll"></button>
-          <button class="btn" id="newFileBtn" type="button" data-i18n="newFile"></button>
-          <button class="btn btn-primary" id="downloadBtn" type="button" data-i18n="download"></button>
+          <button class="btn" id="rotateAllBtn" type="button" data-i18n="rotateAll">Rotate all pages</button>
+          <button class="btn" id="newFileBtn" type="button" data-i18n="newFile">Choose another file</button>
+          <button class="btn btn-primary" id="downloadBtn" type="button" data-i18n="download">Download</button>
         </div>
       </div>
       <div class="status" id="status" aria-live="polite"></div>
@@ -160,6 +161,14 @@
     </section>
   </div>
 
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>How do I rotate just one page?</summary><p>Open the PDF and use the rotate button on that page only. The other pages stay as they are.</p></details>
+  <details><summary>How do I turn the whole document?</summary><p>Press Rotate all pages. Each press turns every page by 90 degrees, so press twice for pages that are upside down.</p></details>
+  <details><summary>Will the pages stay rotated for other people?</summary><p>Yes. The turn is saved in the new PDF. Rotating inside a PDF reader often changes only your own view, which is why the file looks wrong again later.</p></details>
+  <details><summary>Does rotating lower the quality?</summary><p>No. Only the direction of the page changes. Text and pictures are not touched.</p></details>
+  <details><summary>My scan is a little tilted, not sideways. Can this fix it?</summary><p>No. This tool turns pages in steps of 90 degrees. For a tilted photo of a page, use <a href="/scan-to-pdf/">Scan to PDF</a>, which can straighten it.</p></details>
+</section>
   <!-- Libraries (loaded from cdnjs, pinned versions) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>

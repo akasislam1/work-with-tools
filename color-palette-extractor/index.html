@@ -16,7 +16,6 @@
 <meta name="theme-color" content="#1f4bd8">
 <style>
 :root{--brand:#1f4bd8;--brand-ink:#fff;--bg:#f5f7fc;--card:#fff;--ink:#0f172a;--muted:#5b6475;--line:#dde3ef;--ok:#0b7a3b;--okbg:#e3f6ea;--bad:#b42318;--badbg:#fdeaea;--r:10px;--font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
-@media(prefers-color-scheme:dark){:root{--brand:#6d8dff;--brand-ink:#0b1220;--bg:#0c1220;--card:#141c2e;--ink:#e8edf8;--muted:#9aa6bd;--line:#26314a;--ok:#6fe3a0;--okbg:#10301f;--bad:#ff9b92;--badbg:#3a1614}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.5;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
@@ -95,12 +94,23 @@ footer{margin:44px 0 30px;color:var(--muted);font-size:13px}
 <meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Color Palette Extractor", "url": "https://workwithtool.com/color-palette-extractor/", "applicationCategory": "Utility", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Extract a color palette from any image and check WCAG and APCA contrast. Free, runs in your browser, no uploads."}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<style>
+.tp{padding:0}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I get the color codes from an image?", "acceptedAnswer": {"@type": "Answer", "text": "Add the picture and the main colors show up with their HEX codes. Click anywhere on the picture to add the exact color of that spot."}}, {"@type": "Question", "name": "How many colors should I take?", "acceptedAnswer": {"@type": "Answer", "text": "Five or six is enough for most designs: one main color, one accent and a few light and dark ones. Move the slider for more or fewer."}}, {"@type": "Question", "name": "What contrast do I need for text?", "acceptedAnswer": {"@type": "Answer", "text": "The common WCAG AA rule asks for at least 4.5:1 for normal text and 3:1 for large text. AAA is stricter, with 7:1 and 4.5:1."}}, {"@type": "Question", "name": "What is APCA?", "acceptedAnswer": {"@type": "Answer", "text": "A newer way to measure how readable text is, based on how people see light and dark. It is still a draft, so use it as advice and use WCAG when you must meet a rule."}}, {"@type": "Question", "name": "Can I use the palette in my code?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Export it as CSS or SCSS variables, a Tailwind config, JSON or a plain HEX list. You can also save it as a PNG."}}, {"@type": "Question", "name": "Why is white or black missing from my palette?", "acceptedAnswer": {"@type": "Answer", "text": "Plain white and black backgrounds are skipped so they do not crowd out the real colors. Untick Ignore white and black backgrounds to include them."}}]}</script>
 </head>
-<body>
+<body class="tp">
 <div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>Color Palette Extractor</h1>
+  <p>Get the colors from a picture and check if they read well.</p>
+</header>
+
 <main class="wrap">
-<h1>Color palette extractor and contrast checker</h1>
-<p class="lead">Pull the main colors out of any image, then test them against WCAG and APCA contrast rules. Everything runs in your browser, so your images are never uploaded.</p>
 
 <div class="tabs" role="tablist">
 <button class="tab" role="tab" id="t1" aria-selected="true" aria-controls="p1">Extract palette</button>
@@ -108,11 +118,12 @@ footer{margin:44px 0 30px;color:var(--muted);font-size:13px}
 </div>
 
 <section id="p1" role="tabpanel" aria-labelledby="t1">
-<div class="drop" id="drop">
-<p><strong>Drop an image here</strong>, paste it (Ctrl+V), or</p>
+<div class="tp-drop drop" id="drop"><i class="tp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5"/><path d="M12 20v-8M8.8 14.8 12 11.6l3.2 3.2"/></svg></i>
+<strong>Drop an image here</strong>
+<p>or paste it with Ctrl+V</p>
 <label class="btn" for="file">Choose image</label>
 <input type="file" id="file" accept="image/*" hidden>
-<p class="note">PNG, JPG, WebP, GIF, SVG. Transparent areas are ignored.</p>
+
 </div>
 
 <div id="work" hidden>
@@ -176,6 +187,15 @@ footer{margin:44px 0 30px;color:var(--muted);font-size:13px}
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
 
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>How do I get the color codes from an image?</summary><p>Add the picture and the main colors show up with their HEX codes. Click anywhere on the picture to add the exact color of that spot.</p></details>
+  <details><summary>How many colors should I take?</summary><p>Five or six is enough for most designs: one main color, one accent and a few light and dark ones. Move the slider for more or fewer.</p></details>
+  <details><summary>What contrast do I need for text?</summary><p>The common WCAG AA rule asks for at least 4.5:1 for normal text and 3:1 for large text. AAA is stricter, with 7:1 and 4.5:1.</p></details>
+  <details><summary>What is APCA?</summary><p>A newer way to measure how readable text is, based on how people see light and dark. It is still a draft, so use it as advice and use WCAG when you must meet a rule.</p></details>
+  <details><summary>Can I use the palette in my code?</summary><p>Yes. Export it as CSS or SCSS variables, a Tailwind config, JSON or a plain HEX list. You can also save it as a PNG.</p></details>
+  <details><summary>Why is white or black missing from my palette?</summary><p>Plain white and black backgrounds are skipped so they do not crowd out the real colors. Untick Ignore white and black backgrounds to include them.</p></details>
+</section>
 <script>
 const $=s=>document.querySelector(s);
 const clamp=(v,a=0,b=255)=>Math.max(a,Math.min(b,v));

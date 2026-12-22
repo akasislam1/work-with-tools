@@ -50,45 +50,55 @@
 <meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Compress Images", "url": "https://workwithtool.com/compress-images/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Reduce the file size of JPG, PNG and WEBP images while keeping quality. Free, private and runs in your browser."}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<style>
+.tp:not(:has(#list>*)) main{display:block}
+@media(min-width:1024px){.tp main{grid-template-rows:auto 1fr}}
+.tp .seg>button.on,.tp .seg input:checked+span{color:#1f4bd8}
+.tp .rng{accent-color:#1f4bd8}
+.tp :is(.bg-indigo-600){background-color:#1f4bd8}
+.tp .sec{border-color:#d9e2f5;box-shadow:none}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I get a photo under 100 KB or 200 KB?", "acceptedAnswer": {"@type": "Answer", "text": "Switch the mode to Target size, pick 100, 200 or 500 KB or type your own number, then run it. If the photo is very large, also lower Max dimension, because a smaller picture reaches a small file size with less blur."}}, {"@type": "Question", "name": "Which quality setting should I use?", "acceptedAnswer": {"@type": "Answer", "text": "75 percent is a good start for most photos, and the change is hard to see. Go down to about 60 for web pages where speed matters, or up to 85 for photos you may print."}}, {"@type": "Question", "name": "Why did my PNG not get much smaller?", "acceptedAnswer": {"@type": "Answer", "text": "PNG keeps every pixel, so there is little to throw away. If the picture is a photo, change the output format to JPG or WebP. Keep PNG for logos, screenshots and anything with transparent areas."}}, {"@type": "Question", "name": "Does compressing remove the location from my photo?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, by default. Camera and location details are left out of the new file. Tick Keep EXIF metadata if you want them to stay."}}, {"@type": "Question", "name": "Can I check the result before I download?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Each finished photo has a before and after view with a slider, plus the old and new file size."}}, {"@type": "Question", "name": "Can I compress many photos together?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Add them all at once and download the results together as a ZIP file."}}]}</script>
 </head>
-<body class="min-h-screen bg-slate-50 text-slate-800 antialiased">
+<body class="tp min-h-screen bg-slate-50 text-slate-800 antialiased">
 <div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
-
-
-  <header class="mx-auto max-w-6xl px-4 pb-3 pt-6">
-    <h1 class="mt-1 text-xl font-bold tracking-tight sm:text-2xl" data-i18n="title"></h1>
-    <p class="mt-1 text-sm text-slate-500" data-i18n="subtitle"></p>
-  </header>
+<header class="tp-head">
+  <h1>Compress Images</h1>
+  <p>Make photos smaller and keep them looking good.</p>
+</header>
 
   <main class="mx-auto grid max-w-6xl gap-4 px-4 pb-12 lg:grid-cols-[minmax(0,1fr)_25rem] lg:items-start lg:gap-6">
 
     <!-- Upload area: click or drag & drop -->
     <section class="lg:col-start-1 lg:row-start-1">
-      <label id="drop" class="drop" for="file" tabindex="0">
-        <svg class="mx-auto h-10 w-10 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/></svg>
-        <p class="mt-2 text-sm font-medium text-slate-500" data-i18n="drop1"></p>
-        <p class="text-xs text-slate-400" data-i18n="drop2"></p>
+      <label id="drop" class="tp-drop tp-shrink drop" for="file" tabindex="0"><i class="tp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5"/><path d="M12 20v-8M8.8 14.8 12 11.6l3.2 3.2"/></svg></i>
+        <p class="tp-t" data-i18n="drop1">Drag &amp; drop images here, or click to choose</p>
+        <p class="tp-hint" data-i18n="drop2">JPG, PNG, WebP · multiple files · paste with Ctrl+V</p>
       </label>
       <input type="file" id="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
     </section>
 
     <!-- Controls (sticky on desktop) -->
-    <div class="space-y-3 lg:sticky lg:top-6 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+    <div class="tp-wait space-y-3 lg:sticky lg:top-6 lg:col-start-2 lg:row-span-2 lg:row-start-1">
       <details class="sec group" open>
         <summary>Compression settings <svg class="h-4 w-4 text-slate-400 transition group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.17l3.71-3.94a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg></summary>
         <!-- fieldset gets disabled while processing -->
         <fieldset id="settings" class="sec-body min-w-0">
           <div class="row2">
-            <span class="lbl" data-i18n="mode"></span>
+            <span class="lbl" data-i18n="mode">Mode</span>
             <div class="seg" id="modeSeg">
-              <button type="button" data-mode="quality" class="on" data-i18n="modeQ"></button>
-              <button type="button" data-mode="target" data-i18n="modeT"></button>
+              <button type="button" data-mode="quality" class="on" data-i18n="modeQ">Quality slider</button>
+              <button type="button" data-mode="target" data-i18n="modeT">Target size</button>
             </div>
           </div>
 
           <!-- Mode A: quality slider -->
           <div id="qBox" class="row">
-            <label class="lbl" for="q" data-i18n="quality"></label>
+            <label class="lbl" for="q" data-i18n="quality">Quality</label>
             <input type="range" id="q" class="rng" min="10" max="100" step="1" value="75">
             <output id="qOut" class="val">75%</output>
           </div>
@@ -96,7 +106,7 @@
           <!-- Mode B: target size -->
           <div id="tBox" class="space-y-3" hidden>
             <div class="row2">
-              <span class="lbl" data-i18n="target"></span>
+              <span class="lbl" data-i18n="target">Maximum file size</span>
               <div class="seg" id="chips">
                 <button type="button" data-kb="100">100 KB</button>
                 <button type="button" data-kb="200" class="on">200 KB</button>
@@ -110,9 +120,9 @@
           </div>
 
           <div class="row2">
-            <span class="lbl" data-i18n="format"></span>
+            <span class="lbl" data-i18n="format">Output format</span>
             <div class="seg" id="fmtSeg">
-              <button type="button" data-fmt="original" class="on" data-i18n="fOrig"></button>
+              <button type="button" data-fmt="original" class="on" data-i18n="fOrig">Original</button>
               <button type="button" data-fmt="image/jpeg">JPG</button>
               <button type="button" data-fmt="image/png">PNG</button>
               <button type="button" data-fmt="image/webp">WebP</button>
@@ -120,9 +130,9 @@
           </div>
 
           <div class="row2">
-            <span class="lbl" data-i18n="maxDim"></span>
+            <span class="lbl" data-i18n="maxDim">Max dimension</span>
             <div class="seg" id="dimSeg">
-              <button type="button" data-dim="0" class="on" data-i18n="dimOrig"></button>
+              <button type="button" data-dim="0" class="on" data-i18n="dimOrig">Original</button>
               <button type="button" data-dim="3840">4K</button>
               <button type="button" data-dim="1920">1920</button>
               <button type="button" data-dim="1280">1280</button>
@@ -131,7 +141,7 @@
           </div>
 
           <label class="flex items-center gap-2 text-sm text-slate-600">
-            <input type="checkbox" id="exif" class="h-4 w-4 accent-indigo-600"><span data-i18n="keepExif"></span>
+            <input type="checkbox" id="exif" class="h-4 w-4 accent-indigo-600"><span data-i18n="keepExif">Keep EXIF metadata (camera/location info)</span>
           </label>
         </fieldset>
       </details>
@@ -139,7 +149,7 @@
       <div class="sec space-y-3 p-4">
         <p id="hint" class="rounded-xl bg-amber-50 px-3 py-2 text-xs leading-snug text-amber-700" hidden></p>
         <button type="button" id="runBtn" class="btn-primary" disabled></button>
-        <button type="button" id="clearBtn" class="btn-ghost" data-i18n="clear" disabled></button>
+        <button type="button" id="clearBtn" class="btn-ghost" data-i18n="clear" disabled>Clear all</button>
         <div id="prog" hidden>
           <div class="h-2 overflow-hidden rounded-full bg-slate-200">
             <div id="barFill" class="h-full w-0 rounded-full bg-indigo-600 transition-[width] duration-200"></div>
@@ -147,13 +157,13 @@
           <p id="progTxt" class="mt-1.5 text-center text-xs text-slate-500"></p>
           <div class="mt-2 text-center"><button type="button" id="stopBtn" hidden class="rounded-lg border border-slate-300 px-3 py-1 text-xs font-medium text-slate-600 hover:bg-slate-50"></button></div>
         </div>
-        <p class="text-xs text-slate-400" data-i18n="privacy"></p>
+        <p class="text-xs text-slate-400" data-i18n="privacy">Your images never leave this device; everything is processed locally.</p>
       </div>
     </div>
 
     <!-- Results: image list, summary, download -->
     <section class="lg:col-start-1 lg:row-start-2">
-      <ul id="list" class="space-y-2" aria-live="polite"></ul>
+      <ul id="list" class="tp-list space-y-2" aria-live="polite"></ul>
       <p id="summary" class="mt-3 text-sm font-semibold text-slate-700"></p>
       <div id="dl" class="mt-3"></div>
     </section>
@@ -164,9 +174,18 @@
     <div class="cmp-img"><img id="cmpA" alt=""><img id="cmpB" alt=""></div>
     <input type="range" id="cmpR" class="rng mt-3" min="0" max="100" value="50" aria-label="Compare">
     <div class="my-2 flex justify-between gap-2 text-sm text-slate-600"><span id="cmpL1"></span><span id="cmpL2"></span></div>
-    <button type="button" id="cmpX" class="btn-ghost" data-i18n="close"></button>
+    <button type="button" id="cmpX" class="btn-ghost" data-i18n="close">Close</button>
   </dialog>
 
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>How do I get a photo under 100 KB or 200 KB?</summary><p>Switch the mode to Target size, pick 100, 200 or 500 KB or type your own number, then run it. If the photo is very large, also lower Max dimension, because a smaller picture reaches a small file size with less blur.</p></details>
+  <details><summary>Which quality setting should I use?</summary><p>75 percent is a good start for most photos, and the change is hard to see. Go down to about 60 for web pages where speed matters, or up to 85 for photos you may print.</p></details>
+  <details><summary>Why did my PNG not get much smaller?</summary><p>PNG keeps every pixel, so there is little to throw away. If the picture is a photo, change the output format to JPG or WebP. Keep PNG for logos, screenshots and anything with transparent areas.</p></details>
+  <details><summary>Does compressing remove the location from my photo?</summary><p>Yes, by default. Camera and location details are left out of the new file. Tick Keep EXIF metadata if you want them to stay.</p></details>
+  <details><summary>Can I check the result before I download?</summary><p>Yes. Each finished photo has a before and after view with a slider, plus the old and new file size.</p></details>
+  <details><summary>Can I compress many photos together?</summary><p>Yes. Add them all at once and download the results together as a ZIP file.</p></details>
+</section>
 <!-- Libraries: image compression & ZIP -->
 <script src="https://cdn.jsdelivr.net/npm/browser-image-compression@2.0.2/dist/browser-image-compression.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -219,7 +238,6 @@ function outName(it){ // output file name: name-compressed.ext
   const base=it.file.name.replace(/\.[^.]+$/,"");
   return base+"-compressed"+(EXT[it.result.type]||"");
 }
-
 
 /* ===== Speed: read the size from the file header, make small thumbnails ===== */
 /* Width and height come from the first bytes of the file. Nothing is decoded, so it is instant and uses almost no memory. */

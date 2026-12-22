@@ -32,12 +32,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"WebApplication","name":"AI Meta Tag Generator","url":"https://workwithtool.com/meta-tag-generator/","applicationCategory":"SEOApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Generate SEO meta titles, descriptions, Open Graph, Twitter cards and JSON-LD schema with AI, with live search and social previews."},
-{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://workwithtool.com/"},{"@type":"ListItem","position":2,"name":"Meta Tag Generator","item":"https://workwithtool.com/meta-tag-generator/"}]},
-{"@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Is this meta tag generator free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The tool is free. It uses your own free Google AI Studio (Gemini) API key, so you get Google's free quota and there is no sign-up on our site."}},
-{"@type":"Question","name":"Is my API key safe?","acceptedAnswer":{"@type":"Answer","text":"Your key is sent only from your browser straight to Google. It is never sent to our server. It is saved on your device only if you tick Remember."}},
-{"@type":"Question","name":"What tags does it create?","acceptedAnswer":{"@type":"Answer","text":"Title, meta description, robots, canonical, viewport, Open Graph, Twitter/X card, verification tags and JSON-LD structured data such as WebPage, Article, Product, LocalBusiness, Breadcrumb and FAQ."}}
-]}]}
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://workwithtool.com/"},{"@type":"ListItem","position":2,"name":"Meta Tag Generator","item":"https://workwithtool.com/meta-tag-generator/"}]}]}
 </script>
 <style>
 .mt{--ink:#0c1a3a;--blue:#1f4bd8;--blue-d:#1739a8;--tint:#eef3ff;--line:#d9e2f5;--mut:#506080;--coral:#e5484d;--amber:#f5a524;--good:#178a4c;--good-t:#e6f6ec;--warn:#b36b00;--warn-t:#fff3d9;--bad:#d33a3f;--bad-t:#fdecec;
@@ -261,20 +256,24 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.86rem;min-width:860px}
 @media(max-width:560px){.row{grid-template-columns:1fr}.sum{grid-template-columns:1fr;justify-items:start}.var{grid-template-columns:auto 1fr auto}.var .cp{display:none}.stage{padding:12px}}
 @media(prefers-reduced-motion:reduce){.mt *{transition:none!important;animation:none!important}}
 </style>
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<style>
+.tp .mt-hero{background:none;border:0}
+.tp .mt-hero::before{display:none}
+.tp .mt-hero-in{padding-top:0}
+.tp .mt-tabs{justify-content:safe center;margin-top:0}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I use it?", "acceptedAnswer": {"@type": "Answer", "text": "Open Google AI Studio, create a free API key and paste it in step 1. Add your page link and a line about the topic. Press Generate. The AI reads your page, looks at what ranks on Google and writes several options. Pick one, edit it and watch the previews change. Paste the HTML into the head of your page, or copy the Next.js version."}}, {"@type": "Question", "name": "How long should a meta title be?", "acceptedAnswer": {"@type": "Answer", "text": "Google cuts titles by width, at about 580 to 600 pixels on a computer. That is roughly 50 to 60 characters. The tool measures each title and warns you before it gets cut."}}, {"@type": "Question", "name": "How long should a meta description be?", "acceptedAnswer": {"@type": "Answer", "text": "Aim for about 140 to 160 characters. Google may write its own, but a clear one that matches the page is used more often."}}, {"@type": "Question", "name": "What makes this one different?", "acceptedAnswer": {"@type": "Answer", "text": "Feature: This tool: Typical free tools. Reads your real page and today's Google results: Yes: No. Several scored options for title and description: Yes: Some. Checks title width in pixels: Yes: Rare. Google, Facebook, X, LinkedIn and WhatsApp previews: Yes: Some. Schema for organization, article, product, local business, breadcrumb and FAQ: Yes: Rare. Next.js metadata export: Yes: No. Bulk mode with CSV export: Yes: Paid. Checker for the tags you already have: Yes: Some. 20+ languages, including Bangla: Yes: Some."}}, {"@type": "Question", "name": "Do meta tags help a page rank?", "acceptedAnswer": {"@type": "Answer", "text": "The title helps Google understand the page. The description does not raise the ranking by itself, but a good one brings more clicks. The keywords tag is ignored by Google."}}, {"@type": "Question", "name": "Is my API key safe?", "acceptedAnswer": {"@type": "Answer", "text": "Your key goes from your browser straight to Google and never to our server. It is saved on your device only if you tick Remember."}}, {"@type": "Question", "name": "Why did I get a quota error?", "acceptedAnswer": {"@type": "Answer", "text": "Google's free key has limits per minute and per day. Wait a minute, turn off Deep research, or pick a Flash-Lite model."}}, {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The AI runs on your own free Google key, so there is nothing to pay here."}}]}</script>
 </head>
-<body class="mt">
+<body class="tp mt">
 <div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>AI Meta Tag Generator</h1>
+  <p>Titles, descriptions and social tags for any page.</p>
+</header>
 
-<header class="mt-hero">
+<div class="mt-hero">
   <div class="mt-hero-in">
-    <h1>AI Meta Tag Generator</h1>
-    <p>Give your page link and topic. AI reads your page, checks what ranks on Google, and writes your title, description, social tags and schema. You see live Google and social previews before you copy.</p>
-    <div class="mt-chips">
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Free, uses your own Google AI key</span>
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Reads your page + Google results</span>
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Pixel-accurate length checks</span>
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Schema, bulk mode &amp; tag checker</span>
-    </div>
     <nav class="mt-tabs" role="tablist" aria-label="Tool modes">
       <button role="tab" id="tab-gen" aria-controls="p-gen" aria-selected="true">Generate</button>
       <button role="tab" id="tab-bulk" aria-controls="p-bulk" aria-selected="false">Bulk</button>
@@ -282,7 +281,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.86rem;min-width:860px}
       <button role="tab" id="tab-hist" aria-controls="p-hist" aria-selected="false">History</button>
     </nav>
   </div>
-</header>
+</div>
 
 <div class="mt-wrap">
 <!-- ================= GENERATE ================= -->
@@ -399,15 +398,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:.86rem;min-width:860px}
       <div class="ill"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4L3 12l5 8M16 4l5 8-5 8M13.5 5l-3 14"/></svg></div>
       <h2>Your meta tags show here</h2>
       <p>Add your key and page details, then press Generate. You get several title and description options, each scored, with live previews and copy-ready code.</p>
-      <div class="feat">
-        <div><b>Real research</b>Reads your page and today's Google results before writing.</div>
-        <div><b>Pixel checks</b>Measures titles in pixels like Google does, not only characters.</div>
-        <div><b>6 live previews</b>Google desktop and mobile, Facebook, X, LinkedIn, WhatsApp.</div>
-        <div><b>Full schema</b>Organization, WebPage, Article, Product, LocalBusiness, Breadcrumb, FAQ.</div>
-        <div><b>HTML or Next.js</b>Copy plain HTML, a Next.js metadata object or JSON.</div>
-        <div><b>Bulk &amp; checker</b>Do many pages at once, or grade the tags you already have.</div>
       </div>
-    </div>
 
     <div class="card" id="loadBox" hidden>
       <h2>Working on it…</h2>
@@ -561,45 +552,19 @@ How to clean a leather wallet"></textarea>
 </section>
 </div>
 
-<article class="art">
-  <h2>How to use the AI meta tag generator</h2>
-  <ol>
-    <li><b>Get a free key.</b> Open Google AI Studio, create an API key and paste it in step 1. Google gives a free daily quota.</li>
-    <li><b>Add your page.</b> Paste the page URL and write a line about the topic. Add your brand name and pick the page type and language.</li>
-    <li><b>Generate.</b> The AI reads your page, looks at what ranks on Google for your keyword, and writes several titles and descriptions.</li>
-    <li><b>Pick and polish.</b> Each option gets a score. Pick one, edit it, and watch the Google and social previews update.</li>
-    <li><b>Copy the code.</b> Paste the HTML into your page's &lt;head&gt;, or copy the Next.js metadata object.</li>
-  </ol>
-  <h2>Why this generator is different</h2>
-  <table class="cmp">
-    <thead><tr><th>Feature</th><th>This tool</th><th>Typical free tools</th></tr></thead>
-    <tbody>
-      <tr><td>AI reads your real page and today's Google results</td><td class="yes">✓</td><td class="no">✕</td></tr>
-      <tr><td>Several scored options for title and description</td><td class="yes">✓</td><td class="no">Some</td></tr>
-      <tr><td>Pixel width check (how Google really cuts titles)</td><td class="yes">✓</td><td class="no">Rare</td></tr>
-      <tr><td>Google desktop + mobile, Facebook, X, LinkedIn, WhatsApp previews</td><td class="yes">✓</td><td class="no">Some</td></tr>
-      <tr><td>Linked JSON-LD schema (Organization, Article, Product, LocalBusiness, Breadcrumb, FAQ)</td><td class="yes">✓</td><td class="no">Rare</td></tr>
-      <tr><td>Next.js metadata export</td><td class="yes">✓</td><td class="no">✕</td></tr>
-      <tr><td>Bulk mode with CSV export</td><td class="yes">✓</td><td class="no">Paid</td></tr>
-      <tr><td>Checker for the tags you already have</td><td class="yes">✓</td><td class="no">Some</td></tr>
-      <tr><td>20+ languages, including Bangla</td><td class="yes">✓</td><td class="no">Some</td></tr>
-    </tbody>
-  </table>
-  <h2>Questions</h2>
-  <h3>Is it really free?</h3>
-  <p>Yes. You use your own Google AI Studio key, so the AI runs on Google's free quota. There is no sign-up here.</p>
-  <h3>Is my API key safe?</h3>
-  <p>Your key is sent only from your browser straight to Google's Gemini API. It never reaches our server. It is saved on your device only if you tick Remember.</p>
-  <h3>How long should a meta title be?</h3>
-  <p>Google cuts titles by pixel width, about 580–600 pixels on desktop, which is roughly 50–60 characters. The tool measures each title in pixels and warns you before it gets cut.</p>
-  <h3>How long should a meta description be?</h3>
-  <p>Aim for about 140–160 characters. Google may rewrite descriptions, but a clear one that matches the page is used more often and gets more clicks.</p>
-  <h3>Why did I get a quota error?</h3>
-  <p>The free Google quota has per-minute and per-day limits. Wait a minute, turn off Deep research, or pick a Flash-Lite model.</p>
-</article>
-
 <div class="toast" id="toast" role="status"></div>
 
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>How do I use it?</summary><ol><li>Open Google AI Studio, create a free API key and paste it in step 1.</li><li>Add your page link and a line about the topic.</li><li>Press Generate. The AI reads your page, looks at what ranks on Google and writes several options.</li><li>Pick one, edit it and watch the previews change.</li><li>Paste the HTML into the head of your page, or copy the Next.js version.</li></ol></details>
+  <details><summary>How long should a meta title be?</summary><p>Google cuts titles by width, at about 580 to 600 pixels on a computer. That is roughly 50 to 60 characters. The tool measures each title and warns you before it gets cut.</p></details>
+  <details><summary>How long should a meta description be?</summary><p>Aim for about 140 to 160 characters. Google may write its own, but a clear one that matches the page is used more often.</p></details>
+  <details><summary>What makes this one different?</summary><div class="tp-tbl"><table><tr><th>Feature</th><th>This tool</th><th>Typical free tools</th></tr><tr><td>Reads your real page and today's Google results</td><td>Yes</td><td>No</td></tr><tr><td>Several scored options for title and description</td><td>Yes</td><td>Some</td></tr><tr><td>Checks title width in pixels</td><td>Yes</td><td>Rare</td></tr><tr><td>Google, Facebook, X, LinkedIn and WhatsApp previews</td><td>Yes</td><td>Some</td></tr><tr><td>Schema for organization, article, product, local business, breadcrumb and FAQ</td><td>Yes</td><td>Rare</td></tr><tr><td>Next.js metadata export</td><td>Yes</td><td>No</td></tr><tr><td>Bulk mode with CSV export</td><td>Yes</td><td>Paid</td></tr><tr><td>Checker for the tags you already have</td><td>Yes</td><td>Some</td></tr><tr><td>20+ languages, including Bangla</td><td>Yes</td><td>Some</td></tr></table></div></details>
+  <details><summary>Do meta tags help a page rank?</summary><p>The title helps Google understand the page. The description does not raise the ranking by itself, but a good one brings more clicks. The keywords tag is ignored by Google.</p></details>
+  <details><summary>Is my API key safe?</summary><p>Your key goes from your browser straight to Google and never to our server. It is saved on your device only if you tick Remember.</p></details>
+  <details><summary>Why did I get a quota error?</summary><p>Google's free key has limits per minute and per day. Wait a minute, turn off Deep research, or pick a Flash-Lite model.</p></details>
+  <details><summary>Is it free?</summary><p>Yes. The AI runs on your own free Google key, so there is nothing to pay here.</p></details>
+</section>
 <script>
 (function () {
 "use strict";

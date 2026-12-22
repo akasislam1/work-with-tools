@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Fill PDF Forms — Free Online, In Your Browser | Work With Tools</title>
 <meta name="description" content="Fill, edit and sign PDF forms for free. Add text, checkboxes, dates and signatures. 100% in your browser — your files are never uploaded." />
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.0.379/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <style>
   :root{
@@ -182,36 +182,41 @@
 <meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Fill PDF Forms", "url": "https://workwithtool.com/pdf-forms/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Fill, edit and sign PDF forms for free. Add text, checkboxes, dates and signatures. 100% in your browser — your files are never uploaded."}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<style>
+.workspace:has(#workArea[style*="none"]){display:block}
+.workspace:has(#workArea[style*="none"])>.sidebar{display:none}
+.workspace:has(#workArea[style*="none"])>.panel{border:0;min-height:0;overflow:visible;box-shadow:none}
+.tp .workspace{margin-top:0;padding-bottom:0}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I fill in a PDF form without printing it?", "acceptedAnswer": {"@type": "Answer", "text": "Open the PDF and type in the boxes that are found for you. If there are none, use Text, Checkbox and Date to write anywhere on the page, then download."}}, {"@type": "Question", "name": "Why are no fields found in my form?", "acceptedAnswer": {"@type": "Answer", "text": "The form is probably a scan or was made without fillable fields. You can still place text, ticks, dates and a signature by hand."}}, {"@type": "Question", "name": "What does Flatten form do?", "acceptedAnswer": {"@type": "Answer", "text": "It makes your answers part of the page, so nobody can click and change them. Keep it on when you send a finished form. Turn it off if you or someone else still has to edit the answers."}}, {"@type": "Question", "name": "Can I sign the form too?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Choose Signature, draw it with your mouse or finger and place it on the page. If you mainly need to sign, Sign PDF has more signature options."}}, {"@type": "Question", "name": "Is it safe for bank and government forms?", "acceptedAnswer": {"@type": "Answer", "text": "The form is filled in inside your browser and is not uploaded. On a shared computer, delete the downloaded file when you are done."}}, {"@type": "Question", "name": "Can I type in Bangla?", "acceptedAnswer": {"@type": "Answer", "text": "This tool uses a basic English font for text you place on the page. For Bangla, Hindi or Arabic, use Sign PDF."}}]}</script>
 </head>
-<body>
+<body class="tp">
 
 <div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
-
-<section class="hero">
-  <div class="hero-inner">
-    <a class="back-link" href="/">← All tools</a>
-    <h1>Fill PDF Forms</h1>
-    <p>Fill out form fields, add text, checkboxes, dates and your signature — then download. Works on any PDF, even ones without fillable fields.</p>
-    <span class="privacy-badge">🔒 100% in your browser — nothing is ever uploaded</span>
-  </div>
-</section>
+<header class="tp-head">
+  <h1>Fill PDF Form</h1>
+  <p>Fill in any PDF form and download it.</p>
+</header>
 
 <div class="workspace">
   <div class="panel left-panel">
-    <div id="dropzone">
-      <div class="icon">📝</div>
+    <div id="dropzone" class="tp-drop"><i class="tp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5"/><path d="M12 20v-8M8.8 14.8 12 11.6l3.2 3.2"/></svg></i>
       <div class="title">Drop a PDF here</div>
-      <div class="sub">or click to choose a file — stays on your device, never uploaded</div>
+      <div class="sub">or click to choose a file</div>
     </div>
     <input type="file" id="fileInput" accept="application/pdf" />
 
     <div id="workArea" style="display:none;">
       <div class="toolbar">
-        <button class="tool-btn" data-tool="select">🖱️ Select</button>
-        <button class="tool-btn" data-tool="text">🔤 Text</button>
-        <button class="tool-btn" data-tool="checkbox">☑️ Checkbox</button>
-        <button class="tool-btn" data-tool="date">📅 Date</button>
-        <button class="tool-btn" data-tool="signature">✍️ Signature</button>
+        <button class="tool-btn" data-tool="select">Select</button>
+        <button class="tool-btn" data-tool="text">Text</button>
+        <button class="tool-btn" data-tool="checkbox">Checkbox</button>
+        <button class="tool-btn" data-tool="date">Date</button>
+        <button class="tool-btn" data-tool="signature">Signature</button>
         <div class="spacer"></div>
         <button class="nav-btn" id="prevPage">‹</button>
         <span class="page-indicator"><span id="pageNum">1</span> / <span id="pageCount">1</span></span>
@@ -237,20 +242,14 @@
           <div class="toggle on" id="flattenToggle"><div class="dot"></div></div>
         </div>
         <div style="font-size:12px;color:var(--sub);margin-bottom:12px;">
-          Flattening permanently bakes your entries into the page — recommended before sending a signed form.
+          Flattening permanently bakes your entries into the page. Recommended before sending a signed form.
         </div>
-        <button class="btn-primary" id="downloadBtn" disabled>⬇️ Download filled PDF</button>
+        <button class="btn-primary" id="downloadBtn" disabled>Download filled PDF</button>
         <button class="btn-secondary" id="resetBtn" style="margin-top:10px;">Start over</button>
       </div>
     </div>
 
-    <div class="side-card">
-      <div class="side-head">Why this tool</div>
-      <div class="side-body" style="line-height:1.6;">
-        Your PDF is processed entirely in your browser using local code — it is never sent to any server. Fill unlimited forms, no sign-up, no watermark, no file-size tricks.
-      </div>
     </div>
-  </div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -266,8 +265,17 @@
   </div>
 </div>
 
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>How do I fill in a PDF form without printing it?</summary><p>Open the PDF and type in the boxes that are found for you. If there are none, use Text, Checkbox and Date to write anywhere on the page, then download.</p></details>
+  <details><summary>Why are no fields found in my form?</summary><p>The form is probably a scan or was made without fillable fields. You can still place text, ticks, dates and a signature by hand.</p></details>
+  <details><summary>What does Flatten form do?</summary><p>It makes your answers part of the page, so nobody can click and change them. Keep it on when you send a finished form. Turn it off if you or someone else still has to edit the answers.</p></details>
+  <details><summary>Can I sign the form too?</summary><p>Yes. Choose Signature, draw it with your mouse or finger and place it on the page. If you mainly need to sign, <a href="/sign-pdf/">Sign PDF</a> has more signature options.</p></details>
+  <details><summary>Is it safe for bank and government forms?</summary><p>The form is filled in inside your browser and is not uploaded. On a shared computer, delete the downloaded file when you are done.</p></details>
+  <details><summary>Can I type in Bangla?</summary><p>This tool uses a basic English font for text you place on the page. For Bangla, Hindi or Arabic, use <a href="/sign-pdf/">Sign PDF</a>.</p></details>
+</section>
 <script>
-pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.0.379/pdf.worker.min.js';
+pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 const { PDFDocument, rgb, StandardFonts } = PDFLib;
 
 /* ---------------- state ---------------- */
@@ -794,7 +802,7 @@ document.getElementById('downloadBtn').addEventListener('click', async ()=>{
     showToast('Something went wrong creating the PDF. Please try again.');
   }finally{
     btn.disabled = false;
-    btn.textContent = '⬇️ Download filled PDF';
+    btn.textContent = 'Download filled PDF';
   }
 });
 

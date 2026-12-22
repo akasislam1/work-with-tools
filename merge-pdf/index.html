@@ -95,23 +95,29 @@
 <meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Merge PDF", "url": "https://workwithtool.com/merge-pdf/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Combine several PDF files into one. Drag to set the order. Free, private and runs in your browser."}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<style>
+.tp .wrap{max-width:900px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I combine PDF files in the right order?", "acceptedAnswer": {"@type": "Answer", "text": "Add at least two PDFs, then drag the handle on the left of each file up or down. The file at the top comes first in the new PDF."}}, {"@type": "Question", "name": "Does merging change the pages?", "acceptedAnswer": {"@type": "Answer", "text": "No. The pages are copied as they are, so text stays sharp and can still be selected."}}, {"@type": "Question", "name": "Can I join only some pages of a file?", "acceptedAnswer": {"@type": "Answer", "text": "Take out the pages you need with Extract Pages first and merge that file. If you want to mix single pages from several PDFs, Organize PDF is quicker."}}, {"@type": "Question", "name": "Can I add a photo to my PDF?", "acceptedAnswer": {"@type": "Answer", "text": "Turn the photo into a PDF page with JPG to PDF, then merge the two files here."}}, {"@type": "Question", "name": "Why is one of my files refused?", "acceptedAnswer": {"@type": "Answer", "text": "It is most likely locked with a password or damaged. Open it with its password, save or print a copy without one, and add that copy."}}, {"@type": "Question", "name": "Are my documents sent anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. They are joined inside your browser, so contracts, bills and certificates stay with you."}}]}</script>
 </head>
-<body>
+<body class="tp">
 <div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>Merge PDF</h1>
+  <p>Join two or more PDFs into one file.</p>
+</header>
 
 <div class="wrap">
-  <header>
-    <div>
-      <h1 data-i18n="title">Merge PDF</h1>
-      <p class="sub" data-i18n="subtitle"></p>
-    </div>
-    <button class="lang" id="langBtn" style="display:none" aria-hidden="true" tabindex="-1" type="button"></button>
-  </header>
+  <button class="lang" id="langBtn" style="display:none" aria-hidden="true" tabindex="-1" type="button"></button>
 
-  <label class="drop" id="drop">
+  <label class="tp-drop tp-shrink drop" id="drop"><i class="tp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5"/><path d="M12 20v-8M8.8 14.8 12 11.6l3.2 3.2"/></svg></i>
     <input type="file" id="fileInput" accept="application/pdf,.pdf" multiple>
-    <strong data-i18n="dropTitle"></strong>
-    <span data-i18n="dropHint"></span>
+    <strong data-i18n="dropTitle">Drop PDF files here, or tap to choose</strong>
+    <span data-i18n="dropHint">You can select multiple files at once</span>
   </label>
 
   <ul class="errors" id="errors" role="alert"></ul>
@@ -119,17 +125,26 @@
   <div id="listSection" class="hidden">
     <div class="listhead">
       <h2 id="listTitle"></h2>
-      <button class="linkbtn" id="clearBtn" type="button" data-i18n="clearAll"></button>
+      <button class="linkbtn" id="clearBtn" type="button" data-i18n="clearAll">Remove all</button>
     </div>
-    <p class="hint" data-i18n="dragHint"></p>
-    <ul id="list"></ul>
+    <p class="hint" data-i18n="dragHint">Drag the ⋮⋮ handle to change the order.</p>
+    <ul id="list" class="tp-list"></ul>
   </div>
-  <p class="empty" id="empty" data-i18n="empty"></p>
+  <p class="empty tp-wait" id="empty" data-i18n="empty">No files yet. Add at least two PDFs to merge.</p>
 
-  <button class="merge" id="mergeBtn" type="button" disabled></button>
+  <button class="merge tp-wait" id="mergeBtn" type="button" disabled></button>
   <div class="status" id="status" aria-live="polite"></div>
 </div>
 
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>How do I combine PDF files in the right order?</summary><p>Add at least two PDFs, then drag the handle on the left of each file up or down. The file at the top comes first in the new PDF.</p></details>
+  <details><summary>Does merging change the pages?</summary><p>No. The pages are copied as they are, so text stays sharp and can still be selected.</p></details>
+  <details><summary>Can I join only some pages of a file?</summary><p>Take out the pages you need with <a href="/extract-pages/">Extract Pages</a> first and merge that file. If you want to mix single pages from several PDFs, <a href="/organize-pdf/">Organize PDF</a> is quicker.</p></details>
+  <details><summary>Can I add a photo to my PDF?</summary><p>Turn the photo into a PDF page with <a href="/jpg-to-pdf/">JPG to PDF</a>, then merge the two files here.</p></details>
+  <details><summary>Why is one of my files refused?</summary><p>It is most likely locked with a password or damaged. Open it with its password, save or print a copy without one, and add that copy.</p></details>
+  <details><summary>Are my documents sent anywhere?</summary><p>No. They are joined inside your browser, so contracts, bills and certificates stay with you.</p></details>
+</section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="script.js"></script>
 <script src="../assets/tools.js"></script>

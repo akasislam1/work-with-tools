@@ -137,28 +137,29 @@
 <meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Remove Pages", "url": "https://workwithtool.com/remove-pages/", "applicationCategory": "Utility", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Delete the pages you don't need from a PDF. Pick pages or type a range. Free, private and runs in your browser."}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I delete pages from a PDF?", "acceptedAnswer": {"@type": "Answer", "text": "Open the PDF, click each page you want to drop, then press Download. You get a new PDF without those pages."}}, {"@type": "Question", "name": "Can I delete many pages at once?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Type them in the box instead of clicking, for example 1, 3, 5-8."}}, {"@type": "Question", "name": "Can I get a deleted page back?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Your original file is not changed, so you can open it again. Before you download, click a page a second time to keep it."}}, {"@type": "Question", "name": "How do I remove blank pages from a scan?", "acceptedAnswer": {"@type": "Answer", "text": "Look through the page pictures, click the empty ones and download. The tool does not pick blank pages by itself, so nothing goes missing by mistake."}}, {"@type": "Question", "name": "Why can I not remove every page?", "acceptedAnswer": {"@type": "Answer", "text": "A PDF needs at least one page. If you want to keep only a few pages from a long file, Extract Pages is faster."}}]}</script>
 </head>
-<body>
+<body class="tp">
 <div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>Remove PDF Pages</h1>
+  <p>Delete the pages you do not need.</p>
+</header>
 
   <div class="container">
-    <header class="app-header">
-      <div>
-        <h1 data-i18n="title"></h1>
-        <p data-i18n="subtitle"></p>
-      </div>
-      <button class="btn" id="langToggle" style="display:none" aria-hidden="true" tabindex="-1" type="button"></button>
-    </header>
+    <button class="btn" id="langToggle" style="display:none" aria-hidden="true" tabindex="-1" type="button"></button>
 
     <!-- Upload view -->
     <section id="uploadView">
-      <div class="dropzone" id="dropzone" tabindex="0" role="button">
-        <h2 data-i18n="dropTitle"></h2>
-        <p data-i18n="dropHint"></p>
-        <button class="btn btn-primary" id="chooseBtn" type="button" data-i18n="chooseFile"></button>
+      <div class="tp-drop dropzone" id="dropzone" tabindex="0" role="button"><i class="tp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5"/><path d="M12 20v-8M8.8 14.8 12 11.6l3.2 3.2"/></svg></i>
+        <h2 data-i18n="dropTitle">Drop your PDF here</h2>
+        <p data-i18n="dropHint">or choose a file from your computer</p>
+        <button class="btn btn-primary" id="chooseBtn" type="button" data-i18n="chooseFile">Choose PDF</button>
         <input type="file" id="fileInput" accept="application/pdf,.pdf" hidden>
       </div>
-      <p class="note" data-i18n="privacyNote"></p>
+      
     </section>
 
     <div id="errorBox" class="message hidden" role="alert"></div>
@@ -171,27 +172,35 @@
           <div class="file-meta" id="fileMeta"></div>
         </div>
         <div class="toolbar-actions">
-          <button class="btn" id="clearBtn" type="button" data-i18n="clearSelection"></button>
-          <button class="btn" id="newFileBtn" type="button" data-i18n="newFile"></button>
-          <button class="btn btn-primary" id="downloadBtn" type="button" data-i18n="download"></button>
+          <button class="btn" id="clearBtn" type="button" data-i18n="clearSelection">Clear selection</button>
+          <button class="btn" id="newFileBtn" type="button" data-i18n="newFile">Choose another file</button>
+          <button class="btn btn-primary" id="downloadBtn" type="button" data-i18n="download">Download</button>
         </div>
       </div>
 
       <div class="panel">
-        <label for="rangeInput" data-i18n="rangeLabel"></label>
+        <label for="rangeInput" data-i18n="rangeLabel">Pages to remove</label>
         <input type="text" id="rangeInput" autocomplete="off" spellcheck="false">
-        <div class="hint" data-i18n="rangeHint"></div>
+        <div class="hint" data-i18n="rangeHint">Separate page numbers with commas and use a hyphen for ranges, like 1, 3, 5-8. You can also click the thumbnails.</div>
         <div class="range-error hidden" id="rangeError" role="alert"></div>
         <div class="count" id="count" aria-live="polite"></div>
       </div>
 
-      <div id="allWarning" class="message warning hidden" role="alert" data-i18n="allSelectedWarning"></div>
+      <div id="allWarning" class="message warning hidden" role="alert" data-i18n="allSelectedWarning">Every page is selected. A PDF needs at least one page, so unselect at least one.</div>
 
       <div class="status" id="status" aria-live="polite"></div>
       <div class="grid" id="grid"></div>
     </section>
   </div>
 
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>How do I delete pages from a PDF?</summary><p>Open the PDF, click each page you want to drop, then press Download. You get a new PDF without those pages.</p></details>
+  <details><summary>Can I delete many pages at once?</summary><p>Yes. Type them in the box instead of clicking, for example 1, 3, 5-8.</p></details>
+  <details><summary>Can I get a deleted page back?</summary><p>Yes. Your original file is not changed, so you can open it again. Before you download, click a page a second time to keep it.</p></details>
+  <details><summary>How do I remove blank pages from a scan?</summary><p>Look through the page pictures, click the empty ones and download. The tool does not pick blank pages by itself, so nothing goes missing by mistake.</p></details>
+  <details><summary>Why can I not remove every page?</summary><p>A PDF needs at least one page. If you want to keep only a few pages from a long file, <a href="/extract-pages/">Extract Pages</a> is faster.</p></details>
+</section>
   <!-- Libraries (loaded from cdnjs, pinned versions) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>

@@ -139,23 +139,29 @@
 <meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Compress PDF", "url": "https://workwithtool.com/compress-pdf/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Make a PDF smaller with light or strong compression. Free, private and runs in your browser."}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<style>
+.tp .wrap{max-width:900px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Should I use Light or Strong?", "acceptedAnswer": {"@type": "Answer", "text": "Use Light if you need to keep selectable text and links. It only packs the file better, so the saving can be small. Use Strong for scans and photo-heavy files. It makes a much smaller file, but every page becomes an image."}}, {"@type": "Question", "name": "How do I get a PDF under 1 MB or 200 KB?", "acceptedAnswer": {"@type": "Answer", "text": "Pick Strong, tick Aim for a target size and type the size you need. The tool lowers the quality step by step until the file is close. A long document may not reach a very small size and still be readable."}}, {"@type": "Question", "name": "Which resolution is best?", "acceptedAnswer": {"@type": "Answer", "text": "100 DPI is fine for reading on a screen. Use 150 DPI if people will print it, and 72 DPI only when size matters most."}}, {"@type": "Question", "name": "Why did my PDF hardly shrink?", "acceptedAnswer": {"@type": "Answer", "text": "The file was probably well packed already, or it is mostly text. Light cannot do much there. Try Strong, or remove pages you do not need."}}, {"@type": "Question", "name": "Can I still copy text after Strong?", "acceptedAnswer": {"@type": "Answer", "text": "No. The page is now a picture. Keep your original file, and use Image to Text if you need the words back later."}}]}</script>
 </head>
-<body>
+<body class="tp">
 <div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>Compress PDF</h1>
+  <p>Make a PDF small enough to email or upload.</p>
+</header>
 
 <div class="wrap">
-  <header>
-    <div>
-      <h1 data-i18n="title">Compress PDF</h1>
-      <p class="sub" data-i18n="subtitle"></p>
-    </div>
-    <button class="lang" id="langBtn" style="display:none" aria-hidden="true" tabindex="-1" type="button"></button>
-  </header>
+  <button class="lang" id="langBtn" style="display:none" aria-hidden="true" tabindex="-1" type="button"></button>
 
-  <label class="drop" id="dropZone">
+  <label class="tp-drop drop" id="dropZone"><i class="tp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5"/><path d="M12 20v-8M8.8 14.8 12 11.6l3.2 3.2"/></svg></i>
     <input type="file" id="fileInput" accept="application/pdf,.pdf">
-    <strong data-i18n="dropTitle"></strong>
-    <span data-i18n="dropHint"></span>
+    <strong data-i18n="dropTitle">Drop a PDF here, or tap to choose</strong>
+    <span data-i18n="dropHint">One file at a time</span>
   </label>
 
   <div class="filecard hidden" id="fileCard">
@@ -163,45 +169,45 @@
       <div class="fname" id="fileName"></div>
       <div class="fmeta" id="fileMeta"></div>
     </div>
-    <button class="btn" id="changeBtn" type="button" data-i18n="change"></button>
+    <button class="btn" id="changeBtn" type="button" data-i18n="change">Choose another file</button>
   </div>
 
   <ul class="errors" id="errors" role="alert"></ul>
 
   <div id="workspace" class="hidden">
     <div class="modes" role="group">
-      <button class="mode" type="button" data-mode="light" data-i18n="modeLight"></button>
-      <button class="mode" type="button" data-mode="strong" data-i18n="modeStrong"></button>
+      <button class="mode" type="button" data-mode="light" data-i18n="modeLight">Light</button>
+      <button class="mode" type="button" data-mode="strong" data-i18n="modeStrong">Strong</button>
     </div>
 
     <div class="panel" data-panel="light">
-      <p class="note" style="margin:0" data-i18n="lightNote"></p>
+      <p class="note" style="margin:0" data-i18n="lightNote">Re-saves the PDF with a more compact internal structure. Text, links and fonts stay exactly as they are. Savings are often small, especially for scanned files or PDFs that are already optimized.</p>
     </div>
 
     <div class="panel hidden" data-panel="strong">
       <div class="warn" role="note">
-        <strong data-i18n="warnTitle"></strong>
-        <span data-i18n="warnText"></span>
+        <strong data-i18n="warnTitle">Text will no longer be selectable.</strong>
+        <span data-i18n="warnText">Strong mode turns every page into an image. You won’t be able to copy or search the text, and links and form fields are removed. Use Light mode if you need to keep the text.</span>
       </div>
 
       <div class="group">
         <label class="field" for="qualityRange"><span id="qualityLabel"></span>: <output id="qualityOut"></output></label>
         <input type="range" id="qualityRange" min="10" max="95" step="5" value="60">
-        <p class="note" data-i18n="qualityNote"></p>
+        <p class="note" data-i18n="qualityNote">Lower quality gives a smaller file but blurrier pages.</p>
       </div>
 
       <div class="group">
-        <div class="field" data-i18n="dpiLabel"></div>
+        <div class="field" data-i18n="dpiLabel">Resolution</div>
         <div class="segs" role="group">
           <button class="seg" type="button" data-dpi="72">72 DPI</button>
           <button class="seg" type="button" data-dpi="100">100 DPI</button>
           <button class="seg" type="button" data-dpi="150">150 DPI</button>
         </div>
-        <p class="note" data-i18n="dpiNote"></p>
+        <p class="note" data-i18n="dpiNote">72 DPI gives the smallest file, 150 DPI the sharpest pages.</p>
       </div>
 
       <div class="group">
-        <label class="check"><input type="checkbox" id="targetChk"><span data-i18n="targetLabel"></span></label>
+        <label class="check"><input type="checkbox" id="targetChk"><span data-i18n="targetLabel">Aim for a target size</span></label>
         <div class="targetrow">
           <input type="number" id="targetValue" min="0" step="any" inputmode="decimal" disabled>
           <select id="targetUnit" disabled aria-label="Unit">
@@ -209,7 +215,7 @@
             <option value="MB" selected>MB</option>
           </select>
         </div>
-        <p class="note" data-i18n="targetNote"></p>
+        <p class="note" data-i18n="targetNote">The tool starts at the quality above and lowers it step by step until the file is close to your target. It isn’t always possible to reach it.</p>
       </div>
     </div>
 
@@ -218,16 +224,16 @@
       <progress id="bar" max="100" value="0" hidden></progress>
       <div class="statusrow">
         <div class="status" id="status" aria-live="polite"></div>
-        <button class="btn hidden" id="cancelBtn" type="button" data-i18n="cancel"></button>
+        <button class="btn hidden" id="cancelBtn" type="button" data-i18n="cancel">Cancel</button>
       </div>
-      <button class="go" id="goBtn" type="button" data-i18n="compress"></button>
+      <button class="go" id="goBtn" type="button" data-i18n="compress">Compress PDF</button>
     </div>
 
     <div class="result hidden" id="result" aria-live="polite">
       <div class="stats">
-        <div class="stat"><div class="v" id="sBefore"></div><div class="k" data-i18n="before"></div></div>
-        <div class="stat"><div class="v" id="sAfter"></div><div class="k" data-i18n="after"></div></div>
-        <div class="stat" id="sSavedBox"><div class="v" id="sSaved"></div><div class="k" data-i18n="saved"></div></div>
+        <div class="stat"><div class="v" id="sBefore"></div><div class="k" data-i18n="before">Before</div></div>
+        <div class="stat"><div class="v" id="sAfter"></div><div class="k" data-i18n="after">After</div></div>
+        <div class="stat" id="sSavedBox"><div class="v" id="sSaved"></div><div class="k" data-i18n="saved">Saved</div></div>
       </div>
       <div id="resultMsgs"></div>
       <button class="go" id="downloadBtn" type="button"></button>
@@ -235,6 +241,14 @@
   </div>
 </div>
 
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>Should I use Light or Strong?</summary><p>Use Light if you need to keep selectable text and links. It only packs the file better, so the saving can be small. Use Strong for scans and photo-heavy files. It makes a much smaller file, but every page becomes an image.</p></details>
+  <details><summary>How do I get a PDF under 1 MB or 200 KB?</summary><p>Pick Strong, tick Aim for a target size and type the size you need. The tool lowers the quality step by step until the file is close. A long document may not reach a very small size and still be readable.</p></details>
+  <details><summary>Which resolution is best?</summary><p>100 DPI is fine for reading on a screen. Use 150 DPI if people will print it, and 72 DPI only when size matters most.</p></details>
+  <details><summary>Why did my PDF hardly shrink?</summary><p>The file was probably well packed already, or it is mostly text. Light cannot do much there. Try Strong, or remove pages you do not need.</p></details>
+  <details><summary>Can I still copy text after Strong?</summary><p>No. The page is now a picture. Keep your original file, and use <a href="/image-to-text/">Image to Text</a> if you need the words back later.</p></details>
+</section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="script.js"></script>

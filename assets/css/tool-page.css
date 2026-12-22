@@ -1,0 +1,77 @@
+/* Shared look of the tool pages. Loaded after each page's own styles; <body class="tp"> turns it on.
+   The colour names below are the ones the pages already use, so one block recolours all of them. */
+.tp{
+  --bg:#fff;--page-bg:#f6f8fd;--card:#fff;--surface:#fff;--panel:#fff;--pn:#fff;
+  --ink:#0c1a3a;--text:#0c1a3a;--tx:#0c1a3a;--fg:#0c1a3a;--ink-900:#0c1a3a;
+  --muted:#506080;--mut:#506080;--mu:#506080;--lab:#506080;--sub:#506080;--ink-soft:#506080;--text-sub:#506080;--ink-600:#506080;--ink-400:#506080;
+  --line:#d9e2f5;--border:#d9e2f5;--bd:#d9e2f5;--ln:#d9e2f5;--card-border:#d9e2f5;--line-200:#d9e2f5;
+  --accent:#1f4bd8;--accent-ink:#fff;--accent-soft:#eef3ff;--primary:#1f4bd8;--primary-dark:#1739a8;--primary-soft:#eef3ff;--primary-light:#1f4bd8;--primary-light-hover:#1739a8;
+  --acc:#1f4bd8;--accfg:#fff;--soft:#eef3ff;--ac:#1f4bd8;--brand:#1f4bd8;--brand-dark:#1739a8;--brand-light:#a5b7ef;--pri:#1f4bd8;--pri-d:#1739a8;--indigo:#1f4bd8;--indigo-dark:#1739a8;--indigo-light:#eef3ff;
+  --seg:#eef3ff;--drop:#fff;--shadow:none;--shadow-card:none;--radius:16px;--r:16px;
+  --font:"Instrument Sans","Hind Siliguri","Noto Sans Bengali",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;margin:0;background:#fff;color:#0c1a3a;font-family:var(--font);
+}
+.tp button,.tp input,.tp select,.tp textarea{font-family:inherit}
+.tp textarea.md-raw{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.tp input[type=range]{accent-color:#1f4bd8}
+
+/* ---------- title ---------- */
+.tp .tp-head{display:block;max-width:900px;margin:0 auto;padding:44px 20px 24px;border:0;background:none;text-align:center}
+.tp .tp-head h1{margin:0;color:#0c1a3a;font-family:"Bricolage Grotesque",var(--font);font-weight:800;font-size:clamp(1.8rem,4vw,2.5rem);line-height:1.1;letter-spacing:-.02em}
+.tp .tp-head p{max-width:60ch;margin:8px auto 0;color:#506080;font-size:1rem;line-height:1.55}
+.tp .tp-head+*,.tp .tp-head~main{padding-top:4px}
+
+/* ---------- the box for choosing files ---------- */
+.tp .tp-drop:not(#_){display:grid;justify-items:center;align-content:center;gap:4px;box-sizing:border-box;width:100%;max-width:860px;min-height:0;margin:0 auto;padding:56px 20px;border:2px dashed #b3c4ee;border-radius:20px;background:#fff;box-shadow:none;color:#506080;font-size:1rem;text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
+.tp .tp-drop[hidden]:not(#_),.tp .tp-drop.hidden:not(#_){display:none!important}
+.tp .tp-drop:not(#_):hover,.tp .tp-drop:not(#_):is(.over,.on,.drag,.dragover,.drag-over){border-color:#1f4bd8;background:#f7f9ff}
+.tp .tp-drop:not(#_):focus-within,.tp .tp-drop:not(#_):focus-visible{outline:3px solid rgba(31,75,216,.4);outline-offset:2px}
+.tp .tp-drop:not(#_) :is(p,span,small,.sub,.dz-sub){margin:0;color:#506080;font-size:1rem}
+.tp .tp-drop:not(#_) :is(h2,h3,strong,b,.dropzone-title,.title,.dz-title,.tp-t){display:block;margin:0;color:#0c1a3a;font-size:1.25rem;font-weight:700;line-height:1.35;letter-spacing:0}
+.tp .tp-drop:not(#_) .btn{margin-top:14px;font-size:1rem}
+.tp .tp-ico{display:grid;place-items:center;width:72px;height:72px;margin:0 0 12px;border-radius:50%;background:#eef3ff;color:#1f4bd8}
+.tp .tp-ico:not(#_) svg{color:#1f4bd8;opacity:1;width:36px;height:36px;margin:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* once files are in, pages that keep the box show it small */
+.tp:has(.tp-list>*) .tp-drop.tp-shrink:not(#_){padding:18px 20px}
+.tp:has(.tp-list>*) .tp-drop.tp-shrink:not(#_) :is(.tp-ico,.types,.tp-hint){display:none}
+.tp:has(.tp-list>*) .tp-drop.tp-shrink:not(#_) :is(strong,b,h3){font-size:1rem}
+/* settings and buttons that make no sense without a file wait for one */
+.tp:not(:has(.tp-list>*)) .tp-wait{display:none!important}
+
+/* ---------- buttons, switches, cards ---------- */
+.tp :is(.btn-primary,.btn.primary,.btn.pri,.pri,.btn-dark,.btn-orange,.primary-btn,.merge,.split:not(div),.go):not(.icon-btn){border-color:#1f4bd8;background:#1f4bd8;color:#fff}
+.tp :is(.btn-primary,.btn.primary,.btn.pri,.pri,.btn-dark,.btn-orange,.primary-btn,.merge,.split:not(div),.go):hover:not(:disabled){background:#1739a8;color:#fff}
+.tp :is(.btn-primary,.btn.primary,.btn.pri,.pri,.primary-btn):disabled{background:#1f4bd8;color:#fff;opacity:.45}
+.tp :is(.merge,button.split,.go,.primary-btn){display:block;width:auto;min-width:260px;margin-left:auto;margin-right:auto;padding:15px 34px;border-radius:999px;font-size:1.08rem;font-weight:700}
+.tp .actionbar{background:#fff}
+
+/* ---------- questions ---------- */
+.tp-faq{max-width:900px;margin:0 auto;padding:72px 20px 0;box-sizing:border-box;color:#0c1a3a;font-family:"Instrument Sans","Hind Siliguri",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:1rem;line-height:1.55;text-align:left}
+.tp-faq h2{margin:0 0 6px;color:#0c1a3a;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:1.4rem;font-weight:700;letter-spacing:-.02em}
+.tp-faq details{padding:14px 0;border:0;border-bottom:1px solid #d9e2f5;border-radius:0;background:none}
+.tp-faq summary{color:#0c1a3a;font-size:1rem;font-weight:600;cursor:pointer}
+.tp-faq summary:focus-visible{outline:3px solid rgba(31,75,216,.4);outline-offset:2px}
+.tp-faq :is(p,ol,ul){max-width:70ch;margin:8px 0 0;color:#27365a}
+.tp-faq :is(ol,ul){padding-left:1.3em}
+.tp-faq li{margin:4px 0}
+.tp-faq .tp-tbl{margin-top:10px;overflow-x:auto}
+.tp-faq table{width:100%;border-collapse:collapse;font-size:.92rem}
+.tp-faq :is(th,td){padding:9px 10px;border-bottom:1px solid #d9e2f5;text-align:left;vertical-align:top}
+.tp-faq th{color:#506080;font-weight:600}
+
+/* ---------- foldable section on long pages ---------- */
+.tp .tp-fold{border:1px solid #d9e2f5;border-radius:16px;background:#fff}
+.tp .tp-fold>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;font-size:1.05rem;font-weight:700;list-style:none;cursor:pointer}
+.tp .tp-fold>summary::-webkit-details-marker{display:none}
+.tp .tp-fold>summary small{display:block;color:#506080;font-size:.9rem;font-weight:400}
+.tp .tp-fold>summary::after{content:"";flex:none;width:9px;height:9px;margin-right:4px;border-right:2px solid #506080;border-bottom:2px solid #506080;transform:rotate(45deg);transition:transform .15s}
+.tp .tp-fold[open]>summary::after{transform:rotate(-135deg)}
+.tp .tp-fold>:not(summary){margin:0 18px 18px}
+
+@media (max-width:640px){
+  .tp .tp-head{padding:28px 16px 18px}
+  .tp .tp-drop:not(#_){padding:40px 16px}
+  .tp :is(.merge,button.split,.go,.primary-btn){width:100%}
+  .tp-faq{padding:56px 16px 0}
+}
+@media (prefers-reduced-motion:reduce){.tp .tp-drop:not(#_),.tp .tp-fold>summary::after{transition:none}}

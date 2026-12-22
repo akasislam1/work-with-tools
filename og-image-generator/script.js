@@ -1734,7 +1734,7 @@
   /* =========================================================== audit of the live page */
   function renderAudit() {
     if (!page) { $('#audit').hidden = true; $('#auditEmpty').hidden = false; return; }
-    $('#audit').hidden = false; $('#auditEmpty').hidden = true;
+    $('#audit').hidden = false; $('#auditEmpty').hidden = true; $('#auditCard').open = true;
     var m = page.meta, items = [], score = 0, max = 0;
     function add(w, kind, t, d) { max += w; score += kind === 'ok' ? w : kind === 'warn' ? w * 0.5 : kind === 'info' ? w : 0; items.push(checkLi(kind, t, d)); }
     function code(s) { return '<code>' + esc(s) + '</code>'; }

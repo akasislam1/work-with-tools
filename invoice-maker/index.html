@@ -24,20 +24,22 @@
 <meta property="og:url" content="https://workwithtool.com/invoice-maker/">
 <meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<style>
+.tp .im{background:#fff}
+.tp .im-privacy{display:block}
+.tp .im-privacy svg{display:inline-block;vertical-align:-3px;margin-right:6px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What should an invoice include?", "acceptedAnswer": {"@type": "Answer", "text": "Your name and contact details, the client's name, an invoice number, the date and due date, each item with quantity and price, tax if you charge it, the total, and how to pay you."}}, {"@type": "Question", "name": "What is the difference between an invoice and a quotation?", "acceptedAnswer": {"@type": "Answer", "text": "A quotation tells the client the price before the work starts. An invoice asks for payment after they agree or after you deliver. When a quotation is accepted, you can turn it into an invoice here without typing it again."}}, {"@type": "Question", "name": "Can I make invoices in Bangla?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The document can be in English or Bangla, and the total can be written in words."}}, {"@type": "Question", "name": "Where are my invoices saved?", "acceptedAnswer": {"@type": "Answer", "text": "Only in this browser on this device. If you clear your browser data they are gone, so use More, then Back up all data, to keep a copy or move them to another computer."}}, {"@type": "Question", "name": "Is there a watermark?", "acceptedAnswer": {"@type": "Answer", "text": "No. The PDF carries only your own logo and details."}}, {"@type": "Question", "name": "How can I send it to a client?", "acceptedAnswer": {"@type": "Answer", "text": "Download the PDF and attach it to an email or a message. The More menu also has a print option, an image download and ready email and WhatsApp messages."}}]}</script>
 </head>
-<body>
+<body class="tp">
 <div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>Invoice &amp; Quotation Maker</h1>
+  <p>Fill in the details and download a clean PDF.</p>
+</header>
 
 <main class="im" id="app">
-  <header class="im-head">
-    <div>
-      <h1>Invoice &amp; Quotation Maker</h1>
-      <p class="im-sub">Professional invoices, quotations, receipts and more, ready as a PDF in seconds. Free, no sign-up, and nothing leaves your browser.</p>
-    </div>
-    <ul class="im-perks" aria-label="Highlights">
-      <li>No watermark</li><li>English &amp; বাংলা</li><li>Saved on your device</li>
-    </ul>
-  </header>
 
   <!-- ===== Toolbar ===== -->
   <div class="im-toolbar">
@@ -198,7 +200,7 @@
       </details>
 
       <!-- Totals -->
-      <details class="im-card" open data-hide-if="settings.hidePrices">
+      <details class="im-card" data-hide-if="settings.hidePrices">
         <summary><span class="im-step">5</span>Tax, discount &amp; totals</summary>
         <div class="im-body">
           <div class="im-f"><span>Tax</span>
@@ -389,6 +391,15 @@
 <div class="im-toast" id="toast" role="status" aria-live="polite"></div>
 <div id="printRoot" aria-hidden="true"></div>
 
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>What should an invoice include?</summary><p>Your name and contact details, the client's name, an invoice number, the date and due date, each item with quantity and price, tax if you charge it, the total, and how to pay you.</p></details>
+  <details><summary>What is the difference between an invoice and a quotation?</summary><p>A quotation tells the client the price before the work starts. An invoice asks for payment after they agree or after you deliver. When a quotation is accepted, you can turn it into an invoice here without typing it again.</p></details>
+  <details><summary>Can I make invoices in Bangla?</summary><p>Yes. The document can be in English or Bangla, and the total can be written in words.</p></details>
+  <details><summary>Where are my invoices saved?</summary><p>Only in this browser on this device. If you clear your browser data they are gone, so use More, then Back up all data, to keep a copy or move them to another computer.</p></details>
+  <details><summary>Is there a watermark?</summary><p>No. The PDF carries only your own logo and details.</p></details>
+  <details><summary>How can I send it to a client?</summary><p>Download the PDF and attach it to an email or a message. The More menu also has a print option, an image download and ready email and WhatsApp messages.</p></details>
+</section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/lz-string/1.5.0/lz-string.min.js"></script>

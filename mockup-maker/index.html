@@ -15,7 +15,6 @@
 <link rel="stylesheet" href="../assets/site.css">
 <style>
 :root{--ac:#1f4bd8;--bg:#f4f6fb;--pn:#fff;--tx:#12151f;--mu:#667086;--ln:#e0e4ef;--ck1:#fff;--ck2:#eceff6}
-@media(prefers-color-scheme:dark){:root{--ac:#6f93ff;--bg:#0e1017;--pn:#161a24;--tx:#eceef7;--mu:#9199ae;--ln:#2a2f3e;--ck1:#1b1f2b;--ck2:#222736}}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 header{max-width:1320px;margin:0 auto;padding:22px 20px 8px}
@@ -56,13 +55,23 @@ label.ck{display:flex;gap:8px;align-items:center;font-size:14px}
 <meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Mockup Maker", "url": "https://workwithtool.com/mockup-maker/", "applicationCategory": "Utility", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Put your design on a phone, laptop, browser window, framed poster, T-shirt or mug. Free, runs in your browser, no uploads."}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<style>
+.more{display:grid;gap:16px}
+.tp header+main{padding-bottom:0}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What picture size should I use?", "acceptedAnswer": {"@type": "Answer", "text": "Match the shape of the item. A tall phone screenshot suits the phone and a wide one suits the laptop and browser. About 1500 pixels or more on the long side stays sharp when you export at 2x."}}, {"@type": "Question", "name": "How do I put a logo on a T-shirt without a white box?", "acceptedAnswer": {"@type": "Answer", "text": "Use a PNG with a transparent background. If your logo has a background, take it off with Background Remover first."}}, {"@type": "Question", "name": "My design is cut off. How do I fix it?", "acceptedAnswer": {"@type": "Answer", "text": "Open More options and change Image fit, so the whole picture is shown."}}, {"@type": "Question", "name": "Can I save the mockup without a background?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Pick the transparent background under More options and download as PNG or WebP. JPG cannot be transparent."}}, {"@type": "Question", "name": "Can I use the mockups in my shop or portfolio?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. They have no watermark. Make sure you have the right to use the design you put on them."}}, {"@type": "Question", "name": "Which size suits social media?", "acceptedAnswer": {"@type": "Answer", "text": "Use 1:1 or 4:5 for a feed post, 9:16 for a story and 16:9 for a presentation or video cover. Export at 2x for a sharp result."}}]}</script>
 </head>
-<body>
+<body class="tp">
 <div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
-<header>
-<h1>Mockup Maker</h1>
-<p>Place your design on a phone, laptop, browser window, framed poster, T-shirt or mug. Free, no sign-up, and your files never leave your device.</p>
+<header class="tp-head">
+  <h1>Mockup Maker</h1>
+  <p>See your design on a phone, laptop, shirt, mug or poster.</p>
 </header>
+
 <main>
 <section class="stage" aria-label="Preview">
 <div class="cvwrap"><canvas id="cv" role="img" aria-label="Mockup preview"></canvas></div>
@@ -73,15 +82,19 @@ label.ck{display:flex;gap:8px;align-items:center;font-size:14px}
 <div class="drop" id="drop" tabindex="0" role="button">Drop an image, click to choose, or paste (Ctrl+V)</div>
 <input type="file" id="file" accept="image/*" hidden>
 </div>
-<div class="sec"><b>Image fit</b><div class="chips" id="fits"></div></div>
 <div class="sec" data-t="phone laptop poster shirt mug"><b>Color</b><div class="sws" id="cols"></div></div>
 <div class="sec" data-t="browser" style="display:grid;gap:8px"><b>Browser window</b>
 <input type="text" id="url" value="yourbrand.com" aria-label="Address bar text">
 <label class="ck"><input type="checkbox" id="dark"> Dark window</label></div>
+<details class="tp-fold"><summary>More options</summary>
+<div class="more">
 <div class="sec" data-t="shirt mug"><b>Print position</b><div id="pr" style="display:grid;gap:8px"></div></div>
+<div class="sec"><b>Image fit</b><div class="chips" id="fits"></div></div>
 <div class="sec"><b>Canvas</b>
 <div class="two"><select id="asp" aria-label="Canvas size"></select><div class="sws" id="bgs"></div></div></div>
 <div class="sec"><b>Scene</b><div id="sc" style="display:grid;gap:8px"></div></div>
+</div>
+</details>
 <div class="sec"><b>Export</b>
 <div class="two" style="margin-bottom:8px"><select id="fmt" aria-label="Format"><option value="png">PNG (transparent ok)</option><option value="jpg">JPG</option><option value="webp">WebP</option></select>
 <select id="res" aria-label="Quality"><option value="1">1x</option><option value="2" selected>2x</option><option value="3">3x (largest)</option></select></div>
@@ -89,6 +102,15 @@ label.ck{display:flex;gap:8px;align-items:center;font-size:14px}
 <p class="note" id="msg" aria-live="polite" style="margin-top:8px">Tip: use a PNG with a transparent background for the T-shirt and mug.</p></div>
 </aside>
 </main>
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>What picture size should I use?</summary><p>Match the shape of the item. A tall phone screenshot suits the phone and a wide one suits the laptop and browser. About 1500 pixels or more on the long side stays sharp when you export at 2x.</p></details>
+  <details><summary>How do I put a logo on a T-shirt without a white box?</summary><p>Use a PNG with a transparent background. If your logo has a background, take it off with <a href="/background-remover/">Background Remover</a> first.</p></details>
+  <details><summary>My design is cut off. How do I fix it?</summary><p>Open More options and change Image fit, so the whole picture is shown.</p></details>
+  <details><summary>Can I save the mockup without a background?</summary><p>Yes. Pick the transparent background under More options and download as PNG or WebP. JPG cannot be transparent.</p></details>
+  <details><summary>Can I use the mockups in my shop or portfolio?</summary><p>Yes. They have no watermark. Make sure you have the right to use the design you put on them.</p></details>
+  <details><summary>Which size suits social media?</summary><p>Use 1:1 or 4:5 for a feed post, 9:16 for a story and 16:9 for a presentation or video cover. Export at 2x for a sharp result.</p></details>
+</section>
 <script>
 (()=>{
 const $=s=>document.querySelector(s),cv=$('#cv');

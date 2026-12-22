@@ -134,28 +134,29 @@
 <meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Add Page Numbers", "url": "https://workwithtool.com/add-page-numbers/", "applicationCategory": "Utility", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Number the pages of a PDF. Choose position, format, start number and color. Free, private and runs in your browser."}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I skip the cover page?", "acceptedAnswer": {"@type": "Answer", "text": "Set Start numbering from page to 2 and keep Starting number at 1. The cover stays clean and the next page gets number 1."}}, {"@type": "Question", "name": "Which styles can I use?", "acceptedAnswer": {"@type": "Answer", "text": "A plain number, the word Page with the number, a number with the total such as 1 / 10, or Page 1 of 10."}}, {"@type": "Question", "name": "Where can the number go?", "acceptedAnswer": {"@type": "Answer", "text": "At the top or bottom, and at the left, center or right. Bottom center is the usual place for reports and assignments."}}, {"@type": "Question", "name": "Can I continue numbers from another file?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. If the first part ends at page 24, set Starting number to 25 for the second part."}}, {"@type": "Question", "name": "What if the PDF already has page numbers?", "acceptedAnswer": {"@type": "Answer", "text": "The new numbers are added on top and the old ones stay. Pick another position, or trim the old ones away with Crop PDF first."}}, {"@type": "Question", "name": "Should I add numbers before or after merging?", "acceptedAnswer": {"@type": "Answer", "text": "After. Merge the PDFs first so the numbers run from the first page to the last."}}]}</script>
 </head>
-<body>
+<body class="tp">
 <div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>Add Page Numbers</h1>
+  <p>Number the pages of a PDF, starting where you like.</p>
+</header>
 
   <div class="container">
-    <header class="app-header">
-      <div>
-        <h1 data-i18n="title"></h1>
-        <p data-i18n="subtitle"></p>
-      </div>
-      <button class="btn" id="langToggle" style="display:none" aria-hidden="true" tabindex="-1" type="button"></button>
-    </header>
+    <button class="btn" id="langToggle" style="display:none" aria-hidden="true" tabindex="-1" type="button"></button>
 
     <!-- Upload view -->
     <section id="uploadView">
-      <div class="dropzone" id="dropzone" tabindex="0" role="button">
-        <h2 data-i18n="dropTitle"></h2>
-        <p data-i18n="dropHint"></p>
-        <button class="btn btn-primary" id="chooseBtn" type="button" data-i18n="chooseFile"></button>
+      <div class="tp-drop dropzone" id="dropzone" tabindex="0" role="button"><i class="tp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5"/><path d="M12 20v-8M8.8 14.8 12 11.6l3.2 3.2"/></svg></i>
+        <h2 data-i18n="dropTitle">Drop your PDF here</h2>
+        <p data-i18n="dropHint">or choose a file from your computer</p>
+        <button class="btn btn-primary" id="chooseBtn" type="button" data-i18n="chooseFile">Choose PDF</button>
         <input type="file" id="fileInput" accept="application/pdf,.pdf" hidden>
       </div>
-      <p class="note" data-i18n="privacyNote"></p>
+      
     </section>
 
     <div id="errorBox" class="message hidden" role="alert"></div>
@@ -168,8 +169,8 @@
           <div class="file-meta" id="fileMeta"></div>
         </div>
         <div class="toolbar-actions">
-          <button class="btn" id="newFileBtn" type="button" data-i18n="newFile"></button>
-          <button class="btn btn-primary" id="downloadBtn" type="button" data-i18n="download"></button>
+          <button class="btn" id="newFileBtn" type="button" data-i18n="newFile">Choose another file</button>
+          <button class="btn btn-primary" id="downloadBtn" type="button" data-i18n="download">Download</button>
         </div>
       </div>
       <div class="status" id="status" aria-live="polite"></div>
@@ -177,31 +178,31 @@
       <div class="layout">
         <div class="panel">
           <div class="field">
-            <span class="label" id="posLabel" data-i18n="position"></span>
+            <span class="label" id="posLabel" data-i18n="position">Number position</span>
             <div class="pos-picker" id="posPicker" role="radiogroup" aria-labelledby="posLabel"></div>
           </div>
           <div class="field">
-            <label for="format" data-i18n="format"></label>
+            <label for="format" data-i18n="format">Format</label>
             <select id="format"></select>
           </div>
           <div class="row">
             <div class="field">
-              <label for="startNumber" data-i18n="startNumber"></label>
+              <label for="startNumber" data-i18n="startNumber">Starting number</label>
               <input type="number" id="startNumber" min="0" step="1" value="1">
             </div>
             <div class="field">
-              <label for="startPage" data-i18n="startPage"></label>
+              <label for="startPage" data-i18n="startPage">Start numbering from page</label>
               <input type="number" id="startPage" min="1" step="1" value="1">
             </div>
           </div>
-          <div class="hint" data-i18n="startPageHint"></div>
+          <div class="hint" data-i18n="startPageHint">Pages before this one get no number (for example, a cover page).</div>
           <div class="row">
             <div class="field">
-              <label for="fontSize" data-i18n="fontSize"></label>
+              <label for="fontSize" data-i18n="fontSize">Font size</label>
               <input type="number" id="fontSize" min="6" max="72" step="1" value="12">
             </div>
             <div class="field">
-              <label for="color" data-i18n="color"></label>
+              <label for="color" data-i18n="color">Color</label>
               <input type="color" id="color" value="#000000">
             </div>
           </div>
@@ -218,6 +219,15 @@
     </section>
   </div>
 
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>How do I skip the cover page?</summary><p>Set Start numbering from page to 2 and keep Starting number at 1. The cover stays clean and the next page gets number 1.</p></details>
+  <details><summary>Which styles can I use?</summary><p>A plain number, the word Page with the number, a number with the total such as 1 / 10, or Page 1 of 10.</p></details>
+  <details><summary>Where can the number go?</summary><p>At the top or bottom, and at the left, center or right. Bottom center is the usual place for reports and assignments.</p></details>
+  <details><summary>Can I continue numbers from another file?</summary><p>Yes. If the first part ends at page 24, set Starting number to 25 for the second part.</p></details>
+  <details><summary>What if the PDF already has page numbers?</summary><p>The new numbers are added on top and the old ones stay. Pick another position, or trim the old ones away with <a href="/crop-pdf/">Crop PDF</a> first.</p></details>
+  <details><summary>Should I add numbers before or after merging?</summary><p>After. <a href="/merge-pdf/">Merge the PDFs</a> first so the numbers run from the first page to the last.</p></details>
+</section>
   <!-- Libraries (loaded from cdnjs, pinned versions) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>

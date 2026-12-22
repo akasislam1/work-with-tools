@@ -247,40 +247,41 @@
 <meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Scan to PDF", "url": "https://workwithtool.com/scan-to-pdf/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Scan documents to PDF right in your browser. Auto edge detection, perspective correction, B&amp;W enhance filters, multi-page — free, no upload, no sign-up."}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<style>
+.tp .btn-dark{border:1px solid #d9e2f5!important;background:#fff;color:#0c1a3a}
+.tp .btn-dark:hover:not(:disabled){background:#eef3ff;color:#0c1a3a}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I scan a document with my phone?", "acceptedAnswer": {"@type": "Answer", "text": "Open this page on your phone and press Use Camera, or take photos first and choose them. The edges of the paper are found for you and the page is made straight."}}, {"@type": "Question", "name": "How should I take the photo?", "acceptedAnswer": {"@type": "Answer", "text": "Put the paper on a darker table, hold the phone straight above it and use even light. Keep all four corners in the picture and keep your shadow off the page."}}, {"@type": "Question", "name": "The edges are wrong. How do I fix them?", "acceptedAnswer": {"@type": "Answer", "text": "Open the page and drag the four corner dots to the corners of the paper. Auto-detect edges tries again, and Reset to full photo uses the whole picture."}}, {"@type": "Question", "name": "Which filter should I use?", "acceptedAnswer": {"@type": "Answer", "text": "Enhance suits most papers. Black & white gives a crisp page and hides light shadows. Use Original color for photos, ID cards and colored stamps."}}, {"@type": "Question", "name": "Can I put many pages in one PDF?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Add as many photos as you need and each one becomes a page."}}, {"@type": "Question", "name": "Can I search or copy the text in the scan?", "acceptedAnswer": {"@type": "Answer", "text": "Not directly, because each page is a picture. Read the text with Image to Text."}}]}</script>
 </head>
-<body>
+<body class="tp">
 
 <div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
-
-<section class="intro">
-  <div class="wrap">
-    <h1>Scan to PDF</h1>
-    <p>Turn photos of documents into clean, straight PDF pages. Auto-detects edges, fixes perspective, and can turn any photo into a crisp black-and-white scan — all in your browser. Nothing is uploaded.</p>
-    <div class="trust-row">
-      <span>🔒 Files never leave your device</span>
-      <span>📐 Perspective correction</span>
-      <span>⚡ Multi-page, free</span>
-    </div>
-  </div>
-</section>
+<header class="tp-head">
+  <h1>Scan to PDF</h1>
+  <p>Turn photos of paper into clean PDF pages.</p>
+</header>
 
 <main>
 
-  <div class="intake" id="intake">
+  <div class="tp-drop tp-shrink intake" id="intake"><i class="tp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5"/><path d="M12 20v-8M8.8 14.8 12 11.6l3.2 3.2"/></svg></i>
     <strong id="intakeTitle">Drop photos here, choose files, or use your camera</strong>
     <span class="hint">JPG, PNG, WEBP · multiple pages at once</span>
     <div class="intake-buttons">
-      <button class="btn btn-primary" id="btnChooseFiles">📁 Choose Images</button>
-      <button class="btn btn-dark" id="btnUseCamera">📷 Use Camera</button>
+      <button class="btn btn-primary" id="btnChooseFiles">Choose images</button>
+      <button class="btn btn-dark" id="btnUseCamera">Use camera</button>
     </div>
     <input type="file" id="fileInput" accept="image/*" multiple>
   </div>
 
-  <div id="emptyState" class="empty-state">No pages added yet.</div>
+  <div id="emptyState" class="empty-state tp-wait">No pages added yet.</div>
 
-  <div class="pages-grid" id="pagesGrid"></div>
+  <div class="pages-grid tp-list" id="pagesGrid"></div>
 
-  <div class="settings-panel">
+  <div class="settings-panel tp-wait">
     <div class="field">
       <label>Page size</label>
       <select id="pageSize">
@@ -317,8 +318,8 @@
   </div>
 
   <div class="action-row">
-    <button class="btn btn-primary" id="btnCreatePdf" disabled>Create PDF</button>
-    <button class="btn btn-secondary" id="btnClearAll" disabled>Clear all</button>
+    <button class="btn btn-primary tp-wait" id="btnCreatePdf" disabled>Create PDF</button>
+    <button class="btn btn-secondary tp-wait" id="btnClearAll" disabled>Clear all</button>
     <span class="status-line" id="statusLine"></span>
   </div>
 
@@ -341,7 +342,7 @@
         <div class="corner-dot" id="dotBL" data-corner="3"></div>
       </div>
       <div class="editor-controls">
-        <button class="btn btn-secondary btn-sm" id="btnAutoDetect">🪄 Auto-detect edges</button>
+        <button class="btn btn-secondary btn-sm" id="btnAutoDetect">Auto-detect edges</button>
         <button class="btn btn-secondary btn-sm" id="btnResetCrop">Reset to full photo</button>
         <button class="btn btn-secondary btn-sm" id="btnRotateLeft">↺ Rotate</button>
         <button class="btn btn-secondary btn-sm" id="btnRotateRight">↻ Rotate</button>
@@ -387,8 +388,8 @@
       <p style="font-size:13px;color:var(--muted);margin:0;">Line the document up inside the frame, hold steady, then capture. You can fine-tune the crop after.</p>
     </div>
     <div class="modal-foot" style="justify-content:space-between;">
-      <button class="btn btn-secondary" id="btnSwitchCamera">🔄 Switch camera</button>
-      <button class="btn btn-dark" id="btnCapture">⬤ Capture page</button>
+      <button class="btn btn-secondary" id="btnSwitchCamera">Switch camera</button>
+      <button class="btn btn-dark" id="btnCapture">Capture page</button>
     </div>
   </div>
 </div>
@@ -398,6 +399,15 @@
   <div id="processingLabel" style="font-size:14px;color:var(--muted);font-weight:600;">Building your PDF…</div>
 </div>
 
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>How do I scan a document with my phone?</summary><p>Open this page on your phone and press Use Camera, or take photos first and choose them. The edges of the paper are found for you and the page is made straight.</p></details>
+  <details><summary>How should I take the photo?</summary><p>Put the paper on a darker table, hold the phone straight above it and use even light. Keep all four corners in the picture and keep your shadow off the page.</p></details>
+  <details><summary>The edges are wrong. How do I fix them?</summary><p>Open the page and drag the four corner dots to the corners of the paper. Auto-detect edges tries again, and Reset to full photo uses the whole picture.</p></details>
+  <details><summary>Which filter should I use?</summary><p>Enhance suits most papers. Black &amp; white gives a crisp page and hides light shadows. Use Original color for photos, ID cards and colored stamps.</p></details>
+  <details><summary>Can I put many pages in one PDF?</summary><p>Yes. Add as many photos as you need and each one becomes a page.</p></details>
+  <details><summary>Can I search or copy the text in the scan?</summary><p>Not directly, because each page is a picture. Read the text with <a href="/image-to-text/">Image to Text</a>.</p></details>
+</section>
 <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.2/dist/jspdf.umd.min.js"></script>
 <script>
 (function(){

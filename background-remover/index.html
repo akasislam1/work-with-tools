@@ -16,16 +16,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f3f5fb;--panel:#fff;--ink:#0f1a33;--mut:#5b6785;--line:#dce2f0;--acc:#1f4bd8;--acc2:#1639a8}
-@media(prefers-color-scheme:dark){:root{--bg:#0c1222;--panel:#151d33;--ink:#e8edfb;--mut:#98a4c4;--line:#27314f;--acc:#5b82ff;--acc2:#9db4ff}}
 *{box-sizing:border-box}html,body{margin:0}
 body{font:15px/1.5 Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
-header{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;padding:16px 24px;border-bottom:1px solid var(--line);background:var(--panel)}
-header{justify-content:space-between;align-items:center}.brand{display:flex;gap:10px;align-items:center;color:var(--ink);text-decoration:none;font-weight:800;font-size:18px}.logo{width:30px;height:30px;border-radius:8px;background:#1f4bd8;color:#fff;display:grid;place-items:center;font-weight:800}header h1{margin:0;font-size:18px;font-weight:800;letter-spacing:-.01em}.hl{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.hl a{color:var(--acc);font-weight:600;font-size:13px;text-decoration:none}.hl a.pm{background:var(--acc);color:#fff;padding:7px 12px;border-radius:8px}
-header p{margin:0;color:var(--mut);font-size:13px}
 main{display:grid;grid-template-columns:250px minmax(0,1fr) 300px;gap:16px;padding:16px 24px}
 @media(max-width:980px){main{grid-template-columns:1fr;padding:12px}}
-section{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
-h2{font-size:14px;margin:14px 0 8px;font-weight:800}h2:first-child{margin-top:0}
+main>section{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+main h2{font-size:14px;margin:14px 0 8px;font-weight:800}main h2:first-child{margin-top:0}
 #drop{display:block;border:2px dashed var(--line);border-radius:8px;padding:22px 10px;text-align:center;cursor:pointer;color:var(--mut)}
 #drop.on,#drop:hover{border-color:var(--acc);color:var(--acc)}
 #drop b{display:block;color:var(--ink);font-size:15px}
@@ -46,7 +42,6 @@ button,select,input[type=color]{font:inherit}
 .btn:disabled{opacity:.45;cursor:default}
 button:focus-visible,input:focus-visible,select:focus-visible,#drop:focus-within{outline:2px solid var(--acc);outline-offset:2px}
 #stage{min-height:340px;display:grid;place-items:center;border-radius:8px;overflow:hidden;background:conic-gradient(#d9dee2 25%,#fff 0 50%,#d9dee2 0 75%,#fff 0) 0 0/20px 20px}
-@media(prefers-color-scheme:dark){#stage{background:conic-gradient(#2a343c 25%,#222b32 0 50%,#2a343c 0 75%,#222b32 0) 0 0/20px 20px}}
 #view{max-width:100%;max-height:72vh;display:block;touch-action:none}
 #view.brush{cursor:crosshair}
 .empty{color:var(--mut);padding:40px;text-align:center}
@@ -61,15 +56,33 @@ button:focus-visible,input:focus-visible,select:focus-visible,#drop:focus-within
 <meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Background Remover", "url": "https://workwithtool.com/background-remover/", "applicationCategory": "Utility", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Remove image backgrounds in your browser with a high-resolution AI model. No upload, no sign-up. Batch, brush touch-up, shadows, new backgrounds, PNG/JPG/WebP."}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<style>
+.tp:not(:has(#q>*)) main{display:block}
+.tp:not(:has(#q>*)) main>section:not(:first-child),.tp:not(:has(#q>*)) main>section>h2{display:none}
+.tp:not(:has(#q>*)) main>section{padding:0;border:0;text-align:center}
+.tp:not(:has(#q>*)) #prog{max-width:320px;margin:16px auto 0}
+.tp:has(#q>*) main{max-width:1320px;margin:0 auto}
+.tp main>section{border-radius:16px}
+.tp #status,.tp .eng{font-size:.9rem}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does it take a while the first time?", "acceptedAnswer": {"@type": "Answer", "text": "The cutout is made by an AI model that runs on your own device. The quick model is about 44 MB and is downloaded once. After that your browser keeps it and starts much faster."}}, {"@type": "Question", "name": "How do I fix a spot the AI got wrong?", "acceptedAnswer": {"@type": "Answer", "text": "Pick Erase and brush over leftover background, or pick Restore and brush over a part that should have stayed. Hold to see original helps you compare."}}, {"@type": "Question", "name": "Can I put a new background behind the cutout?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Keep it transparent, pick a solid color, add your own image, or blur the original background. You can also add a soft drop shadow."}}, {"@type": "Question", "name": "How do I make product photos for an online shop?", "acceptedAnswer": {"@type": "Answer", "text": "Set the background to white, tick Crop to subject, choose Square 1:1 and leave some padding. Add all your products together and download them as one ZIP."}}, {"@type": "Question", "name": "What photos give the cleanest edges?", "acceptedAnswer": {"@type": "Answer", "text": "Sharp photos with good light and a background in a different color from the subject. For hair and fur, keep Edge refinement on. Use Feather if the edge looks too hard."}}, {"@type": "Question", "name": "Which format keeps the background transparent?", "acceptedAnswer": {"@type": "Answer", "text": "PNG and WebP do. JPG cannot be transparent, so use it only with a color or image background."}}]}</script>
 </head>
-<body>
+<body class="tp">
 <div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
-<header><h1>Background Remover</h1><p>Free, no sign-up. Your photos never leave your device.</p></header>
+<header class="tp-head">
+  <h1>Background Remover</h1>
+  <p>Cut out people, products and pets in one step.</p>
+</header>
+
 <main>
 <section>
   <h2>Images</h2>
-  <label id="drop"><b>Drop, paste or choose images</b>JPG, PNG, WebP. Batch supported.<input id="file" type="file" accept="image/*" multiple hidden></label>
-  <ul id="q"></ul>
+  <label id="drop" class="tp-drop tp-shrink"><i class="tp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5"/><path d="M12 20v-8M8.8 14.8 12 11.6l3.2 3.2"/></svg></i><b>Drop, paste or choose images</b><span class="tp-hint">JPG, PNG or WebP. You can add many at once.</span><input id="file" type="file" accept="image/*" multiple hidden></label>
+  <ul id="q" class="tp-list"></ul>
   <div id="prog"><div id="bar"></div></div><div id="status">Waiting for an image.</div><div class="eng" id="eng">Starting the quick engine…</div>
 </section>
 <section>
@@ -105,6 +118,15 @@ button:focus-visible,input:focus-visible,select:focus-visible,#drop:focus-within
   <button class="btn alt" id="zip" disabled>Download all (ZIP)</button>
 </section>
 </main>
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>Why does it take a while the first time?</summary><p>The cutout is made by an AI model that runs on your own device. The quick model is about 44 MB and is downloaded once. After that your browser keeps it and starts much faster.</p></details>
+  <details><summary>How do I fix a spot the AI got wrong?</summary><p>Pick Erase and brush over leftover background, or pick Restore and brush over a part that should have stayed. Hold to see original helps you compare.</p></details>
+  <details><summary>Can I put a new background behind the cutout?</summary><p>Yes. Keep it transparent, pick a solid color, add your own image, or blur the original background. You can also add a soft drop shadow.</p></details>
+  <details><summary>How do I make product photos for an online shop?</summary><p>Set the background to white, tick Crop to subject, choose Square 1:1 and leave some padding. Add all your products together and download them as one ZIP.</p></details>
+  <details><summary>What photos give the cleanest edges?</summary><p>Sharp photos with good light and a background in a different color from the subject. For hair and fur, keep Edge refinement on. Use Feather if the edge looks too hard.</p></details>
+  <details><summary>Which format keeps the background transparent?</summary><p>PNG and WebP do. JPG cannot be transparent, so use it only with a color or image background.</p></details>
+</section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script type="module">
 import { AutoModel, AutoProcessor, RawImage, env } from "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.0";
@@ -256,7 +278,7 @@ async function add(files) {
 async function runQ() {
   if (busy) return; busy = true;
   try { for (const it of items) if (!it.err && (!it.done || (it.q === "fast" && ready && !it.edited))) { try { await process(it); if (it === cur) show() } catch (e) { it.err = true; st(e.message, 0); console.error(e) } renderQ() }
-    if (!items.some(i => i.err)) st("Done. Fine-tune on the right, or brush over mistakes.", 100) } finally { busy = false }
+    if (items.length && !items.some(i => i.err)) st("Done. Fine-tune on the right, or brush over mistakes.", 100) } finally { busy = false }
   if (items.some(i => !i.err && (!i.done || (i.q === "fast" && ready && !i.edited)))) runQ();
 }
 

@@ -181,18 +181,23 @@
 <meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Crop PDF", "url": "https://workwithtool.com/crop-pdf/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Crop PDF pages right in your browser. Trim margins, cut to any size, keep full vector quality. Free, no upload, no sign-up."}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<style>
+main:has(#sidebar[style*="none"]){display:block}
+.tp main{padding-bottom:0}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I cut white margins from a PDF?", "acceptedAnswer": {"@type": "Answer", "text": "Press Auto-trim white margins. The box moves to the edge of the text and pictures. Adjust it if you want, then download."}}, {"@type": "Question", "name": "Can I cut an exact amount from each side?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Type the top, bottom, left and right margins in millimetres and press Apply margins."}}, {"@type": "Question", "name": "Can each page have a different crop?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Turn on Set a different crop per page. Pages with their own crop get a small dot in the page list."}}, {"@type": "Question", "name": "Is the hidden part really gone?", "acceptedAnswer": {"@type": "Answer", "text": "No. Cropping changes the part of the page that is shown, and the rest stays inside the file. Do not use it to hide private details. If you need them gone, save the cropped file through the Strong mode of Compress PDF, which turns the visible page into an image."}}, {"@type": "Question", "name": "Will the text get blurry?", "acceptedAnswer": {"@type": "Answer", "text": "No. Text and drawings are not converted, so they stay as sharp as before."}}, {"@type": "Question", "name": "Why crop a PDF for a phone or e-reader?", "acceptedAnswer": {"@type": "Answer", "text": "Without wide margins the text fills the screen, so it looks bigger and you zoom less."}}]}</script>
 </head>
-<body>
+<body class="tp">
 
 <div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
-
-<div class="hero">
-  <div class="hero-inner">
-    <h1>Crop PDF</h1>
-    <p>Trim margins, cut pages to an exact size, or crop every page the way you want — right in your browser. Nothing is uploaded, and your text and images stay full quality, not flattened into a picture.</p>
-    <a class="back-link" href="/">← All tools</a>
-  </div>
-</div>
+<header class="tp-head">
+  <h1>Crop PDF</h1>
+  <p>Trim margins or cut pages to the size you need.</p>
+</header>
 
 <main>
   <div class="workspace">
@@ -200,10 +205,9 @@
     <div id="statusBanner" class="status-banner"></div>
 
     <!-- Dropzone (shown before a file is loaded) -->
-    <div id="dropzone" class="dropzone" tabindex="0">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 16V4m0 0L7 9m5-5l5 5"/><path d="M4 16v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></svg>
+    <div id="dropzone" class="tp-drop dropzone" tabindex="0"><i class="tp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5"/><path d="M12 20v-8M8.8 14.8 12 11.6l3.2 3.2"/></svg></i>
       <strong>Drop a PDF here, or tap to choose</strong>
-      <span>One file at a time · stays on your device</span>
+      <span>One file at a time</span>
       <input type="file" id="fileInput" accept="application/pdf">
     </div>
 
@@ -270,12 +274,12 @@
         <div class="field"><label>Right</label><input type="number" id="mRight" min="0" value="0"></div>
       </div>
       <button id="applyMargins" class="btn btn-ghost">Apply margins</button>
-      <div class="hint">Cuts an exact distance from every edge of the current page size — precise to the millimetre.</div>
+      <div class="hint">Cuts an exact distance from every edge of the page.</div>
     </div>
 
     <div class="card card-pad">
       <div class="group-title">Smart crop</div>
-      <button id="autoDetect" class="btn btn-ghost">✨ Auto-trim white margins</button>
+      <button id="autoDetect" class="btn btn-ghost">Auto-trim white margins</button>
       <div class="hint">Scans the page and fits the crop box to the actual content, skipping blank space.</div>
     </div>
 
@@ -285,19 +289,28 @@
         <span>Set a different crop per page</span>
         <label class="switch"><input type="checkbox" id="perPageToggle"><span class="slider"></span></label>
       </div>
-      <div class="hint" id="perPageHint">Off: one crop box is applied to every page. On: adjust each page separately — pages with a custom crop are marked with a dot below.</div>
+      <div class="hint" id="perPageHint">Off: one crop box is applied to every page. On: adjust each page separately. Pages with a custom crop are marked with a dot below.</div>
       <div class="divider"></div>
       <button id="resetCrop" class="btn btn-ghost">Reset this page</button>
     </div>
 
     <div class="card card-pad">
       <div class="group-title">Output</div>
-      <div class="hint" style="margin-top:0;margin-bottom:10px;">We only move the page's crop box — your original vector text, fonts and images are left untouched, so there's no quality loss.</div>
+      <div class="hint" style="margin-top:0;margin-bottom:10px;">We only move the page's crop box. Text and pictures stay as sharp as before.</div>
       <button id="downloadBtn" class="btn btn-orange" disabled>Download cropped PDF</button>
     </div>
   </div>
 </main>
 
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>How do I cut white margins from a PDF?</summary><p>Press Auto-trim white margins. The box moves to the edge of the text and pictures. Adjust it if you want, then download.</p></details>
+  <details><summary>Can I cut an exact amount from each side?</summary><p>Yes. Type the top, bottom, left and right margins in millimetres and press Apply margins.</p></details>
+  <details><summary>Can each page have a different crop?</summary><p>Yes. Turn on Set a different crop per page. Pages with their own crop get a small dot in the page list.</p></details>
+  <details><summary>Is the hidden part really gone?</summary><p>No. Cropping changes the part of the page that is shown, and the rest stays inside the file. Do not use it to hide private details. If you need them gone, save the cropped file through the Strong mode of <a href="/compress-pdf/">Compress PDF</a>, which turns the visible page into an image.</p></details>
+  <details><summary>Will the text get blurry?</summary><p>No. Text and drawings are not converted, so they stay as sharp as before.</p></details>
+  <details><summary>Why crop a PDF for a phone or e-reader?</summary><p>Without wide margins the text fills the screen, so it looks bigger and you zoom less.</p></details>
+</section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script>
@@ -655,7 +668,7 @@
     perPageMode = this.checked;
     document.getElementById('perPageHint').textContent = perPageMode ?
       'On: this page’s crop box is independent. Pages without a custom crop yet use the shared box.' :
-      'Off: one crop box is applied to every page. On: adjust each page separately — pages with a custom crop are marked with a dot below.';
+      'Off: one crop box is applied to every page. On: adjust each page separately. Pages with a custom crop are marked with a dot below.';
     updateThumbDots();
   });
   document.getElementById('resetCrop').addEventListener('click', function(){

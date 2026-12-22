@@ -150,28 +150,29 @@
 <meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Add Watermark", "url": "https://workwithtool.com/watermark-pdf/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Stamp a text or logo watermark on every page of a PDF. Free, private and runs in your browser."}</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I put CONFIDENTIAL or DRAFT across a page?", "acceptedAnswer": {"@type": "Answer", "text": "Type the word, choose Center diagonal and set the opacity to about 20 to 30 percent. People can still read the page under it."}}, {"@type": "Question", "name": "Can I use a logo?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Switch to Image / logo and choose a PNG or JPG. PNG is better because the area around the logo can be transparent."}}, {"@type": "Question", "name": "Can I mark only some pages?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Under Apply to, choose Specific pages and type them, for example 1-3, 5."}}, {"@type": "Question", "name": "How do I cover the whole page with the mark?", "acceptedAnswer": {"@type": "Answer", "text": "Tick Tile across the whole page. Tile spacing sets how close the marks sit to each other."}}, {"@type": "Question", "name": "Can someone remove the watermark?", "acceptedAnswer": {"@type": "Answer", "text": "A person with a PDF editor may be able to. A watermark shows who owns the file, but it does not lock it. For stronger protection, turn the pages into images with the Strong mode of Compress PDF after adding the mark."}}]}</script>
 </head>
-<body>
+<body class="tp">
 <div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>Watermark PDF</h1>
+  <p>Stamp text or your logo on PDF pages.</p>
+</header>
 
   <div class="container">
-    <header class="app-header">
-      <div>
-        <h1 data-i18n="title"></h1>
-        <p data-i18n="subtitle"></p>
-      </div>
-      <button class="btn" id="langToggle" style="display:none" aria-hidden="true" tabindex="-1" type="button"></button>
-    </header>
+    <button class="btn" id="langToggle" style="display:none" aria-hidden="true" tabindex="-1" type="button"></button>
 
     <!-- Upload view -->
     <section id="uploadView">
-      <div class="dropzone" id="dropzone" tabindex="0" role="button">
-        <h2 data-i18n="dropTitle"></h2>
-        <p data-i18n="dropHint"></p>
-        <button class="btn btn-primary" id="chooseBtn" type="button" data-i18n="chooseFile"></button>
+      <div class="tp-drop dropzone" id="dropzone" tabindex="0" role="button"><i class="tp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5"/><path d="M12 20v-8M8.8 14.8 12 11.6l3.2 3.2"/></svg></i>
+        <h2 data-i18n="dropTitle">Drop your PDF here</h2>
+        <p data-i18n="dropHint">or choose a file from your computer</p>
+        <button class="btn btn-primary" id="chooseBtn" type="button" data-i18n="chooseFile">Choose PDF</button>
         <input type="file" id="fileInput" accept="application/pdf,.pdf" hidden>
       </div>
-      <p class="note" data-i18n="privacyNote"></p>
+      
     </section>
 
     <div id="errorBox" class="message hidden" role="alert"></div>
@@ -184,8 +185,8 @@
           <div class="file-meta" id="fileMeta"></div>
         </div>
         <div class="toolbar-actions">
-          <button class="btn" id="newFileBtn" type="button" data-i18n="newFile"></button>
-          <button class="btn btn-primary" id="downloadBtn" type="button" data-i18n="download"></button>
+          <button class="btn" id="newFileBtn" type="button" data-i18n="newFile">Choose another file</button>
+          <button class="btn btn-primary" id="downloadBtn" type="button" data-i18n="download">Download</button>
         </div>
       </div>
       <div class="status" id="status" aria-live="polite"></div>
@@ -194,25 +195,25 @@
         <div class="panel">
           <!-- Watermark type -->
           <div class="seg" role="radiogroup" id="modeGroup">
-            <label><input type="radio" name="mode" value="text" checked><span data-i18n="typeText"></span></label>
-            <label><input type="radio" name="mode" value="image"><span data-i18n="typeImage"></span></label>
+            <label><input type="radio" name="mode" value="text" checked><span data-i18n="typeText">Text</span></label>
+            <label><input type="radio" name="mode" value="image"><span data-i18n="typeImage">Image / logo</span></label>
           </div>
 
           <!-- Text options -->
           <div id="textGroup">
             <div class="field">
-              <label for="wmText" data-i18n="text"></label>
+              <label for="wmText" data-i18n="text">Watermark text</label>
               <input type="text" id="wmText" value="CONFIDENTIAL" maxlength="60" autocomplete="off">
             </div>
             <div class="field">
-              <label for="fontSize" data-i18n="fontSize"></label>
+              <label for="fontSize" data-i18n="fontSize">Font size</label>
               <div class="range-wrap">
                 <input type="range" id="fontSize" min="10" max="200" step="1" value="48">
                 <output id="fontSizeOut" for="fontSize"></output>
               </div>
             </div>
             <div class="field">
-              <label for="color" data-i18n="color"></label>
+              <label for="color" data-i18n="color">Color</label>
               <input type="color" id="color" value="#888888">
             </div>
           </div>
@@ -220,16 +221,16 @@
           <!-- Image options -->
           <div id="imageGroup" class="hidden">
             <div class="field">
-              <span class="label" data-i18n="logo"></span>
+              <span class="label" data-i18n="logo">Logo (PNG or JPG)</span>
               <div class="file-line">
-                <button class="btn" id="logoBtn" type="button" data-i18n="chooseLogo"></button>
+                <button class="btn" id="logoBtn" type="button" data-i18n="chooseLogo">Choose image</button>
                 <span id="logoName"></span>
               </div>
               <input type="file" id="logoInput" accept="image/png,image/jpeg" hidden>
               <div class="range-error hidden" id="logoError" role="alert"></div>
             </div>
             <div class="field">
-              <label for="sizePct" data-i18n="size"></label>
+              <label for="sizePct" data-i18n="size">Size (% of page width)</label>
               <div class="range-wrap">
                 <input type="range" id="sizePct" min="5" max="100" step="1" value="30">
                 <output id="sizePctOut" for="sizePct"></output>
@@ -239,7 +240,7 @@
 
           <!-- Shared options -->
           <div class="field">
-            <label for="opacity" data-i18n="opacity"></label>
+            <label for="opacity" data-i18n="opacity">Opacity</label>
             <div class="range-wrap">
               <input type="range" id="opacity" min="5" max="100" step="1" value="30">
               <output id="opacityOut" for="opacity"></output>
@@ -247,16 +248,16 @@
           </div>
 
           <div class="field">
-            <span class="label" id="posLabel" data-i18n="position"></span>
+            <span class="label" id="posLabel" data-i18n="position">Position</span>
             <div class="pos-picker" id="posPicker" role="radiogroup" aria-labelledby="posLabel"></div>
-            <div class="hint hidden" id="tileHint" data-i18n="tileHint"></div>
+            <div class="hint hidden" id="tileHint" data-i18n="tileHint">When tiling, the position only decides the rotation: any spot gives straight tiles, "Diagonal" tilts the tiles by 45°.</div>
           </div>
 
           <div class="field">
-            <label class="check"><input type="checkbox" id="tile"><span data-i18n="tile"></span></label>
+            <label class="check"><input type="checkbox" id="tile"><span data-i18n="tile">Tile across the whole page</span></label>
           </div>
           <div class="field hidden" id="gapField">
-            <label for="gap" data-i18n="tileGap"></label>
+            <label for="gap" data-i18n="tileGap">Tile spacing (%)</label>
             <div class="range-wrap">
               <input type="range" id="gap" min="0" max="300" step="5" value="80">
               <output id="gapOut" for="gap"></output>
@@ -265,13 +266,13 @@
 
           <!-- Page selection -->
           <div class="field">
-            <span class="label" data-i18n="pagesLabel"></span>
+            <span class="label" data-i18n="pagesLabel">Apply to</span>
             <div class="radio-line" role="radiogroup">
-              <label><input type="radio" name="pagesMode" value="all" checked><span data-i18n="pagesAll"></span></label>
-              <label><input type="radio" name="pagesMode" value="specific"><span data-i18n="pagesSpecific"></span></label>
+              <label><input type="radio" name="pagesMode" value="all" checked><span data-i18n="pagesAll">All pages</span></label>
+              <label><input type="radio" name="pagesMode" value="specific"><span data-i18n="pagesSpecific">Specific pages</span></label>
             </div>
             <input type="text" id="pagesInput" value="" placeholder="1-3, 5" autocomplete="off" spellcheck="false" disabled>
-            <div class="hint" data-i18n="pagesHint"></div>
+            <div class="hint" data-i18n="pagesHint">For example: 1-3, 5. Separate page numbers with commas and use a hyphen for ranges.</div>
             <div class="range-error hidden" id="pagesError" role="alert"></div>
           </div>
 
@@ -288,6 +289,14 @@
     </section>
   </div>
 
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>How do I put CONFIDENTIAL or DRAFT across a page?</summary><p>Type the word, choose Center diagonal and set the opacity to about 20 to 30 percent. People can still read the page under it.</p></details>
+  <details><summary>Can I use a logo?</summary><p>Yes. Switch to Image / logo and choose a PNG or JPG. PNG is better because the area around the logo can be transparent.</p></details>
+  <details><summary>Can I mark only some pages?</summary><p>Yes. Under Apply to, choose Specific pages and type them, for example 1-3, 5.</p></details>
+  <details><summary>How do I cover the whole page with the mark?</summary><p>Tick Tile across the whole page. Tile spacing sets how close the marks sit to each other.</p></details>
+  <details><summary>Can someone remove the watermark?</summary><p>A person with a PDF editor may be able to. A watermark shows who owns the file, but it does not lock it. For stronger protection, turn the pages into images with the Strong mode of <a href="/compress-pdf/">Compress PDF</a> after adding the mark.</p></details>
+</section>
   <!-- Libraries (loaded from cdnjs, pinned versions) -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>

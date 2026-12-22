@@ -13,9 +13,6 @@
   --radius:12px;
   --font:'Noto Sans Bengali','Hind Siliguri',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
-@media (prefers-color-scheme:dark){
-  :root{--bg:#10141f;--surface:#1a2030;--text:#e8ecf5;--muted:#97a1b8;--border:#2c3550;--primary:#5b82ff;--primary-dark:#7b9bff;--ok:#4cc38a;--warn:#f5a524}
-}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.5}
 .wrap{max-width:1100px;margin:0 auto;padding:16px}
@@ -106,101 +103,108 @@ textarea#out{width:100%;min-height:420px;flex:1;resize:vertical;padding:12px;bor
 <meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Image to Text (OCR)", "url": "https://workwithtool.com/image-to-text/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Free OCR: turn photos, screenshots, scanned pages and PDFs into editable text. Strong Bangla + English support, 35+ languages, runs in your browser so nothing is uploaded."}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I copy text from a picture?", "acceptedAnswer": {"@type": "Answer", "text": "Add the picture or paste a screenshot with Ctrl+V, press Extract text, and copy the result. You can also save it as a TXT or Word file."}}, {"@type": "Question", "name": "Does it work with Bangla?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Bangla and English are on from the start and can be read together in one image. Old PDFs typed in Bijoy or SutonnyMJ often have broken text inside, so untick Use the PDF's own text and let the page be read as an image."}}, {"@type": "Question", "name": "How do I get fewer mistakes?", "acceptedAnswer": {"@type": "Answer", "text": "Pick only the languages that are in the image, keep Accuracy on Best and use a sharp, straight photo. To read just one part, drag over it on the picture. Words with a yellow box are the ones to check."}}, {"@type": "Question", "name": "Can it read handwriting?", "acceptedAnswer": {"@type": "Answer", "text": "Not well. It is made for printed text. Very neat handwriting may give a few correct words, but expect to fix most of it."}}, {"@type": "Question", "name": "Why is the first run slower?", "acceptedAnswer": {"@type": "Answer", "text": "The language data is downloaded the first time you use a language. Your browser keeps it, so the next runs start quickly."}}, {"@type": "Question", "name": "Why will my iPhone photo not open?", "acceptedAnswer": {"@type": "Answer", "text": "iPhones often save photos as HEIC, which most browsers cannot read. Share the photo as JPG, or set the camera to Most Compatible."}}, {"@type": "Question", "name": "Are my files uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. The text is read inside your browser, so it is safe for ID cards, receipts and private papers."}}]}</script>
 </head>
-<body>
+<body class="tp">
 <div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>Image to Text</h1>
+  <p>Copy the words out of photos, screenshots and scans.</p>
+</header>
 
 <div class="wrap">
-  <header>
-    <h1 data-i18n="title"></h1>
-    <button class="btn" id="langBtn" style="display:none" aria-hidden="true" tabindex="-1" type="button"></button>
-  </header>
-  <p class="sub" data-i18n="subtitle"></p>
+  <button class="btn" id="langBtn" style="display:none" aria-hidden="true" tabindex="-1" type="button"></button>
 
-  <section class="opts" aria-label="Options">
-    <div class="lang-box">
-      <span data-i18n="langs"></span>
-      <div class="langs" id="langs"></div>
-    </div>
-    <label><span data-i18n="accuracy"></span>
-      <select id="accuracy">
-        <option value="best" data-i18n="accBest"></option>
-        <option value="fast" data-i18n="accFast"></option>
-      </select>
-    </label>
-    <label><span data-i18n="layout"></span>
-      <select id="psm">
-        <option value="3" data-i18n="psmAuto"></option>
-        <option value="4" data-i18n="psmColumn"></option>
-        <option value="6" data-i18n="psmBlock"></option>
-        <option value="11" data-i18n="psmSparse"></option>
-        <option value="7" data-i18n="psmLine"></option>
-      </select>
-    </label>
-    <label><span data-i18n="output"></span>
-      <select id="outMode">
-        <option value="lines" data-i18n="outLines"></option>
-        <option value="para" data-i18n="outPara"></option>
-        <option value="layout" data-i18n="outLayout"></option>
-      </select>
-    </label>
-  </section>
-
-  <label class="drop" id="drop">
-    <strong data-i18n="dropTitle"></strong>
-    <span data-i18n="dropHint"></span>
+  <label class="tp-drop tp-shrink drop" id="drop"><i class="tp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5"/><path d="M12 20v-8M8.8 14.8 12 11.6l3.2 3.2"/></svg></i>
+    <strong data-i18n="dropTitle">Drop images or PDFs here, or click to choose</strong>
+    <span data-i18n="dropHint">JPG, PNG, WEBP, BMP, GIF or PDF. Several files at once. You can also paste a screenshot with Ctrl+V.</span>
     <input type="file" id="file" multiple accept="image/*,application/pdf,.pdf">
   </label>
 
   <div id="status" role="status" aria-live="polite"></div>
   <div class="bar" id="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"><div id="barFill"></div></div>
+  <section class="opts tp-wait" aria-label="Options">
+    <div class="lang-box">
+      <span data-i18n="langs">Languages in the image (up to 3)</span>
+      <div class="langs" id="langs"></div>
+    </div>
+    <label><span data-i18n="accuracy">Accuracy</span>
+      <select id="accuracy">
+        <option value="best" data-i18n="accBest">Best (slower)</option>
+        <option value="fast" data-i18n="accFast">Fast</option>
+      </select>
+    </label>
+    <label><span data-i18n="layout">Page layout</span>
+      <select id="psm">
+        <option value="3" data-i18n="psmAuto">Automatic</option>
+        <option value="4" data-i18n="psmColumn">One column (book, article)</option>
+        <option value="6" data-i18n="psmBlock">One block of text</option>
+        <option value="11" data-i18n="psmSparse">Scattered text (photos, signs, slides)</option>
+        <option value="7" data-i18n="psmLine">One line of text</option>
+      </select>
+    </label>
+    <label><span data-i18n="output">Text output</span>
+      <select id="outMode">
+        <option value="lines" data-i18n="outLines">Keep line breaks</option>
+        <option value="para" data-i18n="outPara">Join lines into paragraphs</option>
+        <option value="layout" data-i18n="outLayout">Keep layout (tables, spacing)</option>
+      </select>
+    </label>
+  </section>
 
-  <div class="runrow">
-    <button class="btn primary" id="run" type="button" disabled data-i18n="run"></button>
-    <button class="btn" id="stop" type="button" hidden data-i18n="stop"></button>
-    <button class="btn" id="clear" type="button" disabled data-i18n="clearAll"></button>
-    <label class="check" style="display:flex;font-size:.9rem"><input type="checkbox" id="pdfText" checked><span data-i18n="pdfText"></span></label>
+  <div class="runrow tp-wait">
+    <button class="btn primary" id="run" type="button" disabled data-i18n="run">Extract text</button>
+    <button class="btn" id="stop" type="button" hidden data-i18n="stop">Stop</button>
+    <button class="btn" id="clear" type="button" disabled data-i18n="clearAll">Clear all</button>
+    <label class="check" style="display:flex;font-size:.9rem"><input type="checkbox" id="pdfText" checked><span data-i18n="pdfText">Use the PDF's own text when it is good (faster, exact)</span></label>
   </div>
 
-  <ul id="list" aria-label="Files"></ul>
-  <p class="empty" id="empty" data-i18n="empty"></p>
+  <ul id="list" class="tp-list" aria-label="Files"></ul>
+  <p class="empty tp-wait" id="empty" data-i18n="empty">No files yet. Add an image, a screenshot or a PDF to start.</p>
 
   <div class="work" id="work" hidden>
     <section class="panel" aria-label="Preview">
       <div class="ptools">
         <button class="btn sm" id="rotL" type="button" data-i18n-title="rotL" aria-label="Rotate left">⟲</button>
         <button class="btn sm" id="rotR" type="button" data-i18n-title="rotR" aria-label="Rotate right">⟳</button>
-        <button class="btn sm" id="scanArea" type="button" hidden data-i18n="scanArea"></button>
-        <button class="btn sm" id="clearArea" type="button" hidden data-i18n="clearArea"></button>
+        <button class="btn sm" id="scanArea" type="button" hidden data-i18n="scanArea">Scan selected area</button>
+        <button class="btn sm" id="clearArea" type="button" hidden data-i18n="clearArea">Use whole image</button>
         <span class="grow"></span>
-        <label class="check" style="font-size:.85rem"><input type="checkbox" id="showLow" checked><span class="legend"><i></i><span data-i18n="showLow"></span></span></label>
+        <label class="check" style="font-size:.85rem"><input type="checkbox" id="showLow" checked><span class="legend"><i></i><span data-i18n="showLow">Mark words to double-check</span></span></label>
       </div>
       <div class="stage" id="stage"><div class="inner" id="inner"><canvas id="preview"></canvas><canvas id="overlay"></canvas></div></div>
-      <p class="hint" data-i18n="areaHint"></p>
+      <p class="hint" data-i18n="areaHint">Tip: drag on the image to read only part of it. Words with a yellow box are the ones the OCR was least sure about.</p>
     </section>
 
     <section class="panel" aria-label="Text">
       <div class="ptools">
-        <button class="btn sm" id="copy" type="button" data-i18n="copy"></button>
-        <button class="btn sm" id="dlTxt" type="button" data-i18n="dlTxt"></button>
-        <button class="btn sm" id="dlDocx" type="button" data-i18n="dlDocx"></button>
+        <button class="btn sm" id="copy" type="button" data-i18n="copy">Copy</button>
+        <button class="btn sm" id="dlTxt" type="button" data-i18n="dlTxt">Download .txt</button>
+        <button class="btn sm" id="dlDocx" type="button" data-i18n="dlDocx">Download Word (.docx)</button>
         <span class="grow"></span>
-        <label class="check" style="font-size:.85rem"><input type="checkbox" id="allFiles"><span data-i18n="allFiles"></span></label>
+        <label class="check" style="font-size:.85rem"><input type="checkbox" id="allFiles"><span data-i18n="allFiles">All files together</span></label>
       </div>
       <textarea id="out" dir="auto" spellcheck="false" aria-label="Extracted text"></textarea>
       <div class="meta" id="meta"></div>
     </section>
   </div>
 
-  <section class="faq">
-    <h2 data-i18n="faqH"></h2>
-    <h3 data-i18n="faq1q"></h3><p data-i18n="faq1a"></p>
-    <h3 data-i18n="faq2q"></h3><p data-i18n="faq2a"></p>
-    <h3 data-i18n="faq3q"></h3><p data-i18n="faq3a"></p>
-    <h3 data-i18n="faq4q"></h3><p data-i18n="faq4a"></p>
-  </section>
 </div>
 
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>How do I copy text from a picture?</summary><p>Add the picture or paste a screenshot with Ctrl+V, press Extract text, and copy the result. You can also save it as a TXT or Word file.</p></details>
+  <details><summary>Does it work with Bangla?</summary><p>Yes. Bangla and English are on from the start and can be read together in one image. Old PDFs typed in Bijoy or SutonnyMJ often have broken text inside, so untick Use the PDF's own text and let the page be read as an image.</p></details>
+  <details><summary>How do I get fewer mistakes?</summary><p>Pick only the languages that are in the image, keep Accuracy on Best and use a sharp, straight photo. To read just one part, drag over it on the picture. Words with a yellow box are the ones to check.</p></details>
+  <details><summary>Can it read handwriting?</summary><p>Not well. It is made for printed text. Very neat handwriting may give a few correct words, but expect to fix most of it.</p></details>
+  <details><summary>Why is the first run slower?</summary><p>The language data is downloaded the first time you use a language. Your browser keeps it, so the next runs start quickly.</p></details>
+  <details><summary>Why will my iPhone photo not open?</summary><p>iPhones often save photos as HEIC, which most browsers cannot read. Share the photo as JPG, or set the camera to Most Compatible.</p></details>
+  <details><summary>Are my files uploaded?</summary><p>No. The text is read inside your browser, so it is safe for ID cards, receipts and private papers.</p></details>
+</section>
 <!-- OCR engine (Tesseract 5, LSTM "best" models) + PDF.js (same version as the other PDF tools) + JSZip for .docx -->
 <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>

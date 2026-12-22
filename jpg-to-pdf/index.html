@@ -12,9 +12,6 @@
   --radius:12px;
   --font:'Noto Sans Bengali','Hind Siliguri',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
-@media (prefers-color-scheme:dark){
-  :root{--bg:#10141f;--surface:#1a2030;--text:#e8ecf5;--muted:#97a1b8;--border:#2c3550;--primary:#5b82ff;--primary-dark:#7b9bff}
-}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.5}
 .wrap{max-width:900px;margin:0 auto;padding:16px}
@@ -64,58 +61,72 @@ button,select{font:inherit;color:inherit}
 <meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "JPG to PDF", "url": "https://workwithtool.com/jpg-to-pdf/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Turn JPG, PNG and WEBP images into a single PDF. Reorder, rotate and set the page size. Free and runs in your browser."}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I put several pictures into one PDF?", "acceptedAnswer": {"@type": "Answer", "text": "Add all the pictures, drag them into order and press Create PDF. Each picture becomes one page."}}, {"@type": "Question", "name": "Which page size should I pick?", "acceptedAnswer": {"@type": "Answer", "text": "Choose A4 or Letter if the PDF will be printed or sent to an office. Choose Same as image if you want no white space around the picture."}}, {"@type": "Question", "name": "My photo is sideways. What do I do?", "acceptedAnswer": {"@type": "Answer", "text": "Press the rotate button on that picture before you create the PDF. Orientation can stay on Auto, so wide pictures get a wide page."}}, {"@type": "Question", "name": "Will the pictures lose quality?", "acceptedAnswer": {"@type": "Answer", "text": "Very little. They are saved in the PDF as high quality JPG. Pictures longer than 4096 pixels on one side are made smaller so the file does not get too heavy."}}, {"@type": "Question", "name": "Can I use PNG and WEBP too?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, and you can mix them with JPG. Transparent areas become white, because a PDF page is white."}}, {"@type": "Question", "name": "How do I make the PDF smaller for email?", "acceptedAnswer": {"@type": "Answer", "text": "Run the pictures through Compress Images first, or use Compress PDF on the finished file."}}]}</script>
 </head>
-<body>
+<body class="tp">
 <div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>JPG to PDF</h1>
+  <p>Put your photos into one PDF, in the order you want.</p>
+</header>
 
 <div class="wrap">
-  <header>
-    <h1 data-i18n="title"></h1>
-    <button class="btn" id="langBtn" style="display:none" aria-hidden="true" tabindex="-1" type="button"></button>
-  </header>
-  <p class="sub" data-i18n="subtitle"></p>
+  <button class="btn" id="langBtn" style="display:none" aria-hidden="true" tabindex="-1" type="button"></button>
 
-  <label class="drop" id="drop">
-    <strong data-i18n="dropTitle"></strong>
-    <span data-i18n="dropHint"></span>
+  <label class="tp-drop tp-shrink drop" id="drop"><i class="tp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5"/><path d="M12 20v-8M8.8 14.8 12 11.6l3.2 3.2"/></svg></i>
+    <strong data-i18n="dropTitle">Drop images here or click to choose</strong>
+    <span data-i18n="dropHint">JPG, PNG, WEBP · many images at once</span>
     <input type="file" id="file" accept="image/jpeg,image/png,image/webp" multiple>
   </label>
 
   <div id="status" role="status" aria-live="polite"></div>
-  <ul id="list"></ul>
-  <p class="empty" id="empty" data-i18n="empty"></p>
+  <ul id="list" class="tp-list"></ul>
+  <p class="empty tp-wait" id="empty" data-i18n="empty">No images added yet.</p>
 
-  <section class="opts">
-    <label><span data-i18n="pageSize"></span>
+  <section class="opts tp-wait">
+    <label><span data-i18n="pageSize">Page size</span>
       <select id="size">
-        <option value="a4" data-i18n="a4"></option>
-        <option value="letter" data-i18n="letter"></option>
-        <option value="fit" data-i18n="fit"></option>
+        <option value="a4" data-i18n="a4">A4</option>
+        <option value="letter" data-i18n="letter">Letter</option>
+        <option value="fit" data-i18n="fit">Same as image</option>
       </select>
     </label>
-    <label><span data-i18n="orientation"></span>
+    <label><span data-i18n="orientation">Orientation</span>
       <select id="orient">
-        <option value="auto" data-i18n="auto"></option>
-        <option value="portrait" data-i18n="portrait"></option>
-        <option value="landscape" data-i18n="landscape"></option>
+        <option value="auto" data-i18n="auto">Auto (match image)</option>
+        <option value="portrait" data-i18n="portrait">Portrait</option>
+        <option value="landscape" data-i18n="landscape">Landscape</option>
       </select>
     </label>
-    <label><span data-i18n="margin"></span>
+    <label><span data-i18n="margin">Margin</span>
       <select id="margin">
-        <option value="0" data-i18n="mNone"></option>
-        <option value="18" data-i18n="mSmall" selected></option>
-        <option value="36" data-i18n="mMedium"></option>
-        <option value="54" data-i18n="mLarge"></option>
+        <option value="0" data-i18n="mNone">None</option>
+        <option value="18" data-i18n="mSmall" selected>Small</option>
+        <option value="36" data-i18n="mMedium">Medium</option>
+        <option value="54" data-i18n="mLarge">Large</option>
       </select>
     </label>
   </section>
 
-  <div class="actions">
-    <button class="btn primary" id="make" type="button" disabled data-i18n="make"></button>
-    <button class="btn" id="clear" type="button" disabled data-i18n="clear"></button>
+  <div class="actions tp-wait">
+    <button class="btn primary" id="make" type="button" disabled data-i18n="make">Create PDF</button>
+    <button class="btn" id="clear" type="button" disabled data-i18n="clear">Clear all</button>
   </div>
 </div>
 
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>How do I put several pictures into one PDF?</summary><p>Add all the pictures, drag them into order and press Create PDF. Each picture becomes one page.</p></details>
+  <details><summary>Which page size should I pick?</summary><p>Choose A4 or Letter if the PDF will be printed or sent to an office. Choose Same as image if you want no white space around the picture.</p></details>
+  <details><summary>My photo is sideways. What do I do?</summary><p>Press the rotate button on that picture before you create the PDF. Orientation can stay on Auto, so wide pictures get a wide page.</p></details>
+  <details><summary>Will the pictures lose quality?</summary><p>Very little. They are saved in the PDF as high quality JPG. Pictures longer than 4096 pixels on one side are made smaller so the file does not get too heavy.</p></details>
+  <details><summary>Can I use PNG and WEBP too?</summary><p>Yes, and you can mix them with JPG. Transparent areas become white, because a PDF page is white.</p></details>
+  <details><summary>How do I make the PDF smaller for email?</summary><p>Run the pictures through <a href="/compress-images/">Compress Images</a> first, or use <a href="/compress-pdf/">Compress PDF</a> on the finished file.</p></details>
+</section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="script.js"></script>
 <script src="../assets/tools.js"></script>

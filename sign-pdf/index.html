@@ -276,46 +276,41 @@
 <meta property="og:url" content="https://workwithtool.com/sign-pdf/">
 <meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I sign a PDF?", "acceptedAnswer": {"@type": "Answer", "text": "Choose your PDF, or drop it on the box. Click Sign, then draw, type or upload your signature and click the place on the page where it goes. Click a form field or blank line to type. Use Date, Check and Cross for the rest. Click Download to save the signed PDF."}}, {"@type": "Question", "name": "Can I use a photo of my signature on paper?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Sign on white paper, take a photo and upload it. The paper background is removed for you. A signature you draw here is saved as lines, so it stays sharp when people zoom in."}}, {"@type": "Question", "name": "Can I fill in a PDF that has no form fields?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Click Text and click anywhere on the page to type. Blank lines made of underscores or dots are found for you, so you can type right on the line."}}, {"@type": "Question", "name": "Is a signature like this legal?", "acceptedAnswer": {"@type": "Answer", "text": "In many countries an electronic signature is accepted for everyday agreements, but the rules differ and some papers need a certified digital signature. This tool adds a visible signature, not a certificate. Ask the person who will receive the document if you are not sure."}}, {"@type": "Question", "name": "Is my file or signature uploaded?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your PDF is opened and saved by your own browser. Saved signatures are kept only on this device, and you can delete them at any time."}}, {"@type": "Question", "name": "Can I write in Bangla, Hindi or Arabic?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can type in any of them, and the text looks the same in the downloaded PDF."}}, {"@type": "Question", "name": "Can I open a PDF with a password?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if you know the password. The signed copy is then saved as high quality page images."}}, {"@type": "Question", "name": "Does it work on a phone?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Sign with your finger, and tap on the page to place text, dates and check marks."}}]}</script>
 </head>
-<body>
+<body class="tp">
 <div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
 
 <!-- ============ Landing (no file yet) ============ -->
 <section id="landing">
+<header class="tp-head">
+  <h1>Sign PDF</h1>
+  <p>Add your signature and fill in a PDF, right here.</p>
+</header>
+
   <div class="wrap">
-    <div class="intro">
-      <h1>Sign &amp; Fill PDF</h1>
-      <p>Add your signature, fill in forms, tick boxes and type anywhere on a PDF. Everything happens in your browser, so your file never leaves your device.</p>
-    </div>
-    <label class="drop" id="drop">
+    
+    <label class="tp-drop drop" id="drop">
       <input type="file" id="fileInput" accept="application/pdf,.pdf">
-      <span class="big"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 18v-6M9 15l3-3 3 3"/></svg>Choose PDF file</span>
-      <small>or drop it here</small>
-      <span class="lock"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Private: nothing is uploaded</span>
+      <i class="tp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5"/><path d="M12 20v-8M8.8 14.8 12 11.6l3.2 3.2"/></svg></i><b>Drop your PDF here</b>
+      <small>or click to choose a file</small>
     </label>
     <ul class="errors" id="errors" role="alert"></ul>
-    <ul class="feats">
-      <li><b>Draw, type or upload</b><span>Make a signature with your finger, mouse or a photo of your signature on paper. The paper background is removed for you.</span></li>
-      <li><b>Fills real PDF forms</b><span>Form fields are found and ready to type into. Blank lines like ______ become click-to-type spots.</span></li>
-      <li><b>Sharp, clean output</b><span>Signatures you draw are saved as vector lines, so they stay crisp at any zoom. No watermark.</span></li>
-      <li><b>Any language</b><span>Type in English, বাংলা, Hindi, Arabic and more. The text looks the same in the downloaded PDF.</span></li>
-    </ul>
+    
   </div>
-  <div class="seo">
-    <h2>How to sign a PDF</h2>
-    <ol>
-      <li>Choose your PDF above, or drop it on the box.</li>
-      <li>Click <b>Sign</b>, then draw, type or upload your signature, and click on the page where it goes.</li>
-      <li>Click on any form field or blank line to type. Use <b>Date</b>, <b>✓</b> and <b>✗</b> for the rest.</li>
-      <li>Click <b>Download</b> to save your signed PDF.</li>
-    </ol>
-    <h2>Questions</h2>
-    <details><summary>Is it really free? Is there a watermark?</summary><p>Yes, it's free and there's no watermark on your PDF.</p></details>
-    <details><summary>Is my file uploaded to a server?</summary><p>No. Your PDF is opened and saved by your own browser. Saved signatures are kept only on this device, and you can delete them at any time.</p></details>
-    <details><summary>Can I fill in a PDF that has no form fields?</summary><p>Yes. Click <b>Text</b> and click anywhere on the page to type. Blank lines made of underscores or dots are found for you, so you can click them to type right on the line.</p></details>
-    <details><summary>Does it work on a phone?</summary><p>Yes. You can sign with your finger, and tap on the page to place text, dates and check marks.</p></details>
-    <details><summary>Can I open a password-protected PDF?</summary><p>Yes, if you know the password. The signed copy is then saved as high-quality page images.</p></details>
-  </div>
+  <section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>How do I sign a PDF?</summary><ol><li>Choose your PDF, or drop it on the box.</li><li>Click <b>Sign</b>, then draw, type or upload your signature and click the place on the page where it goes.</li><li>Click a form field or blank line to type. Use Date, Check and Cross for the rest.</li><li>Click <b>Download</b> to save the signed PDF.</li></ol></details>
+  <details><summary>Can I use a photo of my signature on paper?</summary><p>Yes. Sign on white paper, take a photo and upload it. The paper background is removed for you. A signature you draw here is saved as lines, so it stays sharp when people zoom in.</p></details>
+  <details><summary>Can I fill in a PDF that has no form fields?</summary><p>Yes. Click Text and click anywhere on the page to type. Blank lines made of underscores or dots are found for you, so you can type right on the line.</p></details>
+  <details><summary>Is a signature like this legal?</summary><p>In many countries an electronic signature is accepted for everyday agreements, but the rules differ and some papers need a certified digital signature. This tool adds a visible signature, not a certificate. Ask the person who will receive the document if you are not sure.</p></details>
+  <details><summary>Is my file or signature uploaded?</summary><p>No. Your PDF is opened and saved by your own browser. Saved signatures are kept only on this device, and you can delete them at any time.</p></details>
+  <details><summary>Can I write in Bangla, Hindi or Arabic?</summary><p>Yes. You can type in any of them, and the text looks the same in the downloaded PDF.</p></details>
+  <details><summary>Can I open a PDF with a password?</summary><p>Yes, if you know the password. The signed copy is then saved as high quality page images.</p></details>
+  <details><summary>Does it work on a phone?</summary><p>Yes. Sign with your finger, and tap on the page to place text, dates and check marks.</p></details>
+</section>
+
 </section>
 
 <!-- ============ Editor ============ -->

@@ -135,23 +135,29 @@
 <meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Split PDF", "url": "https://workwithtool.com/split-pdf/", "applicationCategory": "BusinessApplication", "operatingSystem": "Any (runs in the browser)", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "description": "Split a PDF by page range, into single pages, or pick the pages you need. Free, private and runs in your browser."}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<style>
+.tp .wrap{max-width:900px}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I split a PDF into separate files?", "acceptedAnswer": {"@type": "Answer", "text": "Choose By page range and type the parts you want, like 1-3, 4-10. Each range is saved as its own PDF and they come together in one ZIP file."}}, {"@type": "Question", "name": "How do I save every page as its own PDF?", "acceptedAnswer": {"@type": "Answer", "text": "Choose Every page. A 12 page file becomes 12 small PDFs in one ZIP."}}, {"@type": "Question", "name": "Can I take pages from different places and keep them in one file?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Choose Pick pages and tap the pages you want, or type ranges and tick Combine all ranges into one PDF."}}, {"@type": "Question", "name": "Does splitting change the quality?", "acceptedAnswer": {"@type": "Answer", "text": "No. Pages are copied and not drawn again, so text and pictures stay the same."}}, {"@type": "Question", "name": "What is the difference between Split and Extract Pages?", "acceptedAnswer": {"@type": "Answer", "text": "Split is best for cutting a whole document into parts. Extract Pages is better when you need only a few pages, in your own order or turned the right way."}}, {"@type": "Question", "name": "What happens to my original file?", "acceptedAnswer": {"@type": "Answer", "text": "Nothing. The tool only reads it. You get new files and the original stays as it was."}}]}</script>
 </head>
-<body>
+<body class="tp">
 <div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>Split PDF</h1>
+  <p>Cut a PDF into parts or single pages.</p>
+</header>
 
 <div class="wrap">
-  <header>
-    <div>
-      <h1 data-i18n="title">Split PDF</h1>
-      <p class="sub" data-i18n="subtitle"></p>
-    </div>
-    <button class="lang" id="langBtn" style="display:none" aria-hidden="true" tabindex="-1" type="button"></button>
-  </header>
+  <button class="lang" id="langBtn" style="display:none" aria-hidden="true" tabindex="-1" type="button"></button>
 
-  <label class="drop" id="dropZone">
+  <label class="tp-drop drop" id="dropZone"><i class="tp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5"/><path d="M12 20v-8M8.8 14.8 12 11.6l3.2 3.2"/></svg></i>
     <input type="file" id="fileInput" accept="application/pdf,.pdf">
-    <strong data-i18n="dropTitle"></strong>
-    <span data-i18n="dropHint"></span>
+    <strong data-i18n="dropTitle">Drop a PDF here, or tap to choose</strong>
+    <span data-i18n="dropHint">One file at a time</span>
   </label>
 
   <div class="filecard hidden" id="fileCard">
@@ -159,38 +165,38 @@
       <div class="fname" id="fileName"></div>
       <div class="fmeta" id="fileMeta"></div>
     </div>
-    <button class="btn" id="changeBtn" type="button" data-i18n="change"></button>
+    <button class="btn" id="changeBtn" type="button" data-i18n="change">Choose another file</button>
   </div>
 
   <ul class="errors" id="errors" role="alert"></ul>
 
   <div id="workspace" class="hidden">
     <div class="modes" role="group">
-      <button class="mode" type="button" data-mode="range" data-i18n="modeRange"></button>
-      <button class="mode" type="button" data-mode="each" data-i18n="modeEach"></button>
-      <button class="mode" type="button" data-mode="select" data-i18n="modeSelect"></button>
+      <button class="mode" type="button" data-mode="range" data-i18n="modeRange">By page range</button>
+      <button class="mode" type="button" data-mode="each" data-i18n="modeEach">Every page</button>
+      <button class="mode" type="button" data-mode="select" data-i18n="modeSelect">Pick pages</button>
     </div>
 
     <div class="panel" data-panel="range">
-      <label class="field" for="rangeInput" data-i18n="rangeLabel"></label>
+      <label class="field" for="rangeInput" data-i18n="rangeLabel">Pages to extract</label>
       <input type="text" id="rangeInput" autocomplete="off" inputmode="text" spellcheck="false">
-      <p class="note" data-i18n="rangeNote"></p>
-      <label class="check"><input type="checkbox" id="combineChk"><span data-i18n="combine"></span></label>
+      <p class="note" data-i18n="rangeNote">Separate pages and ranges with commas. Each range is saved as its own PDF.</p>
+      <label class="check"><input type="checkbox" id="combineChk"><span data-i18n="combine">Combine all ranges into one PDF</span></label>
     </div>
     <div class="panel hidden" data-panel="each">
       <p class="note" id="eachInfo" style="margin:0"></p>
     </div>
     <div class="panel hidden" data-panel="select">
-      <p class="note" style="margin:0" data-i18n="selectInfo"></p>
+      <p class="note" style="margin:0" data-i18n="selectInfo">Tap thumbnails to select pages. Selected pages are saved together in one PDF.</p>
       <div class="selbar">
-        <button class="btn" id="selAllBtn" type="button" data-i18n="selectAll"></button>
-        <button class="btn" id="selNoneBtn" type="button" data-i18n="clearSel"></button>
+        <button class="btn" id="selAllBtn" type="button" data-i18n="selectAll">Select all</button>
+        <button class="btn" id="selNoneBtn" type="button" data-i18n="clearSel">Clear</button>
         <span class="count" id="selCount"></span>
       </div>
     </div>
 
     <div class="thumbhead">
-      <h2 data-i18n="pagesTitle"></h2>
+      <h2 data-i18n="pagesTitle">Pages</h2>
       <span id="thumbProgress"></span>
     </div>
     <div class="grid" id="grid"></div>
@@ -204,6 +210,15 @@
   </div>
 </div>
 
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>How do I split a PDF into separate files?</summary><p>Choose By page range and type the parts you want, like 1-3, 4-10. Each range is saved as its own PDF and they come together in one ZIP file.</p></details>
+  <details><summary>How do I save every page as its own PDF?</summary><p>Choose Every page. A 12 page file becomes 12 small PDFs in one ZIP.</p></details>
+  <details><summary>Can I take pages from different places and keep them in one file?</summary><p>Yes. Choose Pick pages and tap the pages you want, or type ranges and tick Combine all ranges into one PDF.</p></details>
+  <details><summary>Does splitting change the quality?</summary><p>No. Pages are copied and not drawn again, so text and pictures stay the same.</p></details>
+  <details><summary>What is the difference between Split and Extract Pages?</summary><p>Split is best for cutting a whole document into parts. <a href="/extract-pages/">Extract Pages</a> is better when you need only a few pages, in your own order or turned the right way.</p></details>
+  <details><summary>What happens to my original file?</summary><p>Nothing. The tool only reads it. You get new files and the original stays as it was.</p></details>
+</section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>

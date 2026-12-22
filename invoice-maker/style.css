@@ -24,7 +24,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 
 /* ---------- toolbar ---------- */
 .im-toolbar{position:sticky;top:0;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
-  margin:0 -20px 16px;padding:10px 20px;background:rgba(244,246,251,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  margin:0 -20px 16px;padding:10px 20px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .im-types{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:3px;background:#fff;border:1px solid var(--line);border-radius:12px;max-width:100%}
 .im-types::-webkit-scrollbar{display:none}
 .im-types button{flex:none;border:0;background:none;padding:7px 12px;border-radius:9px;font-weight:600;font-size:.9rem;color:var(--mut);cursor:pointer;white-space:nowrap}

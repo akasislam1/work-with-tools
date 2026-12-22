@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redact PDF – Black Out and Truly Remove Private Text, Free | Work With Tools</title>
+<meta name="description" content="Black out names, numbers and other private parts of a PDF. The text under the box is really removed, not only covered. Free, and your PDF is not uploaded.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="Redact PDF – Black Out and Truly Remove Private Text, Free">
+<meta property="og:description" content="Black out names, numbers and other private parts of a PDF. The text under the box is really removed, not only covered. Free, and your PDF is not uploaded.">
+<meta property="og:url" content="https://workwithtool.com/redact-pdf/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://workwithtool.com/redact-pdf/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Redact PDF","url":"https://workwithtool.com/redact-pdf/","applicationCategory":"BusinessApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Black out names, numbers and other private parts of a PDF. The text under the box is really removed, not only covered. Free, and your PDF is not uploaded."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is the hidden text really gone?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each page with a box is turned into a picture with the box in it, so there is no text under the box to copy or search for."}},{"@type":"Question","name":"What happens to the other pages?","acceptedAnswer":{"@type":"Answer","text":"They keep their text, quality and web links. A page with form fields or comments also becomes a picture. Bookmarks and file details are removed, because they can hold private information."}},{"@type":"Question","name":"Can I redact all places where a name appears?","acceptedAnswer":{"@type":"Answer","text":"Yes. Type the name and press Mark all. Then look through the pages, because search cannot see text in pictures or scans."}},{"@type":"Question","name":"Why can I not copy text from a redacted page?","acceptedAnswer":{"@type":"Answer","text":"The page is now a picture. This is what makes the redaction safe."}},{"@type":"Question","name":"Can I undo it later?","acceptedAnswer":{"@type":"Answer","text":"Not in the new file. Your original PDF is not changed, so keep it in a safe place."}},{"@type":"Question","name":"Is my PDF uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. All the work is done in your browser, and the file stays on your device."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<style>
+.rd-stage{width:fit-content;max-width:100%;margin:12px auto 0;border:1px solid #d9e2f5;cursor:crosshair}
+.pk .rd-stage canvas{width:auto;max-width:100%}
+.rd-box{position:absolute;padding:0;border:0;background:rgba(12,26,58,.62);outline:2px solid #0c1a3a;cursor:pointer}
+.rd-box:hover,.rd-box:focus-visible{background:rgba(163,32,36,.6);outline-color:#a32024}
+.rd-box::after{content:"×";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);color:#fff;font:700 16px/1 system-ui;opacity:0}
+.rd-box:hover::after,.rd-box:focus-visible::after{opacity:1}
+.rd-new{pointer-events:none}
+.rd-find{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+</style>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>Redact PDF</h1>
+  <p>Black out private parts of a PDF. What is under the box is really removed.</p>
+</header>
+
+<main class="pk">
+  <label id="drop" class="tp-drop tp-shrink" for="file" tabindex="0"><i class="tp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5"/><path d="M12 20v-8M8.8 14.8 12 11.6l3.2 3.2"/></svg></i>
+    <p class="tp-t">Drop a PDF here, or click to choose</p>
+    <p class="tp-hint">PDF</p>
+  </label>
+  <input type="file" id="file" accept="application/pdf,.pdf" hidden>
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div id="work" class="pk-work" hidden>
+    <div class="pk-card">
+      <div class="pk-row sp"><button type="button" class="pk-btn sm" id="prev">Back</button><span class="pk-val" id="pos" aria-live="polite"></span><button type="button" class="pk-btn sm" id="next">Next</button></div>
+      <div class="pk-stage rd-stage" id="stage"><canvas id="view" role="img" aria-label="Page"></canvas></div>
+      <p class="pk-note" style="margin-top:10px;text-align:center">Drag over a part to hide it. Click a box to take it away.</p>
+    </div>
+    <div class="pk-side">
+      <div class="pk-card">
+        <h2>Find and mark</h2>
+        <div class="pk-f"><label for="q">Word, name or number</label><div class="rd-find"><input type="text" id="q" autocomplete="off"><button type="button" class="pk-btn" id="find">Mark all</button></div></div>
+        <div class="pk-row"><button type="button" class="pk-btn sm" id="mail">All emails</button><button type="button" class="pk-btn sm" id="phone">All phone numbers</button></div>
+        <p class="pk-note" id="found" role="status">Check every page yourself. Text inside pictures is not found by search.</p>
+      </div>
+      <div class="pk-card">
+        <div class="pk-f"><span class="pk-lbl">Box color</span><div class="pk-seg" id="color" role="group" aria-label="Box color"><button data-v="#000000" class="on">Black</button><button data-v="#ffffff">White</button></div></div>
+        <button type="button" class="pk-main" id="run">Redact PDF</button>
+        <div id="prog" hidden><div class="pk-bar"><i id="bar"></i></div></div>
+        <button type="button" class="pk-btn" id="undo">Undo last box</button>
+        <button type="button" class="pk-btn" id="clear">Start over</button>
+        <p class="pk-note" id="info"></p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>Is the hidden text really gone?</summary><p>Yes. Each page with a box is turned into a picture with the box in it, so there is no text under the box to copy or search for.</p></details>
+  <details><summary>What happens to the other pages?</summary><p>They keep their text, quality and web links. A page with form fields or comments also becomes a picture. Bookmarks and file details are removed, because they can hold private information.</p></details>
+  <details><summary>Can I redact all places where a name appears?</summary><p>Yes. Type the name and press Mark all. Then look through the pages, because search cannot see text in pictures or scans.</p></details>
+  <details><summary>Why can I not copy text from a redacted page?</summary><p>The page is now a picture. This is what makes the redaction safe.</p></details>
+  <details><summary>Can I undo it later?</summary><p>Not in the new file. Your original PDF is not changed, so keep it in a safe place.</p></details>
+  <details><summary>Is my PDF uploaded?</summary><p>No. All the work is done in your browser, and the file stays on your device.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="../assets/pdf-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF Metadata Editor – View, Change or Remove PDF Details | Work With Tools</title>
+<meta name="description" content="See the hidden details in a PDF, such as title, author, dates and the program that made it. Change them or remove them all. Free, and your file is not uploaded.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="PDF Metadata Editor – View, Change or Remove PDF Details">
+<meta property="og:description" content="See the hidden details in a PDF, such as title, author, dates and the program that made it. Change them or remove them all. Free, and your file is not uploaded.">
+<meta property="og:url" content="https://workwithtool.com/pdf-metadata/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://workwithtool.com/pdf-metadata/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PDF Metadata Editor","url":"https://workwithtool.com/pdf-metadata/","applicationCategory":"BusinessApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"See the hidden details in a PDF, such as title, author, dates and the program that made it. Change them or remove them all. Free, and your file is not uploaded."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is PDF metadata?","acceptedAnswer":{"@type":"Answer","text":"It is information stored inside the file but not shown on the pages: title, author, subject, dates and the program that made the PDF."}},{"@type":"Question","name":"How do I remove the author name from a PDF?","acceptedAnswer":{"@type":"Answer","text":"Clear the Author box and press Save changes. To remove everything, also copies kept inside pages and pictures, press Remove all details."}},{"@type":"Question","name":"Does this change the pages?","acceptedAnswer":{"@type":"Answer","text":"No. The pages, pictures and text stay the same. Names written on the pages or in comments also stay."}},{"@type":"Question","name":"Why does my browser tab show a strange name for my PDF?","acceptedAnswer":{"@type":"Answer","text":"The tab shows the title stored in the PDF, not the file name. Change the Title box and save."}},{"@type":"Question","name":"Will a signed PDF still be valid?","acceptedAnswer":{"@type":"Answer","text":"No. Any change breaks a digital signature. Keep the signed file as it is."}},{"@type":"Question","name":"Is my PDF uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. The file is read and changed in your browser."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<style>
+.pm-form{display:grid;gap:14px}
+.pm-more{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:0;font-size:.92rem}
+.pm-more dt{color:#506080}
+.pm-more dd{margin:0;overflow-wrap:anywhere}
+.pk input[type=datetime-local]{width:100%;min-width:0;height:42px;padding:0 12px;border:1px solid #c3d0ec;border-radius:10px;background:#fff;color:#0c1a3a;font-size:1rem}
+@media (max-width:560px){.pm-form .pk-two{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>PDF Metadata Editor</h1>
+  <p>See, change or remove the hidden details in a PDF, such as title and author.</p>
+</header>
+
+<main class="pk">
+  <label id="drop" class="tp-drop tp-shrink" for="file" tabindex="0"><i class="tp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5"/><path d="M12 20v-8M8.8 14.8 12 11.6l3.2 3.2"/></svg></i>
+    <p class="tp-t">Drop a PDF here, or click to choose</p>
+    <p class="tp-hint">PDF</p>
+  </label>
+  <input type="file" id="file" accept="application/pdf,.pdf" hidden>
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div id="work" class="pk-work" hidden>
+    <div class="pk-card pm-form">
+      <h2 id="name" style="overflow-wrap:anywhere"></h2>
+      <div class="pk-f"><label for="Title">Title</label><input type="text" id="Title" autocomplete="off"></div><div class="pk-f"><label for="Author">Author</label><input type="text" id="Author" autocomplete="off"></div><div class="pk-f"><label for="Subject">Subject</label><input type="text" id="Subject" autocomplete="off"></div><div class="pk-f"><label for="Keywords">Keywords</label><input type="text" id="Keywords" autocomplete="off" placeholder="report, 2026, sales"></div>
+      <div class="pk-two"><div class="pk-f"><label for="Creator">Made with (program)</label><input type="text" id="Creator" autocomplete="off"></div><div class="pk-f"><label for="Producer">PDF made by</label><input type="text" id="Producer" autocomplete="off"></div></div>
+      <div class="pk-two"><div class="pk-f"><label for="CreationDate">Created</label><input type="datetime-local" id="CreationDate" step="1"></div><div class="pk-f"><label for="ModDate">Changed</label><input type="datetime-local" id="ModDate" step="1"></div></div>
+    </div>
+    <div class="pk-side">
+      <div class="pk-card"><h2>About this file</h2><dl class="pm-more" id="more"></dl></div>
+      <div class="pk-card">
+        <button type="button" class="pk-main" id="run">Save changes</button>
+        <button type="button" class="pk-btn" id="wipe">Remove all details</button>
+        <button type="button" class="pk-btn" id="undo">Undo my changes</button>
+        <button type="button" class="pk-btn" id="clear">Choose another PDF</button>
+        <p class="pk-note">Your file stays on this device.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>What is PDF metadata?</summary><p>It is information stored inside the file but not shown on the pages: title, author, subject, dates and the program that made the PDF.</p></details>
+  <details><summary>How do I remove the author name from a PDF?</summary><p>Clear the Author box and press Save changes. To remove everything, also copies kept inside pages and pictures, press Remove all details.</p></details>
+  <details><summary>Does this change the pages?</summary><p>No. The pages, pictures and text stay the same. Names written on the pages or in comments also stay.</p></details>
+  <details><summary>Why does my browser tab show a strange name for my PDF?</summary><p>The tab shows the title stored in the PDF, not the file name. Change the Title box and save.</p></details>
+  <details><summary>Will a signed PDF still be valid?</summary><p>No. Any change breaks a digital signature. Keep the signed file as it is.</p></details>
+  <details><summary>Is my PDF uploaded?</summary><p>No. The file is read and changed in your browser.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="../assets/pdf-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

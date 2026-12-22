@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF to Text – Copy All Text from a PDF or Save It as TXT | Work With Tools</title>
+<meta name="description" content="Get all the text out of a PDF. Copy it or save it as a TXT file, keep the layout, choose pages and convert many PDFs at once. Free, in your browser.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="PDF to Text – Copy All Text from a PDF or Save It as TXT">
+<meta property="og:description" content="Get all the text out of a PDF. Copy it or save it as a TXT file, keep the layout, choose pages and convert many PDFs at once. Free, in your browser.">
+<meta property="og:url" content="https://workwithtool.com/pdf-to-text/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://workwithtool.com/pdf-to-text/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PDF to Text","url":"https://workwithtool.com/pdf-to-text/","applicationCategory":"BusinessApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Get all the text out of a PDF. Copy it or save it as a TXT file, keep the layout, choose pages and convert many PDFs at once. Free, in your browser."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I copy text from a PDF?","acceptedAnswer":{"@type":"Answer","text":"Add the PDF and wait until the text shows. Then press Copy text, or save it as a TXT file."}},{"@type":"Question","name":"Why is there no text?","acceptedAnswer":{"@type":"Answer","text":"The PDF is probably a scan, so its pages are pictures. Use our Image to Text tool to read them."}},{"@type":"Question","name":"Why does Bangla text come out as strange letters?","acceptedAnswer":{"@type":"Answer","text":"Older PDFs often use fonts such as SutonnyMJ, which store Bangla as English signs. The page looks right, but the text inside is not real Bangla (Unicode)."}},{"@type":"Question","name":"What does Keep layout do?","acceptedAnswer":{"@type":"Answer","text":"It uses spaces to put the words where they are on the page. This is useful for tables and forms."}},{"@type":"Question","name":"Can it open a PDF with a password?","acceptedAnswer":{"@type":"Answer","text":"Not directly. Remove the password first with Protect & Unlock PDF."}},{"@type":"Question","name":"Are my files uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. The text is read in your browser, and the PDF stays on your device."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<style>
+.pk #text{display:block;width:100%;min-height:430px;padding:14px;border:1px solid #d9e2f5;border-radius:12px;background:#fff;color:#0c1a3a;font:15px/1.6 "Instrument Sans","Noto Sans Bengali",system-ui,sans-serif;resize:vertical}
+.pk #text.mono{font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;overflow:auto}
+.pk #text:focus-visible{outline:3px solid rgba(31,75,216,.4);outline-offset:1px}
+</style>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>PDF to Text</h1>
+  <p>Take the text out of a PDF, then copy it or save it as a TXT file.</p>
+</header>
+
+<main class="pk">
+  <label id="drop" class="tp-drop tp-shrink" for="file" tabindex="0"><i class="tp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5"/><path d="M12 20v-8M8.8 14.8 12 11.6l3.2 3.2"/></svg></i>
+    <p class="tp-t">Drop PDF files here, or click to choose</p>
+    <p class="tp-hint">PDF · many at once</p>
+  </label>
+  <input type="file" id="file" accept="application/pdf,.pdf" multiple hidden>
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div id="work" class="pk-work" hidden>
+    <div>
+      <div class="pk-card"><textarea id="text" aria-label="Text of the PDF" spellcheck="false"></textarea><p class="pk-note" id="cap" style="margin-top:8px" aria-live="polite"></p></div>
+      <ul id="list" class="pk-list tp-list"></ul>
+    </div>
+    <div class="pk-side">
+      <div class="pk-card">
+        <div class="pk-f"><span class="pk-lbl">Style</span><div class="pk-seg" id="mode" role="group" aria-label="Style"><button data-v="flow" class="on">Easy to read</button><button data-v="layout">Keep layout</button></div></div>
+        <label class="pk-check" id="joinBox"><input type="checkbox" id="join" checked><span>Join broken lines into paragraphs</span></label>
+        <label class="pk-check"><input type="checkbox" id="marks"><span>Show page numbers between pages</span></label>
+        <div class="pk-f"><label for="range">Pages</label><input type="text" id="range" placeholder="All pages, or 1-3, 5" autocomplete="off"></div>
+      </div>
+      <div class="pk-card">
+        <button type="button" class="pk-main" id="copy">Copy text</button>
+        <button type="button" class="pk-btn" id="run">Download TXT</button>
+        <button type="button" class="pk-btn" id="clear">Remove all</button>
+        <p class="pk-note">Your files stay on this device.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>How do I copy text from a PDF?</summary><p>Add the PDF and wait until the text shows. Then press Copy text, or save it as a TXT file.</p></details>
+  <details><summary>Why is there no text?</summary><p>The PDF is probably a scan, so its pages are pictures. Use our <a href="/image-to-text/">Image to Text</a> tool to read them.</p></details>
+  <details><summary>Why does Bangla text come out as strange letters?</summary><p>Older PDFs often use fonts such as SutonnyMJ, which store Bangla as English signs. The page looks right, but the text inside is not real Bangla (Unicode).</p></details>
+  <details><summary>What does Keep layout do?</summary><p>It uses spaces to put the words where they are on the page. This is useful for tables and forms.</p></details>
+  <details><summary>Can it open a PDF with a password?</summary><p>Not directly. Remove the password first with <a href="/protect-pdf/">Protect &amp; Unlock PDF</a>.</p></details>
+  <details><summary>Are my files uploaded?</summary><p>No. The text is read in your browser, and the PDF stays on your device.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="../assets/pdf-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

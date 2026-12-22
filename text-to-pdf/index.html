@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text to PDF – Turn Plain Text or Markdown into a PDF, in Bangla Too | Work With Tools</title>
+<meta name="description" content="Turn plain text or Markdown into a clean PDF with real text you can copy. Works with Bangla and English. Headings, lists, tables and code. Free, in your browser.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="Text to PDF – Turn Plain Text or Markdown into a PDF, in Bangla Too">
+<meta property="og:description" content="Turn plain text or Markdown into a clean PDF with real text you can copy. Works with Bangla and English. Headings, lists, tables and code. Free, in your browser.">
+<meta property="og:url" content="https://workwithtool.com/text-to-pdf/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://workwithtool.com/text-to-pdf/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Text & Markdown to PDF","url":"https://workwithtool.com/text-to-pdf/","applicationCategory":"BusinessApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Turn plain text or Markdown into a clean PDF with real text you can copy. Works with Bangla and English. Headings, lists, tables and code. Free, in your browser."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I turn text into a PDF?","acceptedAnswer":{"@type":"Answer","text":"Type or paste your text, or drop a TXT or MD file. The pages show below the text. Then press Download PDF."}},{"@type":"Question","name":"Does Bangla work?","acceptedAnswer":{"@type":"Answer","text":"Yes. Bangla letters and joined letters look right, and you can copy and search them in the PDF. Use Unicode Bangla, for example from Avro. Bijoy text does not work."}},{"@type":"Question","name":"What is Markdown?","acceptedAnswer":{"@type":"Answer","text":"Simple signs that format text: # for a heading, ** for bold, - for a list. If you do not use them, choose Plain text to keep each line as you typed it."}},{"@type":"Question","name":"Can I add pictures?","acceptedAnswer":{"@type":"Answer","text":"No. Only the picture's description is written. To put pictures in a PDF, use JPG to PDF."}},{"@type":"Question","name":"Which languages work?","acceptedAnswer":{"@type":"Answer","text":"Bangla, Hindi, English and other languages with Latin, Greek or Cyrillic letters. Arabic, Urdu, Chinese and Japanese do not work yet."}},{"@type":"Question","name":"Is my text uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. The PDF is made in your browser. Only the fonts are downloaded, and your text is not sent anywhere."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<style>
+.pk #src{display:block;width:100%;min-height:300px;padding:14px;border:1px solid #c3d0ec;border-radius:12px;background:#fff;color:#0c1a3a;font:15px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,"Noto Sans Bengali",monospace;resize:vertical}
+.pk #src:focus-visible{outline:3px solid rgba(31,75,216,.4);outline-offset:1px}
+.tt-pages{display:grid;justify-items:center;gap:14px;max-height:760px;margin-top:14px;padding:14px;overflow:auto;border-radius:12px;background:#eef3ff}
+.tt-pages canvas{display:block;width:100%;max-width:620px;height:auto;background:#fff;box-shadow:0 1px 6px rgba(12,26,58,.18)}
+.tp .tp-drop.tt-drop:not(#_){padding:16px 20px}
+.tp .tp-drop.tt-drop:not(#_) .tp-ico{display:none}
+</style>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>Text to PDF</h1>
+  <p>Turn plain text or Markdown into a clean PDF, in Bangla or English.</p>
+</header>
+
+<main class="pk">
+  <label id="drop" class="tp-drop tp-shrink" for="file" tabindex="0"><i class="tp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5"/><path d="M12 20v-8M8.8 14.8 12 11.6l3.2 3.2"/></svg></i>
+    <p class="tp-t">Drop a TXT or MD file here, or click to choose</p>
+    <p class="tp-hint">TXT, MD · or type below</p>
+  </label>
+  <input type="file" id="file" accept=".txt,.md,.markdown,.text,text/plain,text/markdown" hidden>
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div id="work" class="pk-work">
+    <div class="pk-card">
+      <textarea id="src" aria-label="Your text" spellcheck="false" placeholder="# My title&#10;&#10;Type or paste your text here. **Bold**, *italic*, lists and tables work.&#10;&#10;- এখানে বাংলাও লেখা যায়"></textarea>
+      <div class="tt-pages" id="pages" hidden></div>
+      <p class="pk-note" id="cap" style="margin-top:8px" aria-live="polite"></p>
+    </div>
+    <div class="pk-side">
+      <div class="pk-card">
+        <div class="pk-f"><span class="pk-lbl">My text is</span><div class="pk-seg" id="mode" role="group" aria-label="My text is"><button data-v="md" class="on">Markdown</button><button data-v="text">Plain text</button></div></div>
+        <div class="pk-f"><span class="pk-lbl">Font</span><div class="pk-seg" id="font" role="group" aria-label="Font"><button data-v="sans" class="on">Clean</button><button data-v="serif">Book</button></div></div>
+        <div class="pk-two"><div class="pk-f"><label for="size">Letter size</label><select id="size"><option value="9">9 pt</option><option value="10">10 pt</option><option value="11" selected>11 pt</option><option value="12">12 pt</option><option value="14">14 pt</option><option value="16">16 pt</option></select></div><div class="pk-f"><label for="space">Line space</label><select id="space"><option value="1.3">Small</option><option value="1.5" selected>Normal</option><option value="1.9">Large</option></select></div></div>
+        <div class="pk-two"><div class="pk-f"><label for="paper">Paper</label><select id="paper"><option value="595.28,841.89">A4</option><option value="612,792">Letter</option><option value="612,1008">Legal</option><option value="419.53,595.28">A5</option></select></div><div class="pk-f"><label for="margin">Margins</label><select id="margin"><option value="36">Small</option><option value="62" selected>Normal</option><option value="90">Large</option></select></div></div>
+        <label class="pk-check"><input type="checkbox" id="wide"><span>Turn the page sideways</span></label>
+        <label class="pk-check"><input type="checkbox" id="nums"><span>Page numbers</span></label>
+      </div>
+      <div class="pk-card">
+        <button type="button" class="pk-main" id="run" disabled>Download PDF</button>
+        <button type="button" class="pk-btn" id="clear">Clear</button>
+        <p class="pk-note">Your text stays on this device.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>How do I turn text into a PDF?</summary><p>Type or paste your text, or drop a TXT or MD file. The pages show below the text. Then press Download PDF.</p></details>
+  <details><summary>Does Bangla work?</summary><p>Yes. Bangla letters and joined letters look right, and you can copy and search them in the PDF. Use Unicode Bangla, for example from Avro. Bijoy text does not work.</p></details>
+  <details><summary>What is Markdown?</summary><p>Simple signs that format text: # for a heading, ** for bold, - for a list. If you do not use them, choose Plain text to keep each line as you typed it.</p></details>
+  <details><summary>Can I add pictures?</summary><p>No. Only the picture's description is written. To put pictures in a PDF, use <a href="/jpg-to-pdf/">JPG to PDF</a>.</p></details>
+  <details><summary>Which languages work?</summary><p>Bangla, Hindi, English and other languages with Latin, Greek or Cyrillic letters. Arabic, Urdu, Chinese and Japanese do not work yet.</p></details>
+  <details><summary>Is my text uploaded?</summary><p>No. The PDF is made in your browser. Only the fonts are downloaded, and your text is not sent anywhere.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="../assets/pdf-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

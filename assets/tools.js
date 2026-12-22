@@ -2,7 +2,7 @@
 window.SITE = {
   "siteUrl": "",
   "heroTitle": "Image, PDF and document tools that run in your browser",
-  "heroText": "Compress, convert, sign, extract and generate — over 40 free tools that work right in your browser. No sign-up needed.",
+  "heroText": "Compress, convert, sign, extract and generate — over 50 free tools that work right in your browser. No sign-up needed.",
   "footerText": "Free image, PDF and document tools that run in your browser."
 };
 window.TOOL_CATS = [
@@ -160,6 +160,15 @@ window.TOOLS = [
     "desc": "Join 2 to 12 photos in one picture, with spacing, round corners and color.",
     "kw": "collage grid join combine photos side by side layout frame",
     "icon": "<rect x=\"3\" y=\"3\" width=\"10\" height=\"18\" rx=\"2\"/><rect x=\"15\" y=\"3\" width=\"6\" height=\"8\" rx=\"1.5\"/><rect x=\"15\" y=\"13\" width=\"6\" height=\"8\" rx=\"1.5\"/>"
+  },
+  {
+    "slug": "circle-crop",
+    "cat": "image",
+    "name": "Circle Crop & Round Corners",
+    "status": "live",
+    "desc": "Cut a photo into a circle, heart or star, or make its corners round.",
+    "kw": "circle crop round rounded corners oval heart star hexagon profile picture transparent png shape",
+    "icon": "<path d=\"M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3\"/><circle cx=\"12\" cy=\"12\" r=\"5.5\"/>"
   },
   {
     "slug": "svg-to-png",
@@ -376,6 +385,42 @@ window.TOOLS = [
     "desc": "Add a password to a PDF, or remove one that you know.",
     "kw": "password protect lock encrypt unlock decrypt remove secure pdf",
     "icon": "<rect x=\"5\" y=\"11\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M8 11V7a4 4 0 0 1 8 0v4M12 15v2\"/>"
+  },
+  {
+    "slug": "redact-pdf",
+    "cat": "pdf",
+    "name": "Redact PDF",
+    "status": "live",
+    "desc": "Black out private text in a PDF, so it is really removed.",
+    "kw": "redact black out hide censor remove private text name phone email pdf",
+    "icon": "<path d=\"M6 3h8l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\"/><path d=\"M14 3v5h5\"/><path d=\"M7.5 12.5h8M7.5 16.5h5\" stroke-width=\"3\"/>"
+  },
+  {
+    "slug": "pdf-metadata",
+    "cat": "pdf",
+    "name": "PDF Metadata Editor",
+    "status": "live",
+    "desc": "See, change or remove the title, author and other hidden details of a PDF.",
+    "kw": "pdf metadata properties title author keywords creator producer date remove edit",
+    "icon": "<path d=\"M6 3h8l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\"/><path d=\"M14 3v5h5\"/><path d=\"M11.5 12v.01M11.5 14.5V18\"/>"
+  },
+  {
+    "slug": "pdf-to-text",
+    "cat": "pdf",
+    "name": "PDF to Text",
+    "status": "live",
+    "desc": "Copy all text from a PDF or save it as a TXT file, many at once.",
+    "kw": "pdf to text txt extract copy words bangla",
+    "icon": "<path d=\"M6 3h8l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\"/><path d=\"M14 3v5h5\"/><path d=\"M8 12.5h7M11.5 12.5V18\"/>"
+  },
+  {
+    "slug": "text-to-pdf",
+    "cat": "pdf",
+    "name": "Text & Markdown to PDF",
+    "status": "live",
+    "desc": "Turn plain text or Markdown into a clean PDF, in Bangla or English.",
+    "kw": "text to pdf txt markdown md bangla write document",
+    "icon": "<path d=\"M6 3h8l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\"/><path d=\"M14 3v5h5\"/><path d=\"M8 17v-4.5l2.2 2.5 2.2-2.5V17M15.5 12.5V17M14 15.6l1.5 1.5 1.5-1.5\"/>"
   },
   {
     "slug": "image-to-text",

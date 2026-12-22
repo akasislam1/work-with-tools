@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bijoy to Unicode Converter – SutonnyMJ to Unicode and Back | Work With Tools</title>
+<meta name="description" content="Convert Bijoy (SutonnyMJ) Bangla text to Unicode, or Unicode to Bijoy. Joined letters and reph come out right. Free, with no text sent anywhere.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="Bijoy to Unicode Converter – SutonnyMJ to Unicode and Back">
+<meta property="og:description" content="Convert Bijoy (SutonnyMJ) Bangla text to Unicode, or Unicode to Bijoy. Joined letters and reph come out right. Free, with no text sent anywhere.">
+<meta property="og:url" content="https://workwithtool.com/bijoy-to-unicode/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://workwithtool.com/bijoy-to-unicode/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Bijoy to Unicode Converter","url":"https://workwithtool.com/bijoy-to-unicode/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Convert Bijoy (SutonnyMJ) Bangla text to Unicode, or Unicode to Bijoy. Joined letters and reph come out right. Free, with no text sent anywhere."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is Bijoy text?","acceptedAnswer":{"@type":"Answer","text":"Text typed with the Bijoy keyboard in fonts such as SutonnyMJ. It is stored as English letters and signs, so it only looks like Bangla in those fonts. Unicode text is real Bangla and works everywhere: on websites, phones, Facebook and Google."}},{"@type":"Question","name":"My converted Bijoy text looks like random letters. Is that right?","acceptedAnswer":{"@type":"Answer","text":"Yes. Paste it into Word or Photoshop and choose SutonnyMJ or another font whose name ends in MJ. It then shows as Bangla."}},{"@type":"Question","name":"What does “Keep English words” do?","acceptedAnswer":{"@type":"Answer","text":"Bijoy text and English use the same letters, so an English word inside Bijoy text would turn into odd Bangla. With this on, common English words stay English. A few short Bangla words may then stay unchanged too, so check the result."}},{"@type":"Question","name":"How do I convert a Word file?","acceptedAnswer":{"@type":"Answer","text":"Select all the text in Word, copy it and paste it here. Bold text, colours and tables are not kept."}},{"@type":"Question","name":"Some letters are wrong in my old software. What can I do?","acceptedAnswer":{"@type":"Answer","text":"Older Bijoy versions use different codes for a few joined letters, such as ক্ষ. Turn on “For old Bijoy versions” when you convert to Bijoy."}},{"@type":"Question","name":"Is my text sent anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. It is converted in your browser."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/text-tools.css?v=1">
+<style>
+.bangla{font-family:"Noto Sans Bengali","Nirmala UI",Kalpurush,Vrinda,sans-serif}
+.bj-top{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.bj-top .pk-seg{flex:1 1 320px}
+</style>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>Bijoy to Unicode Converter</h1>
+  <p>Change Bijoy (SutonnyMJ) text to Unicode Bangla, or the other way round.</p>
+</header>
+
+<main class="pk">
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div class="pk-card bj-top">
+    <div class="pk-seg" id="dir" role="group" aria-label="Direction"><button data-v="b2u" class="on">Bijoy to Unicode</button><button data-v="u2b">Unicode to Bijoy</button></div>
+    <label class="pk-check" id="engRow"><input type="checkbox" id="eng"><span>Keep English words</span></label>
+    <label class="pk-check" id="oldRow" hidden><input type="checkbox" id="old"><span>For old Bijoy versions (Bijoy 2000)</span></label>
+  </div>
+  <div class="tk-pair">
+    <div class="pk-card"><div class="tk-head"><label for="text">Bijoy text</label><button type="button" class="pk-btn sm" data-do="paste" data-for="text">Paste</button><button type="button" class="pk-btn sm" data-do="open" data-for="text">Open file</button><button type="button" class="pk-btn sm" data-do="clear" data-for="text">Clear</button></div><textarea id="text" placeholder="Avgvi †mvbvi evsjv" autofocus spellcheck="false"></textarea><div class="pk-row" style="margin-top:8px"><button type="button" class="pk-btn sm" id="sample">Try an example</button></div></div>
+    <div class="pk-card"><div class="tk-head"><label for="out">Unicode text</label><button type="button" class="pk-btn sm" data-do="copy" data-for="out">Copy</button><button type="button" class="pk-btn sm" data-do="save" data-for="out">Save</button></div><textarea id="out" class="bangla" readonly spellcheck="false"></textarea><div class="pk-row sp" style="margin-top:8px"><span class="pk-note" id="info" role="status"></span><button type="button" class="pk-btn sm" id="swap">Convert back</button></div></div>
+  </div>
+  <input type="file" id="file" accept=".txt,.csv,.tsv,.md,.log,.json,.srt,.html,.xml,.css,.js,text/*" hidden>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>What is Bijoy text?</summary><p>Text typed with the Bijoy keyboard in fonts such as SutonnyMJ. It is stored as English letters and signs, so it only looks like Bangla in those fonts. Unicode text is real Bangla and works everywhere: on websites, phones, Facebook and Google.</p></details>
+  <details><summary>My converted Bijoy text looks like random letters. Is that right?</summary><p>Yes. Paste it into Word or Photoshop and choose SutonnyMJ or another font whose name ends in MJ. It then shows as Bangla.</p></details>
+  <details><summary>What does “Keep English words” do?</summary><p>Bijoy text and English use the same letters, so an English word inside Bijoy text would turn into odd Bangla. With this on, common English words stay English. A few short Bangla words may then stay unchanged too, so check the result.</p></details>
+  <details><summary>How do I convert a Word file?</summary><p>Select all the text in Word, copy it and paste it here. Bold text, colours and tables are not kept.</p></details>
+  <details><summary>Some letters are wrong in my old software. What can I do?</summary><p>Older Bijoy versions use different codes for a few joined letters, such as ক্ষ. Turn on “For old Bijoy versions” when you convert to Bijoy.</p></details>
+  <details><summary>Is my text sent anywhere?</summary><p>No. It is converted in your browser.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="../assets/text-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

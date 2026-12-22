@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google SERP Preview – See Your Title and Description in Search | Work With Tools</title>
+<meta name="description" content="See how your page title and description look in Google on a phone and a computer, and where they are cut off. Works with Bangla too. Free.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="Google SERP Preview – See Your Title and Description in Search">
+<meta property="og:description" content="See how your page title and description look in Google on a phone and a computer, and where they are cut off. Works with Bangla too. Free.">
+<meta property="og:url" content="https://workwithtool.com/serp-preview/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://workwithtool.com/serp-preview/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Google SERP Preview","url":"https://workwithtool.com/serp-preview/","applicationCategory":"BusinessApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"See how your page title and description look in Google on a phone and a computer, and where they are cut off. Works with Bangla too. Free."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How long can a title be?","acceptedAnswer":{"@type":"Answer","text":"About 600 pixels on a computer. That is often 50 to 60 English letters, but wide letters such as W and M take more room than i and l. So we measure the width, not only the number of letters. On a phone the title can use two lines."}},{"@type":"Question","name":"How long can a description be?","acceptedAnswer":{"@type":"Answer","text":"About 920 pixels on a computer, or around 155 English letters, and about 680 pixels on a phone, or around 120 letters. Put the most important part first."}},{"@type":"Question","name":"Will Google show exactly this?","acceptedAnswer":{"@type":"Answer","text":"Not always. Google often writes its own description from the page text, and sometimes changes the title. Limits also move a little. Text that is clear and matches the page is kept more often."}},{"@type":"Question","name":"Why are some words bold?","acceptedAnswer":{"@type":"Answer","text":"Google makes the words that people searched for bold in the description. Type them in “Search words” to see it."}},{"@type":"Question","name":"How do I set the website name?","acceptedAnswer":{"@type":"Answer","text":"Google reads it from your home page. You can suggest one with WebSite code from our Schema Generator."}},{"@type":"Question","name":"Can AI write the title and description for me?","acceptedAnswer":{"@type":"Answer","text":"Yes, use our Meta Tag Generator."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/text-tools.css?v=1">
+<style>
+.sp-page{display:grid;gap:16px;max-width:720px;margin:4px auto 0}.sp-page>*{min-width:0}
+.sp-l{display:grid;gap:14px}.pk .sp-l textarea{min-height:92px}
+.sp-head{display:flex;justify-content:space-between;gap:10px;font-size:.88rem}.sp-head label{font-weight:600}
+.over .pk-bar i{background:#d92d20}.over .pk-val{color:#a32024;font-weight:700}
+.g{font-family:Arial,"Noto Sans Bengali","Nirmala UI",Vrinda,sans-serif;color:#1f1f1f;background:#fff;border:1px solid #e3eafa;border-radius:12px;padding:18px;overflow:hidden;text-align:left}
+.g.m{max-width:412px;margin:0 auto;padding:16px}
+.g-top{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.g-ico{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#f1f3f4;border:1px solid #dadce0;color:#5f6368;font-size:14px;font-weight:700}
+.g-top div{min-width:0}.g-name{font-size:14px;line-height:20px}.g-url{overflow:hidden;color:#4d5156;font-size:12px;line-height:18px;text-overflow:ellipsis;white-space:nowrap}
+.g-t{margin:0;color:#1a0dab;font-size:20px;font-weight:400;line-height:26px;overflow-wrap:anywhere}
+.g-d{margin:4px 0 0;color:#4d5156;font-size:14px;line-height:22px;overflow-wrap:anywhere}.g-d b{color:#1f1f1f}
+.sp-tips{margin:0;padding-left:18px;font-size:.93rem;line-height:1.5}
+.sp-w{overflow-x:auto}
+</style>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>Google SERP Preview</h1>
+  <p>See how your page looks in Google search, and whether the title or description is cut off.</p>
+</header>
+
+<main class="pk">
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div class="sp-page">
+    <div class="pk-card sp-l"><div class="pk-seg" id="view" role="group" aria-label="Device"><button data-v="d" class="on">Computer</button><button data-v="m">Phone</button></div><div class="sp-w"><div class="g" id="g"><div class="g-top"><span class="g-ico" id="gi"></span><div><div class="g-name" id="gn"></div><div class="g-url" id="gu"></div></div></div><p class="g-t" id="gt"></p><p class="g-d" id="gd"></p></div></div><ul class="sp-tips" id="tips"></ul></div>
+    <div class="pk-card sp-l">
+      <div class="pk-f" id="tBox"><div class="sp-head"><label for="title">Page title</label><span class="pk-val"></span></div><input type="text" id="title" autocomplete="off" placeholder="Passport Size Photo Maker: Free and Online" autofocus><div class="pk-bar"><i></i></div></div>
+      <div class="pk-f" id="dBox"><div class="sp-head"><label for="desc">Description</label><span class="pk-val"></span></div><textarea id="desc" placeholder="What will visitors find on this page?"></textarea><div class="pk-bar"><i></i></div></div>
+      <div class="pk-f"><label for="url">Page address</label><input type="text" id="url" inputmode="url" autocomplete="off" placeholder="https://example.com/photo/passport/"></div>
+      <div class="pk-two"><div class="pk-f"><label for="site">Website name</label><input type="text" id="site" autocomplete="off" placeholder="Example"></div><div class="pk-f"><label for="key">Search words</label><input type="text" id="key" autocomplete="off" placeholder="passport photo"></div></div>
+      <label class="pk-check"><input type="checkbox" id="date"><span>Show a date, as Google does for articles</span></label>
+      <div class="pk-row"><button type="button" class="pk-btn sm" id="fill">Fill from page code</button><button type="button" class="pk-btn sm" id="tags">Copy HTML tags</button></div>
+      <div class="pk-f" id="codeBox" hidden><label for="code">Page code</label><textarea id="code" spellcheck="false" placeholder="On your page, press Ctrl+U, copy everything and paste it here"></textarea></div>
+    </div>
+  </div>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>How long can a title be?</summary><p>About 600 pixels on a computer. That is often 50 to 60 English letters, but wide letters such as W and M take more room than i and l. So we measure the width, not only the number of letters. On a phone the title can use two lines.</p></details>
+  <details><summary>How long can a description be?</summary><p>About 920 pixels on a computer, or around 155 English letters, and about 680 pixels on a phone, or around 120 letters. Put the most important part first.</p></details>
+  <details><summary>Will Google show exactly this?</summary><p>Not always. Google often writes its own description from the page text, and sometimes changes the title. Limits also move a little. Text that is clear and matches the page is kept more often.</p></details>
+  <details><summary>Why are some words bold?</summary><p>Google makes the words that people searched for bold in the description. Type them in “Search words” to see it.</p></details>
+  <details><summary>How do I set the website name?</summary><p>Google reads it from your home page. You can suggest one with WebSite code from our <a href="/schema-generator/#WebSite">Schema Generator</a>.</p></details>
+  <details><summary>Can AI write the title and description for me?</summary><p>Yes, use our <a href="/meta-tag-generator/">Meta Tag Generator</a>.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="../assets/text-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

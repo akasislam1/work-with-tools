@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XML Sitemap Generator – Turn a List of Links into sitemap.xml | Work With Tools</title>
+<meta name="description" content="Paste your page links and download a clean sitemap.xml for Google and Bing. Repeated and broken links are taken out. Up to 200,000 links, free.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="XML Sitemap Generator – Turn a List of Links into sitemap.xml">
+<meta property="og:description" content="Paste your page links and download a clean sitemap.xml for Google and Bing. Repeated and broken links are taken out. Up to 200,000 links, free.">
+<meta property="og:url" content="https://workwithtool.com/sitemap-generator/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://workwithtool.com/sitemap-generator/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"XML Sitemap Generator","url":"https://workwithtool.com/sitemap-generator/","applicationCategory":"BusinessApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Paste your page links and download a clean sitemap.xml for Google and Bing. Repeated and broken links are taken out. Up to 200,000 links, free."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I get the links of my pages?","acceptedAnswer":{"@type":"Answer","text":"Copy them from your website menu, your page list or a spreadsheet. This tool does not visit your website, so it can only add the links you give it."}},{"@type":"Question","name":"Where do I put sitemap.xml?","acceptedAnswer":{"@type":"Answer","text":"In the main folder of your website, so it opens at example.com/sitemap.xml. Then add it in Google Search Console under Sitemaps, and put its address in your robots.txt."}},{"@type":"Question","name":"Why is there no priority or change frequency?","acceptedAnswer":{"@type":"Answer","text":"Google ignores both. It does use the date of the last change, but only if the dates are right. If you do not know them, choose “No dates”."}},{"@type":"Question","name":"Which pages should I leave out?","acceptedAnswer":{"@type":"Answer","text":"Pages you do not want in Google, such as login and cart pages, pages with a noindex tag, and links that send visitors to another page."}},{"@type":"Question","name":"What if I have more than 50,000 links?","acceptedAnswer":{"@type":"Answer","text":"That is the most one sitemap can hold. We split the list and give you a ZIP with all the parts and one index file. Upload them all, and give Google only sitemap.xml."}},{"@type":"Question","name":"Does WordPress need this?","acceptedAnswer":{"@type":"Answer","text":"Usually not. WordPress makes its own sitemap at /wp-sitemap.xml, and SEO plugins make one too."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/text-tools.css?v=1">
+<style>
+.pk #text,.pk #out{font-family:ui-monospace,Consolas,monospace;font-size:.88rem;white-space:pre;overflow:auto}
+.pk #out{min-height:220px}
+.pk input[type=date]{width:100%;height:42px;padding:0 12px;border:1px solid #c3d0ec;border-radius:10px;background:#fff;color:#0c1a3a;font-size:1rem}
+.sm-bad{margin:0;padding:0 0 0 18px;font-size:.88rem;overflow-wrap:anywhere}
+</style>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>Sitemap Generator</h1>
+  <p>Paste the links of your pages and get a sitemap.xml for Google and Bing.</p>
+</header>
+
+<main class="pk">
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div class="pk-work" style="margin-top:4px">
+    <div style="display:grid;gap:16px;min-width:0">
+      <div class="pk-card"><div class="tk-head"><label for="text">Your links</label><button type="button" class="pk-btn sm" data-do="paste" data-for="text">Paste</button><button type="button" class="pk-btn sm" data-do="open" data-for="text">Open file</button><button type="button" class="pk-btn sm" data-do="clear" data-for="text">Clear</button></div><textarea id="text" spellcheck="false" placeholder="https://example.com/&#10;https://example.com/about/&#10;https://example.com/blog/first-post/, 2026-12-01" autofocus></textarea><p class="pk-note" style="margin-top:8px">One link on each line. You can add the date of the last change after a comma. An old sitemap.xml works too.</p></div>
+      <div class="pk-card"><div class="tk-head"><label for="out">sitemap.xml</label><button type="button" class="pk-btn sm" data-do="copy" data-for="out" id="copy">Copy</button></div><textarea id="out" readonly spellcheck="false"></textarea></div>
+    </div>
+    <div class="pk-side">
+      <div class="pk-card">
+        <div class="pk-f"><label for="site">Website address (optional)</label><input type="text" id="site" inputmode="url" placeholder="https://example.com" autocomplete="off"><small>Only needed if your list has short links such as /about/.</small></div>
+        <div class="pk-f"><label for="mod">Date of last change</label><select id="mod"><option value="list">Only where my list has a date</option><option value="one">Same date for all pages</option><option value="none">No dates</option></select><input type="date" id="day" aria-label="Date for all pages" hidden></div>
+        <label class="pk-check"><input type="checkbox" id="sort"><span>Sort links by address</span></label>
+        <button type="button" class="pk-main" id="save" disabled>Download sitemap.xml</button>
+        <p class="pk-note" id="info" role="status"></p>
+        <div id="badBox" hidden><p class="pk-lbl" style="margin:0 0 6px">Left out</p><ul class="sm-bad" id="bad"></ul></div>
+      </div>
+    </div>
+  </div>
+  <input type="file" id="file" accept=".txt,.csv,.tsv,.md,.log,.json,.srt,.html,.xml,.css,.js,text/*" hidden>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>How do I get the links of my pages?</summary><p>Copy them from your website menu, your page list or a spreadsheet. This tool does not visit your website, so it can only add the links you give it.</p></details>
+  <details><summary>Where do I put sitemap.xml?</summary><p>In the main folder of your website, so it opens at example.com/sitemap.xml. Then add it in Google Search Console under Sitemaps, and put its address in your <a href="/robots-txt-generator/">robots.txt</a>.</p></details>
+  <details><summary>Why is there no priority or change frequency?</summary><p>Google ignores both. It does use the date of the last change, but only if the dates are right. If you do not know them, choose “No dates”.</p></details>
+  <details><summary>Which pages should I leave out?</summary><p>Pages you do not want in Google, such as login and cart pages, pages with a noindex tag, and links that send visitors to another page.</p></details>
+  <details><summary>What if I have more than 50,000 links?</summary><p>That is the most one sitemap can hold. We split the list and give you a ZIP with all the parts and one index file. Upload them all, and give Google only sitemap.xml.</p></details>
+  <details><summary>Does WordPress need this?</summary><p>Usually not. WordPress makes its own sitemap at /wp-sitemap.xml, and SEO plugins make one too.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="../assets/text-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

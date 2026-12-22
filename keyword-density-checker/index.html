@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyword Density Checker – Count Keywords in Bangla and English | Work With Tools</title>
+<meta name="description" content="See how often each word and phrase is used in your article, and check that your main keyword is in the title, headings and first lines. Bangla too.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="Keyword Density Checker – Count Keywords in Bangla and English">
+<meta property="og:description" content="See how often each word and phrase is used in your article, and check that your main keyword is in the title, headings and first lines. Bangla too.">
+<meta property="og:url" content="https://workwithtool.com/keyword-density-checker/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://workwithtool.com/keyword-density-checker/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Keyword Density Checker","url":"https://workwithtool.com/keyword-density-checker/","applicationCategory":"BusinessApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"See how often each word and phrase is used in your article, and check that your main keyword is in the title, headings and first lines. Bangla too."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is keyword density?","acceptedAnswer":{"@type":"Answer","text":"How often a keyword is used compared with all the words. If your text has 500 words and the keyword is used 5 times, the density is 1%."}},{"@type":"Question","name":"What is a good keyword density?","acceptedAnswer":{"@type":"Answer","text":"There is no number that Google asks for. Write for readers first. If one keyword is far above the others, or a sentence sounds strange because of it, use it less."}},{"@type":"Question","name":"How is density counted for a phrase?","acceptedAnswer":{"@type":"Answer","text":"The times it is used, divided by the number of words in the text. Some tools also multiply by the words in the phrase, so their number can be higher."}},{"@type":"Question","name":"How do I check a page that is already online?","acceptedAnswer":{"@type":"Answer","text":"Open the page, press Ctrl+U to see its code, copy all of it and paste it here. The menu and footer words are counted too. With the code we can also check the title, description and headings."}},{"@type":"Question","name":"Are different forms of a word counted together?","acceptedAnswer":{"@type":"Answer","text":"No. “Photo” and “photos” are counted apart. Capital and small letters are counted together."}},{"@type":"Question","name":"Is my article sent anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. It is counted in your browser."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/text-tools.css?v=1">
+<style>
+.kd{width:100%;border-collapse:collapse;font-size:.93rem}
+.kd th{padding:6px 8px;color:#506080;font-size:.84rem;text-align:left}
+.kd td{padding:7px 8px;border-top:1px solid #e3eafa;overflow-wrap:anywhere}
+.kd :is(th,td):not(:first-child){text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kd td.l,.kd th.l{text-align:left!important}
+.kd-ok{color:#14603a;font-weight:600}.kd-no{color:#a32024;font-weight:600}
+</style>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>Keyword Density Checker</h1>
+  <p>See which words and phrases your article uses most, and where your main keyword is.</p>
+</header>
+
+<main class="pk">
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div class="pk-work" style="margin-top:4px">
+    <div class="pk-card"><div class="tk-head"><label for="text">Your article</label><button type="button" class="pk-btn sm" data-do="paste" data-for="text">Paste</button><button type="button" class="pk-btn sm" data-do="open" data-for="text">Open file</button><button type="button" class="pk-btn sm" data-do="clear" data-for="text">Clear</button></div><textarea id="text" style="min-height:420px" placeholder="Paste the text of your page, or its HTML code" autofocus></textarea><p class="pk-note" id="info" style="margin-top:8px" role="status"></p></div>
+    <div class="pk-side" style="position:static">
+      <div class="pk-card"><div class="pk-f"><label for="keys">Your keywords</label><input type="text" id="keys" placeholder="passport photo, photo size" autocomplete="off"><small>Put a comma between keywords.</small></div><table class="kd" id="mine" hidden><thead><tr><th>Keyword</th><th>Times</th><th>Density</th></tr></thead><tbody></tbody></table><div id="where"></div></div>
+      <div class="pk-card"><h2>Most used</h2><div class="pk-seg" id="group" role="group" aria-label="Words in a phrase"><button data-v="1" class="on">1 word</button><button data-v="2">2 words</button><button data-v="3">3 words</button><button data-v="4">4 words</button></div><label class="pk-check"><input type="checkbox" id="skip" checked><span>Leave out small words such as “the” and “এবং”</span></label><table class="kd"><thead><tr><th>Word or phrase</th><th>Times</th><th>Density</th></tr></thead><tbody id="top"></tbody></table><p class="pk-note" id="none"></p><button type="button" class="pk-btn sm" id="csv" disabled>Save all as CSV</button></div>
+    </div>
+  </div>
+  <input type="file" id="file" accept=".txt,.csv,.tsv,.md,.log,.json,.srt,.html,.xml,.css,.js,text/*" hidden>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>What is keyword density?</summary><p>How often a keyword is used compared with all the words. If your text has 500 words and the keyword is used 5 times, the density is 1%.</p></details>
+  <details><summary>What is a good keyword density?</summary><p>There is no number that Google asks for. Write for readers first. If one keyword is far above the others, or a sentence sounds strange because of it, use it less.</p></details>
+  <details><summary>How is density counted for a phrase?</summary><p>The times it is used, divided by the number of words in the text. Some tools also multiply by the words in the phrase, so their number can be higher.</p></details>
+  <details><summary>How do I check a page that is already online?</summary><p>Open the page, press Ctrl+U to see its code, copy all of it and paste it here. The menu and footer words are counted too. With the code we can also check the title, description and headings.</p></details>
+  <details><summary>Are different forms of a word counted together?</summary><p>No. “Photo” and “photos” are counted apart. Capital and small letters are counted together.</p></details>
+  <details><summary>Is my article sent anywhere?</summary><p>No. It is counted in your browser.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="../assets/text-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

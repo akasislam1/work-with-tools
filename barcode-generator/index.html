@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barcode Generator – Make EAN, UPC and Code 128 Barcodes | Work With Tools</title>
+<meta name="description" content="Make barcodes for products and stock. Code 128, EAN-13, UPC, Code 39 and more. Make hundreds at once, and save as PNG, SVG or a PDF label sheet. Free.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="Barcode Generator – Make EAN, UPC and Code 128 Barcodes">
+<meta property="og:description" content="Make barcodes for products and stock. Code 128, EAN-13, UPC, Code 39 and more. Make hundreds at once, and save as PNG, SVG or a PDF label sheet. Free.">
+<meta property="og:url" content="https://workwithtool.com/barcode-generator/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://workwithtool.com/barcode-generator/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Barcode Generator","url":"https://workwithtool.com/barcode-generator/","applicationCategory":"BusinessApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Make barcodes for products and stock. Code 128, EAN-13, UPC, Code 39 and more. Make hundreds at once, and save as PNG, SVG or a PDF label sheet. Free."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which kind of barcode should I use?","acceptedAnswer":{"@type":"Answer","text":"For your own stock, ID cards and shelves, use Code 128. For products sold in shops, use EAN-13, or UPC-A in the USA and Canada."}},{"@type":"Question","name":"Can I make up an EAN or UPC number?","acceptedAnswer":{"@type":"Answer","text":"Not for products that go to other shops or to Amazon. Those numbers come from GS1, and in Bangladesh from GS1 Bangladesh. This tool draws the barcode, but does not give or register numbers."}},{"@type":"Question","name":"What is the last digit for?","acceptedAnswer":{"@type":"Answer","text":"It lets a scanner catch mistakes. Type 12 digits for EAN-13 or 11 for UPC-A and we add the last one. If you type all the digits, we check it."}},{"@type":"Question","name":"My scanner does not read the barcode. What can I do?","acceptedAnswer":{"@type":"Answer","text":"Print it larger, with dark bars on white, and keep the empty space on the left and right. Choose “Actual size” when you print. Short codes give wider bars that scan more easily."}},{"@type":"Question","name":"Can I use Bangla in a barcode?","acceptedAnswer":{"@type":"Answer","text":"Not in the bars, because these barcodes only hold English letters and numbers. You can write a Bangla name above the bars with the | sign. For Bangla inside a code, use our QR Code Generator."}},{"@type":"Question","name":"Can I make barcodes from Excel?","acceptedAnswer":{"@type":"Answer","text":"Yes. Copy the column with your numbers and paste it here. If you copy two columns, the second one is printed above the bars."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/text-tools.css?v=1">
+<style>
+.bc-l{display:grid;gap:16px;min-width:0}
+.pk #text{min-height:150px;font-family:ui-monospace,Consolas,"Noto Sans Bengali",monospace;font-size:.95rem}
+.bc-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.bc-g figure{display:grid;gap:8px;justify-items:center;align-content:space-between;margin:0;padding:12px;border:1px solid #d9e2f5;border-radius:12px;background:#fff;min-width:0}
+.bc-g svg{max-width:100%;height:auto;max-height:200px}
+.bc-g .bad{color:#a32024;font-size:.88rem;text-align:center;overflow-wrap:anywhere}
+.bc-g.one{grid-template-columns:minmax(0,1fr)}
+</style>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>Barcode Generator</h1>
+  <p>Make one barcode or hundreds, and save them as pictures or as labels to print.</p>
+</header>
+
+<main class="pk">
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div class="pk-work" style="margin-top:4px">
+    <div class="bc-l">
+      <div class="pk-card"><div class="tk-head"><label for="text">Numbers or text</label><button type="button" class="pk-btn sm" id="run">Make a series</button><button type="button" class="pk-btn sm" data-do="open" data-for="text">Open file</button><button type="button" class="pk-btn sm" data-do="clear" data-for="text">Clear</button></div>
+        <div class="pk-card" id="runBox" hidden style="margin-bottom:10px"><div class="pk-two"><div class="pk-f"><label for="from">First one</label><input type="text" id="from" value="ITEM-0001" autocomplete="off"></div><div class="pk-f"><label for="many">How many</label><input type="number" id="many" value="24" min="1" max="1000"></div></div><button type="button" class="pk-btn sm" id="runGo">Add to the list</button></div>
+        <textarea id="text" spellcheck="false" autofocus>WWT-10025</textarea><p class="pk-note" style="margin-top:8px">One on each line. To print a name or price above the bars, write it after a | sign: <b>10025 | Cotton shirt, 850 Tk</b></p></div>
+      <div class="pk-card"><div id="view" class="bc-g"></div><p class="pk-note" id="more" style="margin-top:8px"></p></div>
+    </div>
+    <div class="pk-side">
+      <div class="pk-card">
+        <div class="pk-f"><label for="type">Kind of barcode</label><select id="type"><option value="CODE128">Code 128 (letters and numbers)</option><option value="EAN13">EAN-13 (products in shops)</option><option value="UPC">UPC-A (products, USA and Canada)</option><option value="EAN8">EAN-8 (small products)</option><option value="CODE39">Code 39 (capitals and numbers)</option><option value="ITF14">ITF-14 (cartons)</option><option value="ITF">ITF (pairs of numbers)</option><option value="codabar">Codabar (libraries, couriers)</option><option value="MSI10">MSI (shelves)</option><option value="pharmacode">Pharmacode (medicine)</option></select><small id="hint"></small></div>
+        <div class="pk-f"><label for="tall">Height <span class="pk-val" id="tallV"></span></label><input type="range" id="tall" min="30" max="160" value="80"></div>
+        <label class="pk-check"><input type="checkbox" id="show" checked><span>Show the number under the bars</span></label>
+        <div class="pk-row sp"><label class="pk-lbl" for="ink">Bars</label><input type="color" id="ink" value="#000000"></div>
+        <label class="pk-check"><input type="checkbox" id="clear"><span>See-through background (PNG and SVG)</span></label>
+        <p class="pk-note" id="warn" role="status"></p>
+      </div>
+      <div class="pk-card">
+        <div class="pk-seg" id="as" role="group" aria-label="Save as"><button data-v="png" class="on">PNG</button><button data-v="svg">SVG</button><button data-v="pdf">PDF labels</button></div>
+        <div id="sheet" class="pk-f" hidden><label for="grid">Labels on an A4 page</label><select id="grid"><option value="3x8">24 (3 across, 8 down)</option><option value="2x7">14 (2 across, 7 down)</option><option value="3x7">21 (3 across, 7 down)</option><option value="4x10">40 (4 across, 10 down)</option><option value="5x13">65 (5 across, 13 down)</option></select><label for="copies">Copies of each</label><input type="number" id="copies" value="1" min="1" max="500"><label class="pk-check"><input type="checkbox" id="lines"><span>Thin lines for cutting</span></label></div>
+        <button type="button" class="pk-main" id="save">Download</button>
+      </div>
+    </div>
+  </div>
+  <input type="file" id="file" accept=".txt,.csv,.tsv,.md,.log,.json,.srt,.html,.xml,.css,.js,text/*" hidden>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>Which kind of barcode should I use?</summary><p>For your own stock, ID cards and shelves, use Code 128. For products sold in shops, use EAN-13, or UPC-A in the USA and Canada.</p></details>
+  <details><summary>Can I make up an EAN or UPC number?</summary><p>Not for products that go to other shops or to Amazon. Those numbers come from GS1, and in Bangladesh from GS1 Bangladesh. This tool draws the barcode, but does not give or register numbers.</p></details>
+  <details><summary>What is the last digit for?</summary><p>It lets a scanner catch mistakes. Type 12 digits for EAN-13 or 11 for UPC-A and we add the last one. If you type all the digits, we check it.</p></details>
+  <details><summary>My scanner does not read the barcode. What can I do?</summary><p>Print it larger, with dark bars on white, and keep the empty space on the left and right. Choose “Actual size” when you print. Short codes give wider bars that scan more easily.</p></details>
+  <details><summary>Can I use Bangla in a barcode?</summary><p>Not in the bars, because these barcodes only hold English letters and numbers. You can write a Bangla name above the bars with the | sign. For Bangla inside a code, use our <a href="/qr-code-generator/">QR Code Generator</a>.</p></details>
+  <details><summary>Can I make barcodes from Excel?</summary><p>Yes. Copy the column with your numbers and paste it here. If you copy two columns, the second one is printed above the bars.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="../assets/text-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

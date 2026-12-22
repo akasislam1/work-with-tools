@@ -2,7 +2,7 @@
 window.SITE = {
   "siteUrl": "",
   "heroTitle": "Image, PDF and document tools that run in your browser",
-  "heroText": "Compress, convert, sign, extract and generate — over 60 free tools that work right in your browser. No sign-up needed.",
+  "heroText": "Compress, convert, sign, extract and generate — over 70 free tools that work right in your browser. No sign-up needed.",
   "footerText": "Free image, PDF and document tools that run in your browser."
 };
 window.TOOL_CATS = [
@@ -561,6 +561,15 @@ window.TOOLS = [
     "icon": "<path d=\"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z\"/><path d=\"M14 3v5h5\"/><path d=\"m8 15 2 2 2-2M12 13v4\"/>"
   },
   {
+    "slug": "bijoy-to-unicode",
+    "cat": "text",
+    "name": "Bijoy to Unicode",
+    "status": "live",
+    "desc": "Convert Bijoy (SutonnyMJ) text to Unicode Bangla, and back.",
+    "kw": "bijoy unicode converter sutonnymj bangla avro ansi font বিজয় ইউনিকোড",
+    "icon": "<path d=\"M4 7h11M12 4l3 3-3 3\"/><path d=\"M20 17H9M12 14l-3 3 3 3\"/>"
+  },
+  {
     "slug": "word-counter",
     "cat": "text",
     "name": "Word & Character Counter",
@@ -642,6 +651,51 @@ window.TOOLS = [
     "icon": "<path d=\"M10 13a5 5 0 0 0 7.5.5l2-2a5 5 0 0 0-7-7l-1.5 1.5\"/><path d=\"M14 11a5 5 0 0 0-7.5-.5l-2 2a5 5 0 0 0 7 7l1.5-1.5\"/>"
   },
   {
+    "slug": "schema-generator",
+    "cat": "marketing-seo",
+    "name": "Schema Generator",
+    "status": "live",
+    "desc": "Make JSON-LD schema code for products, shops, jobs and more.",
+    "kw": "schema markup json-ld structured data rich results product local business seo",
+    "icon": "<path d=\"M9 4C6 4 7 7.5 7 9.5S6 12 4.5 12C6 12 7 12.5 7 14.5S6 20 9 20M15 4c3 0 2 3.5 2 5.5s1 2.5 2.5 2.5C18 12 17 12.5 17 14.5s1 5.5-2 5.5\"/>"
+  },
+  {
+    "slug": "serp-preview",
+    "cat": "marketing-seo",
+    "name": "Google SERP Preview",
+    "status": "live",
+    "desc": "See how your title and description look in Google.",
+    "kw": "google serp preview snippet title description length pixel seo search result",
+    "icon": "<circle cx=\"10.5\" cy=\"10.5\" r=\"6.5\"/><path d=\"m15.5 15.5 5 5M8 9h5M8 12h3\"/>"
+  },
+  {
+    "slug": "keyword-density-checker",
+    "cat": "marketing-seo",
+    "name": "Keyword Density Checker",
+    "status": "live",
+    "desc": "See which words and phrases your article uses most.",
+    "kw": "keyword density checker frequency phrase count seo article bangla",
+    "icon": "<path d=\"M4 20V11M9.5 20V5M15 20v-6M20.5 20V9\"/>"
+  },
+  {
+    "slug": "robots-txt-generator",
+    "cat": "marketing-seo",
+    "name": "Robots.txt Generator",
+    "status": "live",
+    "desc": "Block folders and AI bots, then test your rules.",
+    "kw": "robots txt generator block ai bots gptbot crawler wordpress seo",
+    "icon": "<rect x=\"5\" y=\"8\" width=\"14\" height=\"11\" rx=\"2.5\"/><path d=\"M12 8V4M9.5 12.5v1.5M14.5 12.5v1.5M2.5 12v3M21.5 12v3\"/>"
+  },
+  {
+    "slug": "sitemap-generator",
+    "cat": "marketing-seo",
+    "name": "Sitemap Generator",
+    "status": "live",
+    "desc": "Turn a list of links into a sitemap.xml file.",
+    "kw": "xml sitemap generator google search console urls links seo",
+    "icon": "<rect x=\"9\" y=\"3\" width=\"6\" height=\"5\" rx=\"1\"/><rect x=\"3\" y=\"16\" width=\"6\" height=\"5\" rx=\"1\"/><rect x=\"15\" y=\"16\" width=\"6\" height=\"5\" rx=\"1\"/><path d=\"M12 8v4M6 16v-4h12v4\"/>"
+  },
+  {
     "slug": "qr-code-generator",
     "cat": "design-generators",
     "name": "QR Code Generator",
@@ -649,6 +703,15 @@ window.TOOLS = [
     "desc": "Create a QR code with your own logo and colors, as PNG, SVG or PDF.",
     "kw": "qr code generator logo colors svg pdf",
     "icon": "<rect x=\"3\" y=\"3\" width=\"7\" height=\"7\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\"/><path d=\"M14 14h3v3h-3zM20 14v3M14 20h3M20 20v.01\"/>"
+  },
+  {
+    "slug": "barcode-generator",
+    "cat": "design-generators",
+    "name": "Barcode Generator",
+    "status": "live",
+    "desc": "Make EAN, UPC and Code 128 barcodes and print labels.",
+    "kw": "barcode generator ean upc code 128 code39 label print product sku bulk",
+    "icon": "<path d=\"M4 5v14M7 5v14M10.5 5v14M13 5v14M17 5v14M20 5v14\"/>"
   },
   {
     "slug": "favicon-generator",

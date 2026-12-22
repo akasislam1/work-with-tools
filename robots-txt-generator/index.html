@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robots.txt Generator – Block AI Bots and Test Your Rules | Work With Tools</title>
+<meta name="description" content="Make a robots.txt file for your website. Block folders, stop AI bots such as GPTBot, add your sitemap, and test whether a page is blocked. Free.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="Robots.txt Generator – Block AI Bots and Test Your Rules">
+<meta property="og:description" content="Make a robots.txt file for your website. Block folders, stop AI bots such as GPTBot, add your sitemap, and test whether a page is blocked. Free.">
+<meta property="og:url" content="https://workwithtool.com/robots-txt-generator/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://workwithtool.com/robots-txt-generator/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Robots.txt Generator","url":"https://workwithtool.com/robots-txt-generator/","applicationCategory":"BusinessApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Make a robots.txt file for your website. Block folders, stop AI bots such as GPTBot, add your sitemap, and test whether a page is blocked. Free."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where do I put this file?","acceptedAnswer":{"@type":"Answer","text":"In the main folder of your website, so it opens at example.com/robots.txt. It does not work in a subfolder. In WordPress, Yoast SEO and Rank Math let you edit it from their settings."}},{"@type":"Question","name":"Does robots.txt hide a page from Google?","acceptedAnswer":{"@type":"Answer","text":"No. It stops Google from reading the page, but the address can still show in results if other sites link to it. To keep a page out, let Google read it and add a noindex tag, or put a password on it."}},{"@type":"Question","name":"What is the difference between AI training and AI search bots?","acceptedAnswer":{"@type":"Answer","text":"Training bots, such as GPTBot, collect text to build AI models. Search bots, such as OAI-SearchBot, find pages that AI answers link to. If you block those, ChatGPT and others may stop showing your site."}},{"@type":"Question","name":"Does blocking Google-Extended hurt my Google ranking?","acceptedAnswer":{"@type":"Answer","text":"No. Google says it does not affect Google Search. It only controls use in Gemini. AI Overviews in Google Search follow Googlebot instead."}},{"@type":"Question","name":"Do all bots obey this file?","acceptedAnswer":{"@type":"Answer","text":"Well-known search engines do. Some bots ignore it, and bots that fetch a page because a person asked for it may do so too. To really stop a bot, block it in your hosting or in Cloudflare."}},{"@type":"Question","name":"Which rule wins when two rules fit?","acceptedAnswer":{"@type":"Answer","text":"The longer one. If both are equally long, Allow wins. The test on this page works the same way."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/text-tools.css?v=1">
+<style>
+.rb-bots{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:9px;margin-top:4px}
+.rb-bots small{display:block;color:#506080;font-size:.82rem}
+.pk details>summary{cursor:pointer;font-weight:600;font-size:.94rem}
+.rb-l{display:grid;gap:16px}.rb-l .pk-card{display:grid;gap:14px}
+.pk textarea.s{min-height:104px;font-family:ui-monospace,Consolas,monospace;font-size:.92rem}
+.pk #out{min-height:260px;font-family:ui-monospace,Consolas,monospace;font-size:.9rem}
+</style>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>Robots.txt Generator</h1>
+  <p>Choose what search engines and AI bots may read on your website, then test it.</p>
+</header>
+
+<main class="pk">
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div class="pk-work" style="margin-top:4px">
+    <div class="rb-l">
+      <div class="pk-card">
+        <div class="pk-f"><label for="preset">Website type</label><select id="preset"><option value="">Any website</option><option value="wp">WordPress</option><option value="woo">WordPress with WooCommerce</option><option value="blogger">Blogger</option></select></div>
+        <div class="pk-f"><span class="pk-lbl">Search engines may read</span><div class="pk-seg" id="base" role="group" aria-label="Search engines may read"><button data-v="all" class="on">Everything except the folders below</button><button data-v="none">Nothing (site is not ready)</button></div></div>
+        <div class="pk-f" id="blockRow"><label for="block">Folders and pages to block</label><textarea id="block" class="s" placeholder="/admin/&#10;/cart/&#10;/*?sort=" spellcheck="false"></textarea><small>One on each line. * stands for any text, and $ marks the end of an address.</small></div>
+        <div class="pk-f" id="allowRow"><label for="allow">Allow inside a blocked folder (optional)</label><textarea id="allow" class="s" style="min-height:64px" placeholder="/admin/help/" spellcheck="false"></textarea></div>
+        <div class="pk-f"><label for="map">Sitemap address</label><input type="text" id="map" inputmode="url" placeholder="https://example.com/sitemap.xml" autocomplete="off"></div>
+      </div>
+      <div class="pk-card">
+        <h2>AI bots</h2>
+        <div class="pk-seg" id="ai" role="group" aria-label="AI bots"><button data-v="allow" class="on">Allow all</button><button data-v="train">Block training</button><button data-v="all">Block all</button><button data-v="own">Choose</button></div>
+        <p class="pk-note" id="aiNote"></p>
+        <div id="botList" hidden></div>
+      </div>
+    </div>
+    <div class="pk-side" style="position:static">
+      <div class="pk-card"><div class="tk-head" style="margin:0"><label for="out">robots.txt</label><button type="button" class="pk-btn sm" data-do="copy" data-for="out">Copy</button></div><textarea id="out" spellcheck="false"></textarea><p class="pk-note">You can also change the text here, or paste your own file to test it.</p><button type="button" class="pk-main" id="save">Download robots.txt</button><p class="pk-note" id="warn" role="status"></p></div>
+      <div class="pk-card"><h2>Test a page</h2><div class="pk-f"><label for="path">Page address</label><input type="text" id="path" value="/" autocomplete="off"></div><div class="pk-f"><label for="who">Bot</label><select id="who"></select></div><p class="pk-msg" id="res" role="status"></p></div>
+    </div>
+  </div>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>Where do I put this file?</summary><p>In the main folder of your website, so it opens at example.com/robots.txt. It does not work in a subfolder. In WordPress, Yoast SEO and Rank Math let you edit it from their settings.</p></details>
+  <details><summary>Does robots.txt hide a page from Google?</summary><p>No. It stops Google from reading the page, but the address can still show in results if other sites link to it. To keep a page out, let Google read it and add a noindex tag, or put a password on it.</p></details>
+  <details><summary>What is the difference between AI training and AI search bots?</summary><p>Training bots, such as GPTBot, collect text to build AI models. Search bots, such as OAI-SearchBot, find pages that AI answers link to. If you block those, ChatGPT and others may stop showing your site.</p></details>
+  <details><summary>Does blocking Google-Extended hurt my Google ranking?</summary><p>No. Google says it does not affect Google Search. It only controls use in Gemini. AI Overviews in Google Search follow Googlebot instead.</p></details>
+  <details><summary>Do all bots obey this file?</summary><p>Well-known search engines do. Some bots ignore it, and bots that fetch a page because a person asked for it may do so too. To really stop a bot, block it in your hosting or in Cloudflare.</p></details>
+  <details><summary>Which rule wins when two rules fit?</summary><p>The longer one. If both are equally long, Allow wins. The test on this page works the same way.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="../assets/text-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

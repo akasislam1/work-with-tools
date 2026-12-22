@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blur Part of a Photo – Hide Faces, Number Plates and Text | Work With Tools</title>
+<meta name="description" content="Blur or pixelate faces, number plates, names and other private parts of a photo. Find faces automatically or mark an area by hand. Free, and the photo stays on your device.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="Blur Part of a Photo – Hide Faces, Number Plates and Text">
+<meta property="og:description" content="Blur or pixelate faces, number plates, names and other private parts of a photo. Find faces automatically or mark an area by hand. Free, and the photo stays on your device.">
+<meta property="og:url" content="https://workwithtool.com/blur-photo/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://workwithtool.com/blur-photo/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Blur Photo","url":"https://workwithtool.com/blur-photo/","applicationCategory":"MultimediaApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Blur or pixelate faces, number plates, names and other private parts of a photo. Find faces automatically or mark an area by hand. Free, and the photo stays on your device."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I blur a face in a photo?","acceptedAnswer":{"@type":"Answer","text":"Press Find faces for me. Each face gets an oval. Add or remove areas by hand if one is missed, then download."}},{"@type":"Question","name":"How do I hide a number plate?","acceptedAnswer":{"@type":"Answer","text":"Choose Box and drag over the plate. For a plate at an angle, use Brush and paint over it."}},{"@type":"Question","name":"Can someone remove the blur later?","acceptedAnswer":{"@type":"Answer","text":"The hidden part is really changed in the new file, so there is no layer to take off. But a weak blur can still be guessed, above all with text and numbers. For bank details, ID numbers or passwords use Solid color, which leaves nothing to guess."}},{"@type":"Question","name":"How do I blur only the background?","acceptedAnswer":{"@type":"Answer","text":"Mark the person with Oval or Brush, then tick Blur everything except the marked areas."}},{"@type":"Question","name":"Why was a face missed, or something else marked?","acceptedAnswer":{"@type":"Answer","text":"Small, turned or partly covered faces can be missed, and now and then a pattern looks like a face. Look over the photo before you share it. Mark what is missing by hand, and click a wrong area and remove it."}},{"@type":"Question","name":"Is my photo uploaded to find the faces?","acceptedAnswer":{"@type":"Answer","text":"No. A small face finder is downloaded to your browser once and works on your own device."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<style>
+.bp-stage{margin:0 auto;cursor:crosshair}
+</style>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>Blur Photo</h1>
+  <p>Hide faces, number plates and private text in a photo.</p>
+</header>
+
+<main class="pk">
+  <label id="drop" class="tp-drop tp-shrink" for="file" tabindex="0"><i class="tp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5"/><path d="M12 20v-8M8.8 14.8 12 11.6l3.2 3.2"/></svg></i>
+    <p class="tp-t">Drop your photo here, or click to choose</p>
+    <p class="tp-hint">JPG, PNG, WebP · paste a screenshot with Ctrl+V</p>
+  </label>
+  <input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden>
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div id="work" class="pk-work" hidden>
+    <div class="pk-card">
+      <div id="stage" class="pk-stage bp-stage" tabindex="0" role="application" aria-label="Your photo. Drag to mark an area to hide. Use the arrow keys to move the selected area and Delete to remove it."><canvas id="view"></canvas></div>
+      <p class="pk-note" id="tip" style="text-align:center;margin-top:10px"></p>
+      <div class="pk-row" style="margin-top:10px"><button type="button" class="pk-btn sm" id="undo">Undo</button><button type="button" class="pk-btn sm" id="del">Remove selected area</button><button type="button" class="pk-btn sm" id="none">Remove all areas</button></div>
+    </div>
+    <div class="pk-side">
+      <div class="pk-card">
+        <button type="button" class="pk-btn" id="faces">Find faces for me</button>
+        <div class="pk-f"><span class="pk-lbl">Mark by hand</span><div class="pk-seg" id="tool" role="group" aria-label="Mark by hand"><button data-v="rect" class="on">Box</button><button data-v="oval">Oval</button><button data-v="brush">Brush</button></div></div>
+        <div class="pk-f" id="brBox" hidden><div class="pk-row sp"><label for="br">Brush size</label><output class="pk-val" id="brOut"></output></div><input type="range" id="br" min="1" max="20" value="9"></div>
+      </div>
+      <div class="pk-card">
+        <div class="pk-f"><span class="pk-lbl">Hide with</span><div class="pk-seg" id="fx" role="group" aria-label="Hide with"><button data-v="blur" class="on">Blur</button><button data-v="pixel">Pixels</button><button data-v="solid">Solid color</button></div></div>
+        <div class="pk-f" id="stBox"><div class="pk-row sp"><label for="str">Strength</label><output class="pk-val" id="strOut"></output></div><input type="range" id="str" min="1" max="10" value="7"></div>
+        <div class="pk-row sp" id="colBox" hidden><label class="pk-lbl" for="col">Color</label><input type="color" id="col" value="#000000"></div>
+        <label class="pk-check"><input type="checkbox" id="inv"><span>Blur everything except the marked areas</span></label>
+      </div>
+      <div class="pk-card">
+        <div class="pk-f"><label for="fmt">Save as</label><select id="fmt"><option value="same">Same as the original</option><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></div>
+        <button type="button" class="pk-main" id="run">Download photo</button>
+        <p class="pk-note">Full size, no watermark. Your photo stays on this device, and location details are left out of the new file.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>How do I blur a face in a photo?</summary><p>Press Find faces for me. Each face gets an oval. Add or remove areas by hand if one is missed, then download.</p></details>
+  <details><summary>How do I hide a number plate?</summary><p>Choose Box and drag over the plate. For a plate at an angle, use Brush and paint over it.</p></details>
+  <details><summary>Can someone remove the blur later?</summary><p>The hidden part is really changed in the new file, so there is no layer to take off. But a weak blur can still be guessed, above all with text and numbers. For bank details, ID numbers or passwords use Solid color, which leaves nothing to guess.</p></details>
+  <details><summary>How do I blur only the background?</summary><p>Mark the person with Oval or Brush, then tick Blur everything except the marked areas.</p></details>
+  <details><summary>Why was a face missed, or something else marked?</summary><p>Small, turned or partly covered faces can be missed, and now and then a pattern looks like a face. Look over the photo before you share it. Mark what is missing by hand, and click a wrong area and remove it.</p></details>
+  <details><summary>Is my photo uploaded to find the faces?</summary><p>No. A small face finder is downloaded to your browser once and works on your own device.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

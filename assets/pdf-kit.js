@@ -44,14 +44,18 @@ window.PDFK = (function () {
   async function readPages(bytes, notes, tell, gone) {
     const doc = await open(bytes), pages = [];
     for (let n = 1; n <= doc.numPages && !gone(); n++) {
-      const p = await doc.getPage(n), v = p.getViewport({ scale: 1 }), c = await p.getTextContent({ includeMarkedContent: !!notes }), U = window.pdfjsLib.Util, out = []; let depth = 0, span = null;
+      const p = await doc.getPage(n), v = p.getViewport({ scale: 1 }), c = await p.getTextContent({ includeMarkedContent: !!notes }), U = window.pdfjsLib.Util, out = []; let depth = 0, span = null, space = false;
       c.items.forEach((i) => {
         if (i.type) {
           if (i.type === "endMarkedContent") { depth--; if (span && depth < span.depth) { const g = span.got, last = out[out.length - 1]; if (g.length) { const x = Math.min(...g.map((q) => q.x)); out.push({ s: span.s, x, y: g[0].y, h: g[0].h, w: Math.max(...g.map((q) => q.x + q.w)) - x, up: 0, len: 0 }); } else if (last) last.s += span.s; span = null; } } else { depth++; const m = /_mc(\d+)$/.exec(i.id || ""); if (!span && m && m[1] >= 900000) span = { depth, s: notes[m[1] - 900000], got: [] }; }
           return;
         }
-        if (!i.str) return; const m = U.transform(v.transform, i.transform), up = Math.abs(m[1]) > Math.abs(m[0]); const to = span ? span.got : out, q = to[to.length - 1]; if (!i.str.trim()) { if (q && !q.w && !up && Math.abs(q.x - m[4]) < 0.1) q.w = i.width; return; } // pdf.js adds these spaces itself; real gaps are measured later
-        to.push({ s: i.str.replace(/[\u0000-\u0008\u000b-\u001f]/g, ""), x: m[4], y: v.height - m[5], w: up ? 0 : i.width, h: Math.hypot(m[2], m[3]) || 10, up: up ? Math.sign(m[1]) : 0, len: i.width });
+        if (!i.str) return; const m = U.transform(v.transform, i.transform), up = Math.abs(m[1]) > Math.abs(m[0]); const to = span ? span.got : out, q = to[to.length - 1]; if (!i.str.trim()) { if (q && !q.w && !up && Math.abs(q.x - m[4]) < 0.1) q.w = i.width; else space = true; return; } // pdf.js adds these spaces itself; real gaps are measured later
+        to.push({ s: i.str.replace(/[\u0000-\u0008\u000b-\u001f]/g, ""), x: m[4], y: v.height - m[5], w: up ? 0 : i.width, h: Math.hypot(m[2], m[3]) || 10, up: up ? Math.sign(m[1]) : 0, len: i.width, sp: space || /^\s/.test(i.str) }); space = false;
+      });
+      out.forEach((q, k) => { // pdf.js reports no width for a word with joined letters, so it is worked out from the next word
+        if (q.w || q.up || !q.s.trim()) return; const r = out[k + 1], row = r && Math.abs(r.y - q.y) < q.h * 0.5 && r.x > q.x; q.s = q.s.trim();
+        const guess = q.h * 0.55 * (q.s.match(/\P{M}/gu) || [1]).length, w = row ? r.x - q.x - (r.sp ? q.h * 0.26 : 0) : guess; q.w = w > guess * 2.5 || w <= 0 ? guess : w;
       });
       pages.push(out); p.cleanup(); if (n % 5 === 0) tell(n + " of " + doc.numPages + " pages");
     }

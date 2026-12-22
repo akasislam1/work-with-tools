@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resize Images Online – By Pixels, Percent or Social Media Size | Work With Tools</title>
+<meta name="description" content="Change the width and height of JPG, PNG and WebP photos. Set exact pixels, a percentage, or pick a ready size for Instagram, Facebook or YouTube. Free, in your browser.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="Resize Images Online – By Pixels, Percent or Social Media Size">
+<meta property="og:description" content="Change the width and height of JPG, PNG and WebP photos. Set exact pixels, a percentage, or pick a ready size for Instagram, Facebook or YouTube. Free, in your browser.">
+<meta property="og:url" content="https://workwithtool.com/resize-photo/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://workwithtool.com/resize-photo/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Resize Photos","url":"https://workwithtool.com/resize-photo/","applicationCategory":"MultimediaApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Change the width and height of JPG, PNG and WebP photos. Set exact pixels, a percentage, or pick a ready size for Instagram, Facebook or YouTube. Free, in your browser."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I resize a photo without stretching it?","acceptedAnswer":{"@type":"Answer","text":"Leave Keep the photo's shape ticked and type only the width or only the height. The other side is worked out for you."}},{"@type":"Question","name":"How do I resize many photos at once?","acceptedAnswer":{"@type":"Answer","text":"Add them all together. The same setting is used for every photo, and you get one ZIP file. When the shape is kept, each photo keeps its own shape."}},{"@type":"Question","name":"Will the photo lose quality?","acceptedAnswer":{"@type":"Answer","text":"Making a photo smaller keeps it sharp. Making it bigger cannot add detail that was never there, so it will look softer. Tick Do not make small photos bigger to avoid that."}},{"@type":"Question","name":"What size should an Instagram or YouTube picture be?","acceptedAnswer":{"@type":"Answer","text":"Instagram posts are 1080 × 1080 or 1080 × 1350 pixels, stories are 1080 × 1920, and a YouTube thumbnail is 1280 × 720. Open Social media to pick these and more from a list."}},{"@type":"Question","name":"Can I resize a signature for an online form?","acceptedAnswer":{"@type":"Answer","text":"Yes. Turn off Keep the photo's shape, type the size the form asks for, such as 300 × 80, and choose Add space so the signature is not cut."}},{"@type":"Question","name":"I need a small file size, not a small width. What should I use?","acceptedAnswer":{"@type":"Answer","text":"Use Compress Images. It can bring a photo under a limit such as 100 KB."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>Resize Photos</h1>
+  <p>Set the exact width and height, scale by percent, or pick a social media size.</p>
+</header>
+
+<main class="pk">
+  <label id="drop" class="tp-drop tp-shrink" for="file" tabindex="0"><i class="tp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5"/><path d="M12 20v-8M8.8 14.8 12 11.6l3.2 3.2"/></svg></i>
+    <p class="tp-t">Drop photos here, or click to choose</p>
+    <p class="tp-hint">JPG, PNG, WebP · many at once · paste with Ctrl+V</p>
+  </label>
+  <input type="file" id="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div id="work" class="pk-work" hidden>
+    <div>
+      <div class="pk-card pk-prev"><img id="prev" alt="Preview of the resized photo"><p id="cap" aria-live="polite"></p></div>
+      <ul id="list" class="pk-list tp-list"></ul>
+    </div>
+    <div class="pk-side">
+      <div class="pk-card">
+        <div class="pk-seg" id="mode" role="group" aria-label="How to resize"><button data-v="px" class="on">Pixels</button><button data-v="pct">Percent</button><button data-v="social">Social media</button></div>
+        <div id="pxBox" class="pk-f">
+          <div class="pk-two">
+            <div class="pk-f"><label for="w">Width (px)</label><input type="number" id="w" min="1" max="16000" inputmode="numeric"></div>
+            <div class="pk-f"><label for="h">Height (px)</label><input type="number" id="h" min="1" max="16000" inputmode="numeric"></div>
+          </div>
+          <label class="pk-check"><input type="checkbox" id="lock" checked><span>Keep the photo's shape</span></label>
+          <small id="lockNote" hidden></small>
+        </div>
+        <div id="pctBox" class="pk-f" hidden>
+          <div class="pk-row sp"><label for="pct">Size</label><output class="pk-val" id="pctOut">50%</output></div>
+          <input type="range" id="pct" min="5" max="200" value="50">
+          <div class="pk-row"><button class="pk-btn sm" type="button" data-pct="25">25%</button><button class="pk-btn sm" type="button" data-pct="50">50%</button><button class="pk-btn sm" type="button" data-pct="75">75%</button><button class="pk-btn sm" type="button" data-pct="200">200%</button></div>
+        </div>
+        <div id="socBox" class="pk-f" hidden><label for="soc">Ready size</label><select id="soc"></select></div>
+        <div id="fitBox" class="pk-f" hidden>
+          <span class="pk-lbl">If the shape is different</span>
+          <div class="pk-seg" id="fit" role="group" aria-label="If the shape is different"><button data-v="cover" class="on">Crop</button><button data-v="contain">Add space</button><button data-v="fill">Stretch</button></div>
+          <div id="padBox" class="pk-row" hidden><div class="pk-seg" id="pad" role="group" aria-label="What fills the space"><button data-v="color" class="on">Color</button><button data-v="blur">Blurred photo</button></div><input type="color" id="padColor" value="#ffffff" aria-label="Color of the space"></div>
+        </div>
+        <label class="pk-check"><input type="checkbox" id="noUp"><span>Do not make small photos bigger</span></label>
+      </div>
+      <div class="pk-card">
+        <div class="pk-f"><label for="fmt">Save as</label><select id="fmt"><option value="same">Same as the original</option><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></div>
+        <div class="pk-f" id="qBox"><div class="pk-row sp"><label for="q">Quality</label><output class="pk-val" id="qOut">90%</output></div><input type="range" id="q" min="30" max="100" value="90"></div>
+        <button type="button" class="pk-main" id="run">Resize and download</button>
+        <div class="pk-bar" id="bar" hidden><i></i></div>
+        <button type="button" class="pk-btn" id="clear">Remove all photos</button>
+        <p class="pk-note">Your photos stay on this device.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>How do I resize a photo without stretching it?</summary><p>Leave Keep the photo's shape ticked and type only the width or only the height. The other side is worked out for you.</p></details>
+  <details><summary>How do I resize many photos at once?</summary><p>Add them all together. The same setting is used for every photo, and you get one ZIP file. When the shape is kept, each photo keeps its own shape.</p></details>
+  <details><summary>Will the photo lose quality?</summary><p>Making a photo smaller keeps it sharp. Making it bigger cannot add detail that was never there, so it will look softer. Tick Do not make small photos bigger to avoid that.</p></details>
+  <details><summary>What size should an Instagram or YouTube picture be?</summary><p>Instagram posts are 1080 × 1080 or 1080 × 1350 pixels, stories are 1080 × 1920, and a YouTube thumbnail is 1280 × 720. Open Social media to pick these and more from a list.</p></details>
+  <details><summary>Can I resize a signature for an online form?</summary><p>Yes. Turn off Keep the photo's shape, type the size the form asks for, such as 300 × 80, and choose Add space so the signature is not cut.</p></details>
+  <details><summary>I need a small file size, not a small width. What should I use?</summary><p>Use <a href="/compress-images/">Compress Images</a>. It can bring a photo under a limit such as 100 KB.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

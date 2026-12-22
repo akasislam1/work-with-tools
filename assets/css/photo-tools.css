@@ -1,0 +1,61 @@
+/* Resize Photos, Passport Photo, HEIC to JPG, Photo Collage, Blur Photo and Protect PDF. Loaded after tool-page.css. */
+.pk,.pk *{box-sizing:border-box}
+.pk{max-width:1100px;margin:0 auto;padding:4px 20px 0;color:#0c1a3a}
+.pk [hidden]{display:none!important}
+.pk-work{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:20px;align-items:start;margin-top:18px}
+.pk-side{position:sticky;top:16px;display:grid;gap:14px}
+.pk-card{border:1px solid #d9e2f5;border-radius:16px;background:#fff;padding:16px;min-width:0}
+.pk-side .pk-card{display:grid;gap:14px}
+.pk-card h2{margin:0;font-size:1.02rem;font-weight:700}
+.pk-f{display:grid;gap:6px;min-width:0}
+.pk-f label:not(.pk-check),.pk-lbl{font-size:.88rem;font-weight:600;color:#0c1a3a}
+.pk-f small,.pk-note{color:#506080;font-size:.84rem;line-height:1.45;font-weight:400}
+.pk-note{margin:0}
+.pk-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pk :is(input[type=number],input[type=text],input[type=password],select){width:100%;min-width:0;height:42px;padding:0 12px;border:1px solid #c3d0ec;border-radius:10px;background:#fff;color:#0c1a3a;font-size:1rem}
+.pk input[type=color]{width:52px;height:36px;padding:3px;border:1px solid #c3d0ec;border-radius:10px;background:#fff;cursor:pointer}
+.pk input[type=range]{width:100%;margin:4px 0}
+.pk :is(input,select,button,.pk-stage):focus-visible{outline:3px solid rgba(31,75,216,.4);outline-offset:1px}
+.pk-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pk-row.sp{justify-content:space-between}
+.pk-val{color:#506080;font-size:.88rem;font-variant-numeric:tabular-nums}
+.pk-check{display:flex;gap:9px;align-items:flex-start;font-size:.93rem;line-height:1.4;cursor:pointer}
+.pk-check input{width:18px;height:18px;margin:1px 0 0;flex:none;accent-color:#1f4bd8}
+.pk-seg{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border-radius:12px;background:#eef3ff}
+.pk-seg button{flex:1 1 auto;min-height:36px;padding:6px 10px;border:0;border-radius:9px;background:none;color:#506080;font-size:.92rem;font-weight:600;cursor:pointer}
+.pk-seg button.on{background:#fff;color:#1f4bd8;box-shadow:0 1px 3px rgba(12,26,58,.16)}
+.pk-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:8px 14px;border:1px solid #c3d0ec;border-radius:10px;background:#fff;color:#0c1a3a;font-size:.94rem;font-weight:600;cursor:pointer;text-decoration:none}
+.pk-btn:hover:not(:disabled){border-color:#1f4bd8;background:#f7f9ff}
+.pk-btn.sm{min-height:34px;padding:5px 11px;font-size:.88rem}
+.pk-btn:disabled,.pk-main:disabled{opacity:.5;cursor:not-allowed}
+.pk-main{width:100%;min-height:52px;padding:12px 20px;border:0;border-radius:999px;background:#1f4bd8;color:#fff;font-size:1.06rem;font-weight:700;cursor:pointer}
+.pk-main:hover:not(:disabled){background:#1739a8}
+.pk-msg{margin:12px 0 0;padding:11px 14px;border-radius:12px;background:#eef3ff;color:#0c1a3a;font-size:.94rem;line-height:1.45}
+.pk-msg.err{background:#fdecec;color:#a32024}
+.pk-msg.ok{background:#e8f6ee;color:#14603a}
+.pk-side .pk-msg{margin:0}
+.pk-prev{display:grid;justify-items:center;gap:10px}
+.pk-prev :is(canvas,img){max-width:100%;max-height:460px;border-radius:8px;background:repeating-conic-gradient(#e6ecf8 0 25%,#fff 0 50%) 0 0/18px 18px}
+.pk-prev p{margin:0;color:#506080;font-size:.92rem;text-align:center}
+.pk-prev b{color:#0c1a3a}
+.pk-list{display:grid;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.pk-item{display:flex;align-items:center;gap:12px;padding:9px;border:1px solid #d9e2f5;border-radius:14px;background:#fff}
+.pk-item.on{border-color:#1f4bd8;box-shadow:0 0 0 1px #1f4bd8}
+.pk-item .th{flex:none;width:54px;height:54px;padding:0;border:0;border-radius:9px;background:#eef3ff center/cover no-repeat;cursor:pointer}
+.pk-item .tx{flex:1;min-width:0}
+.pk-item .nm{overflow:hidden;font-size:.94rem;font-weight:600;text-overflow:ellipsis;white-space:nowrap}
+.pk-item .mt{color:#506080;font-size:.86rem}
+.pk-item .mt.err{color:#a32024}
+.pk-item .mt.ok{color:#14603a}
+.pk-x{flex:none;display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:9px;background:none;color:#506080;font-size:1.25rem;line-height:1;cursor:pointer}
+.pk-x:hover{background:#fdecec;color:#a32024}
+.pk-stage{position:relative;overflow:hidden;border-radius:10px;background:#eef3ff;touch-action:none;user-select:none;-webkit-user-select:none}
+.pk-stage canvas{display:block;width:100%;height:auto}
+.pk-bar{height:8px;overflow:hidden;border-radius:9px;background:#e3eafa}
+.pk-bar i{display:block;width:0;height:100%;background:#1f4bd8;transition:width .15s}
+@media (max-width:900px){
+  .pk{padding:4px 16px 0}
+  .pk-work{grid-template-columns:minmax(0,1fr)}
+  .pk-side{position:static}
+}
+@media (prefers-reduced-motion:reduce){.pk-bar i{transition:none}}

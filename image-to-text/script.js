@@ -46,7 +46,7 @@ const translations = {
     dlDocx: 'Download Word (.docx)',
     allFiles: 'All files together',
     sPending: 'Waiting', sWorking: 'Reading…', sError: 'Failed', sPdf: 'PDF text',
-    sConf: '{n}% sure',
+    sConf: '{n}% sure', sNone: 'No text found',
     page: 'page {n}',
     loadingEngine: 'Starting the OCR engine…',
     loadingLang: 'Downloading language data (first time only, then it is saved)… {p}%',
@@ -57,6 +57,8 @@ const translations = {
     openingPdf: 'Opening PDF…',
     done: 'Done. {n} file(s) read.',
     doneOne: 'Done.',
+    doneNone: 'Finished, but no text was found. This tool reads writing in a picture, so choose an image that has words in it. If yours does, try another language or drag a box around the words.',
+    doneSome: 'Finished. Text was found in {n} of {m} files. The others have no writing that could be read.',
     stopped: 'Stopped.',
     metaWords: 'Words', metaChars: 'Characters', metaConf: 'Accuracy estimate', metaSrc: 'Source', metaTime: 'Time',
     srcOcr: 'OCR', srcPdf: 'PDF text layer',
@@ -115,7 +117,7 @@ const translations = {
     dlDocx: 'Word (.docx) ডাউনলোড',
     allFiles: 'সব ফাইল একসাথে',
     sPending: 'অপেক্ষায়', sWorking: 'পড়ছে…', sError: 'ব্যর্থ', sPdf: 'PDF লেখা',
-    sConf: '{n}% নিশ্চিত',
+    sConf: '{n}% নিশ্চিত', sNone: 'লেখা পাওয়া যায়নি',
     page: 'পেজ {n}',
     loadingEngine: 'OCR ইঞ্জিন চালু হচ্ছে…',
     loadingLang: 'ভাষার ডেটা ডাউনলোড হচ্ছে (শুধু প্রথমবার, পরে সেভ থাকে)… {p}%',
@@ -126,6 +128,8 @@ const translations = {
     openingPdf: 'PDF খোলা হচ্ছে…',
     done: 'শেষ। {n}টি ফাইল পড়া হয়েছে।',
     doneOne: 'শেষ।',
+    doneNone: 'কাজ শেষ, কিন্তু কোনো লেখা পাওয়া যায়নি। এই টুল ছবির ভেতরের লেখা পড়ে, তাই লেখা আছে এমন ছবি দিন। ছবিতে লেখা থাকলে অন্য ভাষা দিয়ে দেখুন, অথবা লেখার চারপাশে একটা বক্স টানুন।',
+    doneSome: 'কাজ শেষ। {m}টির মধ্যে {n}টি ফাইলে লেখা পাওয়া গেছে। বাকিগুলোতে পড়ার মতো লেখা নেই।',
     stopped: 'থামানো হয়েছে।',
     metaWords: 'শব্দ', metaChars: 'অক্ষর', metaConf: 'নির্ভুলতার অনুমান', metaSrc: 'উৎস', metaTime: 'সময়',
     srcOcr: 'OCR', srcPdf: 'PDF-এর লেখা',
@@ -238,6 +242,7 @@ function setStatus(key, vars, isError) {
   statusState = key ? { key, vars, isError } : null;
   els.status.textContent = key ? t(key, vars) : '';
   els.status.classList.toggle('error', !!isError);
+  els.status.classList.toggle('notice', key === 'doneNone' || key === 'doneSome');
 }
 function setProgress(pct) {
   els.bar.classList.toggle('on', pct !== null);
@@ -340,6 +345,7 @@ function statusText(it) {
   if (it.status === 'error') return [t('sError'), 'err'];
   if (it.status === 'done') {
     if (it.source === 'pdf') return [t('sPdf'), 'ok'];
+    if (it.empty) return [t('sNone'), 'warn'];
     return [t('sConf', { n: Math.round(it.conf || 0) }), it.conf >= 85 ? 'ok' : it.conf >= 65 ? 'warn' : 'err'];
   }
   return [t('sPending'), ''];
@@ -614,6 +620,13 @@ function prepare(src, r, a, s, kinds) {
 }
 
 /* ---------- OCR engine ---------- */
+// Tesseract.createWorker never settles when a language file cannot be downloaded; it only calls errorHandler.
+function startEngine(langs, opts) {
+  return new Promise((resolve, reject) => {
+    Tesseract.createWorker(langs, 1, Object.assign({}, opts, { errorHandler: (e) => { console.error(e); reject(e); } })) // 1 = LSTM engine only (most accurate)
+      .then(resolve, reject);
+  });
+}
 async function getWorker() {
   const key = selLangs.join('+');
   if (worker && workerKey === key) return worker;
@@ -621,15 +634,14 @@ async function getWorker() {
   setStatus('loadingEngine');
   const opts = {
     workerPath: PATHS.workerPath, corePath: PATHS.corePath,
-    logger: (m) => { if (progressHook) progressHook(m); },
-    errorHandler: (e) => console.error(e)
+    logger: (m) => { if (progressHook) progressHook(m); }
   };
   if (PATHS.langPath) opts.langPath = PATHS.langPath;
   progressHook = (m) => {
     if (m.status === 'loading language traineddata') { setStatus('loadingLang', { p: Math.round((m.progress || 0) * 100) }); setProgress((m.progress || 0) * 100); }
   };
   try {
-    worker = await guard(Tesseract.createWorker(key, 1, opts)); // 1 = LSTM engine only (most accurate)
+    worker = await guard(startEngine(key, opts));
   } catch (e) {
     worker = null; workerKey = '';
     if (stopFlag) throw e;
@@ -654,6 +666,20 @@ function wordsOf(data) {
   const out = [];
   (data.blocks || []).forEach((b) => (b.paragraphs || []).forEach((p) => (p.lines || []).forEach((l) => (l.words || []).forEach((wd) => out.push(wd)))));
   return out;
+}
+/* Icons beside text (logos) are read as short scraps such as "=)". Drop a doubtful 2-3 character piece only when it
+   is far taller than the clearly read words on its line. Single letters stay: they can be large first letters. */
+function dropIconScraps(data) {
+  const tall = (wd) => wd.bbox.y1 - wd.bbox.y0;
+  (data.blocks || []).forEach((b) => (b.paragraphs || []).forEach((p) => (p.lines || []).forEach((l) => {
+    const sure = (l.words || []).filter((wd) => wd.confidence >= 75 && /[\p{L}\p{N}]{3}/u.test(wd.text));
+    if (!sure.length) return;
+    const max = Math.max(...sure.map(tall)) * 1.8;
+    l.words = l.words.filter((wd) => {
+      const txt = (wd.text || '').trim(), n = [...txt].length;
+      return !(wd.confidence < LOW_CONF && n <= 3 && (n > 1 || JUNK.test(txt)) && tall(wd) > max);
+    });
+  })));
 }
 function scoreOf(data) {
   let chars = 0, confSum = 0, score = 0;
@@ -747,7 +773,7 @@ async function run(onlyId) {
   if (!queue.length) return;
   running = true; stopFlag = false; armStop();
   updateButtons(); renderList();
-  let ok = 0;
+  let ok = 0, found = 0;
   try {
     for (let i = 0; i < queue.length && !stopFlag; i++) {
       const it = queue[i];
@@ -757,7 +783,7 @@ async function run(onlyId) {
       try {
         await processItem(it, i, queue.length);
         it.ms = performance.now() - t0;
-        it.status = 'done'; it.stale = false; it.edited = false; ok++;
+        it.status = 'done'; it.stale = false; it.edited = false; ok++; if (!it.empty) found++;
       } catch (e) {
         if (stopFlag) { it.status = it.ocr ? 'done' : 'pending'; break; }
         console.error(e);
@@ -773,7 +799,11 @@ async function run(onlyId) {
     running = false; progressHook = null;
     setProgress(null);
     if (stopFlag) setStatus('stopped');
-    else if (!(statusState && statusState.isError)) setStatus(queue.length > 1 ? 'done' : 'doneOne', { n: ok });
+    else if (!(statusState && statusState.isError)) {
+      if (ok && !found) setStatus('doneNone');
+      else if (found < ok) setStatus('doneSome', { n: found, m: ok });
+      else setStatus(queue.length > 1 ? 'done' : 'doneOne', { n: ok });
+    }
     renderList(); updateButtons(); showSelected();
   }
 }
@@ -784,9 +814,9 @@ async function run(onlyId) {
 const singleWorkers = new Map(); // lang -> Promise<worker>
 function getSingle(code) {
   if (!singleWorkers.has(code)) {
-    const opts = { workerPath: PATHS.workerPath, corePath: PATHS.corePath, errorHandler: (e) => console.error(e) };
+    const opts = { workerPath: PATHS.workerPath, corePath: PATHS.corePath };
     if (PATHS.langPath) opts.langPath = PATHS.langPath;
-    const p = Tesseract.createWorker(code, 1, opts).then(async (w) => { await w.setParameters({ tessedit_pageseg_mode: '7' }); return w; });
+    const p = startEngine(code, opts).then(async (w) => { await w.setParameters({ tessedit_pageseg_mode: '7' }); return w; });
     p.catch(() => singleWorkers.delete(code));
     singleWorkers.set(code, p);
   }
@@ -864,7 +894,7 @@ async function processItem(it, i, total) {
   setProgress(base);
   if (it.kind === 'pdf' && els.pdfText.checked && !it.rect) {
     const txt = await pdfTextLayer(it);
-    if (txt) { it.text = txt; it.ocr = null; it.source = 'pdf'; it.conf = 100; it.pass = 'pdf'; return; }
+    if (txt) { it.text = txt; it.ocr = null; it.source = 'pdf'; it.conf = 100; it.pass = 'pdf'; it.empty = false; return; }
   }
   setStatus('preparing', { i: i + 1, t: total });
   await tick();
@@ -927,12 +957,15 @@ async function processItem(it, i, total) {
     });
     if (fixed) best.sc = scoreOf(best.data);
   }
+  dropIconScraps(best.data);
+  best.sc = scoreOf(best.data);
   it.ocr = toResult(best.data, best.img.map);
   it.conf = best.sc.conf;
   it.pass = best.img.kind + '/psm' + best.psm + ' s=' + best.img.map.s.toFixed(2) + ' h=' + Math.round(a.textH || 0) + ' passes=' + k;
   it.source = 'ocr';
   it.text = formatText(it.ocr);
-  if (!it.text) it.conf = 0;
+  it.empty = !it.text.trim(); // no writing in the picture
+  if (it.empty) it.conf = 0;
 }
 
 els.run.addEventListener('click', () => run());

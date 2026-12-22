@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HEIC to JPG Converter – Open iPhone Photos Anywhere | Work With Tools</title>
+<meta name="description" content="Turn iPhone HEIC and HEIF photos into JPG, PNG or WebP. Convert many photos at once and download them as a ZIP. Free, and your photos stay on your device.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="HEIC to JPG Converter – Open iPhone Photos Anywhere">
+<meta property="og:description" content="Turn iPhone HEIC and HEIF photos into JPG, PNG or WebP. Convert many photos at once and download them as a ZIP. Free, and your photos stay on your device.">
+<meta property="og:url" content="https://workwithtool.com/heic-to-jpg/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://workwithtool.com/heic-to-jpg/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"HEIC to JPG","url":"https://workwithtool.com/heic-to-jpg/","applicationCategory":"MultimediaApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Turn iPhone HEIC and HEIF photos into JPG, PNG or WebP. Convert many photos at once and download them as a ZIP. Free, and your photos stay on your device."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a HEIC file?","acceptedAnswer":{"@type":"Answer","text":"It is the format iPhones and iPads use for photos. It keeps good quality in a small file, but many Windows programs, websites and older phones cannot open it."}},{"@type":"Question","name":"How do I open an iPhone photo on Windows?","acceptedAnswer":{"@type":"Answer","text":"Add the HEIC file here and download the JPG. Every Windows program that shows pictures can open a JPG."}},{"@type":"Question","name":"Does the photo lose quality?","acceptedAnswer":{"@type":"Answer","text":"A little, because JPG squeezes the picture again. At 92 percent you will not see it. Choose PNG if you want to keep every pixel, but the file will be much larger."}},{"@type":"Question","name":"How do I make my iPhone take JPG photos?","acceptedAnswer":{"@type":"Answer","text":"Open Settings, then Camera, then Formats, and choose Most Compatible. New photos are then saved as JPG."}},{"@type":"Question","name":"Can I convert many HEIC photos at once?","acceptedAnswer":{"@type":"Answer","text":"Yes. Add them all together. They are converted one after another, and you can download them in one ZIP file."}},{"@type":"Question","name":"What about Live Photos?","acceptedAnswer":{"@type":"Answer","text":"You get the still picture. The short video part is a separate file and is not converted."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>HEIC to JPG</h1>
+  <p>Turn iPhone photos into JPG files that open everywhere.</p>
+</header>
+
+<main class="pk">
+  <label id="drop" class="tp-drop tp-shrink" for="file" tabindex="0"><i class="tp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5"/><path d="M12 20v-8M8.8 14.8 12 11.6l3.2 3.2"/></svg></i>
+    <p class="tp-t">Drop HEIC photos here, or click to choose</p>
+    <p class="tp-hint">HEIC, HEIF · many at once</p>
+  </label>
+  <input type="file" id="file" accept=".heic,.heif,.hif,image/heic,image/heif" multiple hidden>
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div id="work" class="pk-work" hidden>
+    <ul id="list" class="pk-list tp-list" style="margin-top:0"></ul>
+    <div class="pk-side">
+      <div class="pk-card">
+        <div class="pk-f"><span class="pk-lbl">Save as</span><div class="pk-seg" id="fmt" role="group" aria-label="Save as"><button data-v="image/jpeg" class="on">JPG</button><button data-v="image/png">PNG</button><button data-v="image/webp">WebP</button></div></div>
+        <div class="pk-f" id="qBox"><div class="pk-row sp"><label for="q">Quality</label><output class="pk-val" id="qOut">92%</output></div><input type="range" id="q" min="40" max="100" value="92"></div>
+        <div class="pk-f"><label for="max">Largest side</label><select id="max"><option value="0">Keep full size</option><option value="4096">4096 px</option><option value="2560">2560 px</option><option value="1920">1920 px</option><option value="1280">1280 px</option></select></div>
+        <button type="button" class="pk-main" id="all">Download</button>
+        <div class="pk-bar" id="bar" hidden><i></i></div>
+        <button type="button" class="pk-btn" id="clear">Remove all photos</button>
+        <p class="pk-note">Your photos stay on this device. Location and camera details are left out of the new files.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>What is a HEIC file?</summary><p>It is the format iPhones and iPads use for photos. It keeps good quality in a small file, but many Windows programs, websites and older phones cannot open it.</p></details>
+  <details><summary>How do I open an iPhone photo on Windows?</summary><p>Add the HEIC file here and download the JPG. Every Windows program that shows pictures can open a JPG.</p></details>
+  <details><summary>Does the photo lose quality?</summary><p>A little, because JPG squeezes the picture again. At 92 percent you will not see it. Choose PNG if you want to keep every pixel, but the file will be much larger.</p></details>
+  <details><summary>How do I make my iPhone take JPG photos?</summary><p>Open Settings, then Camera, then Formats, and choose Most Compatible. New photos are then saved as JPG.</p></details>
+  <details><summary>Can I convert many HEIC photos at once?</summary><p>Yes. Add them all together. They are converted one after another, and you can download them in one ZIP file.</p></details>
+  <details><summary>What about Live Photos?</summary><p>You get the still picture. The short video part is a separate file and is not converted.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

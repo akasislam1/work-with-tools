@@ -8,18 +8,6 @@
   });
   const shape = PK.seg($("shape"), refresh), text = () => mode.get() === "text";
 
-  /* An SVG may have no size of its own, and some browsers then draw nothing: give it one */
-  async function openSvg(file) {
-    const raw = await file.text(), doc = new DOMParser().parseFromString(raw, "image/svg+xml"), r = doc.documentElement;
-    if (r.nodeName.toLowerCase() !== "svg" || doc.querySelector("parsererror")) throw new Error("This SVG file could not be read.");
-    let vb = (r.getAttribute("viewBox") || "").trim().split(/[\s,]+/).map(Number); const px = (n) => /%/.test(r.getAttribute(n) || "") ? 0 : parseFloat(r.getAttribute(n)) || 0;
-    if (vb.length !== 4 || !(vb[2] > 0 && vb[3] > 0)) { vb = [0, 0, px("width") || 100, px("height") || 100]; r.setAttribute("viewBox", vb.join(" ")); }
-    const k = BASE / Math.max(vb[2], vb[3]); r.setAttribute("width", vb[2] * k); r.setAttribute("height", vb[3] * k);
-    const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(doc)], { type: "image/svg+xml" }));
-    try { const im = new Image(); im.src = url; await im.decode(); const c = PK.canvas(vb[2] * k, vb[3] * k); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); return { c, raw }; }
-    catch (e) { throw new Error("This SVG file could not be drawn. Save it as PNG and try again."); } finally { URL.revokeObjectURL(url); }
-  }
-
   /* The icon in any size. o.bg forces a background, o.shape and o.pad replace the chosen ones (phones cut icons to their own shape) */
   function icon(size, o) {
     o = o || {}; const big = PK.canvas(Math.max(size, 512), Math.max(size, 512)), x = big.getContext("2d"), W = big.width, sh = o.shape || shape.get(), pad = W * (o.pad != null ? o.pad : +$("pad").value) / 100, bg = $("bgOn").checked ? $("bg").value : o.bg;
@@ -69,7 +57,7 @@
     const f = files[0]; PK.msg($("msg")); const svg = f.type === "image/svg+xml" || /\.svg$/i.test(f.name);
     if (!svg && !PK.EXT[f.type]) return PK.msg($("msg"), "Use a PNG, JPG, WebP or SVG image.", "err");
     try {
-      if (svg) { const r = await openSvg(f); S.img = r.c; S.svg = r.raw; }
+      if (svg) { const raw = await f.text(), v = PK.openSvg(raw), k = BASE / Math.max(v.w, v.h); S.img = await v.draw(v.w * k, v.h * k); S.svg = raw; }
       else { const im = await PK.openImage(f), k = Math.min(1, BASE / Math.max(im.width, im.height)), c = PK.canvas(im.width * k, im.height * k); PK.draw(c.getContext("2d"), im, 0, 0, im.width, im.height, 0, 0, c.width, c.height); PK.close(im); S.img = c; S.svg = null; }
       if (text()) mode.set("image"); refresh();
     } catch (e) { PK.msg($("msg"), e.message, "err"); }

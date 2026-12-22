@@ -60,6 +60,24 @@ window.PK = (function () {
       throw new Error("This picture could not be opened. It may be damaged or in a format your browser cannot read.");
     } finally { URL.revokeObjectURL(url); }
   }
+  /* SVG text -> {w, h, draw(W, H)}. Many SVG files have no size of their own, and some browsers then draw nothing, so the size is always written in. */
+  function openSvg(text) {
+    const doc = new DOMParser().parseFromString(text, "image/svg+xml"), r = doc.documentElement;
+    if (r.nodeName.toLowerCase() !== "svg" || doc.querySelector("parsererror")) throw new Error("This SVG could not be read. The code may be incomplete.");
+    const UNIT = { "": 1, px: 1, pt: 4 / 3, pc: 16, mm: 96 / 25.4, cm: 96 / 2.54, in: 96, em: 16, rem: 16 };
+    const px = (n) => { const m = /^\s*([\d.]+(?:e[+-]?\d+)?)\s*([a-z%]*)\s*$/i.exec(r.getAttribute(n) || ""); return m && UNIT[m[2].toLowerCase()] ? m[1] * UNIT[m[2].toLowerCase()] : 0; };
+    const vb = (r.getAttribute("viewBox") || "").trim().split(/[\s,]+/).map(Number), good = vb.length === 4 && vb[2] > 0 && vb[3] > 0; let w = px("width"), h = px("height");
+    if (good) { if (!w && !h) { w = vb[2]; h = vb[3]; } else if (!w) w = h * vb[2] / vb[3]; else if (!h) h = w * vb[3] / vb[2]; } else { w = w || 300; h = h || 150; r.setAttribute("viewBox", "0 0 " + w + " " + h); }
+    return {
+      w, h,
+      async draw(W, H) {
+        r.setAttribute("width", W); r.setAttribute("height", H);
+        const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(doc)], { type: "image/svg+xml" }));
+        try { const im = new Image(); im.src = url; await im.decode(); const c = canvas(W, H); c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); return c; }
+        catch (e) { throw new Error("This SVG could not be drawn. The code may have a mistake in it."); } finally { URL.revokeObjectURL(url); }
+      }
+    };
+  }
   function close(img) { if (img && img.close) img.close(); else if (img && img.getContext) img.width = img.height = 0; }
 
   function canvas(w, h) {
@@ -168,5 +186,5 @@ window.PK = (function () {
     }));
   }
 
-  return { $, EXT, fmtSize, baseName, download, loadScript, zip, openImage, close, canvas, tooBig, draw, toBlob, jpgUnder, picker, seg, msg, debounce, el, clamp, breathe, faces };
+  return { $, EXT, fmtSize, baseName, download, loadScript, zip, openImage, openSvg, close, canvas, tooBig, draw, toBlob, jpgUnder, picker, seg, msg, debounce, el, clamp, breathe, faces };
 })();

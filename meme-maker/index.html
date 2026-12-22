@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meme Maker – Add Text to Any Picture, No Watermark | Work With Tools</title>
+<meta name="description" content="Make a meme from your own picture. Add top and bottom text in Bangla or English, move it anywhere, change font and color, and download it free with no watermark.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="Meme Maker – Add Text to Any Picture, No Watermark">
+<meta property="og:description" content="Make a meme from your own picture. Add top and bottom text in Bangla or English, move it anywhere, change font and color, and download it free with no watermark.">
+<meta property="og:url" content="https://workwithtool.com/meme-maker/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://workwithtool.com/meme-maker/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Meme Maker","url":"https://workwithtool.com/meme-maker/","applicationCategory":"MultimediaApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Make a meme from your own picture. Add top and bottom text in Bangla or English, move it anywhere, change font and color, and download it free with no watermark."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I make a meme?","acceptedAnswer":{"@type":"Answer","text":"Add a picture, type the top and bottom text, and press Download meme. You can drag each text to any place."}},{"@type":"Question","name":"Can I write in Bangla?","acceptedAnswer":{"@type":"Answer","text":"Yes. Type or paste Bangla text in any box. Bangla letters always use a bold Bangla font, whichever font you choose."}},{"@type":"Question","name":"How do I put the text above the picture?","acceptedAnswer":{"@type":"Answer","text":"Choose Above under White space for text. This adds a white area on top and moves your first text into it."}},{"@type":"Question","name":"Is there a watermark?","acceptedAnswer":{"@type":"Answer","text":"No. The picture you download has only your own text on it."}},{"@type":"Question","name":"Can I use any picture?","acceptedAnswer":{"@type":"Answer","text":"Use your own pictures or ones you are allowed to use. Ask people before you share a meme with their face in it."}},{"@type":"Question","name":"Is my picture uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. The meme is made in your browser, and the picture stays on your device."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&family=Anton&family=Baloo+Da+2:wght@800&family=Bangers&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<style>
+.mm-blank{display:flex;justify-content:center;margin:12px 0 0}
+.mm-stage{width:fit-content;max-width:100%;margin:0 auto;cursor:grab;touch-action:pan-y pinch-zoom}
+.mm-stage:active{cursor:grabbing}
+.pk .mm-stage canvas{width:auto;max-width:100%;max-height:min(70vh,640px);touch-action:none}
+.mm-t{display:grid;grid-template-columns:minmax(0,1fr) 36px;gap:6px;align-items:center}
+.pk .mm-t textarea{width:100%;min-height:46px;padding:10px 12px;border:1px solid #c3d0ec;border-radius:10px;color:#0c1a3a;font:inherit;line-height:1.35;resize:vertical}
+.pk .mm-t.on textarea{border-color:#1f4bd8;box-shadow:0 0 0 1px #1f4bd8}
+.pk .mm-t textarea:focus-visible{outline:3px solid rgba(31,75,216,.4);outline-offset:1px}
+#texts{display:grid;gap:8px}
+</style>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>Meme Maker</h1>
+  <p>Put funny text on your picture, in Bangla or English.</p>
+</header>
+
+<main class="pk">
+  <label id="drop" class="tp-drop tp-shrink" for="file" tabindex="0"><i class="tp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5"/><path d="M12 20v-8M8.8 14.8 12 11.6l3.2 3.2"/></svg></i>
+    <p class="tp-t">Drop a picture here, or click to choose</p>
+    <p class="tp-hint">JPG, PNG, WebP</p>
+  </label>
+  <input type="file" id="file" accept="image/*" hidden>
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div class="mm-blank" id="blankBox"><button type="button" class="pk-btn" id="blank">Start with a blank picture</button></div>
+  <div id="work" class="pk-work" hidden>
+    <div class="pk-card"><div class="pk-stage mm-stage" id="stage" tabindex="0" role="application" aria-label="Your meme. Drag a text to move it, or use the arrow keys."><canvas id="view"></canvas></div><p class="pk-note" style="margin-top:10px;text-align:center">Drag a text to move it.</p></div>
+    <div class="pk-side">
+      <div class="pk-card">
+        <h2>Text</h2>
+        <div id="texts"></div>
+        <button type="button" class="pk-btn sm" id="addText">Add another text</button>
+      </div>
+      <div class="pk-card" id="styleBox">
+        <h2 id="styleT">Style</h2>
+        <div class="pk-f"><label for="font">Font</label><select id="font"><option value="anton">Meme</option><option value="bangla">Round (best for Bangla)</option><option value="bangers">Comic</option><option value="plain">Plain</option></select></div>
+        <div class="pk-f"><div class="pk-row sp"><label for="size">Size</label><output class="pk-val" id="sizeV" for="size"></output></div><input type="range" id="size" min="3" max="30" step="0.5"></div>
+        <div class="pk-two"><div class="pk-f"><label for="color">Text color</label><input type="color" id="color"></div><div class="pk-f"><label for="edge">Outline color</label><input type="color" id="edge"></div></div>
+        <div class="pk-f"><label for="thick">Outline</label><input type="range" id="thick" min="0" max="20" step="1"></div>
+        <label class="pk-check"><input type="checkbox" id="caps"><span>ALL CAPITAL LETTERS</span></label>
+      </div>
+      <div class="pk-card">
+        <div class="pk-f"><span class="pk-lbl">White space for text</span><div class="pk-seg" id="bar" role="group" aria-label="White space for text"><button data-v="none" class="on">None</button><button data-v="top">Above</button><button data-v="bottom">Below</button></div></div>
+        <div class="pk-f" id="paperBox" hidden><label for="paper">Picture color</label><input type="color" id="paper" value="#ffd84d"></div>
+        <div class="pk-f"><span class="pk-lbl">Save as</span><div class="pk-seg" id="fmt" role="group" aria-label="Save as"><button data-v="image/jpeg" class="on">JPG</button><button data-v="image/png">PNG</button></div></div>
+        <button type="button" class="pk-main" id="run">Download meme</button>
+        <button type="button" class="pk-btn" id="copy">Copy picture</button>
+        <button type="button" class="pk-btn" id="clear">Start over</button>
+        <p class="pk-note">Your picture stays on this device.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>How do I make a meme?</summary><p>Add a picture, type the top and bottom text, and press Download meme. You can drag each text to any place.</p></details>
+  <details><summary>Can I write in Bangla?</summary><p>Yes. Type or paste Bangla text in any box. Bangla letters always use a bold Bangla font, whichever font you choose.</p></details>
+  <details><summary>How do I put the text above the picture?</summary><p>Choose Above under White space for text. This adds a white area on top and moves your first text into it.</p></details>
+  <details><summary>Is there a watermark?</summary><p>No. The picture you download has only your own text on it.</p></details>
+  <details><summary>Can I use any picture?</summary><p>Use your own pictures or ones you are allowed to use. Ask people before you share a meme with their face in it.</p></details>
+  <details><summary>Is my picture uploaded?</summary><p>No. The meme is made in your browser, and the picture stays on your device.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="script.js?v=1"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

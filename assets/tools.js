@@ -162,6 +162,33 @@ window.TOOLS = [
     "icon": "<rect x=\"3\" y=\"3\" width=\"10\" height=\"18\" rx=\"2\"/><rect x=\"15\" y=\"3\" width=\"6\" height=\"8\" rx=\"1.5\"/><rect x=\"15\" y=\"13\" width=\"6\" height=\"8\" rx=\"1.5\"/>"
   },
   {
+    "slug": "svg-to-png",
+    "cat": "image",
+    "name": "SVG to PNG",
+    "status": "live",
+    "desc": "Turn SVG files or code into sharp PNG, JPG or WebP in any size.",
+    "kw": "svg png jpg webp vector convert icon logo code",
+    "icon": "<rect x=\"3\" y=\"3\" width=\"10\" height=\"18\" rx=\"2\"/><rect x=\"15\" y=\"3\" width=\"6\" height=\"8\" rx=\"1.5\"/><rect x=\"15\" y=\"13\" width=\"6\" height=\"8\" rx=\"1.5\"/>"
+  },
+  {
+    "slug": "gif-maker",
+    "cat": "image",
+    "name": "GIF Maker",
+    "status": "live",
+    "desc": "Make a moving GIF from photos or from a part of a video.",
+    "kw": "gif animated animation video to gif mp4 photos slideshow",
+    "icon": "<rect x=\"3\" y=\"3\" width=\"10\" height=\"18\" rx=\"2\"/><rect x=\"15\" y=\"3\" width=\"6\" height=\"8\" rx=\"1.5\"/><rect x=\"15\" y=\"13\" width=\"6\" height=\"8\" rx=\"1.5\"/>"
+  },
+  {
+    "slug": "meme-maker",
+    "cat": "image",
+    "name": "Meme Maker",
+    "status": "live",
+    "desc": "Put top and bottom text on a picture, in Bangla or English.",
+    "kw": "meme funny text caption top bottom bangla picture",
+    "icon": "<rect x=\"3\" y=\"3\" width=\"10\" height=\"18\" rx=\"2\"/><rect x=\"15\" y=\"3\" width=\"6\" height=\"8\" rx=\"1.5\"/><rect x=\"15\" y=\"13\" width=\"6\" height=\"8\" rx=\"1.5\"/>"
+  },
+  {
     "slug": "blur-photo",
     "cat": "image",
     "name": "Blur Photo",

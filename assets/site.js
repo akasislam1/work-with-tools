@@ -71,6 +71,9 @@
      This runs before the visit counting below so that a blocked selection is not counted as a use. */
   (function () {
     if (document.querySelector(".wt-404") || (me && me.status === "paused")) return;
+    /* A page can count its own credits (one per finished job, not per chosen file): it sets window.WT_OWN_LIMIT to the tool whose
+       allowance it uses and calls window.WT_LIMIT.reserve(n). The automatic check of file selections is then off on that page. */
+    var own = window.WT_OWN_LIMIT || "", quotaSlug = own || slug;
     var onTool = !!me, avail = false, premium = false, gate = true; // gate = ask the server before tools get the files
     function lsGet(k) { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } }
     function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* ignore */ } }
@@ -135,10 +138,24 @@
         })
         .catch(function () { clearTimeout(toastTimer); toast(false); if (denied) denied(); showLimit({ reason: "net", message: "We could not check your free limit. Please check your internet connection and try again." }); });
     }
+    window.WT_LIMIT = {
+      reserve: function (n) {
+        return fetch("/api/acct?action=reserve", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json", "X-WT": "1" },
+          body: JSON.stringify({ slug: quotaSlug, did: lsGet("wt_did") || "", n: n }) })
+          .then(function (r) { return r.status >= 500 || r.status === 404 ? { ok: true, skipped: true } : r.json(); }) // same rule as above: our own problems never block visitors
+          .then(function (d) {
+            if (d.did) lsSet("wt_did", d.did);
+            if (typeof d.left === "number") badge({ tier: d.tier, limit: d.limit, left: d.left, accountLimit: d.accountLimit });
+            if (!d.ok && !document.querySelector(".wt-lim")) showLimit(d);
+            return d;
+          })
+          .catch(function () { return { ok: false, reason: "net", message: "We could not check your credits. Please check your internet connection and try again." }; });
+      }
+    };
     var canReplayDrop = (function () { try { var dt = new DataTransfer(), ev = new DragEvent("drop", { dataTransfer: dt }); return ev.dataTransfer === dt; } catch (e) { return false; } })();
     document.addEventListener("change", function (e) {
       var el = e.target;
-      if (!onTool || !gate || e.__wtPass || !el || el.type !== "file" || !el.files || !el.files.length) return;
+      if (!onTool || own || !gate || e.__wtPass || !el || el.type !== "file" || !el.files || !el.files.length) return;
       var files = Array.prototype.slice.call(el.files);
       e.stopImmediatePropagation(); e.stopPropagation();
       check(files, function () { var ev = new Event("change", { bubbles: true }); ev.__wtPass = true; el.dispatchEvent(ev); },
@@ -146,7 +163,7 @@
     }, true);
     document.addEventListener("drop", function (e) {
       var list = e.dataTransfer && e.dataTransfer.files;
-      if (!onTool || !gate || e.__wtPass || !list || !list.length) return;
+      if (!onTool || own || !gate || e.__wtPass || !list || !list.length) return;
       var files = Array.prototype.slice.call(list), target = e.target;
       if (!canReplayDrop) { check(files, function () { /* old browser: cannot hold the drop back */ }, null); return; }
       e.stopImmediatePropagation(); e.stopPropagation(); e.preventDefault();
@@ -248,7 +265,7 @@
     // which keeps the server calm when thousands of visitors arrive. A guest's allowance is shown after the first files are added.
     if (/(?:^|;\s*)wt_in=1(?:;|$)/.test(document.cookie)) {
       try {
-        fetch("/api/acct?action=me&slug=" + encodeURIComponent(onTool ? slug : "") + "&did=" + encodeURIComponent(lsGet("wt_did") || ""), { credentials: "same-origin", cache: "no-store" })
+        fetch("/api/acct?action=me&slug=" + encodeURIComponent(onTool ? quotaSlug : "") + "&did=" + encodeURIComponent(lsGet("wt_did") || ""), { credentials: "same-origin", cache: "no-store" })
           .then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
             if (!d) return;
             if (!d.user) document.cookie = "wt_in=; Path=/; Max-Age=0; SameSite=Lax"; // that sign-in has ended

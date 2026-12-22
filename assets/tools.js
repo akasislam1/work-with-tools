@@ -2,10 +2,16 @@
 window.SITE = {
   "siteUrl": "",
   "heroTitle": "Image, PDF and document tools that run in your browser",
-  "heroText": "Compress, convert, sign, extract and generate — over 30 free tools that never upload your files anywhere. No sign-up needed.",
-  "footerText": "Free image, PDF and document tools that run in your browser. Your files stay on your device."
+  "heroText": "Compress, convert, sign, extract and generate — over 30 free tools that work right in your browser. No sign-up needed.",
+  "footerText": "Free image, PDF and document tools that run in your browser."
 };
 window.TOOL_CATS = [
+  {
+    "id": "microstock",
+    "title": "Microstock tools",
+    "blurb": "Titles, keywords and CSV files for Adobe Stock, Shutterstock and Freepik.",
+    "color": "violet"
+  },
   {
     "id": "image",
     "title": "Image tools",
@@ -38,6 +44,24 @@ window.TOOL_CATS = [
   }
 ];
 window.TOOLS = [
+  {
+    "slug": "stock-metadata-generator",
+    "cat": "microstock",
+    "name": "Stock Metadata Generator",
+    "status": "live",
+    "desc": "AI titles, keywords and categories for your stock files, with ready CSV files.",
+    "kw": "microstock adobe stock shutterstock freepik csv metadata keyword title ai vector video eps",
+    "icon": "<path d=\"M3 12V4h8l10 10-8 8z\"/><circle cx=\"7.5\" cy=\"8.5\" r=\"1.4\"/>"
+  },
+  {
+    "slug": "image-to-prompt",
+    "cat": "microstock",
+    "name": "Image to Prompt",
+    "status": "live",
+    "desc": "Turn pictures into text prompts for Midjourney, Stable Diffusion or Flux.",
+    "kw": "image to prompt ai midjourney stable diffusion flux describe reverse",
+    "icon": "<rect x=\"3\" y=\"3\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"m3 11 3-3 5 6M18 8v3a4 4 0 0 1-4 4M10 19h11M10 22h7\"/>"
+  },
   {
     "slug": "image-watermarker",
     "cat": "image",

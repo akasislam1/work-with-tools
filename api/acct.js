@@ -24,6 +24,8 @@ const DEFAULTS = {
   security: { maxDevices: 2 }, // devices a Premium account can be signed in on at once (0 = no limit)
   methods: [], intro: '', notifyEmail: '', contact: ''
 };
+/* Tools with their own starting limits. They apply until a row for the tool is saved in /admin/ > Premium. */
+const TOOL_QUOTA = { 'stock-metadata-generator': { guest: null, free: 30, premium: null } };
 function cleanCfg(c) {
   c = c || {};
   const num = (v, d, min, max) => { v = Number(v); return Number.isFinite(v) ? Math.min(max, Math.max(min, Math.round(v))) : d; };
@@ -65,6 +67,7 @@ function cleanCfg(c) {
     ['guest', 'free', 'premium'].forEach((t) => { row[t] = quotaVal(qt[slug][t], null); if (row[t] !== null) any = true; });
     if (any) out.quota.tools[slug] = row;
   });
+  Object.keys(TOOL_QUOTA).forEach((slug) => { if (!out.quota.tools[slug]) out.quota.tools[slug] = Object.assign({}, TOOL_QUOTA[slug]); });
   ['monthly', 'yearly'].forEach((k) => {
     const p = (c.plans && c.plans[k]) || {}, d = DEFAULTS.plans[k];
     out.plans[k] = { label: str(p.label, 30) || d.label, price: price(p.price, d.price), days: num(p.days, d.days, 1, 3650) };

@@ -6,7 +6,7 @@ Free image, PDF and document tools that run entirely in the browser (no uploads,
 
 This is the complete, merged project — ready to push to GitHub and deploy on Vercel as-is.
 
-- 53 live tools (each its own top-level folder, e.g. `/crop-photo/`, `/sign-pdf/`)
+- 61 live tools (each its own top-level folder, e.g. `/crop-photo/`, `/sign-pdf/`)
 - `index.html` — homepage (search + category filter + tool grid), driven by `assets/tools.js`
 - `assets/` — shared CSS/JS, the site's logo/icons, and per-tool CSS
 - `api/` — Vercel serverless functions (accounts, premium/usage limits, admin, OG-image fetch helper)
@@ -34,5 +34,6 @@ This is the complete, merged project — ready to push to GitHub and deploy on V
 
 ## Known gaps / next steps
 
-- The newest tools (resize-photo, passport-photo, heic-to-jpg, photo-collage, blur-photo, protect-pdf, rotate-image, photo-filters, remove-exif, favicon-generator, svg-to-png, gif-maker, meme-maker, circle-crop, redact-pdf, pdf-metadata, pdf-to-text, text-to-pdf) share `assets/photo-kit.js` and `assets/css/photo-tools.css`. The last four also use `assets/pdf-kit.js`.
+- The newest tools (resize-photo, passport-photo, heic-to-jpg, photo-collage, blur-photo, protect-pdf, rotate-image, photo-filters, remove-exif, favicon-generator, svg-to-png, gif-maker, meme-maker, circle-crop, redact-pdf, pdf-metadata, pdf-to-text, text-to-pdf, grayscale-pdf, n-up-pdf) share `assets/photo-kit.js` and `assets/css/photo-tools.css`. The last six also use `assets/pdf-kit.js`.
+- The video and audio tools (video-to-mp3, video-trimmer, video-compressor, mute-video, audio-cutter, audio-converter) also share `assets/media-kit.js` and `assets/css/media-tools.css`. They use Mediabunny 1.66.8 (MPL-2.0) from jsDelivr, and each page has an import map that says where it is.
 - The original 17 tools got an automated audit (broken links, duplicate IDs, orphaned script references, JS syntax) with one real bug found and fixed (see above); a full manual click-through in a browser before/after going live is still worth doing.

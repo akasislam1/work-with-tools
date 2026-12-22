@@ -2,7 +2,7 @@
 window.SITE = {
   "siteUrl": "",
   "heroTitle": "Image, PDF and document tools that run in your browser",
-  "heroText": "Compress, convert, sign, extract and generate — over 50 free tools that work right in your browser. No sign-up needed.",
+  "heroText": "Compress, convert, sign, extract and generate — over 60 free tools that work right in your browser. No sign-up needed.",
   "footerText": "Free image, PDF and document tools that run in your browser."
 };
 window.TOOL_CATS = [
@@ -22,6 +22,12 @@ window.TOOL_CATS = [
     "id": "pdf",
     "title": "PDF tools",
     "blurb": "Merge, split, compress, sign and edit PDF files.",
+    "color": "coral"
+  },
+  {
+    "id": "video-audio",
+    "title": "Video & audio tools",
+    "blurb": "Trim, compress, mute and convert videos and sound.",
     "color": "coral"
   },
   {
@@ -421,6 +427,78 @@ window.TOOLS = [
     "desc": "Turn plain text or Markdown into a clean PDF, in Bangla or English.",
     "kw": "text to pdf txt markdown md bangla write document",
     "icon": "<path d=\"M6 3h8l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z\"/><path d=\"M14 3v5h5\"/><path d=\"M8 17v-4.5l2.2 2.5 2.2-2.5V17M15.5 12.5V17M14 15.6l1.5 1.5 1.5-1.5\"/>"
+  },
+  {
+    "slug": "grayscale-pdf",
+    "cat": "pdf",
+    "name": "Grayscale PDF",
+    "status": "live",
+    "desc": "Turn a color PDF into black, white and gray, and save color ink.",
+    "kw": "grayscale gray grey black and white pdf color ink print bw",
+    "icon": "<path d=\"M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v5h5\"/><circle cx=\"12\" cy=\"14.5\" r=\"3.5\"/><path d=\"M12 11v7\"/>"
+  },
+  {
+    "slug": "n-up-pdf",
+    "cat": "pdf",
+    "name": "N-up PDF (Pages per Sheet)",
+    "status": "live",
+    "desc": "Put 2, 4, 6 or more PDF pages on one sheet of paper.",
+    "kw": "n-up nup 2 up 4 up pages per sheet print save paper handout several pages",
+    "icon": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M12 4v16M3 12h18\"/>"
+  },
+  {
+    "slug": "video-to-mp3",
+    "cat": "video-audio",
+    "name": "Video to MP3",
+    "status": "live",
+    "desc": "Save the sound of a video as MP3, M4A or WAV.",
+    "kw": "video to mp3 mp4 mov webm extract audio sound song music converter",
+    "icon": "<rect x=\"3\" y=\"4\" width=\"13\" height=\"10\" rx=\"2\"/><path d=\"m8 7 4 2-4 2zM15 20v-3l5-1v3\"/><circle cx=\"13.5\" cy=\"20\" r=\"1.5\"/><circle cx=\"18.5\" cy=\"19\" r=\"1.5\"/>"
+  },
+  {
+    "slug": "video-trimmer",
+    "cat": "video-audio",
+    "name": "Trim Video",
+    "status": "live",
+    "desc": "Cut the start and end off a video, or save one part of it.",
+    "kw": "trim cut video cutter shorten clip mp4 mov",
+    "icon": "<path d=\"M7 3v18M17 3v18M7 6h10M7 18h10M3 12h2M19 12h2M11 10l3 2-3 2z\"/>"
+  },
+  {
+    "slug": "video-compressor",
+    "cat": "video-audio",
+    "name": "Compress Video",
+    "status": "live",
+    "desc": "Make a video smaller for WhatsApp, email or Discord.",
+    "kw": "compress video reduce size smaller mb whatsapp discord email mp4",
+    "icon": "<rect x=\"8\" y=\"8\" width=\"8\" height=\"8\" rx=\"1.5\"/><path d=\"m3 3 4 4M7 4v3H4M21 3l-4 4M17 4v3h3M3 21l4-4M7 20v-3H4M21 21l-4-4M17 20v-3h3\"/>"
+  },
+  {
+    "slug": "mute-video",
+    "cat": "video-audio",
+    "name": "Mute Video",
+    "status": "live",
+    "desc": "Remove the sound from a video, or from one part of it.",
+    "kw": "mute video remove sound audio silent silence no sound",
+    "icon": "<path d=\"M11 5 6.5 9H3v6h3.5L11 19zM16 9.5l5 5M21 9.5l-5 5\"/>"
+  },
+  {
+    "slug": "audio-cutter",
+    "cat": "video-audio",
+    "name": "Audio Cutter & Ringtone Maker",
+    "status": "live",
+    "desc": "Cut songs and recordings, add a fade and make ringtones.",
+    "kw": "audio cutter mp3 trim ringtone maker song cut fade volume m4r",
+    "icon": "<circle cx=\"6\" cy=\"18\" r=\"2.5\"/><circle cx=\"6\" cy=\"6\" r=\"2.5\"/><path d=\"M8 7.5 14 12l-6 4.5M17 8v8M20.5 10v4\"/>"
+  },
+  {
+    "slug": "audio-converter",
+    "cat": "video-audio",
+    "name": "Audio Converter",
+    "status": "live",
+    "desc": "Change audio files to MP3, M4A, WAV, OGG or FLAC.",
+    "kw": "audio converter mp3 wav m4a ogg flac opus aac convert music voice whatsapp",
+    "icon": "<path d=\"M4 9a8 8 0 0 1 14-3l2 2M20 4v4h-4M20 15a8 8 0 0 1-14 3l-2-2M4 20v-4h4M11.5 14v-5l3-.8v5\"/><circle cx=\"10.5\" cy=\"14\" r=\"1\"/>"
   },
   {
     "slug": "image-to-text",

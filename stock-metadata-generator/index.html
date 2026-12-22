@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Stock Metadata Generator: AI Titles, Keywords and CSV | Work With Tools</title>
-<meta name="description" content="Make titles, keywords and categories for Adobe Stock, Shutterstock and Freepik from your photos, vectors and videos. Edit them, then download ready CSV files.">
+<meta name="description" content="Make titles, keywords and categories for Adobe Stock, Shutterstock and Freepik from your photos, vectors and videos. Edit them, then download a ready CSV file.">
 <meta name="theme-color" content="#1f4bd8">
 <meta property="og:title" content="Stock Metadata Generator: AI Titles, Keywords and CSV | Work With Tools">
-<meta property="og:description" content="Make titles, keywords and categories for Adobe Stock, Shutterstock and Freepik from your photos, vectors and videos. Edit them, then download ready CSV files.">
+<meta property="og:description" content="Make titles, keywords and categories for Adobe Stock, Shutterstock and Freepik from your photos, vectors and videos. Edit them, then download a ready CSV file.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://workwithtool.com/stock-metadata-generator/">
 <meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://workwithtool.com/stock-metadata-generator/">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Stock Metadata Generator", "url": "https://workwithtool.com/stock-metadata-generator/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any", "description": "Make titles, keywords and categories for Adobe Stock, Shutterstock and Freepik from your photos, vectors and videos. Edit them, then download ready CSV files.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do credits work?", "acceptedAnswer": {"@type": "Answer", "text": "One credit is one finished file. A free account gets 30 credits a day, and Premium is for heavier use. If the AI fails on a file, trying it again does not cost another credit."}}, {"@type": "Question", "name": "Why do I need my own AI key?", "acceptedAnswer": {"@type": "Answer", "text": "The AI company bills whoever owns the key, so using yours keeps this tool cheap. Google Gemini and Groq both offer free keys with daily limits of their own."}}, {"@type": "Question", "name": "Are my files uploaded to this site?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your browser makes a small copy of the picture, or takes three frames from a video, and sends that straight to the AI company you picked. The original file and your key never reach our servers."}}, {"@type": "Question", "name": "How do I use EPS or AI files?", "acceptedAnswer": {"@type": "Answer", "text": "Files saved by Illustrator usually have a preview inside, which is used automatically. If yours does not, add a JPG with the same name. The two are then treated as one file and cost one credit."}}, {"@type": "Question", "name": "I send JPGs to the AI but sell the EPS. Will the CSV match?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Set \u201cFile type written in the CSV\u201d to EPS and every row will use that ending."}}, {"@type": "Question", "name": "Should I check the results?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. AI can misread a picture or suggest a brand name. Read each title and the first ten keywords before you upload, because the stock site holds you responsible for them."}}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Stock Metadata Generator", "url": "https://workwithtool.com/stock-metadata-generator/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any", "description": "Make titles, keywords and categories for Adobe Stock, Shutterstock and Freepik from your photos, vectors and videos. Edit them, then download a ready CSV file.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many files can I do for free?", "acceptedAnswer": {"@type": "Answer", "text": "A free account gets 30 credits a day, and one credit is one finished file. If a file fails, trying it again is free."}}, {"@type": "Question", "name": "Why do I need my own AI key?", "acceptedAnswer": {"@type": "Answer", "text": "The AI company gives each person a free daily amount, so using your own key keeps this tool cheap. Google Gemini and Groq both have free keys."}}, {"@type": "Question", "name": "Where do my files go?", "acceptedAnswer": {"@type": "Answer", "text": "A small copy of each picture, or three frames of a video, goes from your browser straight to the AI company you picked. The original file and your key never reach our servers."}}, {"@type": "Question", "name": "Can I use EPS and AI files?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Most files saved by Illustrator have a preview inside. If yours does not, add a JPG with the same name and it is used as the preview."}}, {"@type": "Question", "name": "Should I check the results?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. AI can misread a picture or suggest a brand name, so read each title before you upload it."}}]}]</script>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
@@ -28,98 +28,72 @@
 
 <main class="sm" id="sm" data-mode="metadata">
   <h1>Stock Metadata Generator</h1>
-  <p class="sm-sub">Add your photos, vectors or videos. AI writes the title, keywords and categories, you check them, and you download CSV files for Adobe Stock, Shutterstock and Freepik.</p>
-  <div class="sm-grid">
-    <div class="sm-side">
-      <section class="sm-panel" aria-labelledby="k-h">
-        <h2 id="k-h">1. Your AI key</h2>
-        <label class="sm-o"><span>AI company</span><select id="sm-provider"><option value="gemini">Google Gemini (has a free plan)</option><option value="groq">Groq (has a free plan)</option><option value="mistral">Mistral</option></select></label>
-        <label class="sm-o"><span>API key</span><input type="text" id="sm-key" class="sm-key" autocomplete="off" spellcheck="false" placeholder="Paste your key"><small>Several keys? Put a space between them and they take turns.</small></label>
-        <div class="sm-row"><button type="button" class="sm-btn small" id="sm-test">Check key</button><a id="sm-keylink" href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Get a key</a></div>
-        <div class="sm-row"><span class="sm-state" id="sm-keystate" role="status"></span></div>
-        <label class="sm-o"><span>Model</span><select id="sm-model"></select></label>
-        <label class="sm-check"><input type="checkbox" id="sm-remember"> <span>Remember my key on this device</span></label>
-        <div class="sm-row"><button type="button" class="sm-btn small" id="sm-forget">Forget keys</button></div>
-        <p class="sm-help">The key stays in your browser. A small copy of each picture goes straight to the AI company, never to us.</p>
-      </section>
-      <div class="sm-side" id="sm-settings">
-      <details class="sm-panel" open>
-        <summary>2. Title and keywords</summary>
-        <label class="sm-o"><span>Longest title <output for="sm-title"></output></span><input type="range" id="sm-title" min="40" max="200" step="5" value="70"><small>Adobe Stock recommends 70 characters or fewer.</small></label>
-        <label class="sm-o"><span>Longest description <output for="sm-desc"></output></span><input type="range" id="sm-desc" min="60" max="400" step="10" value="180"></label>
-        <label class="sm-o"><span>Keywords per file <output for="sm-keywords"></output></span><input type="range" id="sm-keywords" min="10" max="49" step="1" value="40"></label>
-        <label class="sm-o"><span>Always include</span><input type="text" id="sm-must" placeholder="for example: bangladesh, travel"></label>
-        <label class="sm-o"><span>Never use</span><input type="text" id="sm-avoid" placeholder="words to leave out"></label>
-        <label class="sm-o"><span>Extra instructions</span><textarea id="sm-custom" rows="2" placeholder="for example: these are watercolor cliparts"></textarea></label>
-        <label class="sm-o"><span>Files at the same time</span><select id="sm-speed"><option value="1">1 (safest for free keys)</option><option value="2" selected>2</option><option value="4">4</option><option value="8">8 (paid keys)</option></select></label>
-      </details>
-      <details class="sm-panel">
-        <summary>3. About these files</summary>
-        <label class="sm-check"><input type="checkbox" id="sm-isolated"> <span>Isolated on a plain or transparent background</span></label>
-        <label class="sm-check"><input type="checkbox" id="sm-silhouette"> <span>Silhouettes</span></label>
-        <label class="sm-check"><input type="checkbox" id="sm-icons"> <span>Icons</span></label>
-        <label class="sm-check"><input type="checkbox" id="sm-pattern"> <span>Seamless patterns</span></label>
-        <label class="sm-check"><input type="checkbox" id="sm-illustration"> <span>Mark images as illustrations (Shutterstock)</span></label>
-        <label class="sm-check"><input type="checkbox" id="sm-ai"> <span>Made with AI (adds prompt and model for Freepik)</span></label>
-        <label class="sm-o" id="sm-aiModelBox" hidden><span>AI model you used</span><input type="text" id="sm-aiModel" placeholder="for example: Midjourney 7"><small>Write it exactly as Freepik shows it in its menu.</small></label>
-      </details>
-      <details class="sm-panel">
-        <summary>4. File names</summary>
-        <label class="sm-check"><input type="checkbox" id="sm-rename"> <span>Rename files from the title</span></label>
-        <p class="sm-help">If you turn this on, download the files here too and upload those, so the names match the CSV.</p>
-        <label class="sm-o" id="sm-sepBox" hidden><span>Between words</span><select id="sm-sep"><option value="-">Hyphen: red-apple</option><option value="_">Underscore: red_apple</option><option value=" ">Space: red apple</option></select></label>
-        <label class="sm-o"><span>File type written in the CSV</span><select id="sm-csvExt"><option value="">Same as my file</option><option value="eps">EPS</option><option value="ai">AI</option><option value="svg">SVG</option><option value="jpg">JPG</option><option value="png">PNG</option><option value="mp4">MP4</option><option value="mov">MOV</option></select><small>Useful when you add JPG previews but upload vectors.</small></label>
-      </details>
-      </div>
-    </div>
-    <div>
-      <label class="sm-drop" id="sm-drop"><b>Drop your files here, or click to choose</b><span>JPG, PNG, WEBP, SVG, EPS, AI, MP4, MOV or WEBM</span><input type="file" id="sm-file" multiple accept=".jpg,.jpeg,.png,.webp,.svg,.eps,.ai,.mp4,.mov,.m4v,.webm"></label>
-      <p class="sm-note" id="sm-note" role="status" hidden></p>
-<div class="sm-guide sm-empty" id="sm-empty">
-  <h2>How it works</h2>
-  <ol>
-    <li><strong>Add an AI key.</strong> Google Gemini and Groq give free keys. It takes about a minute and you do it once.</li>
-    <li><strong>Drop your files.</strong> You can add up to 500 at a time.</li>
-    <li><strong>Generate and check.</strong> Every title, keyword and category can be edited before you download.</li>
-    <li><strong>Download.</strong> Take the CSV for each site, or a ZIP of your files with the title and keywords saved inside.</li>
-  </ol>
+  <p class="sm-sub">AI writes titles and keywords for your stock files.</p>
+  <nav class="sm-seg" aria-label="Choose a tool"><a href="/stock-metadata-generator/" aria-current="page">Metadata</a><a href="/image-to-prompt/">Image to prompt</a></nav>
 
-  <h2>What each stock site gets</h2>
-  <div class="sm-scroll"><table>
-    <thead><tr><th>Site</th><th>In the CSV</th><th>Good to know</th></tr></thead>
-    <tbody>
-      <tr><td>Adobe Stock</td><td>File name, title, up to 49 keywords, category number</td><td>File names should be 30 characters or fewer</td></tr>
-      <tr><td>Shutterstock</td><td>File name, description, 7 to 50 keywords, one or two categories, illustration mark</td><td>Editorial files need a date and place, so write those by hand</td></tr>
-      <tr><td>Freepik</td><td>File name, title, keywords, plus prompt and model for AI images</td><td>Columns are separated by semicolons, as Freepik asks</td></tr>
-    </tbody>
-  </table></div>
-
-      </div>
-      <div id="sm-work" hidden>
-        <div class="sm-tools">
-          <div class="sm-row"><button type="button" class="sm-btn main" id="sm-go"></button><span class="sm-label" id="sm-count" role="status"></span><span class="sm-grow"></span><button type="button" class="sm-btn small" id="sm-clear">Clear list</button></div>
-          <div class="sm-track"><i id="sm-bar"></i></div>
-          <div class="sm-row"><span class="sm-label">Download CSV:</span><button type="button" class="sm-btn small" data-export="adobe">Adobe Stock</button><button type="button" class="sm-btn small" data-export="shutterstock">Shutterstock</button><button type="button" class="sm-btn small" data-export="freepik">Freepik</button><button type="button" class="sm-btn small" data-export="all">All three</button><button type="button" class="sm-btn small" data-export="files">Files with metadata inside</button></div>
-          <p class="sm-help" id="sm-long" hidden></p>
-        </div>
-        <div class="sm-list" id="sm-list"></div>
-      </div>
-    </div>
+  <div class="sm-top">
+    <div class="sm-seg" role="group" aria-label="Stock site"><button type="button" data-platform="adobe" aria-pressed="true">Adobe Stock</button><button type="button" data-platform="shutterstock" aria-pressed="false">Shutterstock</button><button type="button" data-platform="freepik" aria-pressed="false">Freepik</button></div>
+    <span class="sm-grow"></span>
+    <button type="button" class="sm-btn" id="sm-keyopen">Add AI key</button>
+    <button type="button" class="sm-btn" id="sm-setopen">Settings</button>
   </div>
+
+  <label class="sm-drop" id="sm-drop"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5"/><path d="M12 20v-8M8.8 14.8 12 11.6l3.2 3.2"/></svg></i><b>Drop files here or click to choose</b><span>JPG, PNG, SVG, EPS, AI, MP4 or MOV</span><input type="file" id="sm-file" multiple accept=".jpg,.jpeg,.png,.webp,.svg,.eps,.ai,.mp4,.mov,.m4v,.webm"></label>
+  <p class="sm-note" id="sm-note" role="status" hidden></p>
+
+  <div id="sm-work" hidden>
+    <button type="button" class="sm-go" id="sm-go"></button>
+    <div class="sm-line"><span id="sm-count" role="status"></span><button type="button" class="sm-link" id="sm-clear">Clear all</button></div>
+    <div class="sm-track"><i id="sm-bar"></i></div>
+    <div class="sm-save" id="sm-save" hidden><button type="button" class="sm-btn main" data-export="csv" id="sm-csvbtn">Download CSV</button><button type="button" class="sm-btn" data-export="files">Download files with metadata</button><p id="sm-long" hidden></p></div>
+    <div class="sm-list" id="sm-list"></div>
+  </div>
+
+  <dialog class="sm-box" id="sm-keybox" aria-labelledby="k-h">
+    <form id="sm-keyform">
+      <h2 id="k-h">Your AI key</h2>
+      <p>You need a key once. It stays in this browser.</p>
+      <label class="sm-o"><span>AI company</span><select id="sm-provider"><option value="gemini">Google Gemini (free plan)</option><option value="groq">Groq (free plan)</option><option value="mistral">Mistral</option></select></label>
+      <label class="sm-o"><span>Key</span><input type="text" id="sm-key" class="sm-key" autocomplete="off" spellcheck="false" placeholder="Paste your key here"></label>
+      <p><a id="sm-keylink" href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Get a key</a></p>
+      <p class="sm-state" id="sm-keystate" role="status"></p>
+      <details><summary>More</summary>
+        <label class="sm-o"><span>Model</span><select id="sm-model"></select></label>
+        <p>You can paste several keys with a space between them.</p>
+      </details>
+      <div class="sm-end"><button type="button" class="sm-link" id="sm-forget" hidden>Remove key</button><span class="sm-grow"></span><button type="button" class="sm-btn" data-close>Cancel</button><button type="submit" class="sm-btn main" id="sm-keysave">Save</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="sm-box" id="sm-settings" aria-labelledby="s-h">
+    <h2 id="s-h">Settings</h2>
+<label class="sm-o"><span>Title length <output for="sm-title"></output></span><input type="range" id="sm-title" min="40" max="200" step="5" value="70"></label>
+<label class="sm-o"><span>Number of keywords <output for="sm-keywords"></output></span><input type="range" id="sm-keywords" min="10" max="49" step="1" value="40"></label>
+<label class="sm-o"><span>Kind of picture</span><select id="sm-look"><option value="">Normal</option><option value="isolated">Isolated on plain background</option><option value="silhouette">Silhouette</option><option value="icons">Icon</option><option value="pattern">Seamless pattern</option></select></label>
+<details><summary>More options</summary>
+<label class="sm-o"><span>Shutterstock description length <output for="sm-desc"></output></span><input type="range" id="sm-desc" min="60" max="400" step="10" value="180"></label>
+<label class="sm-o"><span>Always include these keywords</span><input type="text" id="sm-must" placeholder="bangladesh, travel"></label>
+<label class="sm-o"><span>Never use these words</span><input type="text" id="sm-avoid" placeholder="words to leave out"></label>
+<label class="sm-o"><span>Extra instructions</span><textarea id="sm-custom" rows="2" placeholder="for example: these are watercolor cliparts"></textarea></label>
+<label class="sm-o"><span>Files at the same time</span><select id="sm-speed"><option value="1">1</option><option value="2" selected>2</option><option value="4">4</option><option value="8">8 (paid keys)</option></select></label>
+<label class="sm-check"><input type="checkbox" id="sm-illustration"> <span>These are illustrations (Shutterstock)</span></label>
+<label class="sm-check"><input type="checkbox" id="sm-ai"> <span>Made with AI (adds the prompt for Freepik)</span></label>
+<label class="sm-o" id="sm-aiModelBox" hidden><span>AI model, as Freepik writes it</span><input type="text" id="sm-aiModel" placeholder="Midjourney 7"></label>
+<label class="sm-check"><input type="checkbox" id="sm-rename"> <span>Rename files using the title (then upload the downloaded files)</span></label>
+<label class="sm-o" id="sm-sepBox" hidden><span>Between words</span><select id="sm-sep"><option value="-">red-apple</option><option value="_">red_apple</option><option value=" ">red apple</option></select></label>
+<label class="sm-o"><span>File type in the CSV</span><select id="sm-csvExt"><option value="">Same as my file</option><option value="eps">EPS</option><option value="ai">AI</option><option value="svg">SVG</option><option value="jpg">JPG</option><option value="png">PNG</option><option value="mp4">MP4</option><option value="mov">MOV</option></select></label>
+</details>
+    <div class="sm-end"><span class="sm-grow"></span><button type="button" class="sm-btn main" data-close>Done</button></div>
+  </dialog>
 </main>
 
 <section class="sm-guide">
-  <h2>Free and Premium</h2>
-  <p>A free account gets 30 credits every day. You can try a few files without an account. <a href="/premium/">Premium</a> covers this tool and all the others on the site.</p>
-
   <h2>Questions</h2>
-<details><summary>How do credits work?</summary><p>One credit is one finished file. A free account gets 30 credits a day, and Premium is for heavier use. If the AI fails on a file, trying it again does not cost another credit.</p></details>
-<details><summary>Why do I need my own AI key?</summary><p>The AI company bills whoever owns the key, so using yours keeps this tool cheap. Google Gemini and Groq both offer free keys with daily limits of their own.</p></details>
-<details><summary>Are my files uploaded to this site?</summary><p>No. Your browser makes a small copy of the picture, or takes three frames from a video, and sends that straight to the AI company you picked. The original file and your key never reach our servers.</p></details>
-<details><summary>How do I use EPS or AI files?</summary><p>Files saved by Illustrator usually have a preview inside, which is used automatically. If yours does not, add a JPG with the same name. The two are then treated as one file and cost one credit.</p></details>
-<details><summary>I send JPGs to the AI but sell the EPS. Will the CSV match?</summary><p>Yes. Set “File type written in the CSV” to EPS and every row will use that ending.</p></details>
-<details><summary>Should I check the results?</summary><p>Yes. AI can misread a picture or suggest a brand name. Read each title and the first ten keywords before you upload, because the stock site holds you responsible for them.</p></details>
-  <p>Need prompts instead? Try <a href="/image-to-prompt/">Image to Prompt</a>.</p>
+<details><summary>How many files can I do for free?</summary><p>A free account gets 30 credits a day, and one credit is one finished file. If a file fails, trying it again is free.</p></details>
+<details><summary>Why do I need my own AI key?</summary><p>The AI company gives each person a free daily amount, so using your own key keeps this tool cheap. Google Gemini and Groq both have free keys.</p></details>
+<details><summary>Where do my files go?</summary><p>A small copy of each picture, or three frames of a video, goes from your browser straight to the AI company you picked. The original file and your key never reach our servers.</p></details>
+<details><summary>Can I use EPS and AI files?</summary><p>Yes. Most files saved by Illustrator have a preview inside. If yours does not, add a JPG with the same name and it is used as the preview.</p></details>
+<details><summary>Should I check the results?</summary><p>Yes. AI can misread a picture or suggest a brand name, so read each title before you upload it.</p></details>
 </section>
 
 <script src="/assets/tools.js"></script>

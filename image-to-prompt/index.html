@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://workwithtool.com/image-to-prompt/">
-<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Image to Prompt", "url": "https://workwithtool.com/image-to-prompt/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any", "description": "Upload pictures and get text prompts for Midjourney, Stable Diffusion, Flux and other AI image generators. Works on many files at once.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do credits work?", "acceptedAnswer": {"@type": "Answer", "text": "One credit is one finished file. A free account gets 30 credits a day, and Premium is for heavier use. If the AI fails on a file, trying it again does not cost another credit."}}, {"@type": "Question", "name": "Why do I need my own AI key?", "acceptedAnswer": {"@type": "Answer", "text": "The AI company bills whoever owns the key, so using yours keeps this tool cheap. Google Gemini and Groq both offer free keys with daily limits of their own."}}, {"@type": "Question", "name": "Are my files uploaded to this site?", "acceptedAnswer": {"@type": "Answer", "text": "No. Your browser makes a small copy of the picture, or takes three frames from a video, and sends that straight to the AI company you picked. The original file and your key never reach our servers."}}, {"@type": "Question", "name": "Will the prompt recreate my picture exactly?", "acceptedAnswer": {"@type": "Answer", "text": "No. It describes the subject, light, colours and style, so an image generator makes something similar but new. Results differ between generators."}}]}]</script>
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Image to Prompt", "url": "https://workwithtool.com/image-to-prompt/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any", "description": "Upload pictures and get text prompts for Midjourney, Stable Diffusion, Flux and other AI image generators. Works on many files at once.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How many files can I do for free?", "acceptedAnswer": {"@type": "Answer", "text": "A free account gets 30 credits a day, and one credit is one finished file. If a file fails, trying it again is free."}}, {"@type": "Question", "name": "Why do I need my own AI key?", "acceptedAnswer": {"@type": "Answer", "text": "The AI company gives each person a free daily amount, so using your own key keeps this tool cheap. Google Gemini and Groq both have free keys."}}, {"@type": "Question", "name": "Where do my files go?", "acceptedAnswer": {"@type": "Answer", "text": "A small copy of each picture, or three frames of a video, goes from your browser straight to the AI company you picked. The original file and your key never reach our servers."}}, {"@type": "Question", "name": "Will the prompt recreate my picture exactly?", "acceptedAnswer": {"@type": "Answer", "text": "No. It describes the subject, light, colours and style, so an image generator makes something similar but new."}}]}]</script>
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
@@ -28,52 +28,58 @@
 
 <main class="sm" id="sm" data-mode="prompt">
   <h1>Image to Prompt</h1>
-  <p class="sm-sub">Add pictures and get a text prompt for each one, ready to use in an AI image generator.</p>
-  <div class="sm-grid">
-    <div class="sm-side">
-      <section class="sm-panel" aria-labelledby="k-h">
-        <h2 id="k-h">1. Your AI key</h2>
-        <label class="sm-o"><span>AI company</span><select id="sm-provider"><option value="gemini">Google Gemini (has a free plan)</option><option value="groq">Groq (has a free plan)</option><option value="mistral">Mistral</option></select></label>
-        <label class="sm-o"><span>API key</span><input type="text" id="sm-key" class="sm-key" autocomplete="off" spellcheck="false" placeholder="Paste your key"><small>Several keys? Put a space between them and they take turns.</small></label>
-        <div class="sm-row"><button type="button" class="sm-btn small" id="sm-test">Check key</button><a id="sm-keylink" href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Get a key</a></div>
-        <div class="sm-row"><span class="sm-state" id="sm-keystate" role="status"></span></div>
-        <label class="sm-o"><span>Model</span><select id="sm-model"></select></label>
-        <label class="sm-check"><input type="checkbox" id="sm-remember"> <span>Remember my key on this device</span></label>
-        <div class="sm-row"><button type="button" class="sm-btn small" id="sm-forget">Forget keys</button></div>
-        <p class="sm-help">The key stays in your browser. A small copy of each picture goes straight to the AI company, never to us.</p>
-      </section>
-      <div class="sm-side" id="sm-settings">
-      <details class="sm-panel" open>
-        <summary>2. Prompt style</summary>
-        <label class="sm-o"><span>Written for</span><select id="sm-target"><option value="general">Any generator</option><option value="midjourney">Midjourney</option><option value="sd">Stable Diffusion</option><option value="flux">Flux</option></select></label>
-        <label class="sm-o"><span>Length in words <output for="sm-promptWords"></output></span><input type="range" id="sm-promptWords" min="20" max="200" step="10" value="70"></label>
-        <label class="sm-o"><span>Extra instructions</span><textarea id="sm-custom" rows="2" placeholder="for example: keep the background white"></textarea></label>
-        <label class="sm-o"><span>Files at the same time</span><select id="sm-speed"><option value="1">1 (safest for free keys)</option><option value="2" selected>2</option><option value="4">4</option><option value="8">8 (paid keys)</option></select></label>
-      </details>
-      </div>
-    </div>
-    <div>
-      <label class="sm-drop" id="sm-drop"><b>Drop your files here, or click to choose</b><span>JPG, PNG, WEBP, SVG, EPS, AI, MP4, MOV or WEBM</span><input type="file" id="sm-file" multiple accept=".jpg,.jpeg,.png,.webp,.svg,.eps,.ai,.mp4,.mov,.m4v,.webm"></label>
-      <p class="sm-note" id="sm-note" role="status" hidden></p>
-      <div id="sm-work" hidden>
-        <div class="sm-tools">
-          <div class="sm-row"><button type="button" class="sm-btn main" id="sm-go"></button><span class="sm-label" id="sm-count" role="status"></span><span class="sm-grow"></span><button type="button" class="sm-btn small" id="sm-clear">Clear list</button></div>
-          <div class="sm-track"><i id="sm-bar"></i></div>
-          <div class="sm-row"><span class="sm-label">Download prompts:</span><button type="button" class="sm-btn small" data-export="prompts">CSV</button><button type="button" class="sm-btn small" data-export="promptsTxt">Text file</button></div>
-        </div>
-        <div class="sm-list" id="sm-list"></div>
-      </div>
-    </div>
+  <p class="sm-sub">AI writes a prompt for each of your pictures.</p>
+  <nav class="sm-seg" aria-label="Choose a tool"><a href="/stock-metadata-generator/">Metadata</a><a href="/image-to-prompt/" aria-current="page">Image to prompt</a></nav>
+
+  <div class="sm-top">
+    <label class="sm-for">Prompt for <select id="sm-target"><option value="general">any generator</option><option value="midjourney">Midjourney</option><option value="sd">Stable Diffusion</option><option value="flux">Flux</option></select></label>
+    <span class="sm-grow"></span>
+    <button type="button" class="sm-btn" id="sm-keyopen">Add AI key</button>
+    <button type="button" class="sm-btn" id="sm-setopen">Settings</button>
   </div>
+
+  <label class="sm-drop" id="sm-drop"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5"/><path d="M12 20v-8M8.8 14.8 12 11.6l3.2 3.2"/></svg></i><b>Drop files here or click to choose</b><span>JPG, PNG, SVG, EPS, AI, MP4 or MOV</span><input type="file" id="sm-file" multiple accept=".jpg,.jpeg,.png,.webp,.svg,.eps,.ai,.mp4,.mov,.m4v,.webm"></label>
+  <p class="sm-note" id="sm-note" role="status" hidden></p>
+
+  <div id="sm-work" hidden>
+    <button type="button" class="sm-go" id="sm-go"></button>
+    <div class="sm-line"><span id="sm-count" role="status"></span><button type="button" class="sm-link" id="sm-clear">Clear all</button></div>
+    <div class="sm-track"><i id="sm-bar"></i></div>
+    <div class="sm-save" id="sm-save" hidden><button type="button" class="sm-btn main" data-export="promptsTxt">Download text</button><button type="button" class="sm-btn" data-export="prompts">Download CSV</button></div>
+    <div class="sm-list" id="sm-list"></div>
+  </div>
+
+  <dialog class="sm-box" id="sm-keybox" aria-labelledby="k-h">
+    <form id="sm-keyform">
+      <h2 id="k-h">Your AI key</h2>
+      <p>You need a key once. It stays in this browser.</p>
+      <label class="sm-o"><span>AI company</span><select id="sm-provider"><option value="gemini">Google Gemini (free plan)</option><option value="groq">Groq (free plan)</option><option value="mistral">Mistral</option></select></label>
+      <label class="sm-o"><span>Key</span><input type="text" id="sm-key" class="sm-key" autocomplete="off" spellcheck="false" placeholder="Paste your key here"></label>
+      <p><a id="sm-keylink" href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Get a key</a></p>
+      <p class="sm-state" id="sm-keystate" role="status"></p>
+      <details><summary>More</summary>
+        <label class="sm-o"><span>Model</span><select id="sm-model"></select></label>
+        <p>You can paste several keys with a space between them.</p>
+      </details>
+      <div class="sm-end"><button type="button" class="sm-link" id="sm-forget" hidden>Remove key</button><span class="sm-grow"></span><button type="button" class="sm-btn" data-close>Cancel</button><button type="submit" class="sm-btn main" id="sm-keysave">Save</button></div>
+    </form>
+  </dialog>
+
+  <dialog class="sm-box" id="sm-settings" aria-labelledby="s-h">
+    <h2 id="s-h">Settings</h2>
+<label class="sm-o"><span>Prompt length in words <output for="sm-promptWords"></output></span><input type="range" id="sm-promptWords" min="20" max="200" step="10" value="70"></label>
+<label class="sm-o"><span>Extra instructions</span><textarea id="sm-custom" rows="2" placeholder="for example: these are watercolor cliparts"></textarea></label>
+<label class="sm-o"><span>Files at the same time</span><select id="sm-speed"><option value="1">1</option><option value="2" selected>2</option><option value="4">4</option><option value="8">8 (paid keys)</option></select></label>
+    <div class="sm-end"><span class="sm-grow"></span><button type="button" class="sm-btn main" data-close>Done</button></div>
+  </dialog>
 </main>
 
 <section class="sm-guide">
   <h2>Questions</h2>
-<details><summary>How do credits work?</summary><p>One credit is one finished file. A free account gets 30 credits a day, and Premium is for heavier use. If the AI fails on a file, trying it again does not cost another credit.</p></details>
-<details><summary>Why do I need my own AI key?</summary><p>The AI company bills whoever owns the key, so using yours keeps this tool cheap. Google Gemini and Groq both offer free keys with daily limits of their own.</p></details>
-<details><summary>Are my files uploaded to this site?</summary><p>No. Your browser makes a small copy of the picture, or takes three frames from a video, and sends that straight to the AI company you picked. The original file and your key never reach our servers.</p></details>
-<details><summary>Will the prompt recreate my picture exactly?</summary><p>No. It describes the subject, light, colours and style, so an image generator makes something similar but new. Results differ between generators.</p></details>
-  <p>Selling your pictures? The <a href="/stock-metadata-generator/">Stock Metadata Generator</a> writes titles, keywords and CSV files.</p>
+<details><summary>How many files can I do for free?</summary><p>A free account gets 30 credits a day, and one credit is one finished file. If a file fails, trying it again is free.</p></details>
+<details><summary>Why do I need my own AI key?</summary><p>The AI company gives each person a free daily amount, so using your own key keeps this tool cheap. Google Gemini and Groq both have free keys.</p></details>
+<details><summary>Where do my files go?</summary><p>A small copy of each picture, or three frames of a video, goes from your browser straight to the AI company you picked. The original file and your key never reach our servers.</p></details>
+<details><summary>Will the prompt recreate my picture exactly?</summary><p>No. It describes the subject, light, colours and style, so an image generator makes something similar but new.</p></details>
 </section>
 
 <script src="/assets/tools.js"></script>

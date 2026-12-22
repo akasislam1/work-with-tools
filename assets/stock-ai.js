@@ -93,10 +93,13 @@
   function metadataPrompt(o, item) {
     const kind = item.kind === 'video' ? 'These are frames from ONE stock video clip, in order. Describe the clip as a whole, including the movement.' : item.kind === 'vector' ? 'This is a preview of ONE stock vector illustration.' : 'This is ONE stock image.';
     const notes = [];
-    if (o.isolated) notes.push('The subject is isolated on a plain or transparent background. Say so in the title and keywords.');
-    if (o.silhouette) notes.push('It is a silhouette. Use the word silhouette in the title and keywords.');
-    if (o.icons) notes.push('It is an icon or icon set. Use the word icon in the title and keywords.');
-    if (o.pattern) notes.push('It is a seamless pattern. Use "seamless pattern" in the title and keywords.');
+    const look = {
+      isolated: 'The subject is isolated on a plain or transparent background. Say so in the title and keywords.',
+      silhouette: 'It is a silhouette. Use the word silhouette in the title and keywords.',
+      icons: 'It is an icon or icon set. Use the word icon in the title and keywords.',
+      pattern: 'It is a seamless pattern. Use "seamless pattern" in the title and keywords.'
+    }[o.look];
+    if (look) notes.push(look);
     if (words(o.avoid).length) notes.push('Never use these words: ' + words(o.avoid).join(', ') + '.');
     if (plain(o.custom)) notes.push('Extra instructions from the contributor: ' + plain(o.custom));
     return [
@@ -331,25 +334,25 @@
     return el;
   }
 
-  /* settings: remembered on this device. Keys are kept apart so "Forget keys" removes only them. */
+  /* settings: remembered on this device. Keys are kept apart from the other settings. */
   const store = {
-    get(k, s) { try { return JSON.parse((s || localStorage).getItem(k) || 'null'); } catch (e) { return null; } },
-    set(k, v, s) { try { (s || localStorage).setItem(k, JSON.stringify(v)); } catch (e) { /* storage full or off */ } },
-    del(k) { try { localStorage.removeItem(k); sessionStorage.removeItem(k); } catch (e) { /* ignore */ } }
+    get(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage full or off */ } }
   };
-  const FIELDS = ['title', 'desc', 'keywords', 'must', 'avoid', 'custom', 'isolated', 'silhouette', 'icons', 'pattern', 'illustration', 'ai', 'aiModel', 'rename', 'sep', 'csvExt', 'target', 'promptWords', 'speed'];
+  const FIELDS = ['title', 'desc', 'keywords', 'must', 'avoid', 'custom', 'look', 'illustration', 'ai', 'aiModel', 'rename', 'sep', 'csvExt', 'target', 'promptWords', 'speed'];
   const saved = store.get('sm_set') || {};
   let provider = PROVIDERS[saved.provider] ? saved.provider : 'gemini';
   const chosen = saved.models || {};
   const extra = {}; // models found with the visitor's key
-  let keys = store.get('sm_keys') || store.get('sm_keys', sessionStorage) || {};
+  let keys = store.get('sm_keys') || {};
+  let platform = CSV[saved.platform] ? saved.platform : 'adobe';
   FIELDS.forEach((f) => { const el = $('sm-' + f); if (!el || saved[f] === undefined) return; if (el.type === 'checkbox') el.checked = !!saved[f]; else el.value = saved[f]; });
   function opts() {
     const o = {};
     FIELDS.forEach((f) => { const el = $('sm-' + f); if (el) o[f] = el.type === 'checkbox' ? el.checked : el.type === 'range' || f === 'speed' ? Number(el.value) : el.value; });
     return o;
   }
-  function saveSettings() { store.set('sm_set', Object.assign({}, store.get('sm_set'), opts(), { provider, models: chosen })); }
+  function saveSettings() { store.set('sm_set', Object.assign({}, store.get('sm_set'), opts(), { provider, platform, models: chosen })); }
   const keyList = () => String(keys[provider] || '').split(/[\s,]+/).filter(Boolean);
 
   function drawProvider() {
@@ -363,49 +366,66 @@
     keyState();
   }
   function keyState(text, bad) {
-    const n = keyList().length, el = $('sm-keystate');
-    el.textContent = text || (n ? n + (n > 1 ? ' keys' : ' key') + ' saved' : 'No key yet');
-    el.className = 'sm-state' + (bad ? ' bad' : n ? ' ok' : '');
+    const el = $('sm-keystate');
+    el.textContent = text || ''; el.className = 'sm-state' + (bad ? ' bad' : '');
+    $('sm-keyopen').textContent = keyList().length ? 'AI key added' : 'Add AI key';
+    $('sm-keyopen').classList.toggle('need', !keyList().length);
+    $('sm-forget').hidden = !keys[provider];
   }
+  const keyBox = $('sm-keybox'), setBox = $('sm-settings');
+  let after = null; // files waiting for the key
+  function openKey(list, text) { after = list || null; drawProvider(); keyState(text, !!text); if (!keyBox.open) keyBox.showModal(); $('sm-key').focus(); }
+  $('sm-keyopen').addEventListener('click', () => openKey());
+  $('sm-setopen').addEventListener('click', () => setBox.showModal());
+  [keyBox, setBox].forEach((d) => {
+    d.addEventListener('click', (e) => { if (e.target === d) d.close(); }); // a click outside the box
+    d.querySelector('[data-close]').addEventListener('click', () => d.close());
+  });
   $('sm-provider').addEventListener('change', (e) => { provider = e.target.value; saveSettings(); drawProvider(); });
   $('sm-model').addEventListener('change', (e) => { chosen[provider] = e.target.value; saveSettings(); });
-  function saveKeys() {
-    keys[provider] = $('sm-key').value.trim();
-    const keep = $('sm-remember').checked;
-    store.del('sm_keys'); store.set('sm_keys', keys, keep ? localStorage : sessionStorage);
-    keyState(); buttons();
-  }
-  $('sm-remember').checked = !store.get('sm_keys', sessionStorage);
-  $('sm-key').addEventListener('input', saveKeys);
-  $('sm-remember').addEventListener('change', saveKeys);
-  $('sm-forget').addEventListener('click', () => { keys = {}; store.del('sm_keys'); drawProvider(); buttons(); });
-  $('sm-test').addEventListener('click', async () => {
-    const p = PROVIDERS[provider], k = keyList();
-    if (!k.length) { keyState('Paste a key first', true); return; }
-    keyState('Checking…');
-    try {
-      for (let i = 0; i < k.length; i++) {
+  $('sm-forget').addEventListener('click', () => { delete keys[provider]; store.set('sm_keys', keys); drawProvider(); });
+  $('sm-keyform').addEventListener('submit', async (e) => { // save the key once the AI company accepts it, then carry on with what the person was doing
+    e.preventDefault();
+    const p = PROVIDERS[provider], value = $('sm-key').value.trim(), k = value.split(/[\s,]+/).filter(Boolean), btn = $('sm-keysave');
+    if (!k.length) { keyState('Paste your key first.', true); return; }
+    btn.disabled = true; keyState('Checking your key…');
+    let bad = '';
+    for (let i = 0; i < k.length && !bad; i++) {
+      try {
         const r = await fetch(...p.list(k[i]));
-        if (!r.ok) { keyState((k.length > 1 ? 'Key ' + (i + 1) + ' ' : 'This key ') + 'was refused by ' + p.name, true); return; }
-        const found = p.pick(await r.json());
-        if (found.length) extra[provider] = found;
-      }
-      drawProvider(); keyState(k.length > 1 ? 'All ' + k.length + ' keys work' : 'Key works');
-    } catch (e) { keyState('Could not reach ' + p.name, true); }
+        if (!r.ok && r.status !== 429 && r.status < 500) bad = p.name + ' did not accept ' + (k.length > 1 ? 'key ' + (i + 1) : 'this key') + '. Copy it again and make sure nothing is missing.';
+        else if (r.ok) { const found = p.pick(await r.json()); if (found.length) extra[provider] = found; }
+      } catch (err) { bad = 'Could not reach ' + p.name + '. Check your internet connection and try again.'; }
+    }
+    btn.disabled = false;
+    if (bad) { keyState(bad, true); return; }
+    keys[provider] = value; store.set('sm_keys', keys);
+    const next = after; drawProvider(); keyBox.close(); note('');
+    if (next) run(next.filter((it) => !it.removed));
   });
+  keyBox.addEventListener('close', () => { after = null; });
 
+  if ($('sm-target')) $('sm-target').addEventListener('change', saveSettings);
   root.querySelectorAll('input[type=range]').forEach((r) => {
     const out = root.querySelector('output[for="' + r.id + '"]'), show = () => { out.textContent = r.value; };
     r.addEventListener('input', show); show();
   });
-  const settingsBox = $('sm-settings');
-  settingsBox.addEventListener('change', () => { saveSettings(); dependents(); names(); });
+  setBox.addEventListener('change', () => { saveSettings(); dependents(); names(); });
   function dependents() {
     if (MODE !== 'metadata') return;
     $('sm-aiModelBox').hidden = !$('sm-ai').checked;
     $('sm-sepBox').hidden = !$('sm-rename').checked;
-    items.forEach((it) => { if (it.el && it.el.promptBox) it.el.promptBox.hidden = !$('sm-ai').checked; });
+    root.querySelectorAll('[data-platform]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.platform === platform)));
+    $('sm-csvbtn').textContent = 'Download ' + CSV[platform].label + ' CSV';
+    items.forEach(show);
   }
+  // each card shows only what the chosen site asks for; switching the site never costs a credit
+  function show(it) {
+    const f = it.el.parts, ss = platform === 'shutterstock';
+    f.title.hidden = ss; f.desc.hidden = !ss; f.adobe.hidden = platform !== 'adobe'; f.s1.hidden = f.s2.hidden = !ss;
+    f.prompt.hidden = !(platform === 'freepik' && $('sm-ai').checked);
+  }
+  root.querySelectorAll('[data-platform]').forEach((b) => b.addEventListener('click', () => { platform = b.dataset.platform; saveSettings(); dependents(); names(); }));
 
   /* ------------------------------------------------------------------ files */
   const items = [];
@@ -469,10 +489,10 @@
     el.out = h('div', { class: 'sm-out' });
     el.state = h('span', { class: 'sm-state' });
     el.msg = h('p', { class: 'sm-msg', hidden: true });
-    el.again = h('button', { type: 'button', class: 'sm-btn small', onclick: () => run([it]) });
-    const remove = h('button', { type: 'button', class: 'sm-btn small', 'aria-label': 'Remove ' + it.file.name, text: 'Remove', onclick: () => { it.removed = true; items.splice(items.indexOf(it), 1); el.box.remove(); names(); buttons(); } });
-    el.copy = h('button', { type: 'button', class: 'sm-btn small', text: 'Copy', onclick: async () => {
-      const text = MODE === 'prompt' ? it.prompt : it.title + '\n' + it.desc + '\n' + it.keywords.join(', ');
+    el.again = h('button', { type: 'button', class: 'sm-link', onclick: () => run([it]) });
+    const remove = h('button', { type: 'button', class: 'sm-link', 'aria-label': 'Remove ' + it.file.name, text: 'Remove', onclick: () => { it.removed = true; items.splice(items.indexOf(it), 1); el.box.remove(); names(); buttons(); } });
+    el.copy = h('button', { type: 'button', class: 'sm-link', text: 'Copy', onclick: async () => {
+      const text = MODE === 'prompt' ? it.prompt : (platform === 'shutterstock' ? it.desc : it.title) + '\n' + it.keywords.join(', ');
       try { await navigator.clipboard.writeText(text); el.copy.textContent = 'Copied'; } catch (e) { el.copy.textContent = 'Copy failed'; }
       setTimeout(() => { el.copy.textContent = 'Copy'; }, 1500);
     } });
@@ -484,19 +504,20 @@
       el.nt = h('i'); el.nd = h('i'); el.nk = h('i');
       el.title = h('textarea', { rows: 2, oninput: () => { it.title = plain(el.title.value); touch(); counts(it); names(); } });
       el.desc = h('textarea', { rows: 2, oninput: () => { it.desc = plain(el.desc.value); touch(); counts(it); } });
-      el.keys = h('textarea', { rows: 4, oninput: () => { it.keywords = [...new Set(words(el.keys.value))]; touch(); counts(it); } });
+      el.keys = h('textarea', { rows: 3, oninput: () => { it.keywords = [...new Set(words(el.keys.value))]; touch(); counts(it); } });
       const sel = (list, blank, set) => h('select', { onchange: (e) => { set(e.target.value); touch(); } }, h('option', { value: '', text: blank }), list.map((c) => h('option', { value: c, text: c })));
       const cats = SHUTTER.filter((c) => it.kind !== 'video' || !NOT_FOR_VIDEO.includes(c));
       const two = () => { it.shutter = [...new Set([el.s1.value, el.s2.value].filter(Boolean))]; };
       el.adobe = sel(ADOBE, 'Choose', (v) => { it.adobe = v; });
       el.s1 = sel(cats, 'Choose', two); el.s2 = sel(cats, 'None', two);
       el.prompt = h('textarea', { rows: 2, oninput: () => { it.prompt = plain(el.prompt.value); touch(); } });
-      el.promptBox = field('AI prompt (Freepik only)', el.prompt); el.promptBox.hidden = !$('sm-ai').checked;
-      el.fields = h('div', { class: 'sm-fields', hidden: true }, field('Title', el.title, el.nt), field('Description (Shutterstock)', el.desc, el.nd), field('Keywords', el.keys, el.nk), el.promptBox,
-        h('div', { class: 'sm-cats' }, field('Adobe category', el.adobe), field('Shutterstock category', el.s1), field('Second category', el.s2)));
+      const f = el.parts = { title: field('Title', el.title, el.nt), desc: field('Description', el.desc, el.nd), keys: field('Keywords', el.keys, el.nk), prompt: field('AI prompt', el.prompt),
+        adobe: field('Category', el.adobe), s1: field('Category', el.s1), s2: field('Second category', el.s2) };
+      el.fields = h('div', { class: 'sm-fields', hidden: true }, f.title, f.desc, f.keys, f.prompt, h('div', { class: 'sm-cats' }, f.adobe, f.s1, f.s2));
+      show(it);
     }
-    el.box = h('article', { class: 'sm-card' }, el.thumb, h('div', { class: 'sm-body' },
-      h('div', { class: 'sm-head' }, h('div', { class: 'sm-names' }, el.name, el.out), el.state, h('div', { class: 'sm-acts' }, el.copy, el.again, remove)), el.msg, el.fields));
+    el.box = h('article', { class: 'sm-card' }, h('div', { class: 'sm-pic' }, el.thumb, el.state), h('div', { class: 'sm-body' },
+      h('div', { class: 'sm-head' }, h('div', { class: 'sm-names' }, el.name, el.out), h('div', { class: 'sm-acts' }, el.copy, el.again, remove)), el.msg, el.fields));
     status(it);
     return el.box;
   }
@@ -516,11 +537,11 @@
     el.fields.hidden = false;
   }
   function status(it) {
-    const t = { new: 'Ready', wait: 'In line', work: 'Working…', done: 'Done', error: 'Needs attention' }[it.state], el = it.el;
+    const t = { new: 'Waiting', wait: 'In line', work: 'Working…', done: 'Done', error: 'Problem' }[it.state], el = it.el;
     el.state.textContent = t; el.state.className = 'sm-state' + (it.state === 'done' ? ' ok' : it.state === 'error' ? ' bad' : it.state === 'work' ? ' busy' : '');
     el.msg.textContent = it.state === 'error' ? it.msg || '' : it.msg && it.state === 'work' ? it.msg : ''; el.msg.hidden = !el.msg.textContent;
-    el.again.textContent = it.state === 'done' ? 'Redo (1 credit)' : it.state === 'error' ? 'Try again' : 'Generate';
-    el.again.disabled = running; el.copy.hidden = it.state !== 'done';
+    el.again.textContent = it.state === 'done' ? 'Redo' : 'Try again';
+    el.again.hidden = it.state !== 'done' && it.state !== 'error'; el.again.title = it.state === 'done' ? 'Uses 1 credit' : ''; el.again.disabled = running; el.copy.hidden = it.state !== 'done';
     el.name.textContent = it.file.name + (it.pair ? ' + ' + it.pair.name : '');
   }
   function names() {
@@ -531,8 +552,8 @@
       const n = csvName(it, o), tooLong = n.length > 30; if (tooLong) long++;
       it.el.out.textContent = n !== it.file.name ? 'In the CSV: ' + n : ''; it.el.out.hidden = !it.el.out.textContent;
     });
-    const w = $('sm-long'); w.hidden = !long;
-    w.textContent = long ? long + (long > 1 ? ' file names are' : ' file name is') + ' longer than 30 characters, which Adobe Stock may refuse. Turn on "Rename files from the title" to fix this.' : '';
+    const w = $('sm-long'); w.hidden = !long || platform !== 'adobe';
+    w.textContent = long ? long + (long > 1 ? ' file names are' : ' file name is') + ' longer than 30 characters, which Adobe Stock may refuse. Turn on "Rename files" in Settings to fix this.' : '';
   }
 
   /* ------------------------------------------------------------------ asking the AI */
@@ -553,14 +574,14 @@
         last = fail('net', 'Could not reach ' + p.name + '. Check your internet connection and try again.');
         await sleep(1500 * (tries + 1)); continue;
       } finally { clearTimeout(timer); }
-      if (r.ok) { if ($('sm-keystate').classList.contains('bad')) keyState(); return p.text(d); }
+      if (r.ok) return p.text(d);
       const said = plain((d.error && d.error.message) || d.message || (Array.isArray(d) && d[0] && d[0].error && d[0].error.message) || '').slice(0, 220);
       if (r.status === 401 || r.status === 403 || (r.status === 400 && /api key/i.test(said))) {
-        last = fail('key', p.name + ' refused your API key. Check it in the AI key box. ' + said);
+        last = fail('key', p.name + ' refused your API key. ' + said);
         if (++refused >= k.length) throw last;
         continue;
       }
-      if (r.status === 404) throw fail('key', p.name + ' does not offer the model "' + model + '" to your key. Press "Check key" and choose another model.');
+      if (r.status === 404) throw fail('key', p.name + ' does not offer the model "' + model + '" to your key. Choose another model in the AI key box.');
       if (r.status === 429 || r.status >= 500) {
         last = fail('busy', r.status === 429 ? p.name + ' says your key has reached its limit. Wait a little, add another key, or choose another model. ' + said : p.name + ' is busy right now. Please try again.');
         if (tries + 1 < k.length) continue; // another key may still have room
@@ -603,14 +624,14 @@
       if (e && e.code === 'stop') { it.state = 'new'; }
       else {
         it.state = 'error'; it.msg = e && e.code ? e.message : 'Something went wrong with this file. Please try again.';
-        if (e && e.code === 'key') { stopAsked = true; note(e.message, true); keyState('Check your key', true); }
+        if (e && e.code === 'key') { stopAsked = true; openKey(null, e.message); }
       }
     }
     if (!it.removed) { status(it); names(); buttons(); }
   }
   async function run(list) {
     if (running || !list.length) return;
-    if (!keyList().length) { note('Add your AI key first. It is free to get and stays on this device.', true); $('sm-key').focus(); return; }
+    if (!keyList().length) { openKey(list); return; }
     running = true; stopAsked = false; note('');
     list.forEach((it) => { it.state = 'wait'; }); items.forEach(status); buttons();
     const line = list.slice(), workers = Math.min(line.length, opts().speed || 2);
@@ -624,12 +645,14 @@
 
   function buttons() {
     const done = items.filter((it) => it.state === 'done').length, todo = pending().length, go = $('sm-go');
-    $('sm-work').hidden = !items.length; if ($('sm-empty')) $('sm-empty').hidden = !!items.length;
-    go.textContent = running ? (stopAsked ? 'Stopping…' : 'Stop') : todo ? 'Generate ' + todo + ' file' + (todo > 1 ? 's' : '') : 'All done';
-    go.disabled = running ? stopAsked : !todo;
+    $('sm-work').hidden = !items.length; root.classList.toggle('has-files', !!items.length);
+    go.textContent = running ? (stopAsked ? 'Stopping…' : 'Stop') : 'Generate (' + todo + ')';
+    go.hidden = !running && !todo;
+    go.disabled = running && stopAsked;
     $('sm-clear').disabled = running;
-    $('sm-count').textContent = done + ' of ' + items.length + ' done';
+    $('sm-count').textContent = 'Total: ' + items.length + '  ·  Done: ' + done;
     $('sm-bar').style.width = (items.length ? (done / items.length) * 100 : 0) + '%';
+    $('sm-save').hidden = !done;
     root.querySelectorAll('[data-export]').forEach((b) => { b.disabled = !done || running; });
   }
 
@@ -643,8 +666,7 @@
   function rows(o) { nameFiles(items, o); return ready().map((it) => Object.assign({}, it, { name: csvName(it, o) })); }
   const zipLib = () => script('https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js');
   const EXPORT = {
-    adobe: () => one('adobe'), shutterstock: () => one('shutterstock'), freepik: () => one('freepik'),
-    all: async () => { await zipLib(); const o = opts(), z = new window.JSZip(), r = rows(o); Object.values(CSV).forEach((c) => z.file(c.file, c.make(r, o))); save(await z.generateAsync({ type: 'blob' }), 'stock-csv.zip'); },
+    csv: () => one(platform),
     files: async () => {
       await zipLib(); const o = opts(), z = new window.JSZip(), r = rows(o); let plainCopies = 0;
       for (const it of ready()) {

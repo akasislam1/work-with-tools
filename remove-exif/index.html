@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EXIF Viewer and Remover – See and Delete Photo Location Data | Work With Tools</title>
+<meta name="description" content="See what your photo gives away: GPS location, date, camera and more. Then remove it all without lowering the quality. Free, and the photo stays on your device.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="EXIF Viewer and Remover – See and Delete Photo Location Data">
+<meta property="og:description" content="See what your photo gives away: GPS location, date, camera and more. Then remove it all without lowering the quality. Free, and the photo stays on your device.">
+<meta property="og:url" content="https://workwithtool.com/remove-exif/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://workwithtool.com/remove-exif/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"View & Remove EXIF Data","url":"https://workwithtool.com/remove-exif/","applicationCategory":"MultimediaApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"See what your photo gives away: GPS location, date, camera and more. Then remove it all without lowering the quality. Free, and the photo stays on your device."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is EXIF data?","acceptedAnswer":{"@type":"Answer","text":"It is a hidden note inside a photo. Phones and cameras write the date, the camera model, the settings and often the exact GPS location into it."}},{"@type":"Question","name":"Can people see where I took a photo?","acceptedAnswer":{"@type":"Answer","text":"Yes, if location was switched on and you send the original file, for example by email or as a document. Many social networks remove it when you post, but not every site or app does."}},{"@type":"Question","name":"Does removing EXIF lower the quality?","acceptedAnswer":{"@type":"Answer","text":"No. Only the hidden parts are taken out of the file. The picture itself is copied as it is."}},{"@type":"Question","name":"Is anything left after cleaning?","acceptedAnswer":{"@type":"Answer","text":"The size of the picture, the color profile and the direction of the photo stay, because it would look wrong without them. After cleaning, the new file is read again to check that nothing else is left."}},{"@type":"Question","name":"How do I stop my phone from saving the location?","acceptedAnswer":{"@type":"Answer","text":"On an iPhone open Settings, Privacy & Security, Location Services, Camera, and choose Never. On most Android phones open the camera settings and turn off location tags."}},{"@type":"Question","name":"Can I clean HEIC photos?","acceptedAnswer":{"@type":"Answer","text":"You can see their hidden data here. To get a clean copy, use HEIC to JPG, which leaves all of it out."}},{"@type":"Question","name":"Why does my photo have no EXIF data?","acceptedAnswer":{"@type":"Answer","text":"Screenshots and photos saved from WhatsApp, Facebook and similar apps often have it removed already."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<style>
+.ex-warn{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 14px;border-radius:12px;background:#fdecec;color:#8f1c20;font-size:.95rem}
+.ex-warn a{color:#8f1c20;font-weight:600}
+.ex-t{width:100%;border-collapse:collapse;font-size:.93rem}
+.ex-t th,.ex-t td{padding:8px 6px;border-bottom:1px solid #e6ecf8;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.ex-t th{width:38%;color:#506080;font-weight:600}
+.ex-more summary{padding:12px 0 6px;font-weight:600;cursor:pointer}
+</style>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>View &amp; Remove EXIF Data</h1>
+  <p>See the hidden location, date and camera details in a photo, then remove them.</p>
+</header>
+
+<main class="pk">
+  <label id="drop" class="tp-drop tp-shrink" for="file" tabindex="0"><i class="tp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5"/><path d="M12 20v-8M8.8 14.8 12 11.6l3.2 3.2"/></svg></i>
+    <p class="tp-t">Drop photos here, or click to choose</p>
+    <p class="tp-hint">JPG, PNG, WebP, HEIC · many at once</p>
+  </label>
+  <input type="file" id="file" accept="image/jpeg,image/png,image/webp,image/heic,image/heif,.heic,.heif" multiple hidden>
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div id="work" class="pk-work" hidden>
+    <div>
+      <div class="pk-card" id="info" aria-live="polite"></div>
+      <ul id="list" class="pk-list tp-list"></ul>
+    </div>
+    <div class="pk-side">
+      <div class="pk-card">
+        <button type="button" class="pk-main" id="run">Remove hidden data</button>
+        <button type="button" class="pk-btn" id="clear">Remove all photos</button>
+        <p class="pk-note">The picture is not saved again, so the quality stays exactly the same. The color profile and the note that says which way is up are kept, so the photo looks the same.</p>
+        <p class="pk-note">Your photos stay on this device.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>What is EXIF data?</summary><p>It is a hidden note inside a photo. Phones and cameras write the date, the camera model, the settings and often the exact GPS location into it.</p></details>
+  <details><summary>Can people see where I took a photo?</summary><p>Yes, if location was switched on and you send the original file, for example by email or as a document. Many social networks remove it when you post, but not every site or app does.</p></details>
+  <details><summary>Does removing EXIF lower the quality?</summary><p>No. Only the hidden parts are taken out of the file. The picture itself is copied as it is.</p></details>
+  <details><summary>Is anything left after cleaning?</summary><p>The size of the picture, the color profile and the direction of the photo stay, because it would look wrong without them. After cleaning, the new file is read again to check that nothing else is left.</p></details>
+  <details><summary>How do I stop my phone from saving the location?</summary><p>On an iPhone open Settings, Privacy &amp; Security, Location Services, Camera, and choose Never. On most Android phones open the camera settings and turn off location tags.</p></details>
+  <details><summary>Can I clean HEIC photos?</summary><p>You can see their hidden data here. To get a clean copy, use <a href="/heic-to-jpg/">HEIC to JPG</a>, which leaves all of it out.</p></details>
+  <details><summary>Why does my photo have no EXIF data?</summary><p>Screenshots and photos saved from WhatsApp, Facebook and similar apps often have it removed already.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

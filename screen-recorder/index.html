@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Screen Recorder – Record Your Screen Online, Free | Work With Tools</title>
+<meta name="description" content="Record your screen, a window or a tab with sound, microphone and camera. No time limit, no watermark, nothing to install and no upload.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="Screen Recorder – Record Your Screen Online, Free">
+<meta property="og:description" content="Record your screen, a window or a tab with sound, microphone and camera. No time limit, no watermark, nothing to install and no upload.">
+<meta property="og:url" content="https://workwithtool.com/screen-recorder/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://workwithtool.com/screen-recorder/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Screen Recorder","url":"https://workwithtool.com/screen-recorder/","applicationCategory":"MultimediaApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Record your screen, a window or a tab with sound, microphone and camera. No time limit, no watermark, nothing to install and no upload."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I record my screen?","acceptedAnswer":{"@type":"Answer","text":"Press Choose screen and record, then pick the entire screen, a window or a tab. When you are done, come back here and press Stop."}},{"@type":"Question","name":"Why is there no sound from my computer?","acceptedAnswer":{"@type":"Answer","text":"In the window where you choose what to share, turn on the sound switch. In Chrome and Edge a tab always works. Sound of the entire screen works on Windows and on newer Macs. Firefox and Safari do not share the sound of the computer."}},{"@type":"Question","name":"Is there a time limit or a watermark?","acceptedAnswer":{"@type":"Answer","text":"No. Your device needs enough free memory for long recordings, so stop now and then and save in parts if you record for hours."}},{"@type":"Question","name":"How do I show my face in the video?","acceptedAnswer":{"@type":"Answer","text":"Turn on My camera and share the entire screen. Your camera shows in a small window that you can move to any corner."}},{"@type":"Question","name":"Does it work on a phone?","acceptedAnswer":{"@type":"Answer","text":"No. Browsers on phones and tablets cannot record the screen. Use the recorder that is built into your phone."}},{"@type":"Question","name":"How can I cut the video or make it smaller?","acceptedAnswer":{"@type":"Answer","text":"Use our Trim Video and Compress Video tools."}},{"@type":"Question","name":"Is my recording uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. It is made and kept in your browser until you download it. If you close this page first, it is gone."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/media-tools.css?v=1">
+<script type="importmap">{"imports":{"mediabunny":"https://cdn.jsdelivr.net/npm/mediabunny@1.66.8/dist/bundles/mediabunny.min.mjs"}}</script>
+<style>
+.sr{max-width:720px;margin:0 auto;display:grid;gap:14px}
+.sr .pk-card{display:grid;gap:14px}
+.sr-live{justify-items:center;text-align:center}
+.sr-live>video:first-of-type{max-height:280px}
+.sr-time{font-size:2.6rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.sr-state{display:flex;align-items:center;gap:8px;font-weight:600}
+.sr-dot{width:12px;height:12px;border-radius:50%;background:#a5b7ef}.sr-dot.on{background:#d92d20}
+.sr-act{display:flex;gap:10px;width:100%}.sr-act>*{flex:1}
+.pk .sr-cam{width:180px;border-radius:12px}
+.sr-meter{width:200px}
+.pk .sr-stop{background:#d92d20}.pk .sr-stop:hover:not(:disabled){background:#b42318}
+</style>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>Screen Recorder</h1>
+  <p>Record your screen with sound and your voice. Nothing to install.</p>
+</header>
+
+<main class="pk">
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div class="sr">
+    <div class="pk-card" id="setup">
+      <label class="pk-check"><input type="checkbox" id="sys" checked><span>Sound of the computer or tab</span></label>
+      <label class="pk-check"><input type="checkbox" id="mic"><span>My voice (microphone)</span></label>
+      <label class="pk-check"><input type="checkbox" id="cam"><span>My camera in a small window<br><small class="pk-note">Works when you share the entire screen.</small></span></label>
+      <div class="pk-f"><span class="pk-lbl">Largest picture</span><div class="pk-seg" id="size" role="group" aria-label="Largest picture"><button data-v="720">720p</button><button data-v="1080" class="on">1080p</button><button data-v="0">Full size</button></div></div>
+      <div class="pk-two"><div class="pk-f"><label for="fps">Pictures per second</label><select id="fps"><option value="15">15 (small file)</option><option value="30" selected>30</option><option value="60">60 (games)</option></select></div><div class="pk-f"><label for="delay">Start after</label><select id="delay"><option value="0">At once</option><option value="3" selected>3 seconds</option><option value="5">5 seconds</option><option value="10">10 seconds</option></select></div></div>
+      <button type="button" class="pk-main" id="start">Choose screen and record</button>
+      <p class="pk-note"><span id="kind">You get an MP4 file.</span> The video stays on this device.</p>
+    </div>
+    <div class="pk-card sr-live" id="live" hidden>
+      <video id="now" muted playsinline></video>
+      <div class="sr-state" role="status"><i class="sr-dot" id="dot"></i><span id="state"></span></div>
+      <div class="sr-time" id="time">0:00</div>
+      <p class="pk-note" id="info2"></p>
+      <div id="meterbox" class="sr-meter" hidden><div class="pk-bar" aria-hidden="true"><i id="meter"></i></div><p class="pk-note">Microphone</p></div>
+      <div class="sr-act"><button type="button" class="pk-btn" id="pause">Pause</button><button type="button" class="pk-main sr-stop" id="stop">Stop</button></div>
+      <button type="button" class="pk-btn" id="float" hidden>Show my camera in a floating window</button>
+    </div>
+    <div class="pk-card" id="result" hidden></div>
+  </div>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>How do I record my screen?</summary><p>Press Choose screen and record, then pick the entire screen, a window or a tab. When you are done, come back here and press Stop.</p></details>
+  <details><summary>Why is there no sound from my computer?</summary><p>In the window where you choose what to share, turn on the sound switch. In Chrome and Edge a tab always works. Sound of the entire screen works on Windows and on newer Macs. Firefox and Safari do not share the sound of the computer.</p></details>
+  <details><summary>Is there a time limit or a watermark?</summary><p>No. Your device needs enough free memory for long recordings, so stop now and then and save in parts if you record for hours.</p></details>
+  <details><summary>How do I show my face in the video?</summary><p>Turn on My camera and share the entire screen. Your camera shows in a small window that you can move to any corner.</p></details>
+  <details><summary>Does it work on a phone?</summary><p>No. Browsers on phones and tablets cannot record the screen. Use the recorder that is built into your phone.</p></details>
+  <details><summary>How can I cut the video or make it smaller?</summary><p>Use our <a href="/video-trimmer/">Trim Video</a> and <a href="/video-compressor/">Compress Video</a> tools.</p></details>
+  <details><summary>Is my recording uploaded?</summary><p>No. It is made and kept in your browser until you download it. If you close this page first, it is gone.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="../assets/media-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

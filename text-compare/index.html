@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text Compare – Find the Difference Between Two Texts | Work With Tools</title>
+<meta name="description" content="Compare two texts and see every word that was added, removed or changed. Side by side or in one column, for English and Bangla. Free and private.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="Text Compare – Find the Difference Between Two Texts">
+<meta property="og:description" content="Compare two texts and see every word that was added, removed or changed. Side by side or in one column, for English and Bangla. Free and private.">
+<meta property="og:url" content="https://workwithtool.com/text-compare/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://workwithtool.com/text-compare/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Text Compare","url":"https://workwithtool.com/text-compare/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Compare two texts and see every word that was added, removed or changed. Side by side or in one column, for English and Bangla. Free and private."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I compare two texts?","acceptedAnswer":{"@type":"Answer","text":"Paste the old text on the left and the new text on the right. The differences show below as you type."}},{"@type":"Question","name":"What do the colors mean?","acceptedAnswer":{"@type":"Answer","text":"Red was removed, green was added. Inside a changed line, only the words that differ have the strong color."}},{"@type":"Question","name":"Can I compare Word files?","acceptedAnswer":{"@type":"Answer","text":"Copy the text from both files and paste it here. To compare two PDF files, use our Compare PDF tool."}},{"@type":"Question","name":"Why does a line show as changed when it looks the same?","acceptedAnswer":{"@type":"Answer","text":"It probably has an extra space or a different capital letter. Turn on Extra spaces do not matter or Capitals do not matter."}},{"@type":"Question","name":"Is it a plagiarism checker?","acceptedAnswer":{"@type":"Answer","text":"No. It only compares the two texts you give it, not the internet."}},{"@type":"Question","name":"Are my texts sent anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. They are compared in your browser."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/text-tools.css?v=1">
+<style>
+.tc-diff{max-height:640px;overflow:auto;border:1px solid #d9e2f5;border-radius:12px;font-size:.95rem;line-height:1.6}
+.tc-diff .r{display:grid}.tc-diff.side .r{grid-template-columns:1fr 1fr}
+.tc-diff .c{display:flex;min-width:0;padding:2px 10px 2px 0}.tc-diff.side .c+.c{border-left:1px solid #d9e2f5}
+.tc-diff .n{flex:none;width:44px;padding-right:10px;color:#506080;font-size:.82rem;line-height:1.95;text-align:right;user-select:none}
+.tc-diff .tx{flex:1;min-width:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.tc-diff .c.del{background:#fdf0f0}.tc-diff .c.ins{background:#edf8f1}.tc-diff .c.no{background:#f6f8fd}
+.tc-diff.one .c.del .n::after{content:" −"}.tc-diff.one .c.ins .n::after{content:" +"}
+.tc-diff del{border-radius:3px;background:#f7bfbf}.tc-diff ins{border-radius:3px;background:#a9e2bf;text-decoration:none}
+.tc-diff .gap{padding:5px 14px;background:#eef3ff;color:#506080;font-size:.86rem}
+.tc-diff .r.at{outline:2px solid #1f4bd8;outline-offset:-2px}
+#result{display:grid;gap:12px;margin-top:16px}
+#result .pk-msg{margin:0}
+.pk #view{width:auto}
+</style>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>Text Compare</h1>
+  <p>See what changed between two texts.</p>
+</header>
+
+<main class="pk">
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div class="tk-pair">
+    <div class="pk-card"><div class="tk-head"><label for="a">First text</label><button type="button" class="pk-btn sm" data-do="paste" data-for="a">Paste</button><button type="button" class="pk-btn sm" data-do="open" data-for="a">Open file</button><button type="button" class="pk-btn sm" data-do="clear" data-for="a">Clear</button></div><textarea id="a" placeholder="The old text" autofocus></textarea></div>
+    <div class="pk-card"><div class="tk-head"><label for="b">Second text</label><button type="button" class="pk-btn sm" data-do="paste" data-for="b">Paste</button><button type="button" class="pk-btn sm" data-do="open" data-for="b">Open file</button><button type="button" class="pk-btn sm" data-do="clear" data-for="b">Clear</button></div><textarea id="b" placeholder="The new text"></textarea></div>
+  </div>
+  <div class="pk-row" style="gap:12px 20px;margin-top:14px"><label class="pk-check"><input type="checkbox" id="case"><span>Capitals do not matter</span></label><label class="pk-check"><input type="checkbox" id="space"><span>Extra spaces do not matter</span></label><label class="pk-check"><input type="checkbox" id="blank"><span>Skip empty lines</span></label><button type="button" class="pk-btn sm" id="swap">Swap the texts</button></div>
+  <div class="pk-card" id="result" hidden>
+    <p id="sum" class="pk-msg" role="status"></p>
+    <div class="pk-row sp"><div class="pk-row"><div class="pk-seg" id="view" role="group" aria-label="View"><button data-v="side" class="on">Side by side</button><button data-v="one">One column</button></div><label class="pk-check"><input type="checkbox" id="only"><span>Only changes</span></label></div><div class="pk-row" id="jump"><span class="pk-val" id="pos"></span><button type="button" class="pk-btn sm" id="prev">Previous</button><button type="button" class="pk-btn sm" id="next">Next</button></div></div>
+    <div id="diff" class="tc-diff side" tabindex="0" aria-label="The two texts with their differences"></div>
+    <div><button type="button" class="pk-btn sm" id="get">Download the changes</button></div>
+  </div>
+  <input type="file" id="file" accept=".txt,.csv,.tsv,.md,.log,.json,.srt,.html,.xml,.css,.js,text/*" hidden>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>How do I compare two texts?</summary><p>Paste the old text on the left and the new text on the right. The differences show below as you type.</p></details>
+  <details><summary>What do the colors mean?</summary><p>Red was removed, green was added. Inside a changed line, only the words that differ have the strong color.</p></details>
+  <details><summary>Can I compare Word files?</summary><p>Copy the text from both files and paste it here. To compare two PDF files, use our <a href="/compare-pdf/">Compare PDF</a> tool.</p></details>
+  <details><summary>Why does a line show as changed when it looks the same?</summary><p>It probably has an extra space or a different capital letter. Turn on Extra spaces do not matter or Capitals do not matter.</p></details>
+  <details><summary>Is it a plagiarism checker?</summary><p>No. It only compares the two texts you give it, not the internet.</p></details>
+  <details><summary>Are my texts sent anywhere?</summary><p>No. They are compared in your browser.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="../assets/text-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

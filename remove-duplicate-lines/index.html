@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remove Duplicate Lines – Clean and Sort a List | Work With Tools</title>
+<meta name="description" content="Remove repeated lines from a list of emails, keywords or names. Sort, count and find duplicates, in lines or separated by commas. Free and private.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="Remove Duplicate Lines – Clean and Sort a List">
+<meta property="og:description" content="Remove repeated lines from a list of emails, keywords or names. Sort, count and find duplicates, in lines or separated by commas. Free and private.">
+<meta property="og:url" content="https://workwithtool.com/remove-duplicate-lines/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://workwithtool.com/remove-duplicate-lines/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Duplicate Line Remover","url":"https://workwithtool.com/remove-duplicate-lines/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Remove repeated lines from a list of emails, keywords or names. Sort, count and find duplicates, in lines or separated by commas. Free and private."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I remove duplicate lines?","acceptedAnswer":{"@type":"Answer","text":"Paste your list. The result is ready at once, so you only have to copy or save it."}},{"@type":"Question","name":"Are “Dhaka” and “dhaka” the same?","acceptedAnswer":{"@type":"Answer","text":"Yes, unless you turn off Capitals do not matter. The one that comes first in your list is kept."}},{"@type":"Question","name":"Can I clean a list with commas?","acceptedAnswer":{"@type":"Answer","text":"Yes. Under Split by, choose Commas, Semicolons or Spaces."}},{"@type":"Question","name":"How do I find out which lines are repeated?","acceptedAnswer":{"@type":"Answer","text":"Choose Only repeated ones and turn on Show how often."}},{"@type":"Question","name":"How long can my list be?","acceptedAnswer":{"@type":"Answer","text":"Lists with 100,000 lines are fine on most computers."}},{"@type":"Question","name":"Is my list sent anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. It is cleaned in your browser, so it is safe for emails and phone numbers."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/text-tools.css?v=1">
+<style>
+.rd-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+</style>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>Remove Duplicate Lines</h1>
+  <p>Clean a list of emails, keywords, names or numbers.</p>
+</header>
+
+<main class="pk">
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <dl class="tk-stats"><div><dt>In your list</dt><dd id="total">0</dd></div><div><dt>Removed</dt><dd id="gone">0</dd></div><div><dt>Different ones</dt><dd id="left">0</dd></div><div><dt>Repeated ones</dt><dd id="many">0</dd></div></dl>
+  <div class="tk-pair">
+    <div class="pk-card"><div class="tk-head"><label for="text">Your list</label><button type="button" class="pk-btn sm" data-do="paste" data-for="text">Paste</button><button type="button" class="pk-btn sm" data-do="open" data-for="text">Open file</button><button type="button" class="pk-btn sm" data-do="clear" data-for="text">Clear</button></div><textarea id="text" style="min-height:360px" placeholder="Paste your list here" autofocus></textarea></div>
+    <div class="pk-card"><div class="tk-head"><label for="out">Result</label><button type="button" class="pk-btn sm" data-do="copy" data-for="out">Copy</button><button type="button" class="pk-btn sm" data-do="save" data-for="out">Save</button></div><textarea id="out" style="min-height:360px" readonly></textarea><p style="margin:8px 0 0;text-align:right"><button type="button" class="pk-btn sm" id="use">Use as new list</button></p></div>
+  </div>
+  <div class="pk-card" style="margin-top:16px;display:grid;gap:14px">
+    <div class="pk-f"><span class="pk-lbl">Show</span><div class="pk-seg" id="view" role="group" aria-label="Show"><button data-v="all" class="on">Each one once</button><button data-v="dup">Only repeated ones</button><button data-v="once">Only ones that are not repeated</button></div></div>
+    <div class="rd-row"><div class="pk-f"><label for="sep">Split by</label><select id="sep"><option value="line">Lines</option><option value="comma">Commas</option><option value="semi">Semicolons</option><option value="space">Spaces</option></select></div><div class="pk-f"><label for="sort">Order</label><select id="sort"><option value="no">As in your list</option><option value="az">A to Z</option><option value="za">Z to A</option><option value="most">Most repeated first</option><option value="short">Shortest first</option><option value="long">Longest first</option><option value="mix">Mixed</option></select></div><div class="pk-f"><label for="keep">Keep</label><select id="keep"><option value="first">The first one</option><option value="last">The last one</option></select></div></div>
+    <div class="pk-row" style="gap:12px 20px"><label class="pk-check"><input type="checkbox" id="case" checked><span>Capitals do not matter</span></label><label class="pk-check"><input type="checkbox" id="trim" checked><span>Extra spaces do not matter</span></label><label class="pk-check"><input type="checkbox" id="blank" checked><span>Remove empty lines</span></label><label class="pk-check"><input type="checkbox" id="num"><span>Show how often</span></label><button type="button" class="pk-btn sm" id="again" hidden>Mix again</button></div>
+  </div>
+  <input type="file" id="file" accept=".txt,.csv,.tsv,.md,.log,.json,.srt,.html,.xml,.css,.js,text/*" hidden>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>How do I remove duplicate lines?</summary><p>Paste your list. The result is ready at once, so you only have to copy or save it.</p></details>
+  <details><summary>Are “Dhaka” and “dhaka” the same?</summary><p>Yes, unless you turn off Capitals do not matter. The one that comes first in your list is kept.</p></details>
+  <details><summary>Can I clean a list with commas?</summary><p>Yes. Under Split by, choose Commas, Semicolons or Spaces.</p></details>
+  <details><summary>How do I find out which lines are repeated?</summary><p>Choose Only repeated ones and turn on Show how often.</p></details>
+  <details><summary>How long can my list be?</summary><p>Lists with 100,000 lines are fine on most computers.</p></details>
+  <details><summary>Is my list sent anywhere?</summary><p>No. It is cleaned in your browser, so it is safe for emails and phone numbers.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="../assets/text-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

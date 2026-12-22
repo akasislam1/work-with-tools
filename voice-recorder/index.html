@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice Recorder – Record Sound Online and Save as MP3 | Work With Tools</title>
+<meta name="description" content="Record your voice in the browser and save it as MP3, M4A or WAV. Pause and go on, remove noise, no time limit. Free, with no upload.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="Voice Recorder – Record Sound Online and Save as MP3">
+<meta property="og:description" content="Record your voice in the browser and save it as MP3, M4A or WAV. Pause and go on, remove noise, no time limit. Free, with no upload.">
+<meta property="og:url" content="https://workwithtool.com/voice-recorder/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://workwithtool.com/voice-recorder/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Voice Recorder","url":"https://workwithtool.com/voice-recorder/","applicationCategory":"MultimediaApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Record your voice in the browser and save it as MP3, M4A or WAV. Pause and go on, remove noise, no time limit. Free, with no upload."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I record my voice?","acceptedAnswer":{"@type":"Answer","text":"Press Start recording and allow the microphone. Press Stop when you are done, then Download."}},{"@type":"Question","name":"Is there a time limit?","acceptedAnswer":{"@type":"Answer","text":"No. A long recording needs more memory, so save now and then if you record for hours."}},{"@type":"Question","name":"Why can nothing be heard?","acceptedAnswer":{"@type":"Answer","text":"Check that the microphone is not muted and that the right one is chosen. If the browser blocked it, click the icon at the left of the address bar and allow the microphone."}},{"@type":"Question","name":"Which format should I choose?","acceptedAnswer":{"@type":"Answer","text":"MP3 works everywhere. WAV is best for editing, but the file is much larger."}},{"@type":"Question","name":"How can I cut the start or the end?","acceptedAnswer":{"@type":"Answer","text":"Download the recording and open it in our Audio Cutter."}},{"@type":"Question","name":"Can anyone else hear my recordings?","acceptedAnswer":{"@type":"Answer","text":"No. They stay in your browser and are not uploaded."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/media-tools.css?v=1">
+<script type="importmap">{"imports":{"mediabunny":"https://cdn.jsdelivr.net/npm/mediabunny@1.66.8/dist/bundles/mediabunny.min.mjs"}}</script>
+<style>
+.vr{max-width:720px;margin:0 auto;display:grid;gap:14px}
+.vr .pk-card{display:grid;gap:14px}
+.vr canvas{display:block;width:100%;height:96px;border-radius:12px;background:#eef3ff}
+.vr-top{justify-items:center;text-align:center}
+.vr-time{font-size:2.8rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.vr-state{display:flex;align-items:center;gap:8px;font-weight:600}
+.vr-dot{width:12px;height:12px;border-radius:50%;background:#a5b7ef}.vr-dot.on{background:#d92d20}
+.vr-act{display:flex;gap:10px;width:100%}.vr-act>*{flex:1}
+.pk .vr-stop{background:#d92d20}.pk .vr-stop:hover:not(:disabled){background:#b42318}
+.vr-list{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.vr-take input{flex:1 1 180px}
+#takesbox{display:grid;gap:12px}
+#takesbox>.pk-row h2{margin:0;font-size:1.1rem}
+.pk #format{width:auto}
+</style>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>Voice Recorder</h1>
+  <p>Record your voice and save it as MP3.</p>
+</header>
+
+<main class="pk">
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div class="vr">
+    <div class="pk-card" id="panel">
+      <div class="vr-state" role="status"><i class="vr-dot" id="dot"></i><span id="state">Ready</span></div>
+      <canvas id="wave" width="1200" height="150" aria-hidden="true"></canvas>
+      <div class="vr-time" id="time" style="text-align:center">0:00.0</div>
+      <p class="pk-msg err" id="quiet" style="margin:0" hidden>Nothing can be heard. Check that the right microphone is chosen and not muted.</p>
+      <div class="vr-act"><button type="button" class="pk-main" id="start">Start recording</button><button type="button" class="pk-btn" id="pause" hidden>Pause</button><button type="button" class="pk-main vr-stop" id="stop" hidden>Stop</button></div>
+      <div class="pk-f" id="devbox" hidden><label for="dev">Microphone</label><select id="dev"><option value="">Usual microphone</option></select></div>
+      <label class="pk-check"><input type="checkbox" id="clean" checked><span>Remove noise and echo<br><small class="pk-note">Turn this off for music and singing.</small></span></label>
+    </div>
+    <div id="takesbox" hidden>
+      <div class="pk-row sp"><h2>Your recordings</h2><div class="pk-row"><label for="format" class="pk-lbl">Save as</label><select id="format"><option value="mp3">MP3</option><option value="m4a">M4A</option><option value="wav">WAV</option></select></div></div>
+      <ul id="takes" class="vr-list"></ul>
+      <p class="pk-note">Recordings are only kept until you close this page. Download the ones you need.</p>
+    </div>
+  </div>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>How do I record my voice?</summary><p>Press Start recording and allow the microphone. Press Stop when you are done, then Download.</p></details>
+  <details><summary>Is there a time limit?</summary><p>No. A long recording needs more memory, so save now and then if you record for hours.</p></details>
+  <details><summary>Why can nothing be heard?</summary><p>Check that the microphone is not muted and that the right one is chosen. If the browser blocked it, click the icon at the left of the address bar and allow the microphone.</p></details>
+  <details><summary>Which format should I choose?</summary><p>MP3 works everywhere. WAV is best for editing, but the file is much larger.</p></details>
+  <details><summary>How can I cut the start or the end?</summary><p>Download the recording and open it in our <a href="/audio-cutter/">Audio Cutter</a>.</p></details>
+  <details><summary>Can anyone else hear my recordings?</summary><p>No. They stay in your browser and are not uploaded.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="../assets/media-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

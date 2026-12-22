@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Counter – Count Words, Characters and SMS | Work With Tools</title>
+<meta name="description" content="Count words, characters, sentences and reading time while you type. See limits for X, Google and SMS, and your most used words. Works in Bangla too.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="Word Counter – Count Words, Characters and SMS">
+<meta property="og:description" content="Count words, characters, sentences and reading time while you type. See limits for X, Google and SMS, and your most used words. Works in Bangla too.">
+<meta property="og:url" content="https://workwithtool.com/word-counter/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://workwithtool.com/word-counter/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Word & Character Counter","url":"https://workwithtool.com/word-counter/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Count words, characters, sentences and reading time while you type. See limits for X, Google and SMS, and your most used words. Works in Bangla too."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How are words counted?","acceptedAnswer":{"@type":"Answer","text":"Every group of letters or numbers between spaces is one word, as in Microsoft Word. In Chinese and Japanese, each sign counts as one word."}},{"@type":"Question","name":"Do spaces count as characters?","acceptedAnswer":{"@type":"Answer","text":"Yes, in Characters. Without spaces leaves them out."}},{"@type":"Question","name":"Why does a Bangla SMS hold less text?","acceptedAnswer":{"@type":"Answer","text":"One SMS holds 160 plain English characters, but only 70 when it has Bangla letters, emoji or some special signs. Longer texts are split and hold 153 or 67 in each part."}},{"@type":"Question","name":"How is the reading time worked out?","acceptedAnswer":{"@type":"Answer","text":"With 230 words a minute for reading and 140 for speaking. Your own speed may differ."}},{"@type":"Question","name":"Can I count the words in a Word or PDF file?","acceptedAnswer":{"@type":"Answer","text":"Copy the text and paste it here. For a PDF you can use our PDF to Text tool first."}},{"@type":"Question","name":"Is my text saved or sent?","acceptedAnswer":{"@type":"Answer","text":"No. It is counted in your browser and is gone when you close the page."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/text-tools.css?v=1">
+<style>
+.pk .pk-work{margin-top:4px}
+.wc-lim,.wc-top{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.wc-lim .pk-bar{margin-top:5px}
+.wc-lim .over .pk-bar i{background:#d92d20}.wc-lim .over .pk-val{color:#a32024;font-weight:700}
+.wc-top{gap:6px}
+.wc-top li{display:flex;gap:8px;align-items:baseline}.wc-top span:first-child{flex:1;overflow-wrap:anywhere}
+</style>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>Word Counter</h1>
+  <p>Count words and characters in English, Bangla and other languages.</p>
+</header>
+
+<main class="pk">
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <dl class="tk-stats" aria-live="off">
+    <div><dt>Words</dt><dd id="words">0</dd></div><div><dt>Characters</dt><dd id="chars">0</dd></div><div><dt>Without spaces</dt><dd id="nospace">0</dd></div><div><dt>Sentences</dt><dd id="sent">0</dd></div><div><dt>Paragraphs</dt><dd id="para">0</dd></div><div><dt>Lines</dt><dd id="lines">0</dd></div><div><dt>Reading time</dt><dd id="read">0 s</dd></div><div><dt>Speaking time</dt><dd id="speak">0 s</dd></div>
+  </dl>
+  <div class="pk-work">
+    <div class="pk-card"><div class="tk-head"><label for="text">Your text</label><button type="button" class="pk-btn sm" data-do="paste" data-for="text">Paste</button><button type="button" class="pk-btn sm" data-do="open" data-for="text">Open file</button><button type="button" class="pk-btn sm" data-do="copy" data-for="text">Copy</button><button type="button" class="pk-btn sm" data-do="clear" data-for="text">Clear</button></div><textarea id="text" style="min-height:420px" placeholder="Type or paste your text here" autofocus></textarea><p class="pk-note" id="more" style="margin-top:8px"></p></div>
+    <div class="pk-side" style="position:static">
+      <div class="pk-card"><h2>Does it fit?</h2><ul class="wc-lim" id="limits"></ul><p class="pk-note" id="sms" role="status"></p></div>
+      <div class="pk-card"><h2>Most used words</h2><div class="pk-seg" id="group" role="group" aria-label="Words in a group"><button data-v="1" class="on">1 word</button><button data-v="2">2 words</button><button data-v="3">3 words</button></div><label class="pk-check"><input type="checkbox" id="skip" checked><span>Leave out small words such as “the” and “এবং”</span></label><ol class="wc-top" id="top"></ol><p class="pk-note" id="none"></p></div>
+    </div>
+  </div>
+  <input type="file" id="file" accept=".txt,.csv,.tsv,.md,.log,.json,.srt,.html,.xml,.css,.js,text/*" hidden>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>How are words counted?</summary><p>Every group of letters or numbers between spaces is one word, as in Microsoft Word. In Chinese and Japanese, each sign counts as one word.</p></details>
+  <details><summary>Do spaces count as characters?</summary><p>Yes, in Characters. Without spaces leaves them out.</p></details>
+  <details><summary>Why does a Bangla SMS hold less text?</summary><p>One SMS holds 160 plain English characters, but only 70 when it has Bangla letters, emoji or some special signs. Longer texts are split and hold 153 or 67 in each part.</p></details>
+  <details><summary>How is the reading time worked out?</summary><p>With 230 words a minute for reading and 140 for speaking. Your own speed may differ.</p></details>
+  <details><summary>Can I count the words in a Word or PDF file?</summary><p>Copy the text and paste it here. For a PDF you can use our <a href="/pdf-to-text/">PDF to Text</a> tool first.</p></details>
+  <details><summary>Is my text saved or sent?</summary><p>No. It is counted in your browser and is gone when you close the page.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="../assets/text-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

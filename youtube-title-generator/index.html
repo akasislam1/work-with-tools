@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTube Title, Description &amp; Tag Generator – AI | Work With Tools</title>
+<meta name="description" content="Get title ideas, a description, tags, hashtags and chapters for your YouTube video with AI, in Bangla, Banglish or English. Works with your own free AI key.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="YouTube Title, Description &amp; Tag Generator – AI">
+<meta property="og:description" content="Get title ideas, a description, tags, hashtags and chapters for your YouTube video with AI, in Bangla, Banglish or English. Works with your own free AI key.">
+<meta property="og:url" content="https://www.workwithtool.com/youtube-title-generator/">
+<meta property="og:image" content="https://www.workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.workwithtool.com/youtube-title-generator/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"YouTube Title, Description & Tags","url":"https://www.workwithtool.com/youtube-title-generator/","applicationCategory":"MultimediaApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Get title ideas, a description, tags, hashtags and chapters for your YouTube video with AI, in Bangla, Banglish or English. Works with your own free AI key."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which AI key do I need?","acceptedAnswer":{"@type":"Answer","text":"Google Gemini and Groq have free keys. Press “Add AI key”, choose a company and follow the link to get one. You add it once, and it works in all our AI tools."}},{"@type":"Question","name":"How long can a YouTube title be?","acceptedAnswer":{"@type":"Answer","text":"100 letters. Phones and search show only about the first 60 to 70, so put the important words first."}},{"@type":"Question","name":"Do tags still matter?","acceptedAnswer":{"@type":"Answer","text":"Only a little. YouTube says that the title, thumbnail and description matter more, and that tags mostly help when a word is often spelled wrong. All tags together can have 500 letters."}},{"@type":"Question","name":"Can it write in Banglish?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose “Banglish” to get Bangla in English letters."}},{"@type":"Question","name":"Will this make my video popular?","acceptedAnswer":{"@type":"Answer","text":"Nobody can promise that. A clear, honest title helps the right people find it. A title that promises something the video does not have makes people leave."}},{"@type":"Question","name":"Where does my text go?","acceptedAnswer":{"@type":"Answer","text":"From your browser to the AI company you choose, not to us. On free plans the company may use it to improve its AI."}},{"@type":"Question","name":"How many can I do?","acceptedAnswer":{"@type":"Answer","text":"Each finished result uses one of your free credits for today. If it fails, trying again is free."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/text-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/ai-tools.css?v=1">
+<style>
+.yt-r,#res{display:grid;gap:14px;min-width:0}
+.yt-t{display:grid;gap:10px;margin:0;padding:0;list-style:none}.yt-t li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center}.pk .yt-t textarea{height:auto;min-height:44px;padding:9px 12px;line-height:1.45;resize:none;field-sizing:content}.yt-t .pk-val{min-width:58px;text-align:right}.pk-val.over{color:#a32024;font-weight:700}
+@media (max-width:560px){.yt-t li{grid-template-columns:1fr auto}.yt-t textarea{grid-column:1/-1}}
+@media (max-width:900px){.pk .pk-work{grid-template-columns:minmax(0,1fr)!important}}
+</style>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>YouTube Title, Description & Tag Generator</h1>
+  <p>Tell what your video is about and get the text for the upload page.</p>
+</header>
+
+<main class="pk">
+  <p class="ai-line" id="ai"></p>
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div class="pk-work" style="grid-template-columns:minmax(0,420px) minmax(0,1fr);margin-top:4px">
+    <div class="pk-card" style="display:grid;gap:14px">
+      <div class="pk-f"><label for="topic">What is the video about?</label><textarea id="topic" style="min-height:130px" maxlength="5000" placeholder="How to cook beef tehari at home for 10 people, with prices in Dhaka. Easy for beginners." dir="auto" autofocus></textarea></div>
+      <details><summary class="pk-lbl" style="cursor:pointer">Add the words of the video (better result and chapters)</summary><div style="display:grid;gap:8px;margin-top:10px"><textarea id="words" class="short" placeholder="Paste the transcript or an SRT file here" dir="auto"></textarea><div class="pk-row"><button type="button" class="pk-btn sm" data-do="open" data-for="words">Open SRT or TXT</button><button type="button" class="pk-btn sm" data-do="clear" data-for="words">Clear</button></div><p class="pk-note">Chapters are made only from an SRT file or text with times. Get one with our <a href="/ai-transcription/">Audio &amp; Video to Text</a> tool.</p></div></details>
+      <div class="pk-two"><div class="pk-f"><label for="lang">Language</label><select id="lang"></select></div><div class="pk-f"><label for="kind">Video type</label><select id="kind"><option value="long">Normal video</option><option value="short">Short</option></select></div></div>
+      <div class="pk-f"><label for="style">Title style</label><select id="style"><option value="clear">Clear and searchable</option><option value="curious">Makes people curious</option><option value="howto">How-to</option><option value="list">With a number or list</option></select></div>
+      <div class="pk-f"><label for="keys">Words to include (optional)</label><input type="text" id="keys" maxlength="300" placeholder="tehari recipe, Dhaka" autocomplete="off"></div>
+      <div class="pk-f"><label for="links">Text for the end of the description (optional)</label><textarea id="links" class="short" maxlength="2000" placeholder="Facebook: …&#10;Contact: …"></textarea><small>Added exactly as you write it. It is saved in this browser and not sent to the AI.</small></div>
+      <button type="button" class="pk-main" id="go">Write it</button><p class="pk-note" id="stat" role="status" style="text-align:center"></p>
+    </div>
+    <div class="yt-r"><div class="pk-card" id="empty"><p class="pk-note">Titles, description, tags and hashtags show here. You can change everything before you copy it.</p></div>
+      <div id="res" hidden>
+        <div class="pk-card"><div class="tk-head"><h2>Titles</h2></div><ol class="yt-t" id="titles"></ol></div>
+        <div class="pk-card"><div class="tk-head"><label for="desc">Description</label><span class="pk-val" id="dn"></span><button type="button" class="pk-btn sm" data-do="copy" data-for="desc">Copy</button></div><textarea id="desc" dir="auto"></textarea></div>
+        <div class="pk-card"><div class="tk-head"><label for="tags">Tags</label><span class="pk-val" id="tn"></span><button type="button" class="pk-btn sm" data-do="copy" data-for="tags">Copy</button></div><textarea id="tags" class="short" dir="auto"></textarea></div>
+      </div>
+    </div>
+  </div>
+  <input type="file" id="file" accept=".srt,.vtt,.txt,text/*" hidden>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>Which AI key do I need?</summary><p>Google Gemini and Groq have free keys. Press “Add AI key”, choose a company and follow the link to get one. You add it once, and it works in all our AI tools.</p></details>
+  <details><summary>How long can a YouTube title be?</summary><p>100 letters. Phones and search show only about the first 60 to 70, so put the important words first.</p></details>
+  <details><summary>Do tags still matter?</summary><p>Only a little. YouTube says that the title, thumbnail and description matter more, and that tags mostly help when a word is often spelled wrong. All tags together can have 500 letters.</p></details>
+  <details><summary>Can it write in Banglish?</summary><p>Yes. Choose “Banglish” to get Bangla in English letters.</p></details>
+  <details><summary>Will this make my video popular?</summary><p>Nobody can promise that. A clear, honest title helps the right people find it. A title that promises something the video does not have makes people leave.</p></details>
+  <details><summary>Where does my text go?</summary><p>From your browser to the AI company you choose, not to us. On free plans the company may use it to improve its AI.</p></details>
+  <details><summary>How many can I do?</summary><p>Each finished result uses one of your free credits for today. If it fails, trying again is free.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="../assets/text-kit.js?v=2"></script>
+<script src="../assets/ai-kit.js?v=1"></script>
+<script src="../assets/sub-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script>window.WT_OWN_LIMIT = "youtube-title-generator"; /* counts finished jobs, not files */</script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -29,7 +29,8 @@ const DEFAULTS = {
 /* Videos and sound files are much larger than photos and are handled in the visitor's own browser, so these tools have their own size limit. */
 const MEDIA_TOOLS = ['video-to-mp3', 'video-trimmer', 'video-compressor', 'mute-video', 'audio-cutter', 'audio-converter', 'gif-maker'];
 /* Tools with their own starting limits. They apply until a row for the tool is saved in /admin/ > Premium. */
-const TOOL_QUOTA = { 'stock-metadata-generator': { guest: null, free: 30, premium: null } };
+const AI_QUOTA = { guest: null, free: 30, premium: null };
+const TOOL_QUOTA = { 'stock-metadata-generator': AI_QUOTA, 'ai-translator': AI_QUOTA, 'ai-transcription': AI_QUOTA, 'ai-subtitle-generator': AI_QUOTA, 'ai-pdf-summary': AI_QUOTA, 'youtube-title-generator': AI_QUOTA };
 function cleanCfg(c) {
   c = c || {};
   const num = (v, d, min, max) => { v = Number(v); return Number.isFinite(v) ? Math.min(max, Math.max(min, Math.round(v))) : d; };
@@ -70,7 +71,7 @@ function cleanCfg(c) {
     tools: {}
   };
   const qt = q.tools && typeof q.tools === 'object' ? q.tools : {};
-  Object.keys(qt).slice(0, 100).forEach((slug) => {
+  Object.keys(qt).slice(0, 400).forEach((slug) => {
     if (!validSlug(slug) || !qt[slug] || typeof qt[slug] !== 'object') return;
     const row = {}; let any = false;
     ['guest', 'free', 'premium'].forEach((t) => { row[t] = quotaVal(qt[slug][t], null); if (row[t] !== null) any = true; });

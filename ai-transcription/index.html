@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Audio &amp; Video to Text – AI Transcription, Bangla Too | Work With Tools</title>
+<meta name="description" content="Turn a recording, meeting, class or video into text with AI, in Bangla, English and over 40 other languages. Works with your own free Gemini or Groq key.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="Audio &amp; Video to Text – AI Transcription, Bangla Too">
+<meta property="og:description" content="Turn a recording, meeting, class or video into text with AI, in Bangla, English and over 40 other languages. Works with your own free Gemini or Groq key.">
+<meta property="og:url" content="https://www.workwithtool.com/ai-transcription/">
+<meta property="og:image" content="https://www.workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.workwithtool.com/ai-transcription/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AI Transcription","url":"https://www.workwithtool.com/ai-transcription/","applicationCategory":"MultimediaApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Turn a recording, meeting, class or video into text with AI, in Bangla, English and over 40 other languages. Works with your own free Gemini or Groq key."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which AI key do I need?","acceptedAnswer":{"@type":"Answer","text":"Google Gemini and Groq have free keys. Press “Add AI key”, choose a company and follow the link to get one. You add it once, and it works in all our AI tools."}},{"@type":"Question","name":"Which company is best for Bangla?","acceptedAnswer":{"@type":"Answer","text":"We suggest trying Gemini first for Bangla and for mixed Bangla and English. Groq (Whisper) is fast and gives exact times, but can be weaker in Bangla. Always read the text once."}},{"@type":"Question","name":"How long can the recording be?","acceptedAnswer":{"@type":"Answer","text":"A long file is cut at quiet moments and sent in parts, so an hour or more can work. Free keys have a limit for each hour and day. If it is reached, your finished parts stay, and “Continue” goes on from there."}},{"@type":"Question","name":"Is my whole video sent?","acceptedAnswer":{"@type":"Answer","text":"No. Your browser takes out the sound and makes it small. Only that goes to the AI company you choose. Nothing goes to our server."}},{"@type":"Question","name":"Can I use it for private talks?","acceptedAnswer":{"@type":"Answer","text":"Free plans may use what you send to improve the AI. Do not send private or secret recordings with a free key, and ask the people in it first."}},{"@type":"Question","name":"Can I get subtitles?","acceptedAnswer":{"@type":"Answer","text":"Save SRT gives a simple subtitle file. To change the times, see it on the video or translate it, use our AI Subtitle Generator."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/text-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/ai-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/media-tools.css?v=1">
+<script type="importmap">{"imports":{"mediabunny":"https://cdn.jsdelivr.net/npm/mediabunny@1.66.8/dist/bundles/mediabunny.min.mjs"}}</script>
+<style>
+#med{max-height:220px}
+</style>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>Audio & Video to Text</h1>
+  <p>Turn a class, meeting, interview or video into text.</p>
+</header>
+
+<main class="pk">
+  <p class="ai-line" id="ai"></p>
+  <label id="drop" class="tp-drop tp-shrink" for="file" tabindex="0"><i class="tp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5"/><path d="M12 20v-8M8.8 14.8 12 11.6l3.2 3.2"/></svg></i>
+    <p class="tp-t">Choose an audio or video file</p>
+    <p class="tp-hint">MP3, M4A, WAV, OGG, MP4, MOV, WebM</p>
+  </label>
+  <input type="file" id="file" accept="audio/*,video/*,.mkv,.m4a,.ogg,.opus,.flac,.mov" hidden>
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div id="work" hidden>
+    <div class="pk-work">
+      <div class="pk-card"><div class="tk-head"><h2>Text</h2><button type="button" class="pk-btn sm" id="copy">Copy</button><button type="button" class="pk-btn sm" id="txt">Save TXT</button><button type="button" class="pk-btn sm" id="srt">Save SRT</button></div><textarea id="out" aria-label="Text of the recording" placeholder="The text shows here. You can change it." dir="auto" style="min-height:420px"></textarea><p class="pk-note" id="count" style="margin-top:8px"></p></div>
+      <div class="pk-side">
+        <div class="pk-card"><video id="med" controls playsinline preload="metadata"></video><p class="pk-note" id="noplay" hidden>Your browser cannot play this file, but it can still be turned into text.</p><p class="pk-note" id="about"></p><button type="button" class="pk-btn sm" id="clear">Another file</button></div>
+        <div class="pk-card"><div class="pk-f"><label for="lang">Language in the recording</label><select id="lang"></select></div><label class="pk-check"><input type="checkbox" id="times"><span>Show times in the text</span></label></div>
+        <button type="button" class="pk-main" id="go">Turn into text</button><p class="pk-note" id="stat" role="status" style="text-align:center"></p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>Which AI key do I need?</summary><p>Google Gemini and Groq have free keys. Press “Add AI key”, choose a company and follow the link to get one. You add it once, and it works in all our AI tools.</p></details>
+  <details><summary>Which company is best for Bangla?</summary><p>We suggest trying Gemini first for Bangla and for mixed Bangla and English. Groq (Whisper) is fast and gives exact times, but can be weaker in Bangla. Always read the text once.</p></details>
+  <details><summary>How long can the recording be?</summary><p>A long file is cut at quiet moments and sent in parts, so an hour or more can work. Free keys have a limit for each hour and day. If it is reached, your finished parts stay, and “Continue” goes on from there.</p></details>
+  <details><summary>Is my whole video sent?</summary><p>No. Your browser takes out the sound and makes it small. Only that goes to the AI company you choose. Nothing goes to our server.</p></details>
+  <details><summary>Can I use it for private talks?</summary><p>Free plans may use what you send to improve the AI. Do not send private or secret recordings with a free key, and ask the people in it first.</p></details>
+  <details><summary>Can I get subtitles?</summary><p>Save SRT gives a simple subtitle file. To change the times, see it on the video or translate it, use our <a href="/ai-subtitle-generator/">AI Subtitle Generator</a>.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="../assets/media-kit.js?v=1"></script>
+<script src="../assets/text-kit.js?v=2"></script>
+<script src="../assets/ai-kit.js?v=1"></script>
+<script src="../assets/sub-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script>window.WT_OWN_LIMIT = "ai-transcription"; /* counts finished jobs, not files */</script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

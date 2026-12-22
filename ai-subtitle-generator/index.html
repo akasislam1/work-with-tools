@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Subtitle Generator &amp; Translator – SRT and VTT | Work With Tools</title>
+<meta name="description" content="Make subtitles for a video with AI, or translate an SRT or VTT file to Bangla, English and other languages. See them on the video and fix them before you save.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="AI Subtitle Generator &amp; Translator – SRT and VTT">
+<meta property="og:description" content="Make subtitles for a video with AI, or translate an SRT or VTT file to Bangla, English and other languages. See them on the video and fix them before you save.">
+<meta property="og:url" content="https://www.workwithtool.com/ai-subtitle-generator/">
+<meta property="og:image" content="https://www.workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.workwithtool.com/ai-subtitle-generator/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AI Subtitle Generator & Translator","url":"https://www.workwithtool.com/ai-subtitle-generator/","applicationCategory":"MultimediaApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Make subtitles for a video with AI, or translate an SRT or VTT file to Bangla, English and other languages. See them on the video and fix them before you save."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which AI key do I need?","acceptedAnswer":{"@type":"Answer","text":"Google Gemini and Groq have free keys. Press “Add AI key”, choose a company and follow the link to get one. You add it once, and it works in all our AI tools."}},{"@type":"Question","name":"How exact are the times?","acceptedAnswer":{"@type":"Answer","text":"Groq (Whisper) gives the closest times. Gemini is often better with Bangla words, but its times can be a little off. Watch the video once, and change a time in the list or move all of them."}},{"@type":"Question","name":"Can I only translate my own SRT file?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose the SRT or VTT file, choose a language and press Translate. The times stay as they are."}},{"@type":"Question","name":"How do I add the subtitles to YouTube?","acceptedAnswer":{"@type":"Answer","text":"Save the SRT file. In YouTube Studio open the video, choose Subtitles, add a language and upload the file with timing."}},{"@type":"Question","name":"Can it put the text inside the video?","acceptedAnswer":{"@type":"Answer","text":"Not here. It makes a separate file, which YouTube, Facebook, VLC and most video editors can open. This also lets people turn the subtitles off."}},{"@type":"Question","name":"Is my video sent?","acceptedAnswer":{"@type":"Answer","text":"No. Only the sound, made small in your browser, goes to the AI company you choose. When you translate, only the text goes there. On free plans the company may use it to improve its AI."}},{"@type":"Question","name":"My free limit ended halfway. What now?","acceptedAnswer":{"@type":"Answer","text":"The finished lines stay in the list. Press “Continue” later, or add another key."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/text-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/ai-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/media-tools.css?v=1">
+<script type="importmap">{"imports":{"mediabunny":"https://cdn.jsdelivr.net/npm/mediabunny@1.66.8/dist/bundles/mediabunny.min.mjs"}}</script>
+<style>
+.su-v{position:relative}.su-v video{min-height:180px}
+#cap{position:absolute;left:4%;right:4%;bottom:58px;text-align:center;pointer-events:none;white-space:pre-line;color:#fff;font-size:clamp(.95rem,2.4vw,1.35rem);font-weight:600;line-height:1.35;text-shadow:0 0 4px #000,0 0 4px #000,0 1px 2px #000}
+.su-l{display:grid;gap:8px;margin:0;padding:2px;list-style:none;max-height:640px;overflow-y:auto}
+.su-l li{display:grid;grid-template-columns:104px minmax(0,1fr) 34px;gap:8px;align-items:start;padding:8px;border:1px solid #e3eafa;border-radius:12px}.su-l li.on{border-color:#1f4bd8;background:#f7f9ff}.su-l li.bad{border-color:#d92d20}
+.su-t{display:grid;gap:4px}.pk .su-t input{height:32px;padding:0 6px;font-size:.84rem;font-variant-numeric:tabular-nums}
+.su-x{display:grid;gap:6px}.pk .su-l textarea{min-height:0;height:64px;padding:8px 10px;font-size:.98rem;line-height:1.4}.pk .su-l .src{height:auto;margin:0;color:#506080;font-size:.88rem;white-space:pre-line}
+@media (max-width:560px){.su-l li{grid-template-columns:86px minmax(0,1fr) 30px;gap:6px}}
+</style>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>AI Subtitle Generator</h1>
+  <p>Make subtitles for a video, or translate an SRT file. Fix them and see them on the video.</p>
+</header>
+
+<main class="pk">
+  <p class="ai-line" id="ai"></p>
+  <label id="drop" class="tp-drop tp-shrink" for="file" tabindex="0"><i class="tp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5"/><path d="M12 20v-8M8.8 14.8 12 11.6l3.2 3.2"/></svg></i>
+    <p class="tp-t">Choose a video, audio or subtitle file</p>
+    <p class="tp-hint">MP4, MOV, WebM, MP3, M4A, WAV, SRT or VTT</p>
+  </label>
+  <input type="file" id="file" accept="video/*,audio/*,.srt,.vtt,.mkv,.m4a,.mov" hidden>
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div id="work" hidden>
+    <div class="pk-work">
+      <div style="min-width:0">
+        <div class="su-v" id="player"><video id="med" controls playsinline preload="metadata"></video><div id="cap" aria-hidden="true"></div></div><p class="pk-note" id="noplay" hidden>Your browser cannot play this file, but the subtitles can still be made.</p>
+        <div class="pk-card" id="lines" style="margin-top:14px" hidden><div class="tk-head"><h2 id="num"></h2><button type="button" class="pk-btn sm" id="undo">Undo</button></div><ol class="su-l" id="list"></ol></div>
+      </div>
+      <div class="pk-side">
+        <div class="pk-card"><p class="pk-note" id="about"></p><div class="pk-row"><button type="button" class="pk-btn sm" id="clear">Another file</button><button type="button" class="pk-btn sm" id="addsub">Add a subtitle file</button></div></div>
+        <div class="pk-card" id="makeBox"><h2>1. Make subtitles</h2><div class="pk-f"><label for="lang">Language in the video</label><select id="lang"></select></div><button type="button" class="pk-main" id="make">Make subtitles</button></div>
+        <p class="pk-note" id="stat" role="status" style="text-align:center"></p>
+        <div class="pk-card" id="trBox" hidden><h2>2. Translate (optional)</h2><div class="pk-f"><label for="to">To</label><select id="to"></select></div><button type="button" class="pk-btn" id="tr">Translate</button><div class="pk-f" id="showBox" hidden><span class="pk-lbl">Show and save</span><div class="pk-seg" id="show" role="group" aria-label="Show and save"><button data-v="tr" class="on">Translation</button><button data-v="t">Original</button><button data-v="both">Both</button></div></div></div>
+        <div class="pk-card" id="saveBox" hidden><h2>3. Save</h2><div class="pk-row"><button type="button" class="pk-btn " id="srt">SRT</button><button type="button" class="pk-btn " id="vtt">VTT</button><button type="button" class="pk-btn " id="txt">Text only</button></div><div class="pk-f"><label for="move">Move all times (seconds)</label><div class="pk-row"><input type="text" inputmode="decimal" id="move" placeholder="0.5 or -0.5" style="flex:1;width:auto" autocomplete="off"><button type="button" class="pk-btn sm" id="shift">Move</button></div></div></div>
+      </div>
+    </div>
+  </div>
+  <input type="file" id="subfile" accept=".srt,.vtt" hidden>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>Which AI key do I need?</summary><p>Google Gemini and Groq have free keys. Press “Add AI key”, choose a company and follow the link to get one. You add it once, and it works in all our AI tools.</p></details>
+  <details><summary>How exact are the times?</summary><p>Groq (Whisper) gives the closest times. Gemini is often better with Bangla words, but its times can be a little off. Watch the video once, and change a time in the list or move all of them.</p></details>
+  <details><summary>Can I only translate my own SRT file?</summary><p>Yes. Choose the SRT or VTT file, choose a language and press Translate. The times stay as they are.</p></details>
+  <details><summary>How do I add the subtitles to YouTube?</summary><p>Save the SRT file. In YouTube Studio open the video, choose Subtitles, add a language and upload the file with timing.</p></details>
+  <details><summary>Can it put the text inside the video?</summary><p>Not here. It makes a separate file, which YouTube, Facebook, VLC and most video editors can open. This also lets people turn the subtitles off.</p></details>
+  <details><summary>Is my video sent?</summary><p>No. Only the sound, made small in your browser, goes to the AI company you choose. When you translate, only the text goes there. On free plans the company may use it to improve its AI.</p></details>
+  <details><summary>My free limit ended halfway. What now?</summary><p>The finished lines stay in the list. Press “Continue” later, or add another key.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="../assets/media-kit.js?v=1"></script>
+<script src="../assets/text-kit.js?v=2"></script>
+<script src="../assets/ai-kit.js?v=1"></script>
+<script src="../assets/sub-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script>window.WT_OWN_LIMIT = "ai-subtitle-generator"; /* counts finished jobs, not files */</script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

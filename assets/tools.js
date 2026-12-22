@@ -2,7 +2,7 @@
 window.SITE = {
   "siteUrl": "https://www.workwithtool.com",
   "heroTitle": "Image, PDF and document tools that run in your browser",
-  "heroText": "Compress, convert, sign, extract and generate — over 90 free tools that work right in your browser. No sign-up needed.",
+  "heroText": "Compress, convert, sign, extract and generate — over 100 free tools that work right in your browser. No sign-up needed.",
   "footerText": "Free image, PDF and document tools that run in your browser.",
   "popular": [
     "compress-images",
@@ -1084,6 +1084,56 @@ window.TOOLS = [
     "kw": "pomodoro timer focus study work break 25 minutes task countdown",
     "icon": "<circle cx=\"12\" cy=\"13.5\" r=\"7.5\"/><path d=\"M12 9.5v4l2.5 1.5M9.5 3h5M12 3v3\"/>",
     "bn": "পড়ার টাইমার সময় porar timer somoy"
+  },
+  {
+    "slug": "ai-translator",
+    "cat": "text",
+    "name": "AI Translator",
+    "status": "live",
+    "desc": "Natural translation between Bangla, English and over 40 other languages. Uses your own AI key.",
+    "kw": "translate translation bangla english hindi arabic language ai gemini groq",
+    "icon": "<path d=\"M3 6h10M8 4v2c0 4-2 7-5 8M5 9c1 3 4 5 7 5.5\"/><path d=\"m12 20 4-10 4 10M13.4 17h5.2\"/>",
+    "bn": "এআই অনুবাদ অনুবাদক বাংলা থেকে ইংরেজি onubad bangla theke english translate"
+  },
+  {
+    "slug": "ai-transcription",
+    "cat": "video-audio",
+    "name": "Audio & Video to Text",
+    "status": "live",
+    "desc": "Turn a class, meeting or video into text, in Bangla too. Uses your own AI key.",
+    "kw": "transcription transcribe speech to text audio to text video to text voice mp3 mp4 ai whisper gemini",
+    "icon": "<path d=\"M3 9v4M6 6v10M9 8.5v5M12 5v7M15 8v4\"/><path d=\"M12 16h9M12 20h6M18 12h3\"/>",
+    "bn": "অডিও থেকে লেখা ভিডিও থেকে টেক্সট ট্রান্সক্রিপশন audio theke lekha video theke text kotha theke lekha"
+  },
+  {
+    "slug": "ai-subtitle-generator",
+    "cat": "video-audio",
+    "name": "AI Subtitle Generator & Translator",
+    "status": "live",
+    "desc": "Make subtitles for a video or translate an SRT file. Uses your own AI key.",
+    "kw": "subtitle subtitles caption captions srt vtt translate youtube video ai",
+    "icon": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2.5\"/><path d=\"M6.5 12.5h4M13 12.5h4.5M6.5 16h7M16 16h1.5\"/>",
+    "bn": "সাবটাইটেল তৈরি অনুবাদ ক্যাপশন subtitle toiri srt onubad caption"
+  },
+  {
+    "slug": "ai-pdf-summary",
+    "cat": "pdf",
+    "name": "AI PDF Summary & Questions",
+    "status": "live",
+    "desc": "Get a summary of a PDF and ask questions about it, with page numbers. Uses your own AI key.",
+    "kw": "pdf summary summarize summarise chat with pdf ask question book paper ai notes",
+    "icon": "<path d=\"M13 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5\"/><path d=\"M8 8h5M8 12h3\"/><path d=\"M15 9.5h5a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 1-1.5 1.5h-2.5L15 20v-2.5a1.5 1.5 0 0 1-1.5-1.5v-5A1.5 1.5 0 0 1 15 9.5z\"/>",
+    "bn": "পিডিএফ সারাংশ সারসংক্ষেপ প্রশ্ন pdf saransho summary proshno"
+  },
+  {
+    "slug": "youtube-title-generator",
+    "cat": "marketing-seo",
+    "name": "YouTube Title, Description & Tags",
+    "status": "live",
+    "desc": "Title ideas, a description, tags and chapters for your video. Uses your own AI key.",
+    "kw": "youtube title generator description tags hashtag chapters seo video ai shorts",
+    "icon": "<rect x=\"2.5\" y=\"5\" width=\"19\" height=\"10.5\" rx=\"3\"/><path d=\"m10.5 8 4 2.2-4 2.3zM5 19.5h14\"/>",
+    "bn": "ইউটিউব টাইটেল ডেসক্রিপশন ট্যাগ youtube title description tag"
   }
 ];
 window.ADS = {

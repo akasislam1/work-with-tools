@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSS Box Shadow Generator – Soft and Layered Shadows | Work With Tools</title>
+<meta name="description" content="Design a CSS box-shadow and see it live. Add layers for a soft, natural shadow, drag the light, use ready designs and copy the CSS. Free.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="CSS Box Shadow Generator – Soft and Layered Shadows">
+<meta property="og:description" content="Design a CSS box-shadow and see it live. Add layers for a soft, natural shadow, drag the light, use ready designs and copy the CSS. Free.">
+<meta property="og:url" content="https://workwithtool.com/box-shadow-generator/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://workwithtool.com/box-shadow-generator/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"CSS Box Shadow Generator","url":"https://workwithtool.com/box-shadow-generator/","applicationCategory":"DesignApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Design a CSS box-shadow and see it live. Add layers for a soft, natural shadow, drag the light, use ready designs and copy the CSS. Free."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I use the CSS?","acceptedAnswer":{"@type":"Answer","text":"Copy it and paste it into the style of your card, button or picture."}},{"@type":"Question","name":"How do I make a shadow look natural?","acceptedAnswer":{"@type":"Answer","text":"Use a low strength, more blur than distance, and two or three layers: a small close one and a large soft one. “Soft” and “Floating” in the ready designs work this way."}},{"@type":"Question","name":"What do blur and spread do?","acceptedAnswer":{"@type":"Answer","text":"Blur makes the edge softer. Spread makes the whole shadow larger, or smaller with a number below 0."}},{"@type":"Question","name":"Can a shadow be on one side only?","acceptedAnswer":{"@type":"Answer","text":"Yes. Move it to that side and set the spread below 0, so it does not show on the other sides."}},{"@type":"Question","name":"Why does the shadow of my PNG have a square shape?","acceptedAnswer":{"@type":"Answer","text":"box-shadow follows the box, not the picture. For a see-through PNG use filter: drop-shadow() in CSS."}},{"@type":"Question","name":"Do large shadows make a page slow?","acceptedAnswer":{"@type":"Answer","text":"A few are fine. Many large blurred shadows that move can make scrolling jerky on older phones."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/text-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/color-tools.css?v=1">
+<style>
+.bs-l{display:grid;gap:16px;min-width:0}
+.bs-view{display:grid;place-items:center;height:min(80vw,400px);border:1px solid #d9e2f5;border-radius:14px;overflow:hidden;cursor:move;touch-action:none}
+.bs-view div{width:46%;height:44%}
+.bs-lay{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin:0;padding:0;list-style:none}.bs-lay li{display:flex;gap:6px;align-items:center}
+.bs-lay .n{flex:1;min-width:0;padding:8px 10px;border:1px solid #c3d0ec;border-radius:9px;background:#fff;font:.82rem ui-monospace,Consolas,monospace;text-align:left;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bs-lay .on .n{border-color:#1f4bd8;box-shadow:0 0 0 1px #1f4bd8}
+.bs-pre{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:12px}.bs-pre button{height:58px;border:0;border-radius:10px;background:#fff;font-size:.82rem;font-weight:600;color:#0c1a3a;cursor:pointer}
+</style>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>Box Shadow Generator</h1>
+  <p>Design a shadow, see it live and copy the CSS.</p>
+</header>
+
+<main class="pk">
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div class="pk-work" style="margin-top:4px">
+    <div class="bs-l">
+      <div class="bs-view" id="stage"><div id="box"></div></div>
+      <p class="pk-note">Drag in the picture to move the shadow.</p>
+      <div class="pk-card" style="display:grid;gap:12px"><div class="tk-head" style="margin:0"><h2>CSS</h2><button type="button" class="pk-btn sm" id="copy">Copy</button></div><pre class="ck-code" id="code"></pre></div>
+      <div class="pk-card" style="display:grid;gap:14px;background:#f3f6fd"><h2>Ready designs</h2><div class="bs-pre" id="pre"></div></div>
+    </div>
+    <div class="pk-side" style="position:static">
+      <div class="pk-card"><div class="pk-row sp"><h2>Layers</h2><button type="button" class="pk-btn sm" id="add">Add a layer</button></div><ul class="bs-lay" id="lay"></ul>
+        <div class="ck-sl"><div class="pk-row sp"><label for="x">Sideways</label><input type="number" id="x-n" min="-100" max="100" aria-label="Sideways, exact number"></div><input type="range" id="x" min="-100" max="100"></div><div class="ck-sl"><div class="pk-row sp"><label for="y">Down</label><input type="number" id="y-n" min="-100" max="100" aria-label="Down, exact number"></div><input type="range" id="y" min="-100" max="100"></div><div class="ck-sl"><div class="pk-row sp"><label for="b">Blur</label><input type="number" id="b-n" min="0" max="200" aria-label="Blur, exact number"></div><input type="range" id="b" min="0" max="200"></div><div class="ck-sl"><div class="pk-row sp"><label for="s">Spread</label><input type="number" id="s-n" min="-60" max="60" aria-label="Spread, exact number"></div><input type="range" id="s" min="-60" max="60"></div>
+        <div class="pk-f"><label for="c">Color</label><span class="ck-f"><input type="color" id="c-p" aria-label="Pick a color"><input type="text" id="c" value="#0c1a3a" autocomplete="off" spellcheck="false"></span></div>
+        <div class="ck-sl"><div class="pk-row sp"><label for="o">Strength (%)</label><input type="number" id="o-n" min="0" max="100" aria-label="Strength (%), exact number"></div><input type="range" id="o" min="0" max="100"></div>
+        <label class="pk-check"><input type="checkbox" id="in"><span>Inside the box</span></label></div>
+      <div class="pk-card"><h2>The box</h2><div class="ck-sl"><div class="pk-row sp"><label for="r">Round corners</label><input type="number" id="r-n" min="0" max="120" aria-label="Round corners, exact number"></div><input type="range" id="r" min="0" max="120"></div><div class="pk-f"><label for="bx">Box color</label><span class="ck-f"><input type="color" id="bx-p" aria-label="Pick the box color"><input type="text" id="bx" value="#ffffff" autocomplete="off" spellcheck="false"></span></div><div class="pk-f"><label for="bg">Background</label><span class="ck-f"><input type="color" id="bg-p" aria-label="Pick the background color"><input type="text" id="bg" value="#eef3ff" autocomplete="off" spellcheck="false"></span></div></div>
+    </div>
+  </div>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>How do I use the CSS?</summary><p>Copy it and paste it into the style of your card, button or picture.</p></details>
+  <details><summary>How do I make a shadow look natural?</summary><p>Use a low strength, more blur than distance, and two or three layers: a small close one and a large soft one. “Soft” and “Floating” in the ready designs work this way.</p></details>
+  <details><summary>What do blur and spread do?</summary><p>Blur makes the edge softer. Spread makes the whole shadow larger, or smaller with a number below 0.</p></details>
+  <details><summary>Can a shadow be on one side only?</summary><p>Yes. Move it to that side and set the spread below 0, so it does not show on the other sides.</p></details>
+  <details><summary>Why does the shadow of my PNG have a square shape?</summary><p>box-shadow follows the box, not the picture. For a see-through PNG use filter: drop-shadow() in CSS.</p></details>
+  <details><summary>Do large shadows make a page slow?</summary><p>A few are fine. Many large blurred shadows that move can make scrolling jerky on older phones.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="../assets/text-kit.js?v=1"></script>
+<script src="../assets/color-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

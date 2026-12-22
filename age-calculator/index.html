@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Age Calculator – Years, Months and Days on Any Date | Work With Tools</title>
+<meta name="description" content="Find your exact age in years, months and days, today or on any date, such as the date in a job circular. See days to your next birthday too.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="Age Calculator – Years, Months and Days on Any Date">
+<meta property="og:description" content="Find your exact age in years, months and days, today or on any date, such as the date in a job circular. See days to your next birthday too.">
+<meta property="og:url" content="https://workwithtool.com/age-calculator/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://workwithtool.com/age-calculator/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Age Calculator","url":"https://workwithtool.com/age-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Find your exact age in years, months and days, today or on any date, such as the date in a job circular. See days to your next birthday too."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is the age counted?","acceptedAnswer":{"@type":"Answer","text":"First the full years, then the full months after the last birthday, then the days that are left. This is how schools, banks and job circulars count it."}},{"@type":"Question","name":"How do I find my age for a job circular?","acceptedAnswer":{"@type":"Answer","text":"Put your date of birth first. Under “Age on this date” put the date that the circular names, not today. Then type the age limit to see if you fit."}},{"@type":"Question","name":"Am I inside the limit on my exact birthday?","acceptedAnswer":{"@type":"Answer","text":"If the limit is 32 years, you fit until the day you turn 32, that day included. One day later you are over. Some circulars count it in another way, so read theirs."}},{"@type":"Question","name":"I was born on 29 February. When is my birthday?","acceptedAnswer":{"@type":"Answer","text":"In years without that day we count 1 March. Some offices use 28 February."}},{"@type":"Question","name":"Why can another calculator show one day more?","acceptedAnswer":{"@type":"Answer","text":"Some count the first and last day both. We count the days that have passed, so a baby born yesterday is 1 day old."}},{"@type":"Question","name":"Is my date of birth saved?","acceptedAnswer":{"@type":"Answer","text":"No. It is worked out in your browser and gone when you close the page."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/text-tools.css?v=1">
+<style>
+.ag-d{display:grid;grid-template-columns:76px minmax(0,1fr) 96px;gap:8px;margin:0;padding:0;border:0}.ag-d legend{margin-bottom:6px;padding:0;font-size:.88rem;font-weight:600}
+.ag-big{padding:22px 16px;border-radius:14px;background:#eef3ff;text-align:center}.ag-big b{display:block;font-size:clamp(1.35rem,4.6vw,2.1rem);line-height:1.25}.ag-big span{color:#506080}
+@media (max-width:760px){.pk .pk-work{grid-template-columns:minmax(0,1fr)!important}}
+.ag-l{display:grid;gap:16px;min-width:0}
+.pk .ag-l .tk-stats{margin:0}
+</style>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>Age Calculator</h1>
+  <p>Find an exact age today, or on any other date, such as the one in a job circular.</p>
+</header>
+
+<main class="pk">
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div class="pk-work" style="margin-top:4px;grid-template-columns:minmax(0,380px) minmax(0,1fr)">
+    <div class="pk-card" style="display:grid;gap:16px">
+      <fieldset class="ag-d" id="b"><legend>Date of birth</legend><input type="text" inputmode="numeric" id="b-d" placeholder="Day" aria-label="Day" maxlength="2" autocomplete="off"><select id="b-m" aria-label="Month"><option value="">Month</option><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select><input type="text" inputmode="numeric" id="b-y" placeholder="Year" aria-label="Year" maxlength="4" autocomplete="off"></fieldset>
+      <fieldset class="ag-d" id="t"><legend>Age on this date</legend><input type="text" inputmode="numeric" id="t-d" placeholder="Day" aria-label="Day" maxlength="2" autocomplete="off"><select id="t-m" aria-label="Month"><option value="">Month</option><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select><input type="text" inputmode="numeric" id="t-y" placeholder="Year" aria-label="Year" maxlength="4" autocomplete="off"></fieldset>
+      <div class="pk-row"><button type="button" class="pk-btn sm" id="today">Today</button><button type="button" class="pk-btn sm" id="clear">Clear</button></div>
+      <div class="pk-f"><label for="max">Age limit for a job or exam (optional)</label><div class="pk-two"><input type="text" inputmode="numeric" id="min" placeholder="From, such as 18" aria-label="Lowest age" autocomplete="off"><input type="text" inputmode="numeric" id="max" placeholder="To, such as 32" autocomplete="off"></div></div>
+      <p class="pk-msg" id="lim" role="status" style="margin:0" hidden></p>
+    </div>
+    <div class="ag-l" style="align-content:start">
+      <div class="ag-big" id="big" role="status"><b id="age"></b><span id="born"></span></div>
+      <dl class="tk-stats" id="stats" hidden></dl>
+      <div class="pk-row" id="acts" hidden><button type="button" class="pk-btn" id="copy">Copy result</button></div>
+    </div>
+  </div>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>How is the age counted?</summary><p>First the full years, then the full months after the last birthday, then the days that are left. This is how schools, banks and job circulars count it.</p></details>
+  <details><summary>How do I find my age for a job circular?</summary><p>Put your date of birth first. Under “Age on this date” put the date that the circular names, not today. Then type the age limit to see if you fit.</p></details>
+  <details><summary>Am I inside the limit on my exact birthday?</summary><p>If the limit is 32 years, you fit until the day you turn 32, that day included. One day later you are over. Some circulars count it in another way, so read theirs.</p></details>
+  <details><summary>I was born on 29 February. When is my birthday?</summary><p>In years without that day we count 1 March. Some offices use 28 February.</p></details>
+  <details><summary>Why can another calculator show one day more?</summary><p>Some count the first and last day both. We count the days that have passed, so a baby born yesterday is 1 day old.</p></details>
+  <details><summary>Is my date of birth saved?</summary><p>No. It is worked out in your browser and gone when you close the page.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="../assets/text-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

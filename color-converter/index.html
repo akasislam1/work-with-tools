@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Color Converter – HEX to RGB, HSL, CMYK and OKLCH | Work With Tools</title>
+<meta name="description" content="Convert a color between HEX, RGB, HSL, HSV, CMYK, LAB and OKLCH. Pick one from your screen, find its name, and get lighter, darker and matching colors.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="Color Converter – HEX to RGB, HSL, CMYK and OKLCH">
+<meta property="og:description" content="Convert a color between HEX, RGB, HSL, HSV, CMYK, LAB and OKLCH. Pick one from your screen, find its name, and get lighter, darker and matching colors.">
+<meta property="og:url" content="https://workwithtool.com/color-converter/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://workwithtool.com/color-converter/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Color Converter","url":"https://workwithtool.com/color-converter/","applicationCategory":"DesignApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Convert a color between HEX, RGB, HSL, HSV, CMYK, LAB and OKLCH. Pick one from your screen, find its name, and get lighter, darker and matching colors."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which color code should I use?","acceptedAnswer":{"@type":"Answer","text":"HEX or RGB for websites and most apps. HSL or OKLCH when you want to change a color in CSS by hand. CMYK for print."}},{"@type":"Question","name":"Are the CMYK numbers right for printing?","acceptedAnswer":{"@type":"Answer","text":"They are a simple estimate. Real print colors depend on the paper, ink and color profile. For a brand color, ask the print shop or use the values in your design program."}},{"@type":"Question","name":"Why does my print look duller than the screen?","acceptedAnswer":{"@type":"Answer","text":"A screen makes light and ink does not, so very bright blues, greens and pinks cannot be printed the same."}},{"@type":"Question","name":"What is OKLCH?","acceptedAnswer":{"@type":"Answer","text":"A newer way to write color in CSS. It is made so that the same lightness number looks equally light in every color. All main browsers read it."}},{"@type":"Question","name":"How do I find a color on another website or picture?","acceptedAnswer":{"@type":"Answer","text":"Press “Pick from the screen” and click it. This works in Chrome, Edge and Opera on a computer. For all the colors of a picture use our Color Palette Extractor."}},{"@type":"Question","name":"Is this color easy to read as text?","acceptedAnswer":{"@type":"Answer","text":"Check it with our Contrast Checker."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/text-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/color-tools.css?v=1">
+<style>
+.cc-l{display:grid;gap:16px;min-width:0}
+.cc-big{display:grid;place-items:center;min-height:150px;border-radius:14px;border:1px solid rgba(12,26,58,.14);font-weight:700;font-size:1.15rem;text-align:center}
+.cc-t{display:grid;gap:8px}
+.cc-t div{display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border-radius:11px;background:#eef3ff}
+.cc-t b{font-size:.88rem}.cc-t code{font:.92rem ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.pk .ck-sl input[type=range]{height:14px;border:1px solid rgba(12,26,58,.2);border-radius:9px;appearance:none;-webkit-appearance:none}
+.pk .ck-sl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border:3px solid #fff;border-radius:50%;background:#0c1a3a;box-shadow:0 0 0 1px #506080;cursor:grab}
+.pk .ck-sl input[type=range]::-moz-range-thumb{width:16px;height:16px;border:3px solid #fff;border-radius:50%;background:#0c1a3a;box-shadow:0 0 0 1px #506080;cursor:grab}
+.pk #c{font-size:1.1rem;height:48px}.pk #c-p{height:48px;width:64px}
+</style>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>Color Converter</h1>
+  <p>Type a color in any way, or pick one, and get every other code for it.</p>
+</header>
+
+<main class="pk">
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div class="pk-work" style="margin-top:4px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
+    <div class="cc-l">
+      <div class="pk-card" style="display:grid;gap:12px"><div class="pk-f"><label for="c">Your color</label><span class="ck-f"><input type="color" id="c-p" aria-label="Pick a color"><input type="text" id="c" value="#1f4bd8" autocomplete="off" spellcheck="false" autofocus></span><small id="hint">Such as #1f4bd8, rgb(31, 75, 216), hsl(226, 75%, 48%), cmyk(86, 65, 0, 15) or tomato.</small></div><div class="pk-row"><button type="button" class="pk-btn sm" id="eye" hidden>Pick from the screen</button><button type="button" class="pk-btn sm" id="any">Any color</button></div></div>
+      <div class="cc-big" id="big"></div>
+      <div class="pk-card" style="display:grid;gap:12px">
+        <div class="ck-sl"><label for="h">Hue</label><input type="range" id="h" min="0" max="360"></div><div class="ck-sl"><label for="s">Strength of color</label><input type="range" id="s" min="0" max="100"></div><div class="ck-sl"><label for="l">Lightness</label><input type="range" id="l" min="0" max="100"></div><div class="ck-sl"><label for="a">Solid</label><input type="range" id="a" min="0" max="100"></div>
+      </div>
+    </div>
+    <div class="cc-l" style="align-content:start">
+      <div class="pk-card"><div class="cc-t" id="list"></div><p class="pk-note" id="note" style="margin-top:10px"></p></div>
+      <div class="pk-card" style="display:grid;gap:12px"><h2>Lighter and darker</h2><div class="ck-sw" id="tint"></div><div class="pk-row sp"><h2>Colors that go with it</h2><select id="fit" aria-label="Kind of match" style="width:auto"><option value="180">Opposite</option><option value="-30,30">Neighbours</option><option value="120,240">Three evenly spread</option><option value="150,210">Two beside the opposite</option><option value="90,180,270">Four evenly spread</option></select></div><div class="ck-sw" id="match"></div><p class="pk-note">Click a color to use it. Its code is copied too.</p></div>
+    </div>
+  </div>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>Which color code should I use?</summary><p>HEX or RGB for websites and most apps. HSL or OKLCH when you want to change a color in CSS by hand. CMYK for print.</p></details>
+  <details><summary>Are the CMYK numbers right for printing?</summary><p>They are a simple estimate. Real print colors depend on the paper, ink and color profile. For a brand color, ask the print shop or use the values in your design program.</p></details>
+  <details><summary>Why does my print look duller than the screen?</summary><p>A screen makes light and ink does not, so very bright blues, greens and pinks cannot be printed the same.</p></details>
+  <details><summary>What is OKLCH?</summary><p>A newer way to write color in CSS. It is made so that the same lightness number looks equally light in every color. All main browsers read it.</p></details>
+  <details><summary>How do I find a color on another website or picture?</summary><p>Press “Pick from the screen” and click it. This works in Chrome, Edge and Opera on a computer. For all the colors of a picture use our <a href="/color-palette-extractor/">Color Palette Extractor</a>.</p></details>
+  <details><summary>Is this color easy to read as text?</summary><p>Check it with our <a href="/contrast-checker/">Contrast Checker</a>.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="../assets/text-kit.js?v=1"></script>
+<script src="../assets/color-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSS Gradient Generator – Linear, Radial and Conic | Work With Tools</title>
+<meta name="description" content="Make a CSS gradient by dragging colors. Linear, radial or conic, with smooth color mixing and ready designs. Copy the CSS or save a PNG. Free.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="CSS Gradient Generator – Linear, Radial and Conic">
+<meta property="og:description" content="Make a CSS gradient by dragging colors. Linear, radial or conic, with smooth color mixing and ready designs. Copy the CSS or save a PNG. Free.">
+<meta property="og:url" content="https://workwithtool.com/css-gradient-generator/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://workwithtool.com/css-gradient-generator/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"CSS Gradient Generator","url":"https://workwithtool.com/css-gradient-generator/","applicationCategory":"DesignApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Make a CSS gradient by dragging colors. Linear, radial or conic, with smooth color mixing and ready designs. Copy the CSS or save a PNG. Free."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I use the CSS?","acceptedAnswer":{"@type":"Answer","text":"Copy it and paste it into the style of any element, such as a header or button. The first line is a plain color for very old browsers."}},{"@type":"Question","name":"Why does the middle of my gradient look gray?","acceptedAnswer":{"@type":"Answer","text":"Two opposite colors, such as blue and yellow, meet in gray when they are mixed the normal way. Choose “Smooth” or “Vivid” under “How colors mix”."}},{"@type":"Question","name":"Do all browsers show the smooth mix?","acceptedAnswer":{"@type":"Answer","text":"All main browsers since 2023. Older ones use the normal gradient, which is also in the code."}},{"@type":"Question","name":"How do I make a gradient that fades out?","acceptedAnswer":{"@type":"Answer","text":"Choose a color and set “Solid” to 0. The checkered pattern shows where it is see-through."}},{"@type":"Question","name":"How do I put a gradient on text?","acceptedAnswer":{"@type":"Answer","text":"Add background-clip: text and color: transparent to the same element, next to the gradient."}},{"@type":"Question","name":"Can I use the picture in my designs?","acceptedAnswer":{"@type":"Answer","text":"Yes, for anything. For patterns, stripes and vector files, use our Background Generator."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/text-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/color-tools.css?v=1">
+<style>
+.gg-l{display:grid;gap:16px;min-width:0}
+.gg-box{overflow:hidden;border-radius:14px;border:1px solid #d9e2f5}.gg-box div{height:min(46vw,340px);min-height:220px}
+.gg-bar{position:relative;height:34px;margin:2px 11px 20px;border-radius:9px;cursor:copy;touch-action:none}
+.gg-bar::before{content:"";position:absolute;inset:0 -11px;border-radius:9px;border:1px solid rgba(12,26,58,.2);background:var(--g),repeating-conic-gradient(#e2e8f5 0 25%,#fff 0 50%) 0 0/16px 16px}
+.gg-bar button{position:absolute;top:22px;width:24px;height:24px;margin-left:-12px;padding:0;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 1px #506080,0 2px 5px rgba(12,26,58,.35);cursor:grab;touch-action:none}
+.gg-bar button.on{box-shadow:0 0 0 3px #1f4bd8}
+.gg-pre{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px}.gg-pre button{height:44px;border:1px solid rgba(12,26,58,.14);border-radius:10px;cursor:pointer}
+.gg-pos{display:grid;grid-template-columns:repeat(3,34px);gap:4px}.gg-pos button{height:30px;border:1px solid #c3d0ec;border-radius:7px;background:#fff;cursor:pointer}.gg-pos button.on{background:#1f4bd8}
+</style>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>CSS Gradient Generator</h1>
+  <p>Drag the colors, then copy the CSS or save the picture.</p>
+</header>
+
+<main class="pk">
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div class="pk-work" style="margin-top:4px">
+    <div class="gg-l">
+      <div class="gg-box ck-chess"><div id="view" role="img" aria-label="Preview of the gradient"></div></div>
+      <div class="pk-card"><div class="gg-bar" id="bar"></div><p class="pk-note">Drag a color to move it. Click the bar to add one.</p></div>
+      <div class="pk-card" style="display:grid;gap:12px"><div class="tk-head" style="margin:0"><h2>CSS</h2><button type="button" class="pk-btn sm" id="copy">Copy</button></div><pre class="ck-code" id="code"></pre></div>
+    </div>
+    <div class="pk-side" style="position:static">
+      <div class="pk-card">
+        <div class="pk-seg" id="kind" role="group" aria-label="Kind"><button data-v="linear" class="on">Linear</button><button data-v="radial">Radial</button><button data-v="conic">Conic</button></div>
+        <div class="ck-sl" id="angRow"><div class="pk-row sp"><label for="ang">Direction</label><span class="pk-val" id="angV"></span></div><input type="range" id="ang" min="0" max="360" value="135"></div>
+        <div class="pk-row sp" id="posRow" hidden><span class="pk-lbl">Center</span><div class="gg-pos" id="pos"></div></div>
+        <div class="pk-f" id="shapeRow" hidden><label for="shape">Shape</label><select id="shape"><option value="circle">Circle</option><option value="ellipse">Oval</option></select></div>
+        <div class="pk-f"><label for="mix">How colors mix</label><select id="mix"><option value="">Normal</option><option value="oklab">Smooth, no gray middle</option><option value="oklch">Vivid, through other colors</option></select></div>
+        <label class="pk-check"><input type="checkbox" id="hard"><span>Hard stripes in place of a soft change</span></label>
+      </div>
+      <div class="pk-card"><h2 id="stopT">Color 1</h2><span class="ck-f"><input type="color" id="c-p" aria-label="Pick a color"><input type="text" id="c" value="#1f4bd8" aria-label="Color code" autocomplete="off" spellcheck="false"></span><div class="pk-two"><div class="pk-f"><label for="at">Place (%)</label><input type="number" id="at" min="0" max="100"></div><div class="pk-f"><label for="op">Solid (%)</label><input type="number" id="op" min="0" max="100"></div></div><div class="pk-row"><button type="button" class="pk-btn sm" id="del">Remove</button><button type="button" class="pk-btn sm" id="flip">Turn around</button><button type="button" class="pk-btn sm" id="luck">Surprise me</button></div></div>
+      <div class="pk-card"><h2>Ready designs</h2><div class="gg-pre" id="pre"></div></div>
+      <div class="pk-card"><div class="pk-two"><div class="pk-f"><label for="w">Width</label><input type="number" id="w" value="1920" min="16" max="8000"></div><div class="pk-f"><label for="h">Height</label><input type="number" id="h" value="1080" min="16" max="8000"></div></div><button type="button" class="pk-main" id="png">Save as PNG</button></div>
+    </div>
+  </div>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>How do I use the CSS?</summary><p>Copy it and paste it into the style of any element, such as a header or button. The first line is a plain color for very old browsers.</p></details>
+  <details><summary>Why does the middle of my gradient look gray?</summary><p>Two opposite colors, such as blue and yellow, meet in gray when they are mixed the normal way. Choose “Smooth” or “Vivid” under “How colors mix”.</p></details>
+  <details><summary>Do all browsers show the smooth mix?</summary><p>All main browsers since 2023. Older ones use the normal gradient, which is also in the code.</p></details>
+  <details><summary>How do I make a gradient that fades out?</summary><p>Choose a color and set “Solid” to 0. The checkered pattern shows where it is see-through.</p></details>
+  <details><summary>How do I put a gradient on text?</summary><p>Add background-clip: text and color: transparent to the same element, next to the gradient.</p></details>
+  <details><summary>Can I use the picture in my designs?</summary><p>Yes, for anything. For patterns, stripes and vector files, use our <a href="/background-generator/">Background Generator</a>.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="../assets/text-kit.js?v=1"></script>
+<script src="../assets/color-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

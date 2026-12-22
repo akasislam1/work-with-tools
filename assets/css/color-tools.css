@@ -1,0 +1,11 @@
+/* Color tools. Loaded after text-tools.css. */
+.pk .ck-f{display:flex;gap:8px;min-width:0}
+.pk .ck-f input[type=color]{flex:none;width:52px;height:42px}
+.pk .ck-f input[type=text]{flex:1;font-family:ui-monospace,Consolas,monospace;font-size:.95rem}
+.pk input[aria-invalid=true]{border-color:#d92d20}
+.ck-code{margin:0;padding:12px;overflow-x:auto;border-radius:10px;background:#0c1a3a;color:#e8eeff;font:.88rem/1.55 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.ck-chess{background:repeating-conic-gradient(#e2e8f5 0 25%,#fff 0 50%) 0 0/20px 20px}
+.ck-sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px}
+.ck-sw button{height:52px;padding:0 2px;border:1px solid rgba(12,26,58,.14);border-radius:10px;font:600 .74rem ui-monospace,Consolas,monospace;cursor:pointer;overflow:hidden}
+.ck-sl{display:grid;gap:2px;min-width:0}.ck-sl .pk-row{gap:8px}
+.ck-sl label{font-size:.88rem;font-weight:600}.pk .ck-sl input[type=number]{width:84px;height:34px;padding:0 8px;font-size:.92rem}

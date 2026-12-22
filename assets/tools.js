@@ -2,7 +2,7 @@
 window.SITE = {
   "siteUrl": "",
   "heroTitle": "Image, PDF and document tools that run in your browser",
-  "heroText": "Compress, convert, sign, extract and generate — over 80 free tools that work right in your browser. No sign-up needed.",
+  "heroText": "Compress, convert, sign, extract and generate — over 90 free tools that work right in your browser. No sign-up needed.",
   "footerText": "Free image, PDF and document tools that run in your browser."
 };
 window.TOOL_CATS = [
@@ -51,14 +51,20 @@ window.TOOL_CATS = [
   {
     "id": "developer",
     "title": "Developer tools",
-    "blurb": "Format, convert, encode and test data and code.",
+    "blurb": "Format, convert, encode and check data and code.",
     "color": "green"
   },
   {
     "id": "design-generators",
     "title": "Design & generators",
-    "blurb": "QR codes, barcodes, mockups and color palettes.",
+    "blurb": "QR codes, barcodes, mockups, colors, gradients and shadows.",
     "color": "violet"
+  },
+  {
+    "id": "calculators",
+    "title": "Calculators",
+    "blurb": "Work out ages and dates.",
+    "color": "coral"
   }
 ];
 window.TOOLS = [
@@ -774,6 +780,24 @@ window.TOOLS = [
     "icon": "<rect x=\"3\" y=\"6\" width=\"18\" height=\"12\" rx=\"2.5\"/><path d=\"M7 10v4M10.5 10v4M10.5 10h1.5a2 2 0 0 1 0 4h-1.5M16.5 10v4\"/>"
   },
   {
+    "slug": "hash-generator",
+    "cat": "developer",
+    "name": "Hash Generator",
+    "status": "live",
+    "desc": "Get the MD5 or SHA-256 of a text or file, and compare.",
+    "kw": "hash generator md5 sha1 sha256 sha512 checksum hmac file verify",
+    "icon": "<path d=\"M9.5 4 7.5 20M16.5 4l-2 16M4.5 9h16M3.5 15h16\"/>"
+  },
+  {
+    "slug": "jwt-decoder",
+    "cat": "developer",
+    "name": "JWT Decoder",
+    "status": "live",
+    "desc": "Read a JSON Web Token and check its signature.",
+    "kw": "jwt decoder json web token verify signature hs256 rs256 exp bearer",
+    "icon": "<circle cx=\"8\" cy=\"14\" r=\"4.5\"/><path d=\"M11.3 10.7 19 3M15.5 6.5l3 3M18 4l2.5 2.5\"/>"
+  },
+  {
     "slug": "qr-code-generator",
     "cat": "design-generators",
     "name": "QR Code Generator",
@@ -817,6 +841,51 @@ window.TOOLS = [
     "desc": "Pull a color palette from any image and check contrast ratios.",
     "kw": "color palette extractor contrast checker accessibility",
     "icon": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"8\" cy=\"10\" r=\"1.4\"/><circle cx=\"12\" cy=\"8\" r=\"1.4\"/><circle cx=\"16\" cy=\"10\" r=\"1.4\"/><circle cx=\"14\" cy=\"15\" r=\"1.4\"/>"
+  },
+  {
+    "slug": "color-converter",
+    "cat": "design-generators",
+    "name": "Color Converter",
+    "status": "live",
+    "desc": "Convert a color between HEX, RGB, HSL, CMYK and OKLCH.",
+    "kw": "color converter hex rgb hsl hsv cmyk oklch lab picker colour name shades",
+    "icon": "<circle cx=\"9\" cy=\"9\" r=\"5.5\"/><circle cx=\"15\" cy=\"15\" r=\"5.5\"/>"
+  },
+  {
+    "slug": "contrast-checker",
+    "cat": "design-generators",
+    "name": "Contrast Checker",
+    "status": "live",
+    "desc": "Check that text is easy to read on its background.",
+    "kw": "contrast checker wcag aa aaa accessibility color text background ratio",
+    "icon": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 3.5v17M12 8h7.5M12 12h8.5M12 16h7.5\"/>"
+  },
+  {
+    "slug": "css-gradient-generator",
+    "cat": "design-generators",
+    "name": "CSS Gradient Generator",
+    "status": "live",
+    "desc": "Drag colors to make a gradient, then copy the CSS.",
+    "kw": "css gradient generator linear radial conic background color oklch png",
+    "icon": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"10\" rx=\"2\"/><path d=\"M7 15v3M17 15v3\"/><circle cx=\"7\" cy=\"19.5\" r=\"1.5\"/><circle cx=\"17\" cy=\"19.5\" r=\"1.5\"/>"
+  },
+  {
+    "slug": "box-shadow-generator",
+    "cat": "design-generators",
+    "name": "Box Shadow Generator",
+    "status": "live",
+    "desc": "Design soft, layered CSS shadows and copy the code.",
+    "kw": "css box shadow generator soft layered neumorphism glow inset card",
+    "icon": "<rect x=\"3\" y=\"3\" width=\"13\" height=\"13\" rx=\"2.5\"/><path d=\"M20 8v9.5a2.5 2.5 0 0 1-2.5 2.5H8\"/>"
+  },
+  {
+    "slug": "age-calculator",
+    "cat": "calculators",
+    "name": "Age Calculator",
+    "status": "live",
+    "desc": "Exact age in years, months and days, on any date.",
+    "kw": "age calculator date of birth years months days birthday job circular age limit bangladesh",
+    "icon": "<rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15.5\" rx=\"2\"/><path d=\"M3.5 10h17M8 3v4M16 3v4M9 15.5l2 2 4-4\"/>"
   }
 ];
 window.ADS = {

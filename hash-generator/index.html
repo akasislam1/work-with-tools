@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hash Generator – MD5, SHA-1, SHA-256 and SHA-512 | Work With Tools</title>
+<meta name="description" content="Get the MD5, SHA-1, SHA-256 or SHA-512 hash of a text or file, and check a download against its hash. HMAC too. Nothing is uploaded.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="Hash Generator – MD5, SHA-1, SHA-256 and SHA-512">
+<meta property="og:description" content="Get the MD5, SHA-1, SHA-256 or SHA-512 hash of a text or file, and check a download against its hash. HMAC too. Nothing is uploaded.">
+<meta property="og:url" content="https://workwithtool.com/hash-generator/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://workwithtool.com/hash-generator/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Hash Generator","url":"https://workwithtool.com/hash-generator/","applicationCategory":"DeveloperApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Get the MD5, SHA-1, SHA-256 or SHA-512 hash of a text or file, and check a download against its hash. HMAC too. Nothing is uploaded."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a hash?","acceptedAnswer":{"@type":"Answer","text":"A short code made from a text or file. The same content always gives the same code, and even one changed letter gives a very different one. So it shows whether two files are the same."}},{"@type":"Question","name":"How do I check a file that I downloaded?","acceptedAnswer":{"@type":"Answer","text":"Choose the file, then paste the hash from the download page into “Compare with”. If they match, the file arrived complete and unchanged."}},{"@type":"Question","name":"Which one should I use?","acceptedAnswer":{"@type":"Answer","text":"SHA-256 for nearly everything. MD5 and SHA-1 are fine for finding a damaged file, but someone can make two different files with the same MD5 or SHA-1, so do not use them for safety."}},{"@type":"Question","name":"Can I turn a hash back into the text?","acceptedAnswer":{"@type":"Answer","text":"No. A hash works in one direction. But short and common texts can be guessed by trying many, so a hash does not hide a simple password."}},{"@type":"Question","name":"Can I use this for saving passwords?","acceptedAnswer":{"@type":"Answer","text":"No. Use a method made for passwords, such as Argon2 or bcrypt. These hashes are made to be fast, which helps attackers."}},{"@type":"Question","name":"Are my files uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. They are read in your browser, piece by piece, so large files work too."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/text-tools.css?v=1">
+<style>
+.hg-l{display:grid;gap:16px;min-width:0}
+.hg-list{display:grid;gap:10px}
+.hg-r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:10px 12px;border-radius:12px;background:#eef3ff}
+.hg-r b{font-size:.88rem}.hg-r code{grid-column:1;font:.88rem/1.45 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}.hg-r button{grid-row:1/3;grid-column:2}
+.hg-r.hit{background:#e8f6ee;box-shadow:0 0 0 2px #1c8a50}
+.hg-file{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px;border-radius:12px;background:#eef3ff}.hg-file p{flex:1;margin:0;overflow-wrap:anywhere}
+</style>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>Hash Generator</h1>
+  <p>Get the hash of a text or file, or check that a download is right.</p>
+</header>
+
+<main class="pk">
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div class="pk-work" style="margin-top:4px">
+    <div class="hg-l">
+      <div class="pk-card" id="zone"><div class="tk-head"><label for="text">Text</label><button type="button" class="pk-btn sm" data-do="paste" data-for="text">Paste</button><button type="button" class="pk-btn sm" id="pick">Choose files</button><button type="button" class="pk-btn sm" data-do="clear" data-for="text" id="clear">Clear</button></div><textarea id="text" style="min-height:130px" placeholder="Type or paste text, or drop files here" autofocus spellcheck="false"></textarea><div class="hg-file" id="from" hidden><p></p><button type="button" class="pk-btn sm" id="drop">Back to text</button></div><div class="pk-bar" id="bar" style="margin-top:10px" hidden><i></i></div></div>
+      <div class="pk-card"><div class="hg-list" id="list"></div><p class="pk-note" id="info" role="status" style="margin-top:8px"></p></div>
+    </div>
+    <div class="pk-side" style="position:static">
+      <div class="pk-card"><div class="pk-f"><label for="want">Compare with</label><input type="text" id="want" placeholder="Paste the hash you were given" autocomplete="off" spellcheck="false" style="font-family:ui-monospace,Consolas,monospace"></div><p class="pk-msg" id="same" role="status" hidden></p></div>
+      <div class="pk-card"><div class="pk-f"><label for="key">Secret key, for HMAC (optional)</label><input type="text" id="key" autocomplete="off" spellcheck="false"><small>Leave empty for a normal hash.</small></div><label class="pk-check"><input type="checkbox" id="more"><span>Show more kinds (SHA3, BLAKE3, CRC32)</span></label><label class="pk-check"><input type="checkbox" id="up"><span>Capital letters</span></label></div>
+    </div>
+  </div>
+  <input type="file" id="file" multiple hidden>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>What is a hash?</summary><p>A short code made from a text or file. The same content always gives the same code, and even one changed letter gives a very different one. So it shows whether two files are the same.</p></details>
+  <details><summary>How do I check a file that I downloaded?</summary><p>Choose the file, then paste the hash from the download page into “Compare with”. If they match, the file arrived complete and unchanged.</p></details>
+  <details><summary>Which one should I use?</summary><p>SHA-256 for nearly everything. MD5 and SHA-1 are fine for finding a damaged file, but someone can make two different files with the same MD5 or SHA-1, so do not use them for safety.</p></details>
+  <details><summary>Can I turn a hash back into the text?</summary><p>No. A hash works in one direction. But short and common texts can be guessed by trying many, so a hash does not hide a simple password.</p></details>
+  <details><summary>Can I use this for saving passwords?</summary><p>No. Use a method made for passwords, such as Argon2 or bcrypt. These hashes are made to be fast, which helps attackers.</p></details>
+  <details><summary>Are my files uploaded?</summary><p>No. They are read in your browser, piece by piece, so large files work too.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="../assets/text-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

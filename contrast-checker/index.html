@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contrast Checker – Is Your Text Easy to Read? (WCAG) | Work With Tools</title>
+<meta name="description" content="Check the contrast between text and background against the WCAG AA and AAA rules, and get the closest color that passes with one click. Free.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="Contrast Checker – Is Your Text Easy to Read? (WCAG)">
+<meta property="og:description" content="Check the contrast between text and background against the WCAG AA and AAA rules, and get the closest color that passes with one click. Free.">
+<meta property="og:url" content="https://workwithtool.com/contrast-checker/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://workwithtool.com/contrast-checker/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Color Contrast Checker","url":"https://workwithtool.com/contrast-checker/","applicationCategory":"DesignApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Check the contrast between text and background against the WCAG AA and AAA rules, and get the closest color that passes with one click. Free."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What contrast do I need?","acceptedAnswer":{"@type":"Answer","text":"At least 4.5 to 1 for normal text, and 3 to 1 for large text, icons and the edges of buttons and boxes. This is the AA level of WCAG, the rules for websites that everyone can use."}},{"@type":"Question","name":"Why does contrast matter?","acceptedAnswer":{"@type":"Answer","text":"Many people have weak eyesight, use an old screen or read outside in the sun. Light gray text on white is hard for all of them."}},{"@type":"Question","name":"Do logos have to pass?","acceptedAnswer":{"@type":"Answer","text":"No. Logos, pictures and buttons that are switched off are left out of the rule."}},{"@type":"Question","name":"My brand color fails. What can I do?","acceptedAnswer":{"@type":"Answer","text":"Use it for large headings and shapes, and a darker version of it for text. “Closest colors that pass” gives you one that looks nearly the same."}},{"@type":"Question","name":"How do I check text on a photo?","acceptedAnswer":{"@type":"Answer","text":"Pick the lightest and the darkest part of the photo behind the text and check both. A dark layer over the photo usually fixes it."}},{"@type":"Question","name":"Is passing enough?","acceptedAnswer":{"@type":"Answer","text":"It is the minimum. Also do not show meaning with color alone, such as red for a mistake, because some people do not see the difference. Add a word or a sign."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/text-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/color-tools.css?v=1">
+<style>
+.cn-l{display:grid;gap:16px;min-width:0}
+.cn-view{padding:26px;border:1px solid #d9e2f5;border-radius:14px;overflow-wrap:anywhere}
+.cn-view h3{margin:0 0 8px;font-size:24px;line-height:1.3}.cn-view p{margin:0 0 14px;font-size:16px;line-height:1.55}.cn-view span{display:inline-flex;gap:8px;align-items:center;padding:9px 16px;border:2px solid currentColor;border-radius:9px;font-weight:600}
+.cn-num{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.cn-num b{font-size:2.6rem;line-height:1}
+.cn-t{width:100%;border-collapse:collapse;font-size:.94rem}.cn-t :is(td,th){padding:9px 8px 9px 0;border-top:1px solid #e3eafa;text-align:left}.cn-t th{border-top:0;color:#506080;font-size:.84rem}
+.cn-y{color:#14603a;font-weight:700}.cn-n{color:#a32024;font-weight:700}
+.cn-fix{display:grid;gap:8px}.cn-fix button{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border:1px solid #c3d0ec;border-radius:11px;background:#fff;font-size:.93rem;text-align:left;cursor:pointer}.cn-fix i{flex:none;display:grid;place-items:center;width:52px;height:36px;border-radius:8px;border:1px solid rgba(12,26,58,.15);font-style:normal;font-weight:700}
+</style>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>Contrast Checker</h1>
+  <p>Check that people can read your text on its background.</p>
+</header>
+
+<main class="pk">
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div class="pk-work" style="margin-top:4px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))">
+    <div class="cn-l" style="align-content:start">
+      <div class="pk-card" style="display:grid;gap:14px"><div class="pk-f"><label for="fg">Text color</label><span class="ck-f"><input type="color" id="fg-p" aria-label="Pick the text color"><input type="text" id="fg" value="#6b7a99" autocomplete="off" spellcheck="false" autofocus></span></div><div class="pk-f"><label for="bg">Background color</label><span class="ck-f"><input type="color" id="bg-p" aria-label="Pick the background color"><input type="text" id="bg" value="#ffffff" autocomplete="off" spellcheck="false"></span></div><div class="pk-row"><button type="button" class="pk-btn sm" id="swap">Swap</button><button type="button" class="pk-btn sm" id="eyeF" hidden>Pick text from screen</button><button type="button" class="pk-btn sm" id="eyeB" hidden>Pick background</button></div></div>
+      <div class="cn-view" id="view"><h3>A large heading · বড় শিরোনাম</h3><p>This is normal text. Can you read it easily, also in bright sunlight? এই লেখাটি কি সহজে পড়া যায়?</p><span>✓ Button</span></div>
+    </div>
+    <div class="cn-l" style="align-content:start">
+      <div class="pk-card" style="display:grid;gap:12px"><div class="cn-num"><b id="num"></b><span id="word" role="status"></span></div><table class="cn-t"><thead><tr><th>Used for</th><th>AA</th><th>AAA</th></tr></thead><tbody id="rows"></tbody></table><p class="pk-note">Large means 24 px or more, or 18.7 px or more in bold. AA is the usual goal, and what most laws ask for. AAA is stricter.</p></div>
+      <div class="pk-card" id="fixBox" style="display:grid;gap:12px"><div class="pk-row sp"><h2>Closest colors that pass</h2><select id="goal" aria-label="Goal" style="width:auto"><option value="4.5">AA, normal text</option><option value="3">AA, large text</option><option value="7">AAA, normal text</option></select></div><div class="cn-fix" id="fix"></div></div>
+    </div>
+  </div>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>What contrast do I need?</summary><p>At least 4.5 to 1 for normal text, and 3 to 1 for large text, icons and the edges of buttons and boxes. This is the AA level of WCAG, the rules for websites that everyone can use.</p></details>
+  <details><summary>Why does contrast matter?</summary><p>Many people have weak eyesight, use an old screen or read outside in the sun. Light gray text on white is hard for all of them.</p></details>
+  <details><summary>Do logos have to pass?</summary><p>No. Logos, pictures and buttons that are switched off are left out of the rule.</p></details>
+  <details><summary>My brand color fails. What can I do?</summary><p>Use it for large headings and shapes, and a darker version of it for text. “Closest colors that pass” gives you one that looks nearly the same.</p></details>
+  <details><summary>How do I check text on a photo?</summary><p>Pick the lightest and the darkest part of the photo behind the text and check both. A dark layer over the photo usually fixes it.</p></details>
+  <details><summary>Is passing enough?</summary><p>It is the minimum. Also do not show meaning with color alone, such as red for a mistake, because some people do not see the difference. Add a word or a sign.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="../assets/text-kit.js?v=1"></script>
+<script src="../assets/color-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

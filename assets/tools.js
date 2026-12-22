@@ -45,13 +45,13 @@ window.TOOL_CATS = [
   {
     "id": "marketing-seo",
     "title": "Marketing & SEO tools",
-    "blurb": "Meta tags, OG images and campaign links.",
+    "blurb": "Meta tags, schema, sitemaps, Google previews and campaign links.",
     "color": "amber"
   },
   {
     "id": "design-generators",
     "title": "Design & generators",
-    "blurb": "QR codes, mockups and color palettes.",
+    "blurb": "QR codes, barcodes, mockups and color palettes.",
     "color": "violet"
   }
 ];

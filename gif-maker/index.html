@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GIF Maker – Make a GIF from Photos or a Video, Free | Work With Tools</title>
+<meta name="description" content="Make an animated GIF from your photos or from a part of a video. Choose the speed, size and shape. Free, with no watermark, and your files stay in your browser.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="GIF Maker – Make a GIF from Photos or a Video, Free">
+<meta property="og:description" content="Make an animated GIF from your photos or from a part of a video. Choose the speed, size and shape. Free, with no watermark, and your files stay in your browser.">
+<meta property="og:url" content="https://workwithtool.com/gif-maker/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://workwithtool.com/gif-maker/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"GIF Maker","url":"https://workwithtool.com/gif-maker/","applicationCategory":"MultimediaApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Make an animated GIF from your photos or from a part of a video. Choose the speed, size and shape. Free, with no watermark, and your files stay in your browser."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I make a GIF from photos?","acceptedAnswer":{"@type":"Answer","text":"Add two or more photos, put them in order with the arrows and choose how long each one shows. Then press Make GIF and download it."}},{"@type":"Question","name":"How do I turn a video into a GIF?","acceptedAnswer":{"@type":"Answer","text":"Add the video, set where the GIF starts and ends, and press Make GIF. The part can be up to 30 seconds long. A GIF has no sound."}},{"@type":"Question","name":"Which video files work?","acceptedAnswer":{"@type":"Answer","text":"MP4 and WebM work in most browsers. MOV files from a phone work only if your browser can play them. If a video does not open, save it as MP4 first."}},{"@type":"Question","name":"Why is my GIF file so large?","acceptedAnswer":{"@type":"Answer","text":"The GIF format is old and does not compress well. Use a shorter part, fewer pictures per second or a smaller size."}},{"@type":"Question","name":"Why do the colors look a little different?","acceptedAnswer":{"@type":"Answer","text":"A GIF can show only 256 colors in each picture. Photos with soft skies or shadows can show light stripes."}},{"@type":"Question","name":"Is there a watermark, and are my files uploaded?","acceptedAnswer":{"@type":"Answer","text":"There is no watermark. The GIF is made on your own device, and your photos and videos are not uploaded."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<style>
+.gm-view{display:grid;justify-items:center;gap:10px}
+.gm-view :is(canvas,video,img){display:block;max-width:100%;max-height:440px;border-radius:8px;background:#0c1a3a}
+.gm-view p{margin:0;color:#506080;font-size:.92rem;text-align:center}
+.gm-ord{display:flex;flex:none}
+.gm-ord button{width:34px;height:36px;border:0;border-radius:9px;background:none;color:#506080;font-size:1rem;cursor:pointer}
+.gm-ord button:hover:not(:disabled){background:#eef3ff;color:#1f4bd8}
+.gm-ord button:disabled{opacity:.3}
+.gm-list{max-height:440px;overflow:auto}
+</style>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>GIF Maker</h1>
+  <p>Make a moving GIF from photos or from a part of a video.</p>
+</header>
+
+<main class="pk">
+  <label id="drop" class="tp-drop tp-shrink" for="file" tabindex="0"><i class="tp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5"/><path d="M12 20v-8M8.8 14.8 12 11.6l3.2 3.2"/></svg></i>
+    <p class="tp-t">Drop photos or one video here, or click to choose</p>
+    <p class="tp-hint">JPG, PNG, WebP · MP4, WebM, MOV</p>
+  </label>
+  <input type="file" id="file" accept="image/*,video/*" multiple hidden>
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div id="work" class="pk-work" hidden>
+    <div>
+      <div class="pk-card gm-view"><canvas id="view" role="img" aria-label="Preview of the GIF" hidden></canvas><video id="vid" muted playsinline preload="auto" aria-label="Preview of the video" hidden></video><img id="out" alt="Your finished GIF" hidden><p id="cap" aria-live="polite"></p></div>
+      <ul id="list" class="pk-list tp-list gm-list"></ul>
+    </div>
+    <div class="pk-side">
+      <div class="pk-card" id="set">
+        <div data-for="photo" class="pk-f"><div class="pk-row sp"><label for="each">Show each photo for</label><output class="pk-val" id="eachV" for="each"></output></div><input type="range" id="each" min="0.1" max="3" step="0.1" value="0.5"></div>
+        <label data-for="photo" class="pk-check"><input type="checkbox" id="fade"><span>Fade from photo to photo</span></label>
+        <div data-for="photo" class="pk-f"><label for="shape">Shape</label><select id="shape"><option value="first">Same as the first photo</option><option value="1">Square 1:1</option><option value="1.3333">Wide 4:3</option><option value="1.7778">Wide 16:9</option><option value="0.8">Tall 4:5</option><option value="0.5625">Tall 9:16</option></select></div>
+        <div data-for="photo" class="pk-f"><span class="pk-lbl">If a photo has another shape</span><div class="pk-seg" id="fit" role="group" aria-label="If a photo has another shape"><button data-v="fill" class="on">Fill (cut edges)</button><button data-v="fit">Fit (add space)</button></div></div>
+        <div data-for="photo" class="pk-f" id="bgBox" hidden><label for="bg">Space color</label><input type="color" id="bg" value="#ffffff"></div>
+        <div data-for="video" class="pk-two"><div class="pk-f"><label for="from">Start (sec)</label><input type="number" id="from" min="0" step="0.1" value="0" inputmode="decimal"></div><div class="pk-f"><label for="to">End (sec)</label><input type="number" id="to" min="0" step="0.1" value="5" inputmode="decimal"></div></div>
+        <div data-for="video" class="pk-row"><button type="button" class="pk-btn sm" id="setFrom">Start here</button><button type="button" class="pk-btn sm" id="setTo">End here</button><button type="button" class="pk-btn sm" id="play">Pause</button></div>
+        <div data-for="video" class="pk-f"><span class="pk-lbl">Pictures per second</span><div class="pk-seg" id="fps" role="group" aria-label="Pictures per second"><button data-v="5">5</button><button data-v="10" class="on">10</button><button data-v="15">15</button><button data-v="20">20</button></div></div>
+        <div data-for="video" class="pk-f"><span class="pk-lbl">Speed</span><div class="pk-seg" id="speed" role="group" aria-label="Speed"><button data-v="0.5">0.5×</button><button data-v="1" class="on">1×</button><button data-v="1.5">1.5×</button><button data-v="2">2×</button></div></div>
+        <div class="pk-f"><label for="width">Longest side</label><select id="width"><option value="240">240 px (smallest file)</option><option value="320">320 px</option><option value="480" selected>480 px</option><option value="640">640 px</option><option value="800">800 px (largest file)</option></select></div>
+        <div class="pk-f"><label for="dir">Play</label><select id="dir"><option value="f">Forward</option><option value="b">Backward</option><option value="fb">Forward, then backward</option></select></div>
+        <label class="pk-check"><input type="checkbox" id="loop" checked><span>Repeat forever</span></label>
+      </div>
+      <div class="pk-card">
+        <button type="button" class="pk-main" id="run">Make GIF</button>
+        <div id="prog" hidden><div class="pk-bar"><i id="bar"></i></div></div>
+        <button type="button" class="pk-btn" id="again" hidden>Change settings</button>
+        <button type="button" class="pk-btn" id="clear">Start over</button>
+        <p class="pk-note" id="info"></p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>How do I make a GIF from photos?</summary><p>Add two or more photos, put them in order with the arrows and choose how long each one shows. Then press Make GIF and download it.</p></details>
+  <details><summary>How do I turn a video into a GIF?</summary><p>Add the video, set where the GIF starts and ends, and press Make GIF. The part can be up to 30 seconds long. A GIF has no sound.</p></details>
+  <details><summary>Which video files work?</summary><p>MP4 and WebM work in most browsers. MOV files from a phone work only if your browser can play them. If a video does not open, save it as MP4 first.</p></details>
+  <details><summary>Why is my GIF file so large?</summary><p>The GIF format is old and does not compress well. Use a shorter part, fewer pictures per second or a smaller size.</p></details>
+  <details><summary>Why do the colors look a little different?</summary><p>A GIF can show only 256 colors in each picture. Photos with soft skies or shadows can show light stripes.</p></details>
+  <details><summary>Is there a watermark, and are my files uploaded?</summary><p>There is no watermark. The GIF is made on your own device, and your photos and videos are not uploaded.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="script.js?v=1"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

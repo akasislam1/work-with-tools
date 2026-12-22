@@ -15,6 +15,9 @@
 <url><loc>https://workwithtool.com/heic-to-jpg/</loc><priority>0.8</priority></url>
 <url><loc>https://workwithtool.com/photo-collage/</loc><priority>0.8</priority></url>
 <url><loc>https://workwithtool.com/blur-photo/</loc><priority>0.8</priority></url>
+<url><loc>https://workwithtool.com/rotate-image/</loc><priority>0.8</priority></url>
+<url><loc>https://workwithtool.com/photo-filters/</loc><priority>0.8</priority></url>
+<url><loc>https://workwithtool.com/remove-exif/</loc><priority>0.8</priority></url>
 <url><loc>https://workwithtool.com/jpg-to-pdf/</loc><priority>0.8</priority></url>
 <url><loc>https://workwithtool.com/merge-pdf/</loc><priority>0.8</priority></url>
 <url><loc>https://workwithtool.com/compress-pdf/</loc><priority>0.8</priority></url>
@@ -40,6 +43,7 @@
 <url><loc>https://workwithtool.com/og-image-generator/</loc><priority>0.8</priority></url>
 <url><loc>https://workwithtool.com/utm-builder/</loc><priority>0.8</priority></url>
 <url><loc>https://workwithtool.com/qr-code-generator/</loc><priority>0.8</priority></url>
+<url><loc>https://workwithtool.com/favicon-generator/</loc><priority>0.8</priority></url>
 <url><loc>https://workwithtool.com/mockup-maker/</loc><priority>0.8</priority></url>
 <url><loc>https://workwithtool.com/color-palette-extractor/</loc><priority>0.8</priority></url>
 <url><loc>https://workwithtool.com/premium/</loc><priority>0.5</priority></url>

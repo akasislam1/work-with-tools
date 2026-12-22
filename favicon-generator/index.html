@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Favicon Generator – Make a Website Icon From an Image or Letters | Work With Tools</title>
+<meta name="description" content="Make a favicon for your website from a logo, letters or an emoji. Get favicon.ico, PNG icons for phones, a web manifest and the HTML code in one ZIP. Free.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="Favicon Generator – Make a Website Icon From an Image or Letters">
+<meta property="og:description" content="Make a favicon for your website from a logo, letters or an emoji. Get favicon.ico, PNG icons for phones, a web manifest and the HTML code in one ZIP. Free.">
+<meta property="og:url" content="https://workwithtool.com/favicon-generator/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://workwithtool.com/favicon-generator/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Favicon Generator","url":"https://workwithtool.com/favicon-generator/","applicationCategory":"DeveloperApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Make a favicon for your website from a logo, letters or an emoji. Get favicon.ico, PNG icons for phones, a web manifest and the HTML code in one ZIP. Free."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a favicon?","acceptedAnswer":{"@type":"Answer","text":"It is the small picture in the browser tab, in bookmarks and next to your site in Google results."}},{"@type":"Question","name":"Which sizes do I need?","acceptedAnswer":{"@type":"Answer","text":"The ZIP has all of them: favicon.ico with 16, 32 and 48 pixels, PNG files in 16, 32, 48, 192 and 512 pixels, and a 180 pixel icon for iPhone home screens."}},{"@type":"Question","name":"How do I add the favicon to my website?","acceptedAnswer":{"@type":"Answer","text":"Upload the files from the ZIP to the main folder of your site, then paste the code into the head part of every page. In WordPress you can instead upload the 512 pixel PNG under Settings, General, Site Icon."}},{"@type":"Question","name":"Why do I still see the old icon?","acceptedAnswer":{"@type":"Answer","text":"Browsers keep favicons for a long time. Open the site in a private window or clear the browser cache. Google can take days or weeks to show a new one."}},{"@type":"Question","name":"My logo is hard to read when it is small. What can I do?","acceptedAnswer":{"@type":"Answer","text":"Use only the symbol or the first letter of your logo. Long words cannot be read at 16 pixels. You can also set Space around to 0."}},{"@type":"Question","name":"Can I use an SVG logo?","acceptedAnswer":{"@type":"Answer","text":"Yes. If you add an SVG and do not change its shape, space or background, the SVG file is also put in the ZIP, because modern browsers can use it at any size."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<style>
+.fv-mode{max-width:420px;margin:0 auto 18px}
+.fv-tab{display:flex;align-items:center;gap:9px;max-width:270px;padding:9px 12px;border-radius:10px 10px 0 0;background:#fff;font-size:.86rem}
+.fv-tab span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fv-tab canvas{flex:none;width:16px;height:16px}
+.fv-bars{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fv-bars>div{padding:9px 9px 0;border-radius:12px 12px 0 0;background:#dbe3f3}
+.fv-bars>.dark{background:#17181c}.fv-bars>.dark .fv-tab{background:#35363a;color:#e8eaed}
+.fv-sizes{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end;margin-top:18px}
+.fv-sizes figure{display:grid;justify-items:center;gap:6px;margin:0;color:#506080;font-size:.8rem}
+.fv-sizes canvas{background:repeating-conic-gradient(#e6ecf8 0 25%,#fff 0 50%) 0 0/12px 12px}
+.fv-code{margin:10px 0;padding:12px;overflow-x:auto;border-radius:12px;background:#0c1a3a;color:#dbe5ff;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre}
+.fv-gap{margin-top:16px}
+@media (max-width:560px){.fv-bars{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>Favicon Generator</h1>
+  <p>Make a website icon from a logo, letters or an emoji, with all sizes and the code.</p>
+</header>
+
+<main class="pk">
+  <div class="pk-seg fv-mode" id="mode" role="group" aria-label="Make the icon from"><button data-v="image" class="on">From an image</button><button data-v="text">From letters or emoji</button></div>
+  <label id="drop" class="tp-drop tp-shrink" for="file" tabindex="0"><i class="tp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5"/><path d="M12 20v-8M8.8 14.8 12 11.6l3.2 3.2"/></svg></i>
+    <p class="tp-t">Drop your logo here, or click to choose</p>
+    <p class="tp-hint">PNG, JPG, WebP, SVG · square works best</p>
+  </label>
+  <input type="file" id="file" accept="image/png,image/jpeg,image/webp,image/svg+xml,.svg" hidden>
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div id="work" class="pk-work" hidden>
+    <div>
+      <div class="pk-card">
+        <h2>How it looks</h2>
+        <div class="fv-bars" style="margin-top:12px"><div><div class="fv-tab"><canvas id="tab1" width="32" height="32"></canvas><span class="fv-name"></span></div></div><div class="dark"><div class="fv-tab"><canvas id="tab2" width="32" height="32"></canvas><span class="fv-name"></span></div></div></div>
+        <div class="fv-sizes" id="sizes"></div>
+      </div>
+      <div class="pk-card fv-gap">
+        <h2>Code for your website</h2>
+        <pre class="fv-code" id="code" tabindex="0"></pre>
+        <div class="pk-row"><button type="button" class="pk-btn sm" id="copy">Copy code</button><span class="pk-note">Put it between &lt;head&gt; and &lt;/head&gt;, and the files in the main folder of your site.</span></div>
+      </div>
+    </div>
+    <div class="pk-side">
+      <div class="pk-card">
+        <div id="textBox" class="pk-f" hidden>
+          <label for="txt">Letters or emoji</label><input type="text" id="txt" maxlength="12" value="W" autocomplete="off">
+          <div class="pk-two"><div class="pk-f"><label for="font">Font</label><select id="font"><option value="800 100px 'Bricolage Grotesque', system-ui, sans-serif">Bold</option><option value="600 100px 'Instrument Sans', system-ui, sans-serif">Clean</option><option value="700 100px Georgia, 'Times New Roman', serif">Serif</option><option value="700 100px ui-monospace, Menlo, Consolas, monospace">Code</option></select></div><div class="pk-f"><label for="ink">Letter color</label><input type="color" id="ink" value="#ffffff"></div></div>
+        </div>
+        <div class="pk-f"><span class="pk-lbl">Shape</span><div class="pk-seg" id="shape" role="group" aria-label="Shape"><button data-v="square" class="on">Square</button><button data-v="round">Rounded</button><button data-v="circle">Circle</button></div></div>
+        <div class="pk-f"><div class="pk-row sp"><label for="pad" id="padLbl">Space around</label><output class="pk-val" id="padOut"></output></div><input type="range" id="pad" min="0" max="40" value="0"></div>
+        <label class="pk-check"><input type="checkbox" id="bgOn"><span>Add a background color</span></label>
+        <input type="color" id="bg" value="#1f4bd8" aria-label="Background color" hidden>
+      </div>
+      <div class="pk-card">
+        <div class="pk-f"><label for="site">Name of your website</label><input type="text" id="site" maxlength="60" placeholder="My website" autocomplete="off"></div>
+        <button type="button" class="pk-main" id="run">Download all icons (ZIP)</button>
+        <button type="button" class="pk-btn" id="ico">Only favicon.ico</button>
+        <p class="pk-note" id="note"></p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>What is a favicon?</summary><p>It is the small picture in the browser tab, in bookmarks and next to your site in Google results.</p></details>
+  <details><summary>Which sizes do I need?</summary><p>The ZIP has all of them: favicon.ico with 16, 32 and 48 pixels, PNG files in 16, 32, 48, 192 and 512 pixels, and a 180 pixel icon for iPhone home screens.</p></details>
+  <details><summary>How do I add the favicon to my website?</summary><p>Upload the files from the ZIP to the main folder of your site, then paste the code into the head part of every page. In WordPress you can instead upload the 512 pixel PNG under Settings, General, Site Icon.</p></details>
+  <details><summary>Why do I still see the old icon?</summary><p>Browsers keep favicons for a long time. Open the site in a private window or clear the browser cache. Google can take days or weeks to show a new one.</p></details>
+  <details><summary>My logo is hard to read when it is small. What can I do?</summary><p>Use only the symbol or the first letter of your logo. Long words cannot be read at 16 pixels. You can also set Space around to 0.</p></details>
+  <details><summary>Can I use an SVG logo?</summary><p>Yes. If you add an SVG and do not change its shape, space or background, the SVG file is also put in the ZIP, because modern browsers can use it at any size.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

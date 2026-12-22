@@ -6,7 +6,7 @@ Free image, PDF and document tools that run entirely in the browser (no uploads,
 
 This is the complete, merged project — ready to push to GitHub and deploy on Vercel as-is.
 
-- 41 live tools (each its own top-level folder, e.g. `/crop-photo/`, `/sign-pdf/`)
+- 45 live tools (each its own top-level folder, e.g. `/crop-photo/`, `/sign-pdf/`)
 - `index.html` — homepage (search + category filter + tool grid), driven by `assets/tools.js`
 - `assets/` — shared CSS/JS, the site's logo/icons, and per-tool CSS
 - `api/` — Vercel serverless functions (accounts, premium/usage limits, admin, OG-image fetch helper)
@@ -34,5 +34,5 @@ This is the complete, merged project — ready to push to GitHub and deploy on V
 
 ## Known gaps / next steps
 
-- The six newest tools (resize-photo, passport-photo, heic-to-jpg, photo-collage, blur-photo, protect-pdf) share `assets/photo-kit.js` and `assets/css/photo-tools.css`.
+- The newest tools (resize-photo, passport-photo, heic-to-jpg, photo-collage, blur-photo, protect-pdf, rotate-image, photo-filters, remove-exif, favicon-generator) share `assets/photo-kit.js` and `assets/css/photo-tools.css`.
 - The original 17 tools got an automated audit (broken links, duplicate IDs, orphaned script references, JS syntax) with one real bug found and fixed (see above); a full manual click-through in a browser before/after going live is still worth doing.

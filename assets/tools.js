@@ -171,6 +171,33 @@ window.TOOLS = [
     "icon": "<path d=\"M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3\"/><path d=\"M8 9h.01M12 9h.01M16 9h.01M8 12h.01M12 12h.01M16 12h.01M8 15h.01M12 15h.01M16 15h.01\"/>"
   },
   {
+    "slug": "rotate-image",
+    "cat": "image",
+    "name": "Rotate & Flip Photos",
+    "status": "live",
+    "desc": "Turn, mirror or straighten one photo or many at once.",
+    "kw": "rotate flip mirror turn straighten image photo upside down selfie",
+    "icon": "<path d=\"M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5\"/><rect x=\"8.5\" y=\"9\" width=\"7\" height=\"6\" rx=\"1\"/>"
+  },
+  {
+    "slug": "photo-filters",
+    "cat": "image",
+    "name": "Photo Filters",
+    "status": "live",
+    "desc": "Add a filter or change the brightness, contrast, color and sharpness.",
+    "kw": "filter effect brightness contrast saturation warmth sharpen black white vintage sepia enhance",
+    "icon": "<circle cx=\"9\" cy=\"9\" r=\"6\"/><circle cx=\"15\" cy=\"15\" r=\"6\"/>"
+  },
+  {
+    "slug": "remove-exif",
+    "cat": "image",
+    "name": "View & Remove EXIF Data",
+    "status": "live",
+    "desc": "See the hidden location, date and camera details in a photo and delete them.",
+    "kw": "exif metadata gps location viewer remover privacy camera date hidden data",
+    "icon": "<path d=\"M12 21s-7-6-7-11.5a7 7 0 0 1 11.5-5.4M19 9.5C19 15 12 21 12 21\"/><circle cx=\"12\" cy=\"9.5\" r=\"2\"/><path d=\"M17 3l4 4M21 3l-4 4\"/>"
+  },
+  {
     "slug": "jpg-to-pdf",
     "cat": "pdf",
     "name": "JPG to PDF",
@@ -394,6 +421,15 @@ window.TOOLS = [
     "desc": "Create a QR code with your own logo and colors, as PNG, SVG or PDF.",
     "kw": "qr code generator logo colors svg pdf",
     "icon": "<rect x=\"3\" y=\"3\" width=\"7\" height=\"7\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\"/><path d=\"M14 14h3v3h-3zM20 14v3M14 20h3M20 20v.01\"/>"
+  },
+  {
+    "slug": "favicon-generator",
+    "cat": "design-generators",
+    "name": "Favicon Generator",
+    "status": "live",
+    "desc": "Make a website icon from a logo, letters or an emoji, with all sizes and the code.",
+    "kw": "favicon ico icon website logo apple touch icon manifest png svg emoji",
+    "icon": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M3 9h18M6 6.5h.01M9 6.5h.01\"/><path d=\"m12 11.5 1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z\"/>"
   },
   {
     "slug": "mockup-maker",

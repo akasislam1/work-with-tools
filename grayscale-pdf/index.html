@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grayscale PDF – Turn a Color PDF into Black and White, Free | Work With Tools</title>
+<meta name="description" content="Turn a color PDF into gray, so it prints in black and white. Keep the text sharp or make true gray pictures. Free, in your browser, with no upload.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="Grayscale PDF – Turn a Color PDF into Black and White, Free">
+<meta property="og:description" content="Turn a color PDF into gray, so it prints in black and white. Keep the text sharp or make true gray pictures. Free, in your browser, with no upload.">
+<meta property="og:url" content="https://workwithtool.com/grayscale-pdf/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://workwithtool.com/grayscale-pdf/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Grayscale PDF","url":"https://workwithtool.com/grayscale-pdf/","applicationCategory":"BusinessApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Turn a color PDF into gray, so it prints in black and white. Keep the text sharp or make true gray pictures. Free, in your browser, with no upload."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I make a PDF black and white?","acceptedAnswer":{"@type":"Answer","text":"Add the PDF, look at the first page before and after, and press Download gray PDF."}},{"@type":"Question","name":"Which way should I choose?","acceptedAnswer":{"@type":"Answer","text":"Keep real text is best for most uses: text stays sharp and can be copied. Choose Gray pictures if a print shop still finds color in the file, or if you want darker text."}},{"@type":"Question","name":"Why does a print shop still see color?","acceptedAnswer":{"@type":"Answer","text":"Keep real text puts a gray layer over each page and leaves the colors in the file below it. Gray pictures leaves no color at all."}},{"@type":"Question","name":"What happens to forms and comments?","acceptedAnswer":{"@type":"Answer","text":"A page with form fields or comments becomes a gray picture, so nothing stays in color. You can no longer fill in the fields."}},{"@type":"Question","name":"Will the file get smaller?","acceptedAnswer":{"@type":"Answer","text":"Usually not. Use Compress PDF to make it smaller."}},{"@type":"Question","name":"Are my files uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. The work is done in your browser, and the PDFs stay on your device."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<style>
+.gs-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gs-two figure{margin:0;min-width:0}
+.gs-two figcaption{margin-bottom:6px;color:#506080;font-size:.88rem;font-weight:600}
+.gs-two canvas{display:block;width:100%;height:auto;border:1px solid #d9e2f5;border-radius:8px;background:#fff}
+</style>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>Grayscale PDF</h1>
+  <p>Turn a color PDF into gray, ready for black and white printing.</p>
+</header>
+
+<main class="pk">
+  <label id="drop" class="tp-drop tp-shrink" for="file" tabindex="0"><i class="tp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5"/><path d="M12 20v-8M8.8 14.8 12 11.6l3.2 3.2"/></svg></i>
+    <p class="tp-t">Drop PDF files here, or click to choose</p>
+    <p class="tp-hint">PDF · many at once</p>
+  </label>
+  <input type="file" id="file" accept="application/pdf,.pdf" multiple hidden>
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div id="work" class="pk-work" hidden>
+    <div>
+      <div class="pk-card gs-two"><figure><figcaption>Before</figcaption><canvas id="v1" role="img" aria-label="First page in color"></canvas></figure><figure><figcaption>After</figcaption><canvas id="v2" role="img" aria-label="First page in gray"></canvas></figure></div>
+      <ul id="list" class="pk-list tp-list"></ul>
+    </div>
+    <div class="pk-side">
+      <div class="pk-card">
+        <div class="pk-f"><span class="pk-lbl">How to do it</span><div class="pk-seg" id="mode" role="group" aria-label="How to do it"><button data-v="keep" class="on">Keep real text</button><button data-v="pic">Gray pictures</button></div><small id="hint"></small></div>
+        <div class="pk-f" data-on="pic"><label for="dpi">Quality</label><select id="dpi"><option value="110">Small file</option><option value="170" selected>Good for print</option><option value="260">Best, large file</option></select></div>
+        <div class="pk-f" data-on="pic"><div class="pk-row sp"><label for="dark">Darker text</label><output class="pk-val" id="darkV" for="dark"></output></div><input type="range" id="dark" min="0" max="100" step="5" value="0"></div>
+      </div>
+      <div class="pk-card">
+        <button type="button" class="pk-main" id="run">Download gray PDF</button>
+        <div id="prog" hidden><div class="pk-bar"><i id="bar"></i></div></div>
+        <button type="button" class="pk-btn" id="clear">Remove all</button>
+        <p class="pk-note">Your files stay on this device.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>How do I make a PDF black and white?</summary><p>Add the PDF, look at the first page before and after, and press Download gray PDF.</p></details>
+  <details><summary>Which way should I choose?</summary><p>Keep real text is best for most uses: text stays sharp and can be copied. Choose Gray pictures if a print shop still finds color in the file, or if you want darker text.</p></details>
+  <details><summary>Why does a print shop still see color?</summary><p>Keep real text puts a gray layer over each page and leaves the colors in the file below it. Gray pictures leaves no color at all.</p></details>
+  <details><summary>What happens to forms and comments?</summary><p>A page with form fields or comments becomes a gray picture, so nothing stays in color. You can no longer fill in the fields.</p></details>
+  <details><summary>Will the file get smaller?</summary><p>Usually not. Use <a href="/compress-pdf/">Compress PDF</a> to make it smaller.</p></details>
+  <details><summary>Are my files uploaded?</summary><p>No. The work is done in your browser, and the PDFs stay on your device.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="../assets/pdf-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

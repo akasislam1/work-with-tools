@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>N-up PDF – Put 2, 4, 6 or More Pages on One Sheet | Work With Tools</title>
+<meta name="description" content="Put several PDF pages on one sheet to save paper. Choose 2 to 16 pages per sheet, paper size, order, space and borders. Free, in your browser.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="N-up PDF – Put 2, 4, 6 or More Pages on One Sheet">
+<meta property="og:description" content="Put several PDF pages on one sheet to save paper. Choose 2 to 16 pages per sheet, paper size, order, space and borders. Free, in your browser.">
+<meta property="og:url" content="https://workwithtool.com/n-up-pdf/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://workwithtool.com/n-up-pdf/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"N-up PDF (Pages per Sheet)","url":"https://workwithtool.com/n-up-pdf/","applicationCategory":"BusinessApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Put several PDF pages on one sheet to save paper. Choose 2 to 16 pages per sheet, paper size, order, space and borders. Free, in your browser."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I print 2 pages on one sheet?","acceptedAnswer":{"@type":"Answer","text":"Add the PDF, choose 2 and press Download PDF. Then print the new file in the normal way."}},{"@type":"Question","name":"How can I print many copies of a card or label on one sheet?","acceptedAnswer":{"@type":"Answer","text":"Turn on Fill each sheet with copies of one page and choose how many. Each page of your PDF then gets its own sheet."}},{"@type":"Question","name":"Does the text stay sharp?","acceptedAnswer":{"@type":"Answer","text":"Yes. The pages are made smaller without turning them into pictures, so text and lines stay sharp and can be copied."}},{"@type":"Question","name":"Do links and form fields still work?","acceptedAnswer":{"@type":"Answer","text":"No. What you typed in a form stays visible, but fields, links and comments do not work in the new file."}},{"@type":"Question","name":"Can I choose the order?","acceptedAnswer":{"@type":"Answer","text":"Yes. Pages can go across first or down first. Right to left is for books that open from the right."}},{"@type":"Question","name":"Is my PDF uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. The new PDF is made in your browser."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<style>
+.nu-pages{display:grid;justify-items:center;gap:14px;max-height:760px;padding:14px;overflow:auto;border-radius:12px;background:#eef3ff}
+.nu-pages canvas{display:block;max-width:100%;height:auto;background:#fff;box-shadow:0 1px 6px rgba(12,26,58,.18)}
+</style>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>N-up PDF</h1>
+  <p>Put several PDF pages on one sheet and save paper.</p>
+</header>
+
+<main class="pk">
+  <label id="drop" class="tp-drop tp-shrink" for="file" tabindex="0"><i class="tp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5"/><path d="M12 20v-8M8.8 14.8 12 11.6l3.2 3.2"/></svg></i>
+    <p class="tp-t">Drop a PDF here, or click to choose</p>
+    <p class="tp-hint">PDF</p>
+  </label>
+  <input type="file" id="file" accept="application/pdf,.pdf" hidden>
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div id="work" class="pk-work" hidden>
+    <div class="pk-card"><div class="nu-pages" id="pages"></div><p class="pk-note" id="cap" style="margin-top:8px;text-align:center" aria-live="polite"></p></div>
+    <div class="pk-side">
+      <div class="pk-card">
+        <div class="pk-f"><span class="pk-lbl">Pages on one sheet</span><div class="pk-seg" id="num" role="group" aria-label="Pages on one sheet"><button data-v="2" class="on">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="6">6</button><button data-v="8">8</button><button data-v="9">9</button><button data-v="16">16</button></div></div>
+        <div class="pk-two"><div class="pk-f"><label for="paper">Paper</label><select id="paper"><option value="595.28,841.89">A4</option><option value="841.89,1190.55">A3</option><option value="612,792">Letter</option><option value="612,1008">Legal</option></select></div><div class="pk-f"><label for="turn">Direction</label><select id="turn"><option value="auto">Best fit</option><option value="p">Upright</option><option value="l">Sideways</option></select></div></div>
+        <div class="pk-f"><label for="order">Order</label><select id="order"><option value="row">Left to right, then down</option><option value="col">Top to bottom, then right</option><option value="rtl">Right to left, then down</option></select></div>
+        <div class="pk-two"><div class="pk-f"><label for="gap">Space between</label><select id="gap"><option value="0">None</option><option value="8" selected>Small</option><option value="20">Large</option></select></div><div class="pk-f"><label for="edge">Paper margin</label><select id="edge"><option value="0">None</option><option value="18" selected>Small</option><option value="40">Large</option></select></div></div>
+        <label class="pk-check"><input type="checkbox" id="line" checked><span>Line around each page</span></label>
+        <label class="pk-check"><input type="checkbox" id="same"><span>Fill each sheet with copies of one page</span></label>
+        <div class="pk-f"><label for="range">Pages to use</label><input type="text" id="range" placeholder="All pages, or 1-3, 5" autocomplete="off"></div>
+      </div>
+      <div class="pk-card">
+        <button type="button" class="pk-main" id="run" disabled>Download PDF</button>
+        <button type="button" class="pk-btn" id="clear">Start over</button>
+        <p class="pk-note">Your file stays on this device.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>How do I print 2 pages on one sheet?</summary><p>Add the PDF, choose 2 and press Download PDF. Then print the new file in the normal way.</p></details>
+  <details><summary>How can I print many copies of a card or label on one sheet?</summary><p>Turn on Fill each sheet with copies of one page and choose how many. Each page of your PDF then gets its own sheet.</p></details>
+  <details><summary>Does the text stay sharp?</summary><p>Yes. The pages are made smaller without turning them into pictures, so text and lines stay sharp and can be copied.</p></details>
+  <details><summary>Do links and form fields still work?</summary><p>No. What you typed in a form stays visible, but fields, links and comments do not work in the new file.</p></details>
+  <details><summary>Can I choose the order?</summary><p>Yes. Pages can go across first or down first. Right to left is for books that open from the right.</p></details>
+  <details><summary>Is my PDF uploaded?</summary><p>No. The new PDF is made in your browser.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="../assets/pdf-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

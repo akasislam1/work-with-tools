@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Background Generator: Gradients, Stripes and Seamless Patterns | Work With Tools</title>
+<meta name="description" content="Make gradient, stripe, pattern and solid colour backgrounds. Download them as JPG, PNG, SVG or EPS, one at a time or up to 100 at once.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="Background Generator: Gradients, Stripes and Seamless Patterns | Work With Tools">
+<meta property="og:description" content="Make gradient, stripe, pattern and solid colour backgrounds. Download them as JPG, PNG, SVG or EPS, one at a time or up to 100 at once.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://workwithtool.com/background-generator/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://workwithtool.com/background-generator/">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "WebApplication", "name": "Background Generator", "url": "https://workwithtool.com/background-generator/", "applicationCategory": "MultimediaApplication", "operatingSystem": "Any", "description": "Make gradient, stripe, pattern and solid colour backgrounds. Download them as JPG, PNG, SVG or EPS, one at a time or up to 100 at once.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I sell these backgrounds?", "acceptedAnswer": {"@type": "Answer", "text": "You can use them in your own work and upload them to stock sites. Simple backgrounds are common there, so change the colours and shapes to make yours different, and check each site's rules first."}}, {"@type": "Question", "name": "Which file type should I choose?", "acceptedAnswer": {"@type": "Answer", "text": "JPG works everywhere. Choose EPS or SVG for a vector you can edit in Illustrator. Soft gradients are not available as EPS."}}, {"@type": "Question", "name": "Are the patterns seamless?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Patterns and stripes repeat without a visible edge, so you can place copies side by side."}}, {"@type": "Question", "name": "Are my designs sent anywhere?", "acceptedAnswer": {"@type": "Answer", "text": "No. They are made inside your browser."}}]}]</script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/stock-ai.css?v=2">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="wt-home">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+
+<main class="sm bg" id="bg">
+  <h1>Background Generator</h1>
+  <p class="sm-sub">Pick a style, press Random until you like it, then download.</p>
+  <div class="sm-seg bg-types" role="group" aria-label="Kind of background"><button type="button" data-type="gradient">Gradient</button><button type="button" data-type="stripes">Stripes</button><button type="button" data-type="pattern">Pattern</button><button type="button" data-type="solid">Solid</button></div>
+
+  <div class="bg-grid">
+    <div class="bg-stage"><canvas id="bg-view" role="img" aria-label="Preview of your background"></canvas></div>
+    <div class="bg-side">
+      <button type="button" class="sm-go bg-random" id="bg-random">Random</button>
+      <div class="sm-o"><span>Colours</span><div class="bg-colors" id="bg-colors"></div></div>
+      <label class="sm-o" data-for="gradient"><span>Style</span><select id="bg-style"><option value="linear">Straight</option><option value="radial">Round</option><option value="soft">Soft</option></select></label>
+      <label class="sm-o" data-for="gradient" id="bg-anglebox"><span>Direction <output for="bg-angle"></output></span><input type="range" id="bg-angle" min="0" max="360" step="15" value="135" data-unit="°"></label>
+      <label class="sm-o" data-for="pattern"><span>Shape</span><select id="bg-pattern"></select></label>
+      <label class="sm-o" data-for="stripes"><span>Direction</span><select id="bg-direction"><option value="v">Up and down</option><option value="h">Side to side</option><option value="d2">Slanted /</option><option value="d1">Slanted \</option></select></label>
+      <label class="sm-o" data-for="stripes pattern"><span>How many <output for="bg-count"></output></span><input type="range" id="bg-count" min="2" max="30" step="1" value="8" data-unit=""></label>
+      <label class="sm-o" data-for="pattern" id="bg-fillbox"><span>Shape size <output for="bg-fill"></output></span><input type="range" id="bg-fill" min="20" max="100" step="5" value="75" data-unit="%"></label>
+      <label class="sm-check" data-for="stripes"><input type="checkbox" id="bg-uneven"> <span>Different widths</span></label>
+    </div>
+  </div>
+
+  <div class="bg-out">
+    <label class="sm-o"><span>Size</span><select id="bg-size"><option value="4000x4000">Square 4000 × 4000</option><option value="6000x4000">Landscape 6000 × 4000</option><option value="4000x6000">Portrait 4000 × 6000</option><option value="3840x2160">Wide 3840 × 2160</option><option value="1080x1920">Phone 1080 × 1920</option><option value="custom">My own size</option></select></label>
+    <label class="sm-o"><span>File type</span><select id="bg-format"><option value="jpg">JPG</option><option value="png">PNG</option><option value="svg">SVG (vector)</option><option value="eps">EPS (vector)</option></select></label>
+    <label class="sm-o"><span>Number of designs</span><select id="bg-many"><option value="1">1</option><option value="10">10</option><option value="25">25</option><option value="50">50</option><option value="100">100</option></select></label>
+    <button type="button" class="sm-btn main" id="bg-save">Download</button>
+    <div class="bg-custom" id="bg-custom" hidden><label class="sm-o"><span>Width</span><input type="number" id="bg-w" min="100" max="8000" value="4000"></label><label class="sm-o"><span>Height</span><input type="number" id="bg-h" min="100" max="8000" value="4000"></label></div>
+  </div>
+  <p class="bg-hint" id="bg-manynote" hidden>You get this design plus new random ones of the same kind, in one ZIP file.</p>
+  <p class="sm-note" id="bg-note" role="status" hidden></p>
+  <p class="bg-hint">Selling on stock sites? <a href="/stock-metadata-generator/">Write titles and keywords</a> for your backgrounds next.</p>
+</main>
+
+<section class="sm-guide">
+  <h2>Questions</h2>
+<details><summary>Can I sell these backgrounds?</summary><p>You can use them in your own work and upload them to stock sites. Simple backgrounds are common there, so change the colours and shapes to make yours different, and check each site's rules first.</p></details>
+<details><summary>Which file type should I choose?</summary><p>JPG works everywhere. Choose EPS or SVG for a vector you can edit in Illustrator. Soft gradients are not available as EPS.</p></details>
+<details><summary>Are the patterns seamless?</summary><p>Yes. Patterns and stripes repeat without a visible edge, so you can place copies side by side.</p></details>
+<details><summary>Are my designs sent anywhere?</summary><p>No. They are made inside your browser.</p></details>
+</section>
+
+<script src="/assets/tools.js?v=3"></script>
+<script src="/assets/site.js?v=2"></script>
+<script src="script.js"></script>
+</body>
+</html>

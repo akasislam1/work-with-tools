@@ -9,7 +9,7 @@ window.TOOL_CATS = [
   {
     "id": "microstock",
     "title": "Microstock tools",
-    "blurb": "Titles, keywords and CSV files for Adobe Stock, Shutterstock and Freepik.",
+    "blurb": "Make backgrounds, and write titles and keywords for Adobe Stock, Shutterstock and Freepik.",
     "color": "violet"
   },
   {
@@ -61,6 +61,15 @@ window.TOOLS = [
     "desc": "Turn pictures into text prompts for Midjourney, Stable Diffusion or Flux.",
     "kw": "image to prompt ai midjourney stable diffusion flux describe reverse",
     "icon": "<rect x=\"3\" y=\"3\" width=\"11\" height=\"11\" rx=\"2\"/><path d=\"m3 11 3-3 5 6M18 8v3a4 4 0 0 1-4 4M10 19h11M10 22h7\"/>"
+  },
+  {
+    "slug": "background-generator",
+    "cat": "microstock",
+    "name": "Background Generator",
+    "status": "live",
+    "desc": "Make gradient, stripe and seamless pattern backgrounds as JPG, PNG, SVG or EPS.",
+    "kw": "background gradient stripes seamless pattern solid color wallpaper vector eps svg",
+    "icon": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"3\"/><path d=\"M3 14 14 3M3 21 21 3M10 21 21 10\"/>"
   },
   {
     "slug": "image-watermarker",

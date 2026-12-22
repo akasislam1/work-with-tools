@@ -3,6 +3,7 @@
 <url><loc>https://workwithtool.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
 <url><loc>https://workwithtool.com/stock-metadata-generator/</loc><priority>0.9</priority></url>
 <url><loc>https://workwithtool.com/image-to-prompt/</loc><priority>0.8</priority></url>
+<url><loc>https://workwithtool.com/background-generator/</loc><priority>0.8</priority></url>
 <url><loc>https://workwithtool.com/image-watermarker/</loc><priority>0.8</priority></url>
 <url><loc>https://workwithtool.com/compress-images/</loc><priority>0.8</priority></url>
 <url><loc>https://workwithtool.com/convert-image/</loc><priority>0.8</priority></url>

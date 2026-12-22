@@ -55,6 +55,19 @@ function readSession(req, cfg) {
 const cookieHeader = (value, seconds) =>
   'wt_admin=' + value + '; HttpOnly; Secure; SameSite=Strict; Path=/api; Max-Age=' + seconds;
 
+/* A browser that has signed in here before gets a long-lived mark. It opens nothing by itself: it only keeps the owner from being
+   locked out while someone else is guessing passwords. It is signed with its own key, so it can never be used as a session. */
+const knownKey = (cfg) => sha('wt-known|' + cfg.user + '|' + cfg.pass + '|' + cfg.token);
+const knownCookie = (cfg) => {
+  const exp = String(Date.now() + 180 * 86400000);
+  return 'wt_admin_known=' + exp + '.' + b64(crypto.createHmac('sha256', knownKey(cfg)).update(exp).digest()) + '; HttpOnly; Secure; SameSite=Strict; Path=/api; Max-Age=15552000';
+};
+function isKnown(req, cfg) {
+  const [exp, sig] = String(cookies(req).wt_admin_known || '').split('.');
+  if (!/^\d{13}$/.test(exp || '') || Number(exp) < Date.now()) return false;
+  return safeEqual(sig || '', b64(crypto.createHmac('sha256', knownKey(cfg)).update(exp).digest()));
+}
+
 /* Cross-site pages cannot add a custom header without our permission, which blocks CSRF */
 const hasAdminHeader = (req) => req.headers['x-wt-admin'] === '1';
 
@@ -69,4 +82,4 @@ function query(req, name) {
   try { return new URL(req.url, 'http://x').searchParams.get(name) || ''; } catch (e) { return ''; }
 }
 
-module.exports = { env, send, sleep, safeEqual, makeSession, readSession, cookieHeader, hasAdminHeader, readBody, query };
+module.exports = { env, send, sleep, safeEqual, makeSession, readSession, cookieHeader, knownCookie, isKnown, hasAdminHeader, readBody, query };

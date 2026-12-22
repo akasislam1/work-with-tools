@@ -4,7 +4,7 @@
 (function () {
   'use strict';
 
-    var RESERVED = ['admin', 'assets', 'api'];
+    var RESERVED = ['admin', 'assets', 'api', 'about', 'contact', 'bn', 'login', 'signup', 'premium', 'privacy', 'terms'];
   var COLORS = ['blue', 'coral', 'green', 'amber', 'violet'];
   var AD_SLOTS = [
     ['homeTop', 'Home page: under the intro'],
@@ -176,6 +176,7 @@
     var status = t.status || (t.ready ? 'live' : 'soon');
     if (!STATUS[status]) status = 'soon';
     var out = { slug: String(t.slug), cat: String(t.cat || ''), name: String(t.name || t.slug), status: status, desc: String(t.desc || ''), kw: String(t.kw || ''), icon: cleanIcon(t.icon) || DEFAULT_ICON };
+    if (t.bn) out.bn = String(t.bn); // Bangla words for the search on the home page
     if (t.pauseNote) out.pauseNote = String(t.pauseNote);
     return out;
   }
@@ -256,13 +257,14 @@
     var base = siteBase();
     if (!base) return null;
     var day = new Date().toISOString().slice(0, 10);
-    var urls = [base + '/', base + '/premium/', base + '/privacy/', base + '/terms/'].concat(S.tools.filter(function (t) { return t.status === 'live'; }).map(function (t) { return base + '/' + t.slug + '/'; }));
+    var pages = Array.isArray(S.site.pages) ? S.site.pages.filter(function (p) { return /^\/([a-z0-9-]+\/)+$/.test(p); }) : ['/premium/', '/privacy/', '/terms/'];
+    var urls = [base + '/'].concat(pages.map(function (p) { return base + p; }), S.tools.filter(function (t) { return t.status === 'live'; }).map(function (t) { return base + '/' + t.slug + '/'; }));
     return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
       urls.map(function (u) { return '  <url><loc>' + escHtml(u) + '</loc><lastmod>' + day + '</lastmod></url>'; }).join('\n') + '\n</urlset>\n';
   }
   function buildRobots() {
     var base = siteBase();
-    return 'User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/\nDisallow: /login/\n' + (base ? 'Sitemap: ' + base + '/sitemap.xml\n' : '');
+    return 'User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/\nDisallow: /login/\nDisallow: /signup/\n' + (base ? 'Sitemap: ' + base + '/sitemap.xml\n' : '');
   }
 
   /* ---------- tool page helpers (title, meta, header bar, footer scripts) ---------- */
@@ -788,6 +790,7 @@
       h('div', { class: 'two' },
         input('Files at a time (guests and free accounts)', E.limits, 'maxFilesBatch', { type: 'number', min: '1' }),
         input('Largest file in MB (guests and free accounts)', E.limits, 'maxFileMB', { type: 'number', min: '1' })),
+      input('Largest video or sound file in MB (guests and free accounts)', E.limits, 'maxVideoMB', { type: 'number', min: '1' }, 'For the video and audio tools and GIF Maker. The video pages say 500 MB, so change that text too if you change this number.'),
       h('div', { class: 'two' },
         input('Day changes at midnight, UTC offset in hours', Q, 'tz', { type: 'number', min: '-12', max: '14' }, '6 = Bangladesh time. 0 = UTC.'),
         input('Network safety factor (guests)', Q, 'ipFactor', { type: 'number', min: '0' }, 'Guests are counted per browser. If someone keeps clearing their browser data, their whole network is stopped after (limit x this number). 0 turns it off.')),

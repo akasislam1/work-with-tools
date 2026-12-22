@@ -8,15 +8,15 @@
 <meta name="theme-color" content="#1f4bd8">
 <meta property="og:title" content="Trim Video – Cut a Part Out of a Video Online">
 <meta property="og:description" content="Cut the start and end off a video, or save one part of it. Keep the original quality or cut at the exact frame. Free, no watermark, no upload.">
-<meta property="og:url" content="https://workwithtool.com/video-trimmer/">
-<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta property="og:url" content="https://www.workwithtool.com/video-trimmer/">
+<meta property="og:image" content="https://www.workwithtool.com/assets/og-default.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://workwithtool.com/video-trimmer/">
+<link rel="canonical" href="https://www.workwithtool.com/video-trimmer/">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Video Trimmer","url":"https://workwithtool.com/video-trimmer/","applicationCategory":"MultimediaApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Cut the start and end off a video, or save one part of it. Keep the original quality or cut at the exact frame. Free, no watermark, no upload."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I trim a video?","acceptedAnswer":{"@type":"Answer","text":"Add the video and drag the two blue handles, or write the start and end time. Press Trim video, look at the result and download it."}},{"@type":"Question","name":"What is the difference between Fast and Exact?","acceptedAnswer":{"@type":"Answer","text":"Fast copies the video without changing it, so it takes seconds and keeps the full quality. It may start a little earlier than you chose, because a copy can only start at certain pictures. Exact starts at the picture you chose, but the video is made again, which takes longer."}},{"@type":"Question","name":"Can someone get back the part I cut off?","acceptedAnswer":{"@type":"Answer","text":"With Fast, up to a few seconds before your start point can stay hidden inside the file. If that part is private, use Exact, which leaves nothing of it. Your own original file is never changed."}},{"@type":"Question","name":"Is there a watermark?","acceptedAnswer":{"@type":"Answer","text":"No."}},{"@type":"Question","name":"How can I set a precise time?","acceptedAnswer":{"@type":"Answer","text":"Stop the video at the right place and press Start here or End here. You can also move a handle with the arrow keys."}},{"@type":"Question","name":"Which videos work?","acceptedAnswer":{"@type":"Answer","text":"MP4, MOV, WebM, MKV and TS, up to 2 GB. AVI and WMV do not work."}},{"@type":"Question","name":"Is my video uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. It is cut in your browser."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Video Trimmer","url":"https://www.workwithtool.com/video-trimmer/","applicationCategory":"MultimediaApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Cut the start and end off a video, or save one part of it. Keep the original quality or cut at the exact frame. Free, no watermark, no upload."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I trim a video?","acceptedAnswer":{"@type":"Answer","text":"Add the video and drag the two blue handles, or write the start and end time. Press Trim video, look at the result and download it."}},{"@type":"Question","name":"What is the difference between Fast and Exact?","acceptedAnswer":{"@type":"Answer","text":"Fast copies the video without changing it, so it takes seconds and keeps the full quality. It may start a little earlier than you chose, because a copy can only start at certain pictures. Exact starts at the picture you chose, but the video is made again, which takes longer."}},{"@type":"Question","name":"Can someone get back the part I cut off?","acceptedAnswer":{"@type":"Answer","text":"With Fast, up to a few seconds before your start point can stay hidden inside the file. If that part is private, use Exact, which leaves nothing of it. Your own original file is never changed."}},{"@type":"Question","name":"Is there a watermark?","acceptedAnswer":{"@type":"Answer","text":"No."}},{"@type":"Question","name":"How can I set a precise time?","acceptedAnswer":{"@type":"Answer","text":"Stop the video at the right place and press Start here or End here. You can also move a handle with the arrow keys."}},{"@type":"Question","name":"Which videos work?","acceptedAnswer":{"@type":"Answer","text":"MP4, MOV, WebM, MKV and TS, up to 500 MB free, 2 GB with Premium. AVI and WMV do not work."}},{"@type":"Question","name":"Is my video uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. It is cut in your browser."}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
@@ -36,7 +36,7 @@
 <main class="pk">
   <label id="drop" class="tp-drop tp-shrink" for="file" tabindex="0"><i class="tp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5"/><path d="M12 20v-8M8.8 14.8 12 11.6l3.2 3.2"/></svg></i>
     <p class="tp-t">Drop a video here, or click to choose</p>
-    <p class="tp-hint">MP4, MOV, WebM, MKV · up to 2 GB</p>
+    <p class="tp-hint">MP4, MOV, WebM, MKV · up to 500 MB free, 2 GB with Premium</p>
   </label>
   <input type="file" id="file" accept="video/*,.mp4,.m4v,.mov,.webm,.mkv,.ts,.mts,.3gp" hidden>
   <p id="msg" class="pk-msg" role="status" hidden></p>
@@ -66,7 +66,7 @@
   <details><summary>Can someone get back the part I cut off?</summary><p>With Fast, up to a few seconds before your start point can stay hidden inside the file. If that part is private, use Exact, which leaves nothing of it. Your own original file is never changed.</p></details>
   <details><summary>Is there a watermark?</summary><p>No.</p></details>
   <details><summary>How can I set a precise time?</summary><p>Stop the video at the right place and press Start here or End here. You can also move a handle with the arrow keys.</p></details>
-  <details><summary>Which videos work?</summary><p>MP4, MOV, WebM, MKV and TS, up to 2 GB. AVI and WMV do not work.</p></details>
+  <details><summary>Which videos work?</summary><p>MP4, MOV, WebM, MKV and TS, up to 500 MB free, 2 GB with Premium. AVI and WMV do not work.</p></details>
   <details><summary>Is my video uploaded?</summary><p>No. It is cut in your browser.</p></details>
 </section>
 <script src="../assets/photo-kit.js?v=2"></script>

@@ -42,7 +42,7 @@ module.exports = async (req, res) => {
   const ua = String(req.headers['user-agent'] || '');
   if (!ua || BOT.test(ua)) return done(res);
 
-  const path = String(b.p || '/').slice(0, 80);
+  const path = String(b.p || '/').slice(0, 80).replace(/^\/bn\/(?=.)/, '/'); // a Bangla page counts for its tool
   let slug = null;
   if (path !== '/') {
     const m = /^\/([a-z0-9-]{1,60})\/?$/.exec(path);

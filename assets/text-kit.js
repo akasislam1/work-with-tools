@@ -3,16 +3,19 @@ window.TK = (function () {
   "use strict";
   const { $ } = PK;
 
+  /* Words on the page. A translated page sets window.WT_LANG = { "English text": "translation", digits: "০১২৩৪৫৬৭৮৯" } before this file. {0}, {1} are filled in. */
+  function t(s) { const L = window.WT_LANG || {}, a = arguments, r = (L[s] || s).replace(/\{(\d)\}/g, (_, i) => a[+i + 1]); return L.digits ? r.replace(/\d/g, (d) => L.digits[d]) : r; }
+
   /* Buttons above a text box: <button data-do="paste|open|copy|save|clear" data-for="id of the box"> */
   function wire(o) {
-    const say = (b, t) => { b.dataset.word = b.dataset.word || b.textContent; b.textContent = t; clearTimeout(b.timer); b.timer = setTimeout(() => { b.textContent = b.dataset.word; }, 1600); };
+    const say = (b, w) => { b.dataset.word = b.dataset.word || b.textContent; b.textContent = w; clearTimeout(b.timer); b.timer = setTimeout(() => { b.textContent = b.dataset.word; }, 1600); };
     const changed = (box) => box.dispatchEvent(new Event("input", { bubbles: true }));
     document.querySelectorAll("[data-do]").forEach((b) => b.addEventListener("click", async () => {
       const box = $(b.dataset.for);
       switch (b.dataset.do) {
-        case "paste": try { const t = await navigator.clipboard.readText(); if (!t) return say(b, "Nothing copied"); box.value = t; changed(box); } catch (e) { box.focus(); say(b, "Press Ctrl+V"); } break;
-        case "copy": if (!box.value) return say(b, "Nothing to copy"); say(b, await copy(box.value) ? "Copied" : "Could not copy"); break;
-        case "save": if (box.value) save(box.value, o && o.name || "text.txt"); else say(b, "Nothing to save"); break;
+        case "paste": try { const got = await navigator.clipboard.readText(); if (!got) return say(b, t("Nothing copied")); box.value = got; changed(box); } catch (e) { box.focus(); say(b, t("Press Ctrl+V")); } break;
+        case "copy": if (!box.value) return say(b, t("Nothing to copy")); say(b, await copy(box.value) ? t("Copied") : t("Could not copy")); break;
+        case "save": if (box.value) save(box.value, o && o.name || "text.txt"); else say(b, t("Nothing to save")); break;
         case "clear": box.value = ""; changed(box); box.focus(); break;
         case "open": {
           const f = $("file"); f.onchange = async () => { const x = f.files[0]; f.value = ""; if (!x) return; try { box.value = await read(x); changed(box); PK.msg($("msg"), ""); } catch (e) { PK.msg($("msg"), e.message, "err"); } }; f.click();
@@ -28,9 +31,9 @@ window.TK = (function () {
   const save = (t, name) => PK.download(new Blob(["\ufeff", t.replace(/\r?\n/g, "\r\n")], { type: "text/plain" }), name);
 
   async function read(f) {
-    if (f.size > 20 * 1048576) throw new Error("This file is larger than 20 MB."); const b = new Uint8Array(await f.arrayBuffer());
+    if (f.size > 20 * 1048576) throw new Error(t("This file is larger than 20 MB.")); const b = new Uint8Array(await f.arrayBuffer());
     if (b[0] === 0xff && b[1] === 0xfe) return new TextDecoder("utf-16le").decode(b); if (b[0] === 0xfe && b[1] === 0xff) return new TextDecoder("utf-16be").decode(b);
-    if (b.subarray(0, 4000).includes(0)) throw new Error("This is not a text file. Open TXT, CSV or a similar file. For Word and PDF files, copy the text and paste it here.");
+    if (b.subarray(0, 4000).includes(0)) throw new Error(t("This is not a text file. Open TXT, CSV or a similar file. For Word and PDF files, copy the text and paste it here."));
     try { return new TextDecoder("utf-8", { fatal: true }).decode(b); } catch (e) { return new TextDecoder("windows-1252").decode(b); }
   }
 
@@ -47,8 +50,8 @@ window.TK = (function () {
     });
     return out;
   }
-  const num = (n) => n.toLocaleString("en-US");
+  const num = (n) => n.toLocaleString(window.WT_LANG ? "en-IN" : "en-US"); // the Bangla pages write 1,00,000
   const lines = (t) => t.replace(/\r\n?/g, "\n").split("\n");
 
-  return { wire, copy, save, read, words, bare, sentences, num, lines };
+  return { t, wire, copy, save, read, words, bare, sentences, num, lines };
 })();

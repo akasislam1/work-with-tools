@@ -237,7 +237,7 @@
       if (Q.guest > 0) items.push('No account: ' + Q.guest + ' files per tool, each day');
       else if (Q.guest === 0) items.push('A free account is needed to use the tools');
       if (Q.free > 0) items.push('Free account: ' + Q.free + ' files per tool, each day');
-      items.push('Up to ' + L.maxFilesBatch + ' files at a time', 'Files up to ' + L.maxFileMB + ' MB');
+      items.push('Up to ' + L.maxFilesBatch + ' files at a time', 'Files up to ' + L.maxFileMB + ' MB' + (L.maxVideoMB > L.maxFileMB ? ', videos and sound up to ' + L.maxVideoMB + ' MB' : ''));
     } else items.push('No sign-up needed');
     items.push('Ads on the site');
     return h('div', { class: 'pm-plan' },

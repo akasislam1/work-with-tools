@@ -18,7 +18,7 @@ const one = async (cmd) => (await run([cmd]))[0];
 /* ------------------------------------------------------------------ settings */
 const DEFAULTS = {
   enforce: true, currency: 'USD',
-  limits: { maxFilesBatch: 20, maxFileMB: 25 },
+  limits: { maxFilesBatch: 20, maxFileMB: 25, maxVideoMB: 500 }, // maxVideoMB: for the tools in MEDIA_TOOLS
   quota: { tz: 6, ipFactor: 5, def: { guest: 3, free: 20, premium: -1 }, tools: {} }, // files per tool per day: -1 = unlimited, 0 = not allowed
   plans: { monthly: { label: 'Monthly', price: '4.99', days: 30 }, yearly: { label: 'Yearly', price: '39.99', days: 365 } },
   /* maxDevices: devices a Premium account can be signed in on at once. maxNewDevices: devices it has not used before that it can add in any 30 days,
@@ -26,6 +26,8 @@ const DEFAULTS = {
   security: { maxDevices: 2, maxNewDevices: 5 },
   methods: [], intro: '', notifyEmail: '', contact: ''
 };
+/* Videos and sound files are much larger than photos and are handled in the visitor's own browser, so these tools have their own size limit. */
+const MEDIA_TOOLS = ['video-to-mp3', 'video-trimmer', 'video-compressor', 'mute-video', 'audio-cutter', 'audio-converter', 'gif-maker'];
 /* Tools with their own starting limits. They apply until a row for the tool is saved in /admin/ > Premium. */
 const TOOL_QUOTA = { 'stock-metadata-generator': { guest: null, free: 30, premium: null } };
 function cleanCfg(c) {
@@ -39,7 +41,8 @@ function cleanCfg(c) {
     currency: str(c.currency, 8) || DEFAULTS.currency,
     limits: {
       maxFilesBatch: num(lim.maxFilesBatch, DEFAULTS.limits.maxFilesBatch, 1, 500),
-      maxFileMB: num(lim.maxFileMB, DEFAULTS.limits.maxFileMB, 1, 2000)
+      maxFileMB: num(lim.maxFileMB, DEFAULTS.limits.maxFileMB, 1, 2000),
+      maxVideoMB: num(lim.maxVideoMB, DEFAULTS.limits.maxVideoMB, 1, 2000)
     },
     plans: {}, methods: [], intro: str(c.intro, 600), notifyEmail: str(c.notifyEmail, 120), contact: str(c.contact, 120)
   };
@@ -439,7 +442,8 @@ module.exports = async (req, res) => {
       if (tier !== 'premium') {
         const L2 = cfg.limits;
         if (n > L2.maxFilesBatch) return deny('batch', 'The free plan allows up to ' + L2.maxFilesBatch + ' files at a time. You chose ' + n + '.');
-        if (sizes.some((b) => b > L2.maxFileMB * 1048576)) return deny('size', 'The free plan allows files up to ' + L2.maxFileMB + ' MB.');
+        const maxMB = MEDIA_TOOLS.indexOf(slug) > -1 ? Math.max(L2.maxFileMB, L2.maxVideoMB) : L2.maxFileMB;
+        if (sizes.some((b) => b > maxMB * 1048576)) return deny('size', 'The free plan allows files up to ' + maxMB + ' MB on this tool.');
       }
       if (limit < 0) return L.send(res, 200, Object.assign({ ok: true }, base, { left: null }));
       const signUp = accountLimit > limit ? ' Sign up for more free credits: a free account gets ' + accountLimit + ' files a day.' : '';

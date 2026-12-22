@@ -11,8 +11,11 @@ This is the complete, merged project — ready to push to GitHub and deploy on V
 - `assets/` — shared CSS/JS, the site's logo/icons, and per-tool CSS
 - `api/` — Vercel serverless functions (accounts, premium/usage limits, admin, OG-image fetch helper)
 - `admin/` — the tools/ads/premium management panel (`/admin/`)
-- `login/`, `signup/`, `premium/`, `privacy/`, `terms/`, `404.html`
-- `sitemap.xml`, `robots.txt` — both reference `https://workwithtool.com`
+- `login/`, `signup/`, `premium/`, `about/`, `contact/`, `privacy/`, `terms/`, `404.html`
+- `bn/` — Bangla pages: a list of all tools, and `/bn/age-calculator/`, `/bn/cv-maker/`, `/bn/bijoy-to-unicode/`. They use the script of the English tool; the words are in `window.WT_LANG` in each page. A new tool needs a card in `bn/index.html` too
+- `window.SITE` in `assets/tools.js`: `popular` = tools at the top of the home page, `pages` = extra pages for the sitemap. `bn` on a tool = Bangla and Banglish search words
+- Email: set `RESEND_API_KEY` in Vercel (`MAIL_FROM` is set, the domain `mail.workwithtool.com` is verified in Resend), redeploy, then press the test email button in `/admin/`
+- `sitemap.xml`, `robots.txt` — both reference `https://www.workwithtool.com`
 - `vercel.json` — clean URLs, trailing slash, security headers
 
 ## Deploying

@@ -9,11 +9,14 @@
 <meta property="og:title" content="Work With Tools – Free image and PDF tools">
 <meta property="og:description" content="Free image and PDF tools that run in your browser. No sign-up, no uploads.">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://workwithtool.com/">
-<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta property="og:url" content="https://www.workwithtool.com/">
+<meta property="og:image" content="https://www.workwithtool.com/assets/og-default.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://workwithtool.com/">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Work With Tools","url":"https://workwithtool.com/","logo":"https://workwithtool.com/assets/favicon.svg","description":"Free image, PDF and document tools that run in your browser. No sign-up, nothing uploaded."}</script>
+<link rel="canonical" href="https://www.workwithtool.com/">
+<link rel="alternate" hreflang="en" href="https://www.workwithtool.com/">
+<link rel="alternate" hreflang="bn" href="https://www.workwithtool.com/bn/">
+<link rel="alternate" hreflang="x-default" href="https://www.workwithtool.com/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Work With Tools","url":"https://www.workwithtool.com/","logo":"https://www.workwithtool.com/assets/favicon.svg","description":"Free image, PDF and document tools that run in your browser. No sign-up, nothing uploaded."}</script>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
@@ -35,7 +38,7 @@
     <p id="heroText">Compress, convert, crop and watermark your files without uploading them anywhere. Free, and no sign-up needed.</p>
     <label class="wt-search">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-      <input id="q" type="search" placeholder="Search tools, e.g. compress or merge" autocomplete="off" aria-label="Search tools">
+      <input id="q" type="search" placeholder="Search in English or বাংলা" autocomplete="off" aria-label="Search tools">
     </label>
     <nav class="wt-jump" id="jump" aria-label="Tool categories"></nav>
   </div>
@@ -65,7 +68,7 @@
       (t.status === "soon" ? '<span class="wt-pill">Coming soon</span>' : '') +
       (t.status === "paused" ? '<span class="wt-pill paused">Paused</span>' : '') +
       '</h3><p>' + esc(t.desc || "") + '</p></span>';
-    var s = esc((t.name + " " + (t.kw || "")).toLowerCase());
+    var s = esc((t.name + " " + (t.kw || "") + " " + (t.bn || "")).toLowerCase());
     return t.status === "live"
       ? '<a class="wt-card" href="/' + esc(t.slug) + '/" data-s="' + s + '">' + inner + '</a>'
       : '<div class="wt-card ' + t.status + '" data-s="' + s + '">' + inner + '</div>';
@@ -73,24 +76,35 @@
   var visible = tools.filter(function (t) { return t.status !== "hidden"; });
   var used = cats.filter(function (c) { return visible.some(function (t) { return t.cat === c.id; }); });
 
-  host.innerHTML = used.map(function (c) {
+  /* The most wanted tools first. The list is window.SITE.popular in assets/tools.js. */
+  var popular = (site.popular || []).map(function (s) { return visible.filter(function (t) { return t.slug === s && t.status === "live"; })[0]; }).filter(Boolean);
+  var top = !popular.length ? "" : '<section class="wt-sec c-blue" id="popular"><h2>Popular tools</h2><p>Good places to start.</p><div class="wt-grid">' + popular.map(card).join("") + '</div></section>';
+
+  host.innerHTML = top + used.map(function (c) {
     var list = visible.filter(function (t) { return t.cat === c.id; });
-    return '<section class="wt-sec c-' + esc(c.color || "blue") + '" id="cat-' + esc(c.id) + '"><h2>' + esc(c.title) + '</h2><p>' + esc(c.blurb || "") +
-      '</p><div class="wt-grid">' + list.map(card).join("") + '</div></section>';
+    return '<section class="wt-sec c-' + esc(c.color || "blue") + (list.length > 5 ? ' fold' : '') + '" id="cat-' + esc(c.id) + '"><h2>' + esc(c.title) + '</h2><p>' + esc(c.blurb || "") +
+      '</p><div class="wt-grid">' + list.map(card).join("") + '</div>' + (list.length > 5 ? '<button type="button" class="wt-more">Show all ' + list.length + '</button>' : '') + '</section>';
   }).join("");
-  document.getElementById("jump").innerHTML = used.map(function (c) {
+  host.addEventListener("click", function (e) {
+    var b = e.target.closest(".wt-more"); if (!b) return;
+    var s = b.closest(".wt-sec"), next = s.querySelectorAll(".wt-card")[4]; s.classList.remove("fold"); s.dataset.open = "1"; if (next) next.focus({ preventScroll: true });
+  });
+  document.getElementById("jump").innerHTML = '<a href="/bn/" lang="bn" hreflang="bn">বাংলায় দেখুন</a>' + used.map(function (c) {
     return '<a href="#cat-' + esc(c.id) + '">' + esc(c.title) + '</a>';
   }).join("");
 
   var q = document.getElementById("q"), empty = document.getElementById("empty");
   q.addEventListener("input", function () {
-    var v = q.value.trim().toLowerCase(), shown = 0;
-    host.querySelectorAll(".wt-card").forEach(function (el) {
-      var ok = !v || el.dataset.s.indexOf(v) !== -1;
-      el.hidden = !ok; if (ok) shown++;
-    });
+    var v = q.value.trim().toLowerCase(), want = v.split(/\s+/).filter(Boolean), shown = 0;
     host.querySelectorAll(".wt-sec").forEach(function (s) {
-      s.hidden = !s.querySelector(".wt-card:not([hidden])");
+      var n = 0, pop = s.id === "popular"; // these are listed again below, so a search shows them only once
+      s.querySelectorAll(".wt-card").forEach(function (el) {
+        var ok = want.every(function (w) { return el.dataset.s.indexOf(w) !== -1; });
+        el.hidden = !ok; if (ok) n++;
+      });
+      if (pop && v) n = 0;
+      s.hidden = !n; if (!pop) shown += n;
+      if (s.querySelector(".wt-more")) s.classList.toggle("fold", !v && !s.dataset.open);
     });
     empty.hidden = shown > 0;
     empty.textContent = 'No tool matches "' + q.value.trim() + '". Try another word.';

@@ -4,7 +4,8 @@
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
   /* Paused tool: cover the page with a friendly message (tool pages live at /<slug>/) */
-  var slug = location.pathname.split("/").filter(Boolean)[0];
+  var parts = location.pathname.split("/").filter(Boolean), bn = parts[0] === "bn"; // Bangla pages live at /bn/<slug>/
+  var slug = parts[bn ? 1 : 0];
   var me = tools.filter(function (t) { return t.slug === slug; })[0];
   if (me && me.status === "paused") {
     var o = document.createElement("div");
@@ -294,7 +295,27 @@
     document.addEventListener("click", function (e) { var a = e.target && e.target.closest && e.target.closest("a[download]"); if (a) once("dl"); }, true);
   })();
 
-  /* Footer: only live tools are listed */
+  /* Related tools: other live tools that share the category or some search words with this one */
+  (function () {
+    if (!me || bn || me.status !== "live") return;
+    var SKIP = { free: 1, online: 1, tool: 1, maker: 1, image: 1, images: 1, photo: 1, pdf: 1, file: 1, text: 1, generator: 1, to: 1, "in": 1, of: 1, and: 1, the: 1, "for": 1, from: 1 };
+    function words(t) { var o = {}; (t.name + " " + (t.kw || "")).toLowerCase().split(/[^a-z0-9]+/).forEach(function (w) { if (w.length > 2 && !SKIP[w]) o[w] = 1; }); return o; }
+    var mine = words(me), at = tools.indexOf(me);
+    var list = tools.filter(function (t) { return t !== me && t.status === "live"; }).map(function (t) {
+      var n = 0, w = words(t); Object.keys(w).forEach(function (k) { if (mine[k]) n++; });
+      return { t: t, n: (t.cat === me.cat ? 4 : 0) + Math.min(n, 4), far: Math.abs(tools.indexOf(t) - at) };
+    }).sort(function (a, b) { return b.n - a.n || a.far - b.far; }).slice(0, 6);
+    if (!list.length) return;
+    var sec = document.createElement("section");
+    sec.className = "wt-rel"; sec.setAttribute("aria-label", "Related tools");
+    sec.innerHTML = "<h2>Related tools</h2><div class=\"wt-rel-in\">" + list.map(function (x) {
+      var c = cats.filter(function (k) { return k.id === x.t.cat; })[0];
+      return '<a class="c-' + esc(c && c.color || "blue") + '" href="/' + esc(x.t.slug) + '/"><span class="wt-ico"><svg viewBox="0 0 24 24" aria-hidden="true">' + (x.t.icon || "") + "</svg></span><span><b>" + esc(x.t.name) + "</b><small>" + esc(x.t.desc || "") + "</small></span></a>";
+    }).join("") + "</div>";
+    document.body.appendChild(sec);
+  })();
+
+  /* Footer: only live tools are listed. The home page lists them all already. */
   function col(cat) {
     var live = tools.filter(function (t) { return t.cat === cat.id && t.status === "live"; });
     if (!live.length) return "";
@@ -308,8 +329,8 @@
   f.innerHTML =
     '<div class="wt-foot-in">' +
       '<div class="wt-foot-brand"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><p>' + esc(blurb) + '</p></div>' +
-      cats.map(col).join("") +
+      (sections ? "" : cats.map(col).join("")) +
       '<div><h3>Account</h3><ul><li><a href="/premium/">Premium</a></li><li><a href="/login/">Log in</a></li><li><a href="/login/?mode=signup">Sign up</a></li></ul></div>' +
-    '</div><div class="wt-foot-base">© ' + new Date().getFullYear() + ' Work With Tools · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></div>';
+    '</div><div class="wt-foot-base">© ' + new Date().getFullYear() + ' Work With Tools · <a href="/about/">About</a> · <a href="/contact/">Contact</a> · <a href="/bn/" lang="bn">বাংলা</a> · <a href="/privacy/">Privacy</a> · <a href="/terms/">Terms</a></div>';
   document.body.appendChild(f);
 })();

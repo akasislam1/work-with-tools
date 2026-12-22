@@ -8,14 +8,14 @@
 <meta name="theme-color" content="#1f4bd8">
 <meta property="og:title" content="JWT Decoder – Read a Token and Check Its Signature">
 <meta property="og:description" content="Paste a JSON Web Token to read its header and data, see when it ends, and check the signature. The token stays in your browser.">
-<meta property="og:url" content="https://workwithtool.com/jwt-decoder/">
-<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta property="og:url" content="https://www.workwithtool.com/jwt-decoder/">
+<meta property="og:image" content="https://www.workwithtool.com/assets/og-default.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://workwithtool.com/jwt-decoder/">
+<link rel="canonical" href="https://www.workwithtool.com/jwt-decoder/">
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"JWT Decoder","url":"https://workwithtool.com/jwt-decoder/","applicationCategory":"DeveloperApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Paste a JSON Web Token to read its header and data, see when it ends, and check the signature. The token stays in your browser."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"JWT Decoder","url":"https://www.workwithtool.com/jwt-decoder/","applicationCategory":"DeveloperApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Paste a JSON Web Token to read its header and data, see when it ends, and check the signature. The token stays in your browser."}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a JWT?","acceptedAnswer":{"@type":"Answer","text":"A JSON Web Token is a short text that a website gives you after you log in. It says who you are and until when, and has a signature so that nobody can change it."}},{"@type":"Question","name":"Can anyone read what is inside?","acceptedAnswer":{"@type":"Answer","text":"Yes. The data is only written in Base64, not locked. So a token should never hold a password or other secret."}},{"@type":"Question","name":"Is it safe to paste a real token?","acceptedAnswer":{"@type":"Answer","text":"It is read in your browser and not sent to us. Still, a token that has not ended works like a password, so never share one, and prefer a test token."}},{"@type":"Question","name":"What does the signature check tell me?","acceptedAnswer":{"@type":"Answer","text":"That the token was made by someone with the right key and was not changed. It does not say that the token is still in use. A server can also cancel a token before it ends."}},{"@type":"Question","name":"Which key do I need?","acceptedAnswer":{"@type":"Answer","text":"For HS256 and similar, the secret text from your server. For RS256, PS256 and ES256, the public key, which starts with BEGIN PUBLIC KEY, or a JWK."}},{"@type":"Question","name":"Why does it say the token has ended?","acceptedAnswer":{"@type":"Answer","text":"The time in “exp” has passed on your computer’s clock. Log in again to get a new token."}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

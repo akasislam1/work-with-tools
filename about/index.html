@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>About us | Work With Tools</title>
+<meta name="description" content="Who Work With Tools is for, how the tools work and why your files stay on your device.">
+<meta property="og:title" content="About us | Work With Tools">
+<meta property="og:description" content="Who Work With Tools is for, how the tools work and why your files stay on your device.">
+<meta property="og:url" content="https://www.workwithtool.com/about/">
+<meta property="og:image" content="https://www.workwithtool.com/assets/og-default.png">
+<link rel="canonical" href="https://www.workwithtool.com/about/">
+<meta name="theme-color" content="#1f4bd8">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body class="wt-home">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<main class="wt-doc">
+<h1>About Work With Tools</h1>
+<p>Work With Tools is a set of small, free tools for everyday work: making a photo smaller, joining PDF files, making a CV, changing Bijoy text to Unicode and many more.</p>
+
+<h2>Your files stay with you</h2>
+<p>Many websites like this one send your file to their computer, change it there and send it back. Our tools do the work inside your own browser instead. Your photos, PDFs and videos are not uploaded to us. Two AI tools are different, and say so: they send a small picture to the AI company that you choose, with your own key. The <a href="/privacy/">Privacy Policy</a> has the details.</p>
+
+<h2>Made for Bangladesh, open to everyone</h2>
+<p>Many tools understand Bangla: you can read the text in a Bangla photo, listen to Bangla text and write a CV in Bangla. Some pages are in Bangla too. <a href="/bn/" lang="bn">বাংলায় দেখুন</a>.</p>
+
+<h2>How it is paid for</h2>
+<p>You can use every tool for free, with a daily limit. <a href="/premium/">Premium</a> removes the limit and the ads. Free visitors may see ads.</p>
+
+<h2>Something wrong or missing?</h2>
+<p>Tell us. Many small fixes start with a message from someone who uses the site. See the <a href="/contact/">contact page</a>.</p>
+</main>
+<script src="/assets/tools.js"></script>
+<script src="/assets/site.js"></script>
+<script>
+fetch('/api/acct?action=plans').then(function (r) { return r.json(); }).then(function (d) {
+  var el = document.getElementById('contact');
+  if (el && d.contact && /^[^\s@]+@[^\s@]+$/.test(d.contact)) { var a = document.createElement('a'); a.href = 'mailto:' + d.contact; a.textContent = d.contact; el.replaceChildren(a); }
+}).catch(function () {});
+</script>
+</body>
+</html>

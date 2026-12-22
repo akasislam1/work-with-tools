@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contact us | Work With Tools</title>
+<meta name="description" content="How to reach Work With Tools about a problem, a payment, your account or an idea.">
+<meta property="og:title" content="Contact us | Work With Tools">
+<meta property="og:description" content="How to reach Work With Tools about a problem, a payment, your account or an idea.">
+<meta property="og:url" content="https://www.workwithtool.com/contact/">
+<meta property="og:image" content="https://www.workwithtool.com/assets/og-default.png">
+<link rel="canonical" href="https://www.workwithtool.com/contact/">
+<meta name="theme-color" content="#1f4bd8">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/site.css">
+</head>
+<body class="wt-home">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<main class="wt-doc">
+<h1>Contact us</h1>
+<p>Write to us by email: <strong><span id="contact">the address is loading…</span></strong></p>
+<noscript><p>Turn on JavaScript to see the address.</p></noscript>
+
+<h2>A tool does not work</h2>
+<p>Please tell us the name of the tool, what you did, what you saw, and whether you use a phone or a computer. A screenshot helps. Do not send a private file.</p>
+
+<h2>Premium and payments</h2>
+<p>Write from the email address of your account and say when and how you paid. Never send us your password or your card number. We do not ask for them.</p>
+
+<h2>Your account or your information</h2>
+<p>To see or delete what we hold about you, write from the email address of your account.</p>
+
+<h2>Ideas</h2>
+<p>Do you miss a tool? Tell us what it should do and what you would use it for.</p>
+</main>
+<script src="/assets/tools.js"></script>
+<script src="/assets/site.js"></script>
+<script>
+fetch('/api/acct?action=plans').then(function (r) { return r.json(); }).then(function (d) {
+  var el = document.getElementById('contact');
+  if (el && !d.contact) el.textContent = 'the address is not set yet';
+  if (el && d.contact && /^[^\s@]+@[^\s@]+$/.test(d.contact)) { var a = document.createElement('a'); a.href = 'mailto:' + d.contact; a.textContent = d.contact; el.replaceChildren(a); }
+}).catch(function () { document.getElementById('contact').textContent = 'the address could not be loaded. Please reload the page.'; });
+</script>
+</body>
+</html>

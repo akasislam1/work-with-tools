@@ -179,13 +179,15 @@
       h('input', { type: 'text', name: 'code', class: 'lg-code', inputmode: 'numeric', autocomplete: 'one-time-code', maxlength: '6', pattern: '[0-9]*', required: true }));
   }
   function msgs() { return [info ? h('p', { class: 'lg-ok', role: 'status', text: info }) : null, error ? h('p', { class: 'lg-err', role: 'alert', text: error }) : null]; }
+  /* append() writes the word "null" for an empty part, so those are left out first */
+  function put() { card.append.apply(card, [].filter.call(arguments, Boolean)); }
   function link(text, fn) { return h('button', { type: 'button', class: 'lg-link', text: text, onclick: fn }); }
 
   function draw() {
     clearInterval(timer);
     card.replaceChildren();
     if (user) {
-      card.append(h('h1', { text: 'You are signed in' }), h('p', { class: 'lg-sub', text: user.email }),
+      put(h('h1', { text: 'You are signed in' }), h('p', { class: 'lg-sub', text: user.email }),
         h('a', { class: 'lg-btn', href: next, text: next === '/' ? 'Continue to the tools' : 'Continue' }),
         h('button', { type: 'button', class: 'lg-btn alt', text: 'Sign out', onclick: signOut }));
       return;
@@ -194,9 +196,9 @@
     if (view === 'login' || view === 'signup') {
       var signup = view === 'signup';
       var google = auth.google ? h('div', null, h('div', { class: 'lg-g', id: 'gbtn' }), h('div', { class: 'lg-or', text: 'or use your email' })) : null;
-      card.append(
+      put(
         h('h1', { text: signup ? 'Create your account' : 'Log in' }),
-        h('p', { class: 'lg-sub', text: signup ? 'An account is only needed to buy Premium. The free tools work without one.' : 'Welcome back! Log in to use your Premium plan.' }),
+        h('p', { class: 'lg-sub', text: signup ? 'A free account gives you more files each day. You also need one to buy Premium.' : 'Welcome back!' }),
         google,
         h('form', { onsubmit: onSubmit, novalidate: true }, emailField(), pwField('Password', signup ? 'new-password' : 'current-password'),
           signup ? h('small', { class: 'lg-hint', text: 'At least 8 characters.' }) : h('div', { class: 'lg-row' }, h('span'), link('Forgot password?', function () { set('forgot'); })),
@@ -206,7 +208,7 @@
       after = paintGoogle;
     } else if (view === 'code') {
       var again = h('button', { type: 'button', class: 'lg-link', onclick: resend });
-      card.append(h('h1', { text: 'Check your email' }), h('p', { class: 'lg-sub', text: 'Enter the code to confirm your email address.' }),
+      put(h('h1', { text: 'Check your email' }), h('p', { class: 'lg-sub', text: 'Enter the code to confirm your email address.' }),
         h('form', { onsubmit: onSubmit, novalidate: true }, codeField(), msgs(),
           h('button', { type: 'submit', class: 'lg-btn', disabled: busy, text: busy ? 'Please wait…' : 'Verify and continue' })),
         h('p', { class: 'lg-switch' }, "Didn't get it? ", again),
@@ -214,13 +216,13 @@
       var tick = function () { var left = Math.ceil((resendAt - Date.now()) / 1000); again.disabled = left > 0; again.textContent = left > 0 ? 'Send again in ' + left + 's' : 'Send a new code'; };
       tick(); timer = setInterval(tick, 1000);
     } else if (view === 'forgot') {
-      card.append(h('h1', { text: 'Reset your password' }), h('p', { class: 'lg-sub', text: 'Enter your email and we will send you a code.' }),
+      put(h('h1', { text: 'Reset your password' }), h('p', { class: 'lg-sub', text: 'Enter your email and we will send you a code.' }),
         h('form', { onsubmit: onSubmit, novalidate: true }, emailField(), msgs(),
           h('button', { type: 'submit', class: 'lg-btn', disabled: busy, text: busy ? 'Please wait…' : 'Send code' })),
         error && contact ? h('p', { class: 'lg-note' }, 'Or email ', h('a', { href: 'mailto:' + contact, text: contact }), '.') : null,
         h('p', { class: 'lg-switch' }, link('Back to log in', function () { set('login'); })));
     } else if (view === 'reset') {
-      card.append(h('h1', { text: 'Choose a new password' }), h('p', { class: 'lg-sub', text: 'Enter the code from your email and a new password.' }),
+      put(h('h1', { text: 'Choose a new password' }), h('p', { class: 'lg-sub', text: 'Enter the code from your email and a new password.' }),
         h('form', { onsubmit: onSubmit, novalidate: true }, codeField(), pwField('New password', 'new-password'), h('small', { class: 'lg-hint', text: 'At least 8 characters.' }), msgs(),
           h('button', { type: 'submit', class: 'lg-btn', disabled: busy, text: busy ? 'Please wait…' : 'Save password and log in' })),
         h('p', { class: 'lg-switch' }, link('Back to log in', function () { set('login'); })));

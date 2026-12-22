@@ -33,7 +33,7 @@ window.TOOL_CATS = [
   {
     "id": "documents",
     "title": "Document tools",
-    "blurb": "Invoices, tables, OCR and file conversions.",
+    "blurb": "CVs, invoices, tables, OCR and file conversions.",
     "color": "green"
   },
   {
@@ -63,8 +63,14 @@ window.TOOL_CATS = [
   {
     "id": "calculators",
     "title": "Calculators",
-    "blurb": "Work out ages and dates.",
+    "blurb": "Work out ages, percents, prices, BMI and units.",
     "color": "coral"
+  },
+  {
+    "id": "everyday",
+    "title": "Everyday tools",
+    "blurb": "Passwords, QR scanning and a focus timer.",
+    "color": "amber"
   }
 ];
 window.TOOLS = [
@@ -573,6 +579,15 @@ window.TOOLS = [
     "icon": "<path d=\"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z\"/><path d=\"M14 3v5h5\"/><path d=\"m8 15 2 2 2-2M12 13v4\"/>"
   },
   {
+    "slug": "cv-maker",
+    "cat": "documents",
+    "name": "CV Maker",
+    "status": "live",
+    "desc": "Make a CV or biodata with photo, in English or Bangla.",
+    "kw": "cv maker resume builder biodata bio data job pdf bangla photo template",
+    "icon": "<rect x=\"4.5\" y=\"3\" width=\"15\" height=\"18\" rx=\"2\"/><circle cx=\"9\" cy=\"8\" r=\"1.8\"/><path d=\"M13 7h3.5M13 9.5h3.5M7.5 13.5h9M7.5 17h6\"/>"
+  },
+  {
     "slug": "bijoy-to-unicode",
     "cat": "text",
     "name": "Bijoy to Unicode",
@@ -886,6 +901,69 @@ window.TOOLS = [
     "desc": "Exact age in years, months and days, on any date.",
     "kw": "age calculator date of birth years months days birthday job circular age limit bangladesh",
     "icon": "<rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15.5\" rx=\"2\"/><path d=\"M3.5 10h17M8 3v4M16 3v4M9 15.5l2 2 4-4\"/>"
+  },
+  {
+    "slug": "percentage-calculator",
+    "cat": "calculators",
+    "name": "Percentage Calculator",
+    "status": "live",
+    "desc": "Percent of a number, percent change, marks and more.",
+    "kw": "percentage calculator percent of change increase decrease marks reverse vat",
+    "icon": "<path d=\"M19 5 5 19\"/><circle cx=\"7.5\" cy=\"7.5\" r=\"3\"/><circle cx=\"16.5\" cy=\"16.5\" r=\"3\"/>"
+  },
+  {
+    "slug": "discount-calculator",
+    "cat": "calculators",
+    "name": "Discount Calculator",
+    "status": "live",
+    "desc": "See the real price after a sale, coupon or buy 2 get 1.",
+    "kw": "discount calculator sale price percent off coupon buy get free vat save shopping",
+    "icon": "<path d=\"M4 4h8l8.5 8.5-8 8L4 12z\"/><circle cx=\"8\" cy=\"8\" r=\"1.3\"/><path d=\"m10.5 14.5 4-4\"/>"
+  },
+  {
+    "slug": "bmi-calculator",
+    "cat": "calculators",
+    "name": "BMI Calculator",
+    "status": "live",
+    "desc": "Your BMI and the healthy weight for your height.",
+    "kw": "bmi calculator body mass index weight height kg feet asian health",
+    "icon": "<path d=\"M4 18a8 8 0 1 1 16 0z\"/><path d=\"m12 18 3.5-5M12 10v1.5M6.5 14l1.2.7\"/>"
+  },
+  {
+    "slug": "unit-converter",
+    "cat": "calculators",
+    "name": "Unit Converter",
+    "status": "live",
+    "desc": "Length, weight, land, bhori, temperature and more.",
+    "kw": "unit converter length weight area katha bigha shotok decimal bhori tola kg lb feet cm celsius fahrenheit",
+    "icon": "<rect x=\"2.5\" y=\"8\" width=\"19\" height=\"8\" rx=\"1.5\"/><path d=\"M6.5 8v3M10 8v4.5M13.5 8v3M17 8v4.5\"/>"
+  },
+  {
+    "slug": "password-generator",
+    "cat": "everyday",
+    "name": "Password Generator",
+    "status": "live",
+    "desc": "Strong passwords, easy word passwords and PINs.",
+    "kw": "password generator strong random passphrase pin secure words",
+    "icon": "<rect x=\"2.5\" y=\"8\" width=\"19\" height=\"8.5\" rx=\"2.5\"/><path d=\"M7 12.2h.01M11 12.2h.01M15 14h3.5\"/>"
+  },
+  {
+    "slug": "qr-code-scanner",
+    "cat": "everyday",
+    "name": "QR Code Scanner",
+    "status": "live",
+    "desc": "Read QR codes and barcodes from a picture or camera.",
+    "kw": "qr code scanner reader barcode scan image screenshot camera wifi decode",
+    "icon": "<path d=\"M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M3 12h18\"/><path d=\"M8 8h2v1H8zM14 8h2v1h-2zM8 15h2v1H8z\"/>"
+  },
+  {
+    "slug": "pomodoro-timer",
+    "cat": "everyday",
+    "name": "Pomodoro Timer",
+    "status": "live",
+    "desc": "Work 25 minutes, rest 5, and count your rounds.",
+    "kw": "pomodoro timer focus study work break 25 minutes task countdown",
+    "icon": "<circle cx=\"12\" cy=\"13.5\" r=\"7.5\"/><path d=\"M12 9.5v4l2.5 1.5M9.5 3h5M12 3v3\"/>"
   }
 ];
 window.ADS = {

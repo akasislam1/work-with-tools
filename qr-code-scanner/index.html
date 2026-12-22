@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR Code Scanner – Scan From a Picture, Screenshot or Camera | Work With Tools</title>
+<meta name="description" content="Read QR codes and barcodes from a photo, a screenshot or your camera. See the link before you open it, and copy WiFi passwords and contacts.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="QR Code Scanner – Scan From a Picture, Screenshot or Camera">
+<meta property="og:description" content="Read QR codes and barcodes from a photo, a screenshot or your camera. See the link before you open it, and copy WiFi passwords and contacts.">
+<meta property="og:url" content="https://workwithtool.com/qr-code-scanner/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://workwithtool.com/qr-code-scanner/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"QR Code Scanner","url":"https://workwithtool.com/qr-code-scanner/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Read QR codes and barcodes from a photo, a screenshot or your camera. See the link before you open it, and copy WiFi passwords and contacts."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I scan a code that is on my own screen?","acceptedAnswer":{"@type":"Answer","text":"Take a screenshot of it (Windows: Win+Shift+S), then press Ctrl+V on this page."}},{"@type":"Question","name":"Is it safe to open a scanned link?","acceptedAnswer":{"@type":"Answer","text":"The page never opens a link by itself. Look at the website name in bold first. If it is not the one that you expect, do not open it, above all when it asks for a password or a payment."}},{"@type":"Question","name":"Can it read a bKash, Nagad or Bangla QR code?","acceptedAnswer":{"@type":"Answer","text":"It shows the shop name and city that are inside most payment codes. To pay, scan the code in your payment app, not here."}},{"@type":"Question","name":"My code is not found. What can I do?","acceptedAnswer":{"@type":"Answer","text":"Crop the picture so that the code fills most of it, and make sure that it is sharp and the whole white edge is visible. Light from one side and shiny paper make it harder."}},{"@type":"Question","name":"Which codes can it read?","acceptedAnswer":{"@type":"Answer","text":"QR, Micro QR, Data Matrix, Aztec and PDF417, and barcodes such as EAN, UPC, Code 128, Code 39 and ITF."}},{"@type":"Question","name":"Are my pictures uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. The reader is a small program of about 1 MB that runs in your browser. Your pictures and camera stay on your device."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/text-tools.css?v=1">
+<style>
+.qs-cam{position:relative;overflow:hidden;margin-top:14px;border-radius:16px;background:#0c1a3a}.qs-cam video{display:block;width:100%;max-height:62vh;object-fit:cover}
+.qs-cam .q{position:absolute;inset:0;margin:auto;width:min(60%,300px);aspect-ratio:1;border:3px solid rgba(255,255,255,.9);border-radius:22px;box-shadow:0 0 0 2000px rgba(12,26,58,.35);pointer-events:none}
+.qs-cam .pk-row{position:absolute;left:12px;right:12px;bottom:12px;justify-content:center}
+.qs-l{display:grid;gap:12px;margin:16px 0 0;padding:0;list-style:none}.qs-l .pk-card{display:grid;gap:10px}
+.qs-l h2{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.qs-l h2 span{padding:2px 8px;border-radius:8px;background:#eef3ff;color:#506080;font-size:.8rem;font-weight:600}
+.qs-l dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0}.qs-l dt{color:#506080}.qs-l dd{margin:0;overflow-wrap:anywhere;white-space:pre-wrap;font-weight:600}
+.qs-l .raw{margin:0;max-height:220px;overflow:auto;overflow-wrap:anywhere;white-space:pre-wrap}
+</style>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>QR Code Scanner</h1>
+  <p>Read QR codes and barcodes from a picture, a screenshot or your camera. See the link before you open it.</p>
+</header>
+
+<main class="pk">
+  <label id="drop" class="tp-drop tp-shrink" for="file" tabindex="0"><i class="tp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5"/><path d="M12 20v-8M8.8 14.8 12 11.6l3.2 3.2"/></svg></i>
+    <p class="tp-t">Drop a picture here, or click to choose</p>
+    <p class="tp-hint">You can also press Ctrl+V to paste a screenshot.</p>
+  </label>
+  <input type="file" id="file" accept="image/*,.heic,.heif" multiple hidden>
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div class="pk-row" style="justify-content:center;margin-top:12px"><button type="button" class="pk-btn" id="cam">Use the camera</button></div>
+  <div class="qs-cam" id="live" hidden><video id="video" playsinline muted></video><div class="q" aria-hidden="true"></div><div class="pk-row"><button type="button" class="pk-btn sm" id="flip" hidden>Other camera</button><button type="button" class="pk-btn sm" id="torch" aria-pressed="false" hidden>Light</button><button type="button" class="pk-btn sm" id="stop">Close camera</button></div></div>
+  <ul class="qs-l" id="list" aria-live="polite"></ul>
+  <div class="pk-row" id="acts" style="margin-top:12px" hidden><button type="button" class="pk-btn sm" id="all">Copy all</button><button type="button" class="pk-btn sm" id="clear">Clear</button></div>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>How do I scan a code that is on my own screen?</summary><p>Take a screenshot of it (Windows: Win+Shift+S), then press Ctrl+V on this page.</p></details>
+  <details><summary>Is it safe to open a scanned link?</summary><p>The page never opens a link by itself. Look at the website name in bold first. If it is not the one that you expect, do not open it, above all when it asks for a password or a payment.</p></details>
+  <details><summary>Can it read a bKash, Nagad or Bangla QR code?</summary><p>It shows the shop name and city that are inside most payment codes. To pay, scan the code in your payment app, not here.</p></details>
+  <details><summary>My code is not found. What can I do?</summary><p>Crop the picture so that the code fills most of it, and make sure that it is sharp and the whole white edge is visible. Light from one side and shiny paper make it harder.</p></details>
+  <details><summary>Which codes can it read?</summary><p>QR, Micro QR, Data Matrix, Aztec and PDF417, and barcodes such as EAN, UPC, Code 128, Code 39 and ITF.</p></details>
+  <details><summary>Are my pictures uploaded?</summary><p>No. The reader is a small program of about 1 MB that runs in your browser. Your pictures and camera stay on your device.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="../assets/text-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

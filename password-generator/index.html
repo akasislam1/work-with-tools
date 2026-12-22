@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Password Generator – Strong Passwords, Word Passwords and PINs | Work With Tools</title>
+<meta name="description" content="Make strong random passwords, easy word passwords and PIN codes, one or many at once. Made on your device and never sent or saved.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="Password Generator – Strong Passwords, Word Passwords and PINs">
+<meta property="og:description" content="Make strong random passwords, easy word passwords and PIN codes, one or many at once. Made on your device and never sent or saved.">
+<meta property="og:url" content="https://workwithtool.com/password-generator/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://workwithtool.com/password-generator/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Password Generator","url":"https://workwithtool.com/password-generator/","applicationCategory":"SecurityApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Make strong random passwords, easy word passwords and PIN codes, one or many at once. Made on your device and never sent or saved."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is it safe to make a password on a website?","acceptedAnswer":{"@type":"Answer","text":"This page makes it on your device with the random numbers of your browser, which are made for security. Nothing is sent or saved. You can even cut the internet after the page has loaded. The word list needs one download."}},{"@type":"Question","name":"How long should my password be?","acceptedAnswer":{"@type":"Answer","text":"16 random characters are strong for any account. For the main password of a password manager or your email, take 20, or 6 words."}},{"@type":"Question","name":"Are word passwords really strong?","acceptedAnswer":{"@type":"Answer","text":"Yes, if a machine picks the words. Each word comes from a list of 2,048. Five words with a digit are easier to type than 16 signs and still very hard to guess. Words that you pick yourself are much weaker."}},{"@type":"Question","name":"Is a PIN safe?","acceptedAnswer":{"@type":"Answer","text":"Only where wrong tries are blocked, such as a phone or a card. Never use a PIN as the password of a website."}},{"@type":"Question","name":"What does the time to guess mean?","acceptedAnswer":{"@type":"Answer","text":"It is the average time for a thief who has stolen a website’s password file and tries ten billion passwords a second. Guessing on the login page itself is far slower."}},{"@type":"Question","name":"A website refuses my password. What now?","acceptedAnswer":{"@type":"Answer","text":"Take the signs that it refuses out of the box, or make the password shorter. Some sites allow only 16 or 20 characters."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/text-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/calc-tools.css?v=1">
+<style>
+.pw-one{display:grid;gap:12px;padding:20px 16px;border-radius:14px;background:#eef3ff}
+.pw-one output{display:block;min-height:1.4em;font:700 clamp(1.15rem,3.6vw,1.7rem)/1.4 ui-monospace,Consolas,monospace;text-align:center;overflow-wrap:anywhere;user-select:all}
+.pw-one output .d{color:#1f4bd8}.pw-one output .s{color:#b3380f}
+.pw-one .pk-row{justify-content:center}.pw-one .pk-main{width:auto;min-width:160px;min-height:46px}
+.pw-l{display:grid;gap:6px;margin:0;padding:0;list-style:none;max-height:420px;overflow:auto}
+.pw-l button{width:100%;min-height:40px;padding:8px 12px;border:1px solid #d9e2f5;border-radius:10px;background:#fff;color:#0c1a3a;font:.95rem/1.4 ui-monospace,Consolas,monospace;text-align:left;overflow-wrap:anywhere;cursor:pointer}.pw-l button:hover{border-color:#1f4bd8;background:#f7f9ff}
+</style>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>Password Generator</h1>
+  <p>Strong passwords, easy word passwords and PINs. They are made on your device and never sent.</p>
+</header>
+
+<main class="pk">
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div class="pk-work ca-two">
+    <div class="pk-card ca-in">
+      <div class="pk-seg" id="kind" role="group" aria-label="Kind of password"><button data-v="mix" class="on">Random</button><button data-v="words">Words</button><button data-v="pin">PIN</button></div>
+      <div class="pk-f"><div class="pk-row sp"><label for="len" id="len-l">Length</label><output class="pk-val" id="len-v" for="len"></output></div><input type="range" id="len" min="8" max="64" value="16"></div>
+      <div id="p-mix" class="ca-in" style="gap:12px">
+        <label class="pk-check"><input type="checkbox" id="up" checked><span>Capital letters (A–Z)</span></label>
+        <label class="pk-check"><input type="checkbox" id="low" checked><span>Small letters (a–z)</span></label>
+        <label class="pk-check"><input type="checkbox" id="dig" checked><span>Digits (0–9)</span></label>
+        <label class="pk-check"><input type="checkbox" id="sym" checked><span>Signs</span></label>
+        <div class="pk-f"><label for="set">Signs to use</label><input type="text" id="set" value="!@#$%^&amp;*-_=+?" autocomplete="off" spellcheck="false"><small>Take out the signs that a website refuses.</small></div>
+        <label class="pk-check"><input type="checkbox" id="clearer"><span>Leave out letters that look alike, such as l, I, 1, O and 0</span></label>
+      </div>
+      <div id="p-words" class="ca-in" style="gap:12px" hidden>
+        <div class="pk-f"><label for="sep">Between the words</label><select id="sep"><option value="-">Hyphen (-)</option><option value=".">Dot (.)</option><option value="_">Underscore (_)</option><option value=" ">Space</option></select></div>
+        <label class="pk-check"><input type="checkbox" id="cap" checked><span>Start each word with a capital letter</span></label>
+        <label class="pk-check"><input type="checkbox" id="num" checked><span>Add a digit</span></label>
+      </div>
+      <div class="pk-f"><label for="many">How many</label><select id="many"><option>1</option><option>5</option><option>10</option><option>25</option><option>100</option></select></div>
+    </div>
+    <div class="ca-out">
+      <div class="pw-one"><output id="out" aria-live="polite"></output><div class="pk-row"><button type="button" class="pk-main" id="copy">Copy</button><button type="button" class="pk-btn" id="again">Make another</button></div></div>
+      <div class="pk-card"><div class="pk-row sp"><b id="how"></b><span class="pk-val" id="bits"></span></div><div class="pk-bar" style="margin:10px 0"><i id="bar"></i></div><p class="ca-w" id="time"></p></div>
+      <div class="pk-card" id="p-many" hidden><div class="tk-head"><h2>All passwords</h2><button type="button" class="pk-btn sm" id="all">Copy all</button><button type="button" class="pk-btn sm" id="save">Save TXT</button></div><ul class="pw-l" id="list"></ul></div>
+      <p class="ca-w">Use a new password for every website and keep them in a password manager. This page does not remember them.</p>
+    </div>
+  </div>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>Is it safe to make a password on a website?</summary><p>This page makes it on your device with the random numbers of your browser, which are made for security. Nothing is sent or saved. You can even cut the internet after the page has loaded. The word list needs one download.</p></details>
+  <details><summary>How long should my password be?</summary><p>16 random characters are strong for any account. For the main password of a password manager or your email, take 20, or 6 words.</p></details>
+  <details><summary>Are word passwords really strong?</summary><p>Yes, if a machine picks the words. Each word comes from a list of 2,048. Five words with a digit are easier to type than 16 signs and still very hard to guess. Words that you pick yourself are much weaker.</p></details>
+  <details><summary>Is a PIN safe?</summary><p>Only where wrong tries are blocked, such as a phone or a card. Never use a PIN as the password of a website.</p></details>
+  <details><summary>What does the time to guess mean?</summary><p>It is the average time for a thief who has stolen a website’s password file and tries ten billion passwords a second. Guessing on the login page itself is far slower.</p></details>
+  <details><summary>A website refuses my password. What now?</summary><p>Take the signs that it refuses out of the box, or make the password shorter. Some sites allow only 16 or 20 characters.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="../assets/text-kit.js?v=1"></script>
+<script src="../assets/calc-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

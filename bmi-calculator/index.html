@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BMI Calculator – Body Mass Index in kg, cm, ft and lb | Work With Tools</title>
+<meta name="description" content="Work out your BMI from height and weight in cm, feet, kg or pounds. See the healthy weight range for your height, with the limits for Asian adults.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="BMI Calculator – Body Mass Index in kg, cm, ft and lb">
+<meta property="og:description" content="Work out your BMI from height and weight in cm, feet, kg or pounds. See the healthy weight range for your height, with the limits for Asian adults.">
+<meta property="og:url" content="https://workwithtool.com/bmi-calculator/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://workwithtool.com/bmi-calculator/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"BMI Calculator","url":"https://workwithtool.com/bmi-calculator/","applicationCategory":"HealthApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Work out your BMI from height and weight in cm, feet, kg or pounds. See the healthy weight range for your height, with the limits for Asian adults."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is BMI worked out?","acceptedAnswer":{"@type":"Answer","text":"Your weight in kilograms, divided by your height in metres, divided by your height again. 65 kg at 1.70 m is 65 ÷ 1.70 ÷ 1.70 = 22.5."}},{"@type":"Question","name":"Which limits should I choose?","acceptedAnswer":{"@type":"Answer","text":"If your family is from Bangladesh, India, Pakistan or East Asia, “Asian adults” fits better. There a BMI of 23 already means a higher risk of diabetes and heart disease. Other adults use 25."}},{"@type":"Question","name":"Is BMI right for everyone?","acceptedAnswer":{"@type":"Answer","text":"No. People with much muscle can have a high BMI and be healthy. Older people can have a normal BMI with little muscle. The waist size tells more about belly fat."}},{"@type":"Question","name":"Can I use it for my child?","acceptedAnswer":{"@type":"Answer","text":"No. For ages 2 to 19 the BMI must be compared with other children of the same age and sex. Ask a doctor or nurse for a growth chart."}},{"@type":"Question","name":"My BMI is outside the healthy range. What now?","acceptedAnswer":{"@type":"Answer","text":"It is one number, not a verdict. Talk to a doctor before you start a strict diet, above all if you are pregnant, ill or often worried about food."}},{"@type":"Question","name":"Are my numbers saved?","acceptedAnswer":{"@type":"Answer","text":"No. They stay in your browser and are gone when you close the page."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/text-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/calc-tools.css?v=1">
+<style>
+.bm-bar{position:relative;margin:26px 0 4px}.bm-bar .b{display:flex;height:14px;overflow:hidden;border-radius:9px}.bm-bar .b i{display:block}
+.bm-bar .p{position:absolute;top:-20px;width:0}.bm-bar .p::before{content:"";position:absolute;left:-7px;border:7px solid transparent;border-top:12px solid #0c1a3a}
+.bm-t{width:100%;border-collapse:collapse;font-size:.94rem}.bm-t td{padding:8px 6px;border-top:1px solid #e3eafa}.bm-t td:last-child{text-align:right;font-variant-numeric:tabular-nums}.bm-t tr.on td{background:#eef3ff;font-weight:700}
+.bm-t i{display:inline-block;width:12px;height:12px;margin-right:8px;border-radius:4px;vertical-align:-1px}
+.pk .bm-u{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:8px}
+</style>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>BMI Calculator</h1>
+  <p>Type your height and weight. See your BMI and the healthy weight range for your height.</p>
+</header>
+
+<main class="pk">
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div class="pk-work ca-two">
+    <div class="pk-card ca-in">
+      <div class="pk-f"><label for="h1">Height</label><div class="bm-u"><div id="h-box"><input type="text" inputmode="decimal" id="h1" autocomplete="off"></div><select id="hu" aria-label="Height in"><option value="ft">ft, in</option><option value="cm">cm</option></select></div><div class="pk-f" id="in-box"><label for="h2">and inches</label><input type="text" inputmode="decimal" id="h2" autocomplete="off"></div></div>
+      <div class="pk-f"><label for="w">Weight</label><div class="bm-u"><input type="text" inputmode="decimal" id="w" autocomplete="off"><select id="wu" aria-label="Weight in"><option value="kg">kg</option><option value="lb">lb</option></select></div></div>
+      <div class="pk-f"><span class="pk-lbl">Limits to use</span><div class="pk-seg" id="set" role="group" aria-label="Limits to use"><button data-v="asia" class="on">Asian adults</button><button data-v="who">All adults</button></div><small>Health risks start at a lower BMI in South and East Asian people, so WHO gives them lower limits.</small></div>
+      <button type="button" class="pk-btn sm" id="clear" style="justify-self:start">Clear</button>
+    </div>
+    <div class="ca-out">
+      <div class="ca-big" role="status"><b id="big"></b><span id="under"></span></div>
+      <div class="pk-card"><div class="bm-bar" aria-hidden="true"><div class="b" id="bar"></div><div class="p" id="pin" hidden></div></div><table class="bm-t"><tbody id="rows"></tbody></table></div>
+      <p class="ca-w">BMI is a rough guide for adults of 20 and over. It cannot tell muscle from fat, and it is not for children, teenagers or pregnancy. A doctor can look at the whole picture.</p>
+      <button type="button" class="pk-btn" id="copy" style="justify-self:start">Copy result</button>
+    </div>
+  </div>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>How is BMI worked out?</summary><p>Your weight in kilograms, divided by your height in metres, divided by your height again. 65 kg at 1.70 m is 65 ÷ 1.70 ÷ 1.70 = 22.5.</p></details>
+  <details><summary>Which limits should I choose?</summary><p>If your family is from Bangladesh, India, Pakistan or East Asia, “Asian adults” fits better. There a BMI of 23 already means a higher risk of diabetes and heart disease. Other adults use 25.</p></details>
+  <details><summary>Is BMI right for everyone?</summary><p>No. People with much muscle can have a high BMI and be healthy. Older people can have a normal BMI with little muscle. The waist size tells more about belly fat.</p></details>
+  <details><summary>Can I use it for my child?</summary><p>No. For ages 2 to 19 the BMI must be compared with other children of the same age and sex. Ask a doctor or nurse for a growth chart.</p></details>
+  <details><summary>My BMI is outside the healthy range. What now?</summary><p>It is one number, not a verdict. Talk to a doctor before you start a strict diet, above all if you are pregnant, ill or often worried about food.</p></details>
+  <details><summary>Are my numbers saved?</summary><p>No. They stay in your browser and are gone when you close the page.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="../assets/text-kit.js?v=1"></script>
+<script src="../assets/calc-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

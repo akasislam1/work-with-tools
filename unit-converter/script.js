@@ -1,0 +1,44 @@
+"use strict";
+(function () {
+  const { $, el } = PK, { fmt, digits, parse } = CA, FT2 = 0.09290304, LB = 0.45359237, BHORI = 11.6638038;
+  /* name: [what it says, unit list, from, to, note]. A unit is [name, size in the first unit's scale, short names that can be typed]. */
+  const C = {
+    length: ["Length", [["Millimetre (mm)", .001, "mm"], ["Centimetre (cm)", .01, "cm"], ["Metre (m)", 1, "m"], ["Kilometre (km)", 1000, "km"], ["Inch (in)", .0254, "in inch inches \" ″ ”"], ["Foot (ft)", .3048, "ft foot feet ' ′ ’"], ["Yard / Goj (yd)", .9144, "yd yard yards goj"], ["Mile (mi)", 1609.344, "mi mile miles"], ["Hand / Hat (18 in)", .4572, "hat"], ["Nautical mile", 1852, "nmi"], ["Micrometre (µm)", 1e-6, "um µm"], ["Nanometre (nm)", 1e-9, "nm"]], 5, 1],
+    weight: ["Weight", [["Milligram (mg)", 1e-6, "mg"], ["Gram (g)", .001, "g gm gram grams"], ["Kilogram (kg)", 1, "kg kgs"], ["Tonne (1,000 kg)", 1000, "t tonne"], ["Bhori / Tola", BHORI / 1000, "bhori vori tola ভরি"], ["Ana", BHORI / 16000, "ana আনা"], ["Ratti", BHORI / 96000, "ratti roti রতি"], ["Seer (ser)", BHORI * .08, "seer ser সের"], ["Maund (mon)", BHORI * 3.2, "maund mon মণ"], ["Ounce (oz)", LB / 16, "oz"], ["Pound (lb)", LB, "lb lbs pound pounds"], ["Stone (14 lb)", LB * 14, "st stone"], ["Troy ounce", .0311034768, "ozt"], ["Carat", .0002, "ct carat"], ["US ton (2,000 lb)", LB * 2000, ""], ["UK ton (2,240 lb)", LB * 2240, ""]], 2, 10, "1 mon is the old 40 seer, about 37.32 kg. Many markets now call 40 kg a mon."],
+    area: ["Land & area", [["Square foot (sq ft)", FT2, "sqft ft²"], ["Square metre (m²)", 1, "sqm m²"], ["Shotok / Decimal", FT2 * 435.6, "shotok decimal শতক শতাংশ"], ["Katha (720 sq ft)", FT2 * 720, "katha কাঠা"], ["Bigha (20 katha)", FT2 * 14400, "bigha বিঘা"], ["Chotak (45 sq ft)", FT2 * 45, "chotak chatak"], ["Kani (40 shotok)", FT2 * 17424, "kani"], ["Acre", FT2 * 43560, "acre acres"], ["Hectare", 10000, "ha hectare"], ["Square yard (goj)", FT2 * 9, "sqyd"], ["Square inch", FT2 / 144, "sqin"], ["Square centimetre", 1e-4, "cm²"], ["Square kilometre", 1e6, "km²"], ["Square mile", 2589988.110336, ""]], 3, 2, "Katha, bigha and kani are not the same size everywhere. Check yours before you buy land."],
+    volume: ["Volume", [["Millilitre (ml)", .001, "ml cc"], ["Litre (L)", 1, "l litre liter"], ["Cubic metre (m³)", 1000, "m³"], ["Cubic foot", 28.316846592, "cft ft³"], ["Cubic inch", .016387064, ""], ["Teaspoon (US)", .00492892159375, "tsp"], ["Tablespoon (US)", .01478676478125, "tbsp"], ["Cup (US)", .2365882365, "cup cups"], ["Fluid ounce (US)", .0295735295625, "floz"], ["Pint (US)", .473176473, ""], ["Gallon (US)", 3.785411784, "gal"], ["Gallon (UK)", 4.54609, ""], ["Pint (UK)", .56826125, ""], ["Oil barrel", 158.987294928, "bbl"]], 10, 1],
+    temp: ["Temperature", [["Celsius (°C)", [1, 0], ""], ["Fahrenheit (°F)", [5 / 9, -32], ""], ["Kelvin (K)", [1, -273.15], ""]], 0, 1],
+    speed: ["Speed", [["Kilometre per hour", 1 / 3.6, "kmh km/h kph"], ["Mile per hour", .44704, "mph"], ["Metre per second", 1, "m/s"], ["Knot", 1852 / 3600, "kn kt"], ["Foot per second", .3048, "ft/s"]], 0, 1],
+    time: ["Time", [["Millisecond", .001, "ms"], ["Second", 1, "s sec"], ["Minute", 60, "min m"], ["Hour", 3600, "h hr hour hours"], ["Day", 86400, "d day days"], ["Week", 604800, "w week weeks"], ["Month (30.44 days)", 2629746, ""], ["Year (365.24 days)", 31556952, "y year years"]], 3, 2],
+    data: ["Data size", [["Bit", 1 / 8, "bit"], ["Byte", 1, "b"], ["KB (1,000)", 1e3, "kb"], ["MB", 1e6, "mb"], ["GB", 1e9, "gb"], ["TB", 1e12, "tb"], ["KiB (1,024)", 1024, "kib"], ["MiB", 1048576, "mib"], ["GiB (Windows “GB”)", 1073741824, "gib"], ["TiB", 1099511627776, "tib"], ["Megabit (Mb)", 125000, "mbit"], ["Gigabit (Gb)", 1.25e8, "gbit"]], 4, 3],
+    pressure: ["Pressure", [["Pascal (Pa)", 1, "pa"], ["Kilopascal (kPa)", 1000, "kpa"], ["Bar", 1e5, "bar"], ["PSI", 6894.757293168, "psi"], ["Atmosphere (atm)", 101325, "atm"], ["mmHg", 133.322387415, "mmhg"]], 3, 2],
+    energy: ["Energy", [["Joule (J)", 1, "j"], ["Kilojoule (kJ)", 1000, "kj"], ["Calorie (cal)", 4.184, "cal"], ["Kilocalorie (food calorie)", 4184, "kcal"], ["Watt-hour (Wh)", 3600, "wh"], ["Kilowatt-hour (electric unit)", 3.6e6, "kwh"], ["BTU", 1055.05585262, "btu"]], 3, 1],
+    power: ["Power", [["Watt (W)", 1, "w"], ["Kilowatt (kW)", 1000, "kw"], ["Megawatt (MW)", 1e6, ""], ["Horsepower (hp)", 745.69987158227, "hp"], ["Metric horsepower (PS)", 735.49875, "ps"], ["BTU per hour", .29307107017222, ""], ["Ton of cooling (AC)", 3516.8528420667, "ton"]], 6, 1],
+    angle: ["Angle", [["Degree", 1, "deg °"], ["Radian", 180 / Math.PI, "rad"], ["Gradian", .9, ""], ["Full turn", 360, "turn"], ["Minute of arc", 1 / 60, ""], ["Second of arc", 1 / 3600, ""]], 0, 1]
+  };
+  $("cat").append(...Object.keys(C).map((k, i) => el("button", { textContent: C[k][0], className: i ? "" : "on", "data-v": k }))); const cat = PK.seg($("cat"), choose), mine = {}; let answer = "";
+  const units = () => C[cat.get()][1], isTemp = () => cat.get() === "temp";
+  const toBase = (v, u) => Array.isArray(u[1]) ? (v + u[1][1]) * u[1][0] : v * u[1], fromBase = (b, u) => Array.isArray(u[1]) ? b / u[1][0] - u[1][1] : b / u[1];
+
+  const frac = (s) => { const m = /^(-?)(?:(\d+)\s+)?(\d+)\s*\/\s*(\d+)$/.exec(s.trim()); return m && +m[4] ? (m[1] ? -1 : 1) * ((+m[2] || 0) + m[3] / m[4]) : parse(s); };
+  /* A plain number, a fraction, or amounts with their own units such as 5 ft 7 in. Gives {b, own} or null */
+  function read(text) {
+    const s = digits(text).trim(), from = units()[$("from").value], n = frac(s); if (!Number.isNaN(n)) return { b: toBase(n, from) }; if (isTemp()) return null;
+    const neg = /^[-−]/.test(s), re = /\s*((?:\d+\s+)?\d+\s*\/\s*\d+|[\d.,]*\d\.?)\s*([^\d\s.,]+[²³]?)/gy; let b = 0, end = 0, m; const t = s.replace(/^[-−]\s*/, ""); re.lastIndex = 0;
+    while ((m = re.exec(t))) { const v = frac(m[1]), w = m[2].toLowerCase(), u = units().find((x) => x[2].split(" ").includes(w)); if (Number.isNaN(v) || !u) return null; b += v * u[1]; end = re.lastIndex; }
+    return end && !t.slice(end).trim() ? { b: neg ? -b : b, own: true } : null;
+  }
+  function run() {
+    const t = $("v").value.trim(), U = units(), to = U[$("to").value], r = t ? read(t) : null; $("list").textContent = ""; answer = ""; $("under").textContent = ""; $("v").setAttribute("aria-invalid", !!t && !r); $("note").textContent = C[cat.get()][4] || "";
+    if (!r) { $("big").textContent = t ? "Check the amount" : "Type an amount"; $("under").textContent = t ? "Use a number such as 12.5" + (cat.get() === "length" ? ", or 5 ft 7 in." : ".") : ""; return; }
+    if (isTemp() && r.b < -273.15 - 1e-9) { $("v").setAttribute("aria-invalid", true); $("big").textContent = "Too cold"; $("under").textContent = "Nothing can be colder than −273.15 °C."; return; }
+    if (!isTemp() && cat.get() !== "angle" && r.b < 0) { $("v").setAttribute("aria-invalid", true); $("big").textContent = "Check the amount"; $("under").textContent = "It cannot be less than 0."; return; }
+    const show = (u) => fmt(isTemp() ? Math.round(fromBase(r.b, u) * 1e6) / 1e6 : fromBase(r.b, u)); answer = show(to); $("big").textContent = answer + " " + to[0]; $("under").textContent = (r.own ? t : t + " " + U[$("from").value][0]) + " =";
+    if (cat.get() === "length" && r.b >= .3048) { const i = Math.round(r.b / .0254 * 100) / 100; row("Feet and inches", fmt(Math.floor(i / 12)) + " ft " + fmt(i % 12, 2) + " in"); } if (cat.get() === "weight" && r.b * 1000 / BHORI >= 1 && r.b < 100) { const x = Math.round(r.b * 1000 / BHORI * 960) / 10; row("Bhori, ana, ratti", fmt(Math.floor(x / 96)) + " bhori " + Math.floor(x % 96 / 6) + " ana " + fmt(x % 6, 1) + " ratti"); }
+    U.forEach((u) => row(u[0], show(u)));
+  }
+  function row(name, v) { const s = el("span", { textContent: name }), b = el("button", { type: "button" }, s, el("b", { textContent: v })); b.onclick = async () => { s.textContent = await TK.copy(v) ? "Copied" : "Could not copy"; setTimeout(() => { s.textContent = name; }, 1200); }; $("list").append(el("li", {}, b)); }
+  function choose() { const c = C[cat.get()], m = mine[cat.get()] || [c[2], c[3]]; [["from", m[0]], ["to", m[1]]].forEach(([i, v]) => { $(i).textContent = ""; c[1].forEach((u, n) => $(i).append(el("option", { value: n, textContent: u[0] }))); $(i).value = v; }); if (!$("v").value.trim() || !read($("v").value) || /[^\d.,/\s]/.test(digits($("v").value))) $("v").value = "1"; run(); }
+  const keep = () => { mine[cat.get()] = [$("from").value, $("to").value]; run(); }; $("v").addEventListener("input", run); ["from", "to"].forEach((i) => $(i).addEventListener("change", keep));
+  $("swap").onclick = () => { const f = $("from").value; $("from").value = $("to").value; $("to").value = f; keep(); }; $("v").addEventListener("focus", () => $("v").select()); CA.copier($("copy"), () => answer); choose();
+})();

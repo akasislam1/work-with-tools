@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Percentage Calculator – Percent Of, Change and Reverse | Work With Tools</title>
+<meta name="description" content="Find a percent of a number, the percent change between two numbers, exam marks in percent, or the price before a percent was added. Shows the working.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="Percentage Calculator – Percent Of, Change and Reverse">
+<meta property="og:description" content="Find a percent of a number, the percent change between two numbers, exam marks in percent, or the price before a percent was added. Shows the working.">
+<meta property="og:url" content="https://workwithtool.com/percentage-calculator/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://workwithtool.com/percentage-calculator/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Percentage Calculator","url":"https://workwithtool.com/percentage-calculator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Find a percent of a number, the percent change between two numbers, exam marks in percent, or the price before a percent was added. Shows the working."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I work out a percent by hand?","acceptedAnswer":{"@type":"Answer","text":"Divide the percent by 100, then multiply by the number. 15% of 200 is 0.15 × 200 = 30."}},{"@type":"Question","name":"How do I turn my exam marks into a percent?","acceptedAnswer":{"@type":"Answer","text":"Use the second box. Put your marks first and the full marks after. 45 out of 60 is 75%."}},{"@type":"Question","name":"How do I find the price before VAT?","acceptedAnswer":{"@type":"Answer","text":"Use “The number before a percent”. If a price is 575 with 15% VAT added, it was 500 before. Taking 15% off 575 gives a wrong answer, because the 15% was counted on 500."}},{"@type":"Question","name":"Why is up 50% and then down 50% not the same number?","acceptedAnswer":{"@type":"Answer","text":"The second percent is counted on the bigger number. 100 goes up to 150, and half of 150 is 75."}},{"@type":"Question","name":"Percent or percentage points?","acceptedAnswer":{"@type":"Answer","text":"If a share goes from 10% to 12%, it went up 2 percentage points. As a percent change it went up 20%."}},{"@type":"Question","name":"Can I type Bangla digits?","acceptedAnswer":{"@type":"Answer","text":"Yes. ১৫ and 15 both work, and so do commas such as 1,00,000. Use a dot for decimals, such as 12.5."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/text-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/calc-tools.css?v=1">
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>Percentage Calculator</h1>
+  <p>Six percent questions, each with its own box. The answer shows while you type.</p>
+</header>
+
+<main class="pk">
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div class="ca-grid" id="all">
+    <div class="pk-card" data-k="of"><h2>Percent of a number</h2><p class="ca-s">What is <input type="text" inputmode="decimal" aria-label="Percent" placeholder="15" autocomplete="off"> % of <input type="text" inputmode="decimal" aria-label="Number" placeholder="200" autocomplete="off"> ?</p><div class="ca-o"><output></output><button type="button" class="pk-btn sm">Copy</button></div><p class="ca-w"></p></div>
+    <div class="pk-card" data-k="what"><h2>One number as a percent</h2><p class="ca-s"><input type="text" inputmode="decimal" aria-label="Part, such as your marks" placeholder="45" autocomplete="off"> is what percent of <input type="text" inputmode="decimal" aria-label="Whole, such as full marks" placeholder="60" autocomplete="off"> ?</p><div class="ca-o"><output></output><button type="button" class="pk-btn sm">Copy</button></div><p class="ca-w"></p></div>
+    <div class="pk-card" data-k="change"><h2>Percent change</h2><p class="ca-s">From <input type="text" inputmode="decimal" aria-label="Old number" placeholder="80" autocomplete="off"> to <input type="text" inputmode="decimal" aria-label="New number" placeholder="100" autocomplete="off"></p><div class="ca-o"><output></output><button type="button" class="pk-btn sm">Copy</button></div><p class="ca-w"></p></div>
+    <div class="pk-card" data-k="add"><h2>Add or take away a percent</h2><p class="ca-s"><input type="text" inputmode="decimal" aria-label="Number" placeholder="500" autocomplete="off"> <select aria-label="Add or take away"><option value="1">plus</option><option value="-1">minus</option></select> <input type="text" inputmode="decimal" aria-label="Percent" placeholder="7.5" autocomplete="off"> %</p><div class="ca-o"><output></output><button type="button" class="pk-btn sm">Copy</button></div><p class="ca-w"></p></div>
+    <div class="pk-card" data-k="before"><h2>The number before a percent</h2><p class="ca-s"><input type="text" inputmode="decimal" aria-label="Number now" placeholder="575" autocomplete="off"> is after <select aria-label="Added or taken away"><option value="1">adding</option><option value="-1">taking away</option></select> <input type="text" inputmode="decimal" aria-label="Percent" placeholder="15" autocomplete="off"> %. What was it before?</p><div class="ca-o"><output></output><button type="button" class="pk-btn sm">Copy</button></div><p class="ca-w"></p></div>
+    <div class="pk-card" data-k="whole"><h2>Find the whole</h2><p class="ca-s"><input type="text" inputmode="decimal" aria-label="Part" placeholder="30" autocomplete="off"> is <input type="text" inputmode="decimal" aria-label="Percent" placeholder="20" autocomplete="off"> % of what?</p><div class="ca-o"><output></output><button type="button" class="pk-btn sm">Copy</button></div><p class="ca-w"></p></div>
+  </div>
+  <div class="pk-row" style="margin-top:16px"><button type="button" class="pk-btn" id="clear">Clear all</button></div>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>How do I work out a percent by hand?</summary><p>Divide the percent by 100, then multiply by the number. 15% of 200 is 0.15 × 200 = 30.</p></details>
+  <details><summary>How do I turn my exam marks into a percent?</summary><p>Use the second box. Put your marks first and the full marks after. 45 out of 60 is 75%.</p></details>
+  <details><summary>How do I find the price before VAT?</summary><p>Use “The number before a percent”. If a price is 575 with 15% VAT added, it was 500 before. Taking 15% off 575 gives a wrong answer, because the 15% was counted on 500.</p></details>
+  <details><summary>Why is up 50% and then down 50% not the same number?</summary><p>The second percent is counted on the bigger number. 100 goes up to 150, and half of 150 is 75.</p></details>
+  <details><summary>Percent or percentage points?</summary><p>If a share goes from 10% to 12%, it went up 2 percentage points. As a percent change it went up 20%.</p></details>
+  <details><summary>Can I type Bangla digits?</summary><p>Yes. ১৫ and 15 both work, and so do commas such as 1,00,000. Use a dot for decimals, such as 12.5.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="../assets/text-kit.js?v=1"></script>
+<script src="../assets/calc-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

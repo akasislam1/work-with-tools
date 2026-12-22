@@ -1,0 +1,16 @@
+/* Calculators. Loaded after text-tools.css. */
+.ca-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px;margin-top:4px}
+.ca-grid .pk-card{display:grid;gap:12px;align-content:start}
+.ca-s{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0;line-height:1.4}
+.pk .ca-s input[type=text]{width:112px}.pk .ca-s select{width:auto}
+.pk input[aria-invalid=true]{border-color:#d92d20}
+.ca-o{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 8px 8px 14px;border-radius:12px;background:#eef3ff}
+.ca-o output{flex:1;min-width:0;font-size:1.4rem;font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.ca-big{padding:22px 16px;border-radius:14px;background:#eef3ff;text-align:center}
+.ca-big b{display:block;font-size:clamp(1.5rem,5vw,2.3rem);line-height:1.25;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.ca-big span{color:#506080}
+.pk .ca-two{grid-template-columns:minmax(0,380px) minmax(0,1fr);margin-top:4px}
+.ca-in,.ca-out{display:grid;gap:16px;align-content:start;min-width:0}
+.pk .ca-out .tk-stats{margin:0}
+.ca-w{margin:0;color:#506080;font-size:.9rem;line-height:1.5;overflow-wrap:anywhere}
+@media (max-width:760px){.pk .ca-two{grid-template-columns:minmax(0,1fr)}}

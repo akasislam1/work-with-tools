@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV Maker – Free CV and Biodata in PDF, in English or Bangla | Work With Tools</title>
+<meta name="description" content="Make a CV or biodata with your photo in English or Bangla. Three clean designs, personal details and references. Save as PDF, no sign-up, no watermark.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="CV Maker – Free CV and Biodata in PDF, in English or Bangla">
+<meta property="og:description" content="Make a CV or biodata with your photo in English or Bangla. Three clean designs, personal details and references. Save as PDF, no sign-up, no watermark.">
+<meta property="og:url" content="https://workwithtool.com/cv-maker/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://workwithtool.com/cv-maker/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"CV Maker","url":"https://workwithtool.com/cv-maker/","applicationCategory":"BusinessApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Make a CV or biodata with your photo in English or Bangla. Three clean designs, personal details and references. Save as PDF, no sign-up, no watermark."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I get the PDF?","acceptedAnswer":{"@type":"Answer","text":"Press “Save as PDF or print”. In the window that opens, choose “Save as PDF” as the printer, then Save. On an iPhone, press Share in the print window and save it to Files."}},{"@type":"Question","name":"Can job websites read this CV?","acceptedAnswer":{"@type":"Answer","text":"Yes. The PDF has real text, not a picture, so people can copy it and hiring software can read it. For online job forms, “Clean” or “Classic” is the safest choice, because some programs mix up two columns."}},{"@type":"Question","name":"Can I write my CV in Bangla?","acceptedAnswer":{"@type":"Answer","text":"Yes. Type in Bangla (Unicode) and choose Bangla for the headings. If your text is in Bijoy, change it first with our Bijoy to Unicode tool."}},{"@type":"Question","name":"Should I add a photo and my father’s name?","acceptedAnswer":{"@type":"Answer","text":"In Bangladesh many employers expect a photo and personal details. In the UK, the USA and Canada leave them out."}},{"@type":"Question","name":"How long should a CV be?","acceptedAnswer":{"@type":"Answer","text":"One page if you are new to work, two pages at most for others. If it is a little too long, choose small letters."}},{"@type":"Question","name":"Is my CV sent to you?","acceptedAnswer":{"@type":"Answer","text":"No. It stays in your browser. Your photo and text are never uploaded."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&family=Noto+Sans:wght@400;600;700&family=Noto+Serif:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Serif+Bengali:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/text-tools.css?v=1">
+<style>
+.cv{display:grid;grid-template-columns:minmax(0,430px) minmax(0,1fr);gap:20px;margin-top:4px;align-items:start}
+.cv-f,.cv-p{display:grid;gap:12px;min-width:0}.cv-p{position:sticky;top:12px}
+.cv-g summary{font-weight:700;cursor:pointer}.cv-g[open] summary{margin-bottom:12px}.cv-g>.pk-note{margin-bottom:10px}.cv-in{display:grid;gap:12px}
+.cv-e{display:grid;gap:12px}.cv-e:not(:empty){margin-bottom:12px}.cv-i{display:grid;gap:10px;padding:12px;border-radius:12px;background:#f5f8ff}.cv-i .pk-row{justify-content:flex-end;gap:4px}
+.cv-i.r{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:6px;padding:0;background:none}.cv-i.r .pk-row{flex-wrap:nowrap}
+.pk .cv textarea{min-height:92px}.cv-x{display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:8px;background:none;color:#506080;font-size:1.05rem;cursor:pointer}.cv-x:hover{background:#e3eafa}
+.cv-ph{display:flex;align-items:center;gap:12px}.cv-ph img{width:63px;height:81px;object-fit:cover;border-radius:6px}
+#view{position:relative;overflow:hidden;border:1px solid #d9e2f5;border-radius:12px;background:#fff;box-shadow:0 4px 22px rgba(12,26,58,.1)}#sheet{position:absolute;left:0;top:0;transform-origin:0 0}
+#cv-print{display:none}
+@media (max-width:900px){.cv{grid-template-columns:minmax(0,1fr)}.cv-p{position:static}}
+@media print{html,body{margin:0!important;padding:0!important;background:#fff!important}body>*{display:none!important}body>#cv-print{display:block!important}}
+</style>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>CV Maker</h1>
+  <p>Fill in the boxes and see your CV at once. No sign-up, no watermark.</p>
+</header>
+
+<main class="pk">
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div class="cv">
+    <div class="cv-f" id="form">
+      <div class="pk-card cv-in">
+        <div class="pk-f"><span class="pk-lbl">Design</span><div class="pk-seg" id="look" role="group" aria-label="Design"><button data-v="clean" class="on">Clean</button><button data-v="classic">Classic</button><button data-v="two">Two columns</button></div></div>
+        <div class="pk-two"><div class="pk-f"><label for="lang">Headings in</label><select id="lang"><option value="en">English</option><option value="bn">Bangla (বাংলা)</option></select></div><div class="pk-f"><label for="size">Letters</label><select id="size"><option value="9">Small</option><option value="10" selected>Normal</option><option value="11">Large</option></select></div></div>
+        <div class="pk-row"><label for="color" style="font-size:.88rem;font-weight:600">Color</label><input type="color" id="color" value="#1f4bd8"><label class="pk-check" style="margin-left:auto"><input type="checkbox" id="first"><span>Education before work</span></label></div>
+        <div class="pk-row"><button type="button" class="pk-btn sm" id="demo">Show an example</button><button type="button" class="pk-btn sm" id="wipe">Clear all</button></div>
+      </div>
+      <details class="pk-card cv-g" open><summary>About you</summary><div class="cv-in">
+        <div class="pk-f"><label for="name">Full name</label><input type="text" id="name" data-k="name" placeholder="Karim Islam" autocomplete="off"></div>
+        <div class="pk-f"><label for="job">Job title</label><input type="text" id="job" data-k="job" placeholder="Accountant" autocomplete="off"></div>
+        <div class="pk-two"><div class="pk-f"><label for="phone">Phone</label><input type="text" inputmode="tel" id="phone" data-k="phone" placeholder="+880 17…" autocomplete="off"></div><div class="pk-f"><label for="email">Email</label><input type="text" inputmode="email" id="email" data-k="email" placeholder="you@example.com" autocomplete="off"></div></div>
+        <div class="pk-f"><label for="place">Address</label><input type="text" id="place" data-k="place" placeholder="Mirpur, Dhaka" autocomplete="off"></div>
+        <div class="pk-f"><label for="link">Link (optional)</label><input type="text" id="link" data-k="link" placeholder="linkedin.com/in/…" autocomplete="off"></div>
+        <div class="cv-ph"><img id="face" alt="Your photo" hidden><button type="button" class="pk-btn sm" id="photo">Add a photo</button><button type="button" class="pk-btn sm" id="nophoto" hidden>Remove</button></div>
+        <div class="pk-f"><label for="about">Short summary</label><textarea id="about" data-k="about" placeholder="Two or three sentences: what you do, how long, and what you are good at."></textarea></div>
+      </div></details>
+      <details class="pk-card cv-g" data-g="work"><summary>Work experience</summary><div class="cv-e"></div><button type="button" class="pk-btn sm" data-add="work">Add a job</button></details>
+      <details class="pk-card cv-g" data-g="study"><summary>Education</summary><div class="cv-e"></div><button type="button" class="pk-btn sm" data-add="study">Add education</button></details>
+      <details class="pk-card cv-g"><summary>Skills and languages</summary><div class="cv-in">
+        <div class="pk-f"><label for="skills">Skills</label><textarea id="skills" data-k="skills" style="min-height:70px" placeholder="Excel, Tally, Bookkeeping"></textarea><small>Put a comma between them.</small></div>
+        <div class="pk-f"><label for="langs">Languages</label><input type="text" id="langs" data-k="langs" placeholder="Bangla (native), English (good)" autocomplete="off"></div>
+      </div></details>
+      <details class="pk-card cv-g" data-g="extra"><summary>Training, projects and awards</summary><div class="cv-e"></div><button type="button" class="pk-btn sm" data-add="extra">Add one</button></details>
+      <details class="pk-card cv-g" data-g="info"><summary>Personal details</summary><p class="pk-note">Such as father’s name and date of birth. Many jobs in Bangladesh ask for them. Leave them out for jobs in Europe or America.</p><div class="cv-e"></div><button type="button" class="pk-btn sm" data-add="info">Add a line</button></details>
+      <details class="pk-card cv-g" data-g="refs"><summary>References</summary><div class="cv-e"></div><button type="button" class="pk-btn sm" data-add="refs">Add a person</button></details>
+      <div class="pk-card cv-in"><div class="pk-row"><button type="button" class="pk-btn sm" id="save">Save my data</button><button type="button" class="pk-btn sm" id="load">Open saved data</button></div><p class="pk-note">What you type is kept in this browser until you press “Clear all”. Do that on a shared computer. Save the data file to edit your CV on another device.</p></div>
+      <input type="file" id="pic" accept="image/*" hidden><input type="file" id="data" accept=".json,application/json" hidden>
+    </div>
+    <div class="cv-p">
+      <button type="button" class="pk-main" id="pdf">Save as PDF or print</button>
+      <p class="pk-note" id="how" style="text-align:center"></p>
+      <div id="view"><div id="sheet"></div></div>
+    </div>
+  </div>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>How do I get the PDF?</summary><p>Press “Save as PDF or print”. In the window that opens, choose “Save as PDF” as the printer, then Save. On an iPhone, press Share in the print window and save it to Files.</p></details>
+  <details><summary>Can job websites read this CV?</summary><p>Yes. The PDF has real text, not a picture, so people can copy it and hiring software can read it. For online job forms, “Clean” or “Classic” is the safest choice, because some programs mix up two columns.</p></details>
+  <details><summary>Can I write my CV in Bangla?</summary><p>Yes. Type in Bangla (Unicode) and choose Bangla for the headings. If your text is in Bijoy, change it first with our <a href="/bijoy-to-unicode/">Bijoy to Unicode</a> tool.</p></details>
+  <details><summary>Should I add a photo and my father’s name?</summary><p>In Bangladesh many employers expect a photo and personal details. In the UK, the USA and Canada leave them out.</p></details>
+  <details><summary>How long should a CV be?</summary><p>One page if you are new to work, two pages at most for others. If it is a little too long, choose small letters.</p></details>
+  <details><summary>Is my CV sent to you?</summary><p>No. It stays in your browser. Your photo and text are never uploaded.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="../assets/text-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

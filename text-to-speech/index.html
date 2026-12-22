@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text to Speech – Bangla and English Voices, Save as MP3 | Work With Tools</title>
+<meta name="description" content="Turn Bangla or English text into natural speech and save it as MP3 or WAV. Free, no sign-up, and your text is not uploaded.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="Text to Speech – Bangla and English Voices, Save as MP3">
+<meta property="og:description" content="Turn Bangla or English text into natural speech and save it as MP3 or WAV. Free, no sign-up, and your text is not uploaded.">
+<meta property="og:url" content="https://workwithtool.com/text-to-speech/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://workwithtool.com/text-to-speech/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Text to Speech (Bangla & English)","url":"https://workwithtool.com/text-to-speech/","applicationCategory":"MultimediaApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Turn Bangla or English text into natural speech and save it as MP3 or WAV. Free, no sign-up, and your text is not uploaded."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I turn text into an MP3?","acceptedAnswer":{"@type":"Answer","text":"Paste your text, choose a voice and press Make speech. Listen to the result and download it."}},{"@type":"Question","name":"Why does it take long the first time?","acceptedAnswer":{"@type":"Answer","text":"The voice is downloaded to your browser, which is up to 95 MB. After that it is kept, so it starts quickly and uses no more data."}},{"@type":"Question","name":"Can I use the sound in my videos?","acceptedAnswer":{"@type":"Answer","text":"Yes, also in paid work. The voices are open: the English ones are made from public domain recordings or recordings under CC BY 4.0. The Bangla voice is made from Google recordings under CC BY-SA 4.0 and CMU Indic recordings. Naming “Piper voice, bn_BD Google” in your description is good practice."}},{"@type":"Question","name":"Is it as good as a real person?","acceptedAnswer":{"@type":"Answer","text":"It is clear and natural, but not perfect. Names, short forms and English words in Bangla text can sound strange. Write a word the way it sounds if it is read wrongly."}},{"@type":"Question","name":"What is the difference between the two modes?","acceptedAnswer":{"@type":"Answer","text":"Make a sound file gives you a file to keep. Read aloud now uses the voices of your phone or computer. They start at once and know more languages, but cannot be saved."}},{"@type":"Question","name":"Is my text uploaded?","acceptedAnswer":{"@type":"Answer","text":"Not when you make a sound file: that happens on your device. In Read aloud now, some voices of the browser, often marked Online or Google, send the text to the maker of the browser."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/text-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/media-tools.css?v=1">
+<script type="importmap">{"imports":{"mediabunny":"https://cdn.jsdelivr.net/npm/mediabunny@1.66.8/dist/bundles/mediabunny.min.mjs"}}</script>
+<style>
+.pk .pk-work{margin-top:4px}
+.ts-now{margin:0;padding:12px 14px;border-radius:12px;background:#eef3ff;font-size:1.05rem;line-height:1.6}
+.ts-now mark{border-radius:4px;background:#ffd977;color:inherit}
+.ts-left{display:grid;gap:16px;min-width:0}
+.ts-act{display:flex;gap:10px}.ts-act>*{flex:1}
+</style>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>Text to Speech</h1>
+  <p>Turn Bangla or English text into speech and save it as MP3.</p>
+</header>
+
+<main class="pk">
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div class="pk-work">
+    <div class="ts-left">
+      <div class="pk-card"><div class="tk-head"><label for="text">Your text</label><button type="button" class="pk-btn sm" data-do="paste" data-for="text">Paste</button><button type="button" class="pk-btn sm" data-do="open" data-for="text">Open file</button><button type="button" class="pk-btn sm" data-do="clear" data-for="text">Clear</button></div><textarea id="text" placeholder="Write or paste Bangla or English text here" autofocus></textarea><p class="pk-note" id="info" style="margin-top:8px"></p></div>
+      <p class="ts-now" id="now" hidden></p>
+      <div class="pk-card mk-view" id="result" hidden></div>
+    </div>
+    <div class="pk-side">
+      <div class="pk-card">
+        <div class="pk-seg" id="mode" role="group" aria-label="What to do"><button data-v="file" class="on">Make a sound file</button><button data-v="live">Read aloud now</button></div>
+        <div id="filebox" style="display:grid;gap:14px"><div class="pk-f"><label for="voice">Voice</label><select id="voice"></select></div><div class="pk-f"><label for="format">Save as</label><select id="format"><option value="mp3">MP3</option><option value="m4a">M4A</option><option value="wav">WAV</option></select></div></div>
+        <div id="devbox" class="pk-f" hidden><label for="dev">Voice on this device</label><select id="dev"></select><small id="nodev" hidden></small></div>
+        <div class="pk-f"><div class="pk-row sp"><label for="speed">Speed</label><span class="pk-val" id="speedv">1×</span></div><input type="range" id="speed" min="0.5" max="2" step="0.1" value="1"></div>
+        <p class="pk-msg" id="lang" hidden></p>
+      </div>
+      <div class="pk-card">
+        <p class="pk-note" id="load" role="status" hidden></p>
+        <button type="button" class="pk-main" id="run">Make speech</button>
+        <div class="ts-act"><button type="button" class="pk-main" id="play" hidden>Read aloud</button><button type="button" class="pk-btn" id="stop" hidden>Stop</button></div>
+        <p class="pk-note">Sound files are made on this device. The first time, a voice of up to 95 MB is downloaded.</p>
+      </div>
+    </div>
+  </div>
+  <input type="file" id="file" accept=".txt,.csv,.tsv,.md,.log,.json,.srt,.html,.xml,.css,.js,text/*" hidden>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>How do I turn text into an MP3?</summary><p>Paste your text, choose a voice and press Make speech. Listen to the result and download it.</p></details>
+  <details><summary>Why does it take long the first time?</summary><p>The voice is downloaded to your browser, which is up to 95 MB. After that it is kept, so it starts quickly and uses no more data.</p></details>
+  <details><summary>Can I use the sound in my videos?</summary><p>Yes, also in paid work. The voices are open: the English ones are made from public domain recordings or recordings under CC BY 4.0. The Bangla voice is made from Google recordings under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> and CMU Indic recordings. Naming “Piper voice, bn_BD Google” in your description is good practice.</p></details>
+  <details><summary>Is it as good as a real person?</summary><p>It is clear and natural, but not perfect. Names, short forms and English words in Bangla text can sound strange. Write a word the way it sounds if it is read wrongly.</p></details>
+  <details><summary>What is the difference between the two modes?</summary><p>Make a sound file gives you a file to keep. Read aloud now uses the voices of your phone or computer. They start at once and know more languages, but cannot be saved.</p></details>
+  <details><summary>Is my text uploaded?</summary><p>Not when you make a sound file: that happens on your device. In Read aloud now, some voices of the browser, often marked Online or Google, send the text to the maker of the browser.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="../assets/media-kit.js?v=1"></script>
+<script src="../assets/text-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

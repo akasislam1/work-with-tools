@@ -27,7 +27,7 @@ window.TOOL_CATS = [
   {
     "id": "video-audio",
     "title": "Video & audio tools",
-    "blurb": "Trim, compress, mute and convert videos and sound.",
+    "blurb": "Trim, compress, convert and record videos and sound.",
     "color": "coral"
   },
   {
@@ -35,6 +35,12 @@ window.TOOL_CATS = [
     "title": "Document tools",
     "blurb": "Invoices, tables, OCR and file conversions.",
     "color": "green"
+  },
+  {
+    "id": "text",
+    "title": "Text tools",
+    "blurb": "Count, clean, change, compare and speak text, in Bangla and English.",
+    "color": "blue"
   },
   {
     "id": "marketing-seo",
@@ -501,6 +507,24 @@ window.TOOLS = [
     "icon": "<path d=\"M4 9a8 8 0 0 1 14-3l2 2M20 4v4h-4M20 15a8 8 0 0 1-14 3l-2-2M4 20v-4h4M11.5 14v-5l3-.8v5\"/><circle cx=\"10.5\" cy=\"14\" r=\"1\"/>"
   },
   {
+    "slug": "screen-recorder",
+    "cat": "video-audio",
+    "name": "Screen Recorder",
+    "status": "live",
+    "desc": "Record your screen with sound, your voice and your camera.",
+    "kw": "screen recorder record screen capture video tutorial mic webcam",
+    "icon": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M8 21h8M12 17v4\"/><circle cx=\"12\" cy=\"10.5\" r=\"2.5\"/>"
+  },
+  {
+    "slug": "voice-recorder",
+    "cat": "video-audio",
+    "name": "Voice Recorder",
+    "status": "live",
+    "desc": "Record your voice and save it as MP3, M4A or WAV.",
+    "kw": "voice recorder audio record microphone mp3 sound dictaphone",
+    "icon": "<rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7\"/>"
+  },
+  {
     "slug": "image-to-text",
     "cat": "documents",
     "name": "Image to Text (OCR)",
@@ -535,6 +559,60 @@ window.TOOLS = [
     "desc": "Convert a PDF into clean Markdown you can paste anywhere.",
     "kw": "pdf markdown convert text export",
     "icon": "<path d=\"M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z\"/><path d=\"M14 3v5h5\"/><path d=\"m8 15 2 2 2-2M12 13v4\"/>"
+  },
+  {
+    "slug": "word-counter",
+    "cat": "text",
+    "name": "Word & Character Counter",
+    "status": "live",
+    "desc": "Count words, characters and SMS parts while you type.",
+    "kw": "word counter character count letters sentences reading time sms twitter bangla",
+    "icon": "<path d=\"M4 6h16M4 11h16M4 16h7\"/><path d=\"M15 15.5l1.5-1V20M14.8 20h3.4\"/>"
+  },
+  {
+    "slug": "case-converter",
+    "cat": "text",
+    "name": "Case Converter",
+    "status": "live",
+    "desc": "Change text to capitals, small letters, title case and more.",
+    "kw": "case converter uppercase lowercase title sentence capital camelcase snake",
+    "icon": "<path d=\"M3 18 7.5 6 12 18M4.6 14h5.8\"/><circle cx=\"17\" cy=\"15\" r=\"3\"/><path d=\"M20 12v6\"/>"
+  },
+  {
+    "slug": "remove-duplicate-lines",
+    "cat": "text",
+    "name": "Duplicate Line Remover",
+    "status": "live",
+    "desc": "Remove repeated lines from a list, then sort or count them.",
+    "kw": "remove duplicate lines unique list sort dedupe emails keywords",
+    "icon": "<path d=\"M4 6h10M4 11h10M4 16h6\"/><path d=\"m16 14 5 5M21 14l-5 5\"/>"
+  },
+  {
+    "slug": "text-compare",
+    "cat": "text",
+    "name": "Text Compare",
+    "status": "live",
+    "desc": "See every word that changed between two texts.",
+    "kw": "text compare diff difference checker two texts changes",
+    "icon": "<rect x=\"3\" y=\"4\" width=\"7.5\" height=\"16\" rx=\"1.5\"/><rect x=\"13.5\" y=\"4\" width=\"7.5\" height=\"16\" rx=\"1.5\"/><path d=\"M5.5 9h2.5M5.5 13h2.5M16 9h2.5M17.25 11.8v2.5M16 13h2.5\"/>"
+  },
+  {
+    "slug": "lorem-ipsum-generator",
+    "cat": "text",
+    "name": "Lorem Ipsum Generator",
+    "status": "live",
+    "desc": "Placeholder text for designs in Latin, Bangla or English.",
+    "kw": "lorem ipsum placeholder dummy text bangla filler design",
+    "icon": "<path d=\"M5 5h14M5 9h14M5 13h14M5 17h8\"/><path d=\"M17 16v4M15 18h4\"/>"
+  },
+  {
+    "slug": "text-to-speech",
+    "cat": "text",
+    "name": "Text to Speech",
+    "status": "live",
+    "desc": "Turn Bangla or English text into speech and save it as MP3.",
+    "kw": "text to speech tts bangla english voice read aloud mp3 voiceover",
+    "icon": "<path d=\"M4 5h9M8.5 5v11M6.5 16h4\"/><path d=\"M15.5 9.5a4 4 0 0 1 0 6M18 7a8 8 0 0 1 0 11\"/>"
   },
   {
     "slug": "meta-tag-generator",

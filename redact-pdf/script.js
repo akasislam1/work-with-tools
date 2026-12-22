@@ -40,7 +40,8 @@
       const parts = new Map(); for (let k = m.index; k < m.index + m[0].length; k++) if (map[k]) { const [i, q] = map[k], r = parts.get(i); if (r) r[1] = q + 1; else parts.set(i, [q, q + 1]); }
       parts.forEach(([a, b], i) => {
         let x0, x1, y0, y1; // letter widths are guessed from Arial, so the box gets some extra room
-        if (i.up) { x0 = i.x - i.h; x1 = i.x + i.h; y0 = i.up < 0 ? i.y : i.y - i.len; y1 = i.up < 0 ? i.y + i.len : i.y; } else { const t = wide(i.s) || 1, pad = i.h * (a || b < i.s.length ? 0.2 : 0.12); x0 = i.x + i.w * wide(i.s.slice(0, a)) / t - pad; x1 = i.x + i.w * wide(i.s.slice(0, b)) / t + pad; y0 = i.y - i.h * 0.32; y1 = i.y + i.h * 1.02; }
+        if (i.up) { x0 = i.x - i.h; x1 = i.x + i.h; y0 = i.up < 0 ? i.y : i.y - i.len; y1 = i.up < 0 ? i.y + i.len : i.y; } else { const t = wide(i.s) || 1, pad = i.h * (a || b < i.s.length ? 0.2 : 0.12); x0 = i.x + i.w * wide(i.s.slice(0, a)) / t - pad; x1 = i.x + i.w * wide(i.s.slice(0, b)) / t + pad; y0 = i.y - i.h * 0.32; y1 = i.y + i.h * 1.02;
+          if (i.w < t * i.h / 20 * 0.25) { const row = items.filter((q) => !q.up && Math.abs(q.y - i.y) < i.h * 0.6); x0 = Math.min(...row.map((q) => q.x)) - i.h * 0.2; x1 = Math.max(...row.map((q) => q.x + q.w)) + i.h * 0.2; } } // this PDF gives a wrong width, so the whole line is covered
         x0 = PK.clamp(x0 / W, 0, 1); x1 = PK.clamp(x1 / W, 0, 1); y0 = PK.clamp(1 - y0 / H, 0, 1); y1 = PK.clamp(1 - y1 / H, 0, 1); if (x1 > x0) out.push({ n, x: x0, y: Math.min(y0, y1), w: x1 - x0, h: Math.abs(y1 - y0) });
       });
     }

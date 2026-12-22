@@ -51,7 +51,7 @@ window.PDFK = (function () {
           return;
         }
         if (!i.str) return; const m = U.transform(v.transform, i.transform), up = Math.abs(m[1]) > Math.abs(m[0]); const to = span ? span.got : out, q = to[to.length - 1]; if (!i.str.trim()) { if (q && !q.w && !up && Math.abs(q.x - m[4]) < 0.1) q.w = i.width; return; } // pdf.js adds these spaces itself; real gaps are measured later
-        to.push({ s: i.str.replace(/\u0000/g, ""), x: m[4], y: v.height - m[5], w: up ? 0 : i.width, h: Math.hypot(m[2], m[3]) || 10, up: up ? Math.sign(m[1]) : 0, len: i.width });
+        to.push({ s: i.str.replace(/[\u0000-\u0008\u000b-\u001f]/g, ""), x: m[4], y: v.height - m[5], w: up ? 0 : i.width, h: Math.hypot(m[2], m[3]) || 10, up: up ? Math.sign(m[1]) : 0, len: i.width });
       });
       pages.push(out); p.cleanup(); if (n % 5 === 0) tell(n + " of " + doc.numPages + " pages");
     }

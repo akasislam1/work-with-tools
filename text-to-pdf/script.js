@@ -45,7 +45,7 @@
     pieces(t).forEach((g) => { const last = parts[parts.length - 1], f = ch.find((c) => cover(c, g)); if (!f) return; if (last && last.f === f) last.t += g; else parts.push({ f, t: g }); });
     parts.forEach((p) => {
       const b = new hb.Buffer(); b.addText(p.t); b.guessSegmentProperties(); hb.shape(p.f.font, b); const inf = b.getGlyphInfos(), pos = b.getGlyphPositions(), k = 1 / p.f.u, joined = /[\u0900-\u0dff]/.test(p.t), at = (i) => joined ? 0 : i.cluster, starts = Array.from(new Set(inf.map(at))).sort((x, y) => x - y), seen = new Set(), wide = {}; inf.forEach((i, n) => { wide[at(i)] = (wide[at(i)] || 0) + pos[n].xAdvance * k; });
-      r.seg.push({ f: p.f, g: inf.map((i, n) => { const s = starts.indexOf(at(i)), first = !seen.has(at(i)); seen.add(at(i)); r.w += pos[n].xAdvance * k; return { id: i.codepoint, a: pos[n].xAdvance * k, x: pos[n].xOffset * k, y: pos[n].yOffset * k, t: first ? p.t.slice(at(i), starts[s + 1]) : "", w: first ? wide[at(i)] : 0 }; }) });
+      r.seg.push({ f: p.f, t: p.t, joined, g: inf.map((i, n) => { const s = starts.indexOf(at(i)), first = !seen.has(at(i)); seen.add(at(i)); r.w += pos[n].xAdvance * k; return { id: i.codepoint, a: pos[n].xAdvance * k, x: pos[n].xOffset * k, y: pos[n].yOffset * k, t: first ? p.t.slice(at(i), starts[s + 1]) : "", w: first ? wide[at(i)] : 0 }; }) });
     });
     cache.set(key, r); return r;
   }
@@ -53,13 +53,27 @@
   /* ---------- the PDF file ---------- */
   const num = (v) => String(Math.round(v * 1000) / 1000), hex4 = (v) => v.toString(16).padStart(4, "0"), rgb = (c) => [1, 3, 5].map((i) => num(parseInt(c.slice(i, i + 2), 16) / 255)).join(" ");
   /* A number is given to each pair of sign and letters. The same sign can then stand for different letters, so copied text is right.
-     In Bangla and Hindi the signs are not in the order of the letters, so the first sign of a word holds all its letters and its whole width. */
+     In Bangla and Hindi the signs are not in the order of the letters, and PDF readers then copy a mess. There a word is drawn as shapes, with the
+     whole word as one invisible sign over it, so it can still be selected, copied and searched. */
+  function outline(f, id) { // the shape of a sign as PDF drawing commands, for size 1
+    const n = (v) => String(Math.round(v / f.u * 1e5) / 1e5), t = f.font.glyphToPath(id).match(/[MLQCZ]|-?[\d.]+/g) || []; let o = "", i = 0, x = 0, y = 0; const g = () => +t[i++];
+    while (i < t.length) {
+      const c = t[i++]; if (c === "Z") { o += "h\n"; continue; } const p = Array.from({ length: { Q: 4, C: 6 }[c] || 2 }, g), X = p[p.length - 2], Y = p[p.length - 1];
+      o += (c === "Q" ? [x + (p[0] - x) * 2 / 3, y + (p[1] - y) * 2 / 3, X + (p[0] - X) * 2 / 3, Y + (p[1] - Y) * 2 / 3, X, Y] : p).map(n).join(" ") + (c === "Q" ? " c\n" : " " + c.toLowerCase() + "\n"); x = X; y = Y;
+    }
+    return o && o + "f\n";
+  }
   function book() {
-    const fonts = new Map();
+    const fonts = new Map(), shapes = new Map();
     const code = (f, g) => { let b = fonts.get(f); if (!b) fonts.set(f, b = { name: "F" + (fonts.size + 1), ids: new Map(), list: [] }); const k = g.id + "|" + g.t + "|" + Math.round(g.w * 1000); let c = b.ids.get(k); if (c === undefined) { c = b.list.length + 1; b.ids.set(k, c); b.list.push({ id: g.id, w: Math.round(g.w * 1000), t: g.t }); } return [b, c]; };
     function text(s, x, y, size, color, slant) { // y from the bottom
       let out = "BT " + rgb(color) + " rg\n", px = x;
       s.seg.forEach((q) => {
+        if (q.joined) {
+          const w = q.g.reduce((a, g) => a + g.a, 0), [b, c] = code(q.f, { id: 0, t: q.t, w }), at = px; let draw = "ET\n";
+          q.g.forEach((g) => { const key = q.f.id + "|" + g.id; let o = shapes.get(key); if (!o) shapes.set(key, o = { name: "G" + (shapes.size + 1), d: outline(q.f, g.id) }); if (o.d) draw += "q " + [size, 0, slant ? size * 0.2 : 0, size, px + g.x * size, y + g.y * size].map(num).join(" ") + " cm /" + o.name + " Do Q\n"; px += g.a * size; });
+          out += draw + "BT /" + b.name + " " + num(size) + " Tf 3 Tr 1 0 0 1 " + num(at) + " " + num(y) + " Tm <" + hex4(c) + "> Tj 0 Tr\n"; return;
+        }
         let name = "", arr = "", rise = 0, start = true, all = ""; const flush = () => { if (arr) all += "[" + arr + "] TJ\n"; arr = ""; };
         q.g.forEach((g) => { const [b, c] = code(q.f, g), w = b.list[c - 1].w; name = b.name; if (Math.abs(g.y - rise) > 0.0005) { flush(); rise = g.y; all += num(rise * size) + " Ts\n"; } if (Math.abs(g.x) > 0.0005) arr += " " + num(-g.x * 1000); arr += "<" + hex4(c) + ">"; const d = (g.a - g.x) * 1000 - w; if (Math.abs(d) > 0.5) arr += " " + num(-d); start = false; }); flush(); if (start) return;
         out += "/" + name + " " + num(size) + " Tf 1 0 " + (slant ? "0.2" : "0") + " 1 " + num(px) + " " + num(y) + " Tm\n" + all + (rise ? "0 Ts\n" : ""); q.g.forEach((g) => { px += g.a * size; });
@@ -83,7 +97,8 @@
         const cid = c.register(c.obj({ Type: "Font", Subtype: "CIDFontType2", BaseFont: nm, CIDSystemInfo: { Registry: window.PDFLib.PDFString.of("Adobe"), Ordering: window.PDFLib.PDFString.of("Identity"), Supplement: 0 }, FontDescriptor: desc, DW: 0, W: [1, b.list.map((g) => g.w)], CIDToGIDMap: c.register(c.flateStream(map)) }));
         res[b.name] = c.register(c.obj({ Type: "Font", Subtype: "Type0", BaseFont: nm, Encoding: "Identity-H", DescendantFonts: [cid], ToUnicode: c.register(c.flateStream(cm)) }));
       }
-      return res;
+      const forms = {}; shapes.forEach((o) => { if (o.d) forms[o.name] = c.register(c.flateStream(o.d, { Type: "XObject", Subtype: "Form", BBox: [-3, -3, 5, 5], Resources: {} })); });
+      return { Font: res, XObject: forms };
     }
     return { text, embed };
   }
@@ -180,9 +195,9 @@
     const md = mode.get() === "md"; let bl, first = ""; text = text.replace(/\r\n?/g, "\n").replace(/[\u0000-\u0008\u000b\u000e-\u001f\ufeff]/g, "").normalize("NFC");
     if (md) { await PK.loadScript("https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"); bl = blocks(window.marked.lexer(text)); const h = bl.find((b) => b.k === "h"); if (h) first = h.r.map((r) => r.t).join(""); } else bl = text.replace(/\f/g, "\n").split("\n").map((t) => ({ k: "line", r: [{ t, st: {} }] }));
     let [w, h] = $("paper").value.split(",").map(Number); if ($("wide").checked) [w, h] = [h, w]; const L = await PDFK.lib(), miss = await prepare(allRuns(bl).concat({ t: "0 /•", st: {} }));
-    const { B, pages } = layout(bl, { w, h, m: +$("margin").value, size: +$("size").value, lh: +$("space").value, nums: $("nums").checked, plain: !md }), d = await L.PDFDocument.create(), c = d.context, fonts = c.register(c.obj(await B.embed(c)));
+    const { B, pages } = layout(bl, { w, h, m: +$("margin").value, size: +$("size").value, lh: +$("space").value, nums: $("nums").checked, plain: !md }), d = await L.PDFDocument.create(), c = d.context, res = c.register(c.obj(await B.embed(c)));
     if (first) d.setTitle(first, { showInWindowTitleBar: true }); d.setProducer("workwithtool.com"); d.setCreator("workwithtool.com");
-    pages.forEach((p) => { const g = d.addPage([w, h]); g.node.set(L.PDFName.of("Resources"), c.obj({ Font: fonts })); g.node.set(L.PDFName.of("Contents"), c.register(c.flateStream(p.ops))); if (p.links.length) g.node.set(L.PDFName.of("Annots"), c.obj(p.links.map((l) => c.register(c.obj({ Type: "Annot", Subtype: "Link", Rect: l.slice(0, 4), Border: [0, 0, 0], A: { Type: "Action", S: "URI", URI: L.PDFString.of(safe(l[4]).replace(/[()\\]/g, (q) => "%" + q.charCodeAt(0).toString(16))) } }))))); });
+    pages.forEach((p) => { const g = d.addPage([w, h]); g.node.set(L.PDFName.of("Resources"), res); g.node.set(L.PDFName.of("Contents"), c.register(c.flateStream(p.ops))); if (p.links.length) g.node.set(L.PDFName.of("Annots"), c.obj(p.links.map((l) => c.register(c.obj({ Type: "Annot", Subtype: "Link", Rect: l.slice(0, 4), Border: [0, 0, 0], A: { Type: "Action", S: "URI", URI: L.PDFString.of(safe(l[4]).replace(/[()\\]/g, (q) => "%" + q.charCodeAt(0).toString(16))) } }))))); });
     return { bytes: await d.save(), miss, n: pages.length };
   }
   async function make() {

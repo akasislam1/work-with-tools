@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo Filters Online – Brightness, Contrast and Color Effects | Work With Tools</title>
+<meta name="description" content="Add a filter to your photo or change the brightness, contrast, color, warmth and sharpness. Black and white, vintage and more. Free, in your browser, no watermark.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="Photo Filters Online – Brightness, Contrast and Color Effects">
+<meta property="og:description" content="Add a filter to your photo or change the brightness, contrast, color, warmth and sharpness. Black and white, vintage and more. Free, in your browser, no watermark.">
+<meta property="og:url" content="https://workwithtool.com/photo-filters/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://workwithtool.com/photo-filters/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Photo Filters","url":"https://workwithtool.com/photo-filters/","applicationCategory":"MultimediaApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Add a filter to your photo or change the brightness, contrast, color, warmth and sharpness. Black and white, vintage and more. Free, in your browser, no watermark."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I make a dark photo brighter?","acceptedAnswer":{"@type":"Answer","text":"Press Improve for me first. If it is still dark, move Dark parts to the right. That lifts the shadows and keeps the sky from turning white. Use Brightness for the whole photo."}},{"@type":"Question","name":"How do I turn a photo black and white?","acceptedAnswer":{"@type":"Answer","text":"Pick B & W or Noir under the photo. Noir has deeper blacks. You can still change the contrast afterwards."}},{"@type":"Question","name":"Can I use the same filter on many photos?","acceptedAnswer":{"@type":"Answer","text":"Yes. Add all the photos. The filter and the sliders are used on every one of them, and you get a ZIP file."}},{"@type":"Question","name":"How do I make a filter weaker?","acceptedAnswer":{"@type":"Answer","text":"Pick the filter and move Filter strength to the left."}},{"@type":"Question","name":"Does the filter lower the quality?","acceptedAnswer":{"@type":"Answer","text":"The photo keeps its full width and height. JPG files are saved at high quality, so the difference is hard to see. Choose PNG to avoid any loss."}},{"@type":"Question","name":"Can I make a blurry photo sharp?","acceptedAnswer":{"@type":"Answer","text":"A little. Sharpness makes edges clearer, but it cannot bring back detail that the camera did not catch."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<style>
+.pf-set{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px;margin-top:14px}
+.pf-set button{padding:4px 4px 6px;border:1px solid #d9e2f5;border-radius:12px;background:#fff;color:#0c1a3a;font-size:.82rem;font-weight:600;cursor:pointer}
+.pf-set button.on{border-color:#1f4bd8;box-shadow:0 0 0 1px #1f4bd8;color:#1f4bd8}
+.pf-set canvas{display:block;width:100%;aspect-ratio:1;margin-bottom:5px;border-radius:8px}
+.pf-set button:focus-visible{outline:3px solid rgba(31,75,216,.4);outline-offset:1px}
+</style>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>Photo Filters</h1>
+  <p>Pick a filter, or set the light and color yourself.</p>
+</header>
+
+<main class="pk">
+  <label id="drop" class="tp-drop tp-shrink" for="file" tabindex="0"><i class="tp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5"/><path d="M12 20v-8M8.8 14.8 12 11.6l3.2 3.2"/></svg></i>
+    <p class="tp-t">Drop photos here, or click to choose</p>
+    <p class="tp-hint">JPG, PNG, WebP · one or many · paste with Ctrl+V</p>
+  </label>
+  <input type="file" id="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div id="work" class="pk-work" hidden>
+    <div>
+      <div class="pk-card">
+        <div class="pk-prev"><canvas id="view" role="img" aria-label="Preview of the photo with the filter"></canvas></div>
+        <div class="pk-row" style="justify-content:center;margin-top:12px"><button type="button" class="pk-btn sm" id="auto">Improve for me</button><button type="button" class="pk-btn sm" id="before" aria-pressed="false">Show original</button><button type="button" class="pk-btn sm" id="reset">Start again</button></div>
+        <div class="pf-set" id="set" role="group" aria-label="Filters"></div>
+        <div class="pk-f" id="amtBox" style="margin-top:14px" hidden><div class="pk-row sp"><label for="amt">Filter strength</label><output class="pk-val" id="amtOut">100%</output></div><input type="range" id="amt" min="0" max="100" value="100"></div>
+      </div>
+      <ul id="list" class="pk-list tp-list"></ul>
+    </div>
+    <div class="pk-side">
+      <div class="pk-card" id="adj">
+        <div class="pk-f"><div class="pk-row sp"><label for="light">Brightness</label><output class="pk-val" id="lightOut">0</output></div><input type="range" id="light" data-adj min="-100" max="100" value="0"></div>
+        <div class="pk-f"><div class="pk-row sp"><label for="contrast">Contrast</label><output class="pk-val" id="contrastOut">0</output></div><input type="range" id="contrast" data-adj min="-100" max="100" value="0"></div>
+        <div class="pk-f"><div class="pk-row sp"><label for="sat">Color</label><output class="pk-val" id="satOut">0</output></div><input type="range" id="sat" data-adj min="-100" max="100" value="0"></div>
+        <div class="pk-f"><div class="pk-row sp"><label for="warm">Warmth</label><output class="pk-val" id="warmOut">0</output></div><input type="range" id="warm" data-adj min="-100" max="100" value="0"></div>
+        <div class="pk-f"><div class="pk-row sp"><label for="high">Bright parts</label><output class="pk-val" id="highOut">0</output></div><input type="range" id="high" data-adj min="-100" max="100" value="0"></div>
+        <div class="pk-f"><div class="pk-row sp"><label for="shadow">Dark parts</label><output class="pk-val" id="shadowOut">0</output></div><input type="range" id="shadow" data-adj min="-100" max="100" value="0"></div>
+        <div class="pk-f"><div class="pk-row sp"><label for="sharp">Sharpness</label><output class="pk-val" id="sharpOut">0</output></div><input type="range" id="sharp" data-adj min="0" max="100" value="0"></div>
+        <div class="pk-f"><div class="pk-row sp"><label for="vig">Dark edges</label><output class="pk-val" id="vigOut">0</output></div><input type="range" id="vig" data-adj min="0" max="100" value="0"></div>
+      </div>
+      <div class="pk-card">
+        <div class="pk-f"><label for="fmt">Save as</label><select id="fmt"><option value="same">Same as the original</option><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></div>
+        <button type="button" class="pk-main" id="run">Download photo</button>
+        <div class="pk-bar" id="bar" hidden><i></i></div>
+        <button type="button" class="pk-btn" id="clear">Remove all photos</button>
+        <p class="pk-note">Full size, no watermark. Your photos stay on this device.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>How do I make a dark photo brighter?</summary><p>Press Improve for me first. If it is still dark, move Dark parts to the right. That lifts the shadows and keeps the sky from turning white. Use Brightness for the whole photo.</p></details>
+  <details><summary>How do I turn a photo black and white?</summary><p>Pick B &amp; W or Noir under the photo. Noir has deeper blacks. You can still change the contrast afterwards.</p></details>
+  <details><summary>Can I use the same filter on many photos?</summary><p>Yes. Add all the photos. The filter and the sliders are used on every one of them, and you get a ZIP file.</p></details>
+  <details><summary>How do I make a filter weaker?</summary><p>Pick the filter and move Filter strength to the left.</p></details>
+  <details><summary>Does the filter lower the quality?</summary><p>The photo keeps its full width and height. JPG files are saved at high quality, so the difference is hard to see. Choose PNG to avoid any loss.</p></details>
+  <details><summary>Can I make a blurry photo sharp?</summary><p>A little. Sharpness makes edges clearer, but it cannot bring back detail that the camera did not catch.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

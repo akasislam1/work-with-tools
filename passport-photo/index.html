@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passport Size Photo Maker – ID and Visa Photos, Print Sheet | Work With Tools</title>
+<meta name="description" content="Make a passport, visa or ID photo for Bangladesh, India, USA, UK and more. Change the background, set the file size and print many copies on one sheet. Free, in your browser.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="Passport Size Photo Maker – ID and Visa Photos, Print Sheet">
+<meta property="og:description" content="Make a passport, visa or ID photo for Bangladesh, India, USA, UK and more. Change the background, set the file size and print many copies on one sheet. Free, in your browser.">
+<meta property="og:url" content="https://workwithtool.com/passport-photo/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://workwithtool.com/passport-photo/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Passport Photo Maker","url":"https://workwithtool.com/passport-photo/","applicationCategory":"MultimediaApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Make a passport, visa or ID photo for Bangladesh, India, USA, UK and more. Change the background, set the file size and print many copies on one sheet. Free, in your browser."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the passport photo size in Bangladesh?","acceptedAnswer":{"@type":"Answer","text":"The usual size is 35 × 45 mm, which is 413 × 531 pixels at 300 dpi. Many online job forms ask for a 300 × 300 pixel photo under 100 KB instead. Both are in the list."}},{"@type":"Question","name":"How do I change the background to white or blue?","acceptedAnswer":{"@type":"Answer","text":"Pick a color under Background. The person is cut out on your own device and placed on that color. It works best when the hair stands out from what is behind it."}},{"@type":"Question","name":"How do I print passport photos at home?","acceptedAnswer":{"@type":"Answer","text":"Choose your paper and the number of copies, then download the sheet as PDF. Print it at 100% or Actual size. If you choose Fit to page, the photos come out the wrong size."}},{"@type":"Question","name":"How big should the face be?","acceptedAnswer":{"@type":"Answer","text":"It depends on the country. Move and zoom until the top of the hair and the chin touch the two dashed lines, which are set for the document you picked."}},{"@type":"Question","name":"Will my photo be accepted?","acceptedAnswer":{"@type":"Answer","text":"This tool sets the size, the background and the position of the face. It cannot check the light, your expression or glasses, and rules change, so read the official page for your document before you send it."}},{"@type":"Question","name":"Is my photo uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Cropping, background change and the print sheet are all done in your browser."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<style>
+.pp-stage{width:min(100%,380px);margin:0 auto;cursor:grab;border-radius:6px;box-shadow:0 0 0 1px #c3d0ec}
+.pp-stage:active{cursor:grabbing}
+.pp-sw{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pp-sw button{width:36px;height:36px;border:1px solid #c3d0ec;border-radius:50%;cursor:pointer}
+.pp-sw button.on{outline:3px solid #1f4bd8;outline-offset:2px}
+.pp-sheet{display:block;max-width:100%;max-height:420px;margin:12px auto 0;border:1px solid #d9e2f5}
+.pp-gap{margin-top:16px}
+</style>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>Passport Photo Maker</h1>
+  <p>Make a passport, visa or stamp size photo, change the background and print a full sheet.</p>
+</header>
+
+<main class="pk">
+  <label id="drop" class="tp-drop tp-shrink" for="file" tabindex="0"><i class="tp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5"/><path d="M12 20v-8M8.8 14.8 12 11.6l3.2 3.2"/></svg></i>
+    <p class="tp-t">Drop your photo here, or click to choose</p>
+    <p class="tp-hint">JPG, PNG or WebP · face the camera, plain light, shoulders visible</p>
+  </label>
+  <input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden>
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div id="work" class="pk-work" hidden>
+    <div>
+      <div class="pk-card">
+        <div id="stage" class="pk-stage pp-stage" tabindex="0" role="application" aria-label="Your photo. Drag to move it, use the arrow keys, and plus or minus to zoom."><canvas id="view"></canvas></div>
+        <p id="cap" class="pk-note" style="text-align:center;margin-top:10px">Drag the photo until the top of the hair and the chin touch the two lines.</p>
+        <div class="pk-two" style="margin-top:12px">
+          <div class="pk-f"><label for="zoom">Zoom</label><input type="range" id="zoom" min="0" max="1000" value="300"></div>
+          <div class="pk-f"><div class="pk-row sp"><label for="rot">Straighten</label><output class="pk-val" id="rotOut">0°</output></div><input type="range" id="rot" min="-15" max="15" step="0.5" value="0"></div>
+        </div>
+        <div class="pk-row" style="margin-top:8px"><button type="button" class="pk-btn sm" id="auto">Place my face for me</button><button type="button" class="pk-btn sm" id="reset">Start again</button><label class="pk-check"><input type="checkbox" id="guide" checked><span>Show guide lines</span></label></div>
+      </div>
+      <div class="pk-card pp-gap">
+        <h2>Print sheet</h2>
+        <div class="pk-two" style="margin-top:12px">
+          <div class="pk-f"><label for="paper">Paper</label><select id="paper"><option value="102x152">4 × 6 inch photo paper (4R)</option><option value="127x178">5 × 7 inch photo paper (5R)</option><option value="210x297">A4</option><option value="216x279">Letter</option></select></div>
+          <div class="pk-f"><label for="copies">Copies</label><input type="number" id="copies" min="1" value="8" inputmode="numeric"></div>
+        </div>
+        <canvas id="sheet" class="pp-sheet" role="img" aria-label="Preview of the print sheet"></canvas>
+        <p class="pk-note" id="sheetNote" style="text-align:center;margin:8px 0 12px"></p>
+        <div class="pk-two"><button type="button" class="pk-btn" id="sheetJpg">Download sheet as JPG</button><button type="button" class="pk-btn" id="sheetPdf">Download sheet as PDF</button></div>
+      </div>
+    </div>
+    <div class="pk-side">
+      <div class="pk-card">
+        <div class="pk-f"><label for="doc">Photo for</label><select id="doc"></select></div>
+        <div id="own" class="pk-f" hidden>
+          <div class="pk-two">
+            <div class="pk-f"><label for="ow">Width</label><input type="number" id="ow" min="1" step="any" value="35" inputmode="decimal"></div>
+            <div class="pk-f"><label for="oh">Height</label><input type="number" id="oh" min="1" step="any" value="45" inputmode="decimal"></div>
+          </div>
+          <div class="pk-seg" id="unit" role="group" aria-label="Unit"><button data-v="mm" class="on">mm</button><button data-v="in">inch</button><button data-v="px">pixels</button></div>
+        </div>
+        <p class="pk-note" id="docNote"></p>
+      </div>
+      <div class="pk-card">
+        <span class="pk-lbl">Background</span>
+        <div class="pp-sw" id="bg" role="group" aria-label="Background"><button type="button" class="pk-btn sm on" data-c="" style="width:auto;border-radius:10px">Original</button><button type="button" data-c="#ffffff" style="background:#fff" aria-label="White" title="White"></button><button type="button" data-c="#f1f1ee" style="background:#f1f1ee" aria-label="Off-white" title="Off-white"></button><button type="button" data-c="#d6e6f5" style="background:#d6e6f5" aria-label="Light blue" title="Light blue"></button><button type="button" data-c="#3f8fd6" style="background:#3f8fd6" aria-label="Blue" title="Blue"></button><button type="button" data-c="#c8262c" style="background:#c8262c" aria-label="Red" title="Red"></button><input type="color" id="bgOwn" value="#e8eef7" aria-label="Your own background color" title="Your own color"></div>
+        <p class="pk-note" id="bgNote">The first color you pick downloads a small cutout model. Your photo is not sent anywhere.</p>
+        <div class="pk-f"><div class="pk-row sp"><label for="light">Brightness</label><output class="pk-val" id="lightOut">0</output></div><input type="range" id="light" min="-40" max="40" value="0"></div>
+      </div>
+      <div class="pk-card">
+        <div class="pk-f"><label for="kb">Largest file size</label><select id="kb"><option value="0">No limit</option><option value="50">50 KB</option><option value="100">100 KB</option><option value="200">200 KB</option><option value="300">300 KB</option><option value="500">500 KB</option></select></div>
+        <button type="button" class="pk-main" id="run">Download photo</button>
+        <p class="pk-note" id="outNote"></p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>What is the passport photo size in Bangladesh?</summary><p>The usual size is 35 × 45 mm, which is 413 × 531 pixels at 300 dpi. Many online job forms ask for a 300 × 300 pixel photo under 100 KB instead. Both are in the list.</p></details>
+  <details><summary>How do I change the background to white or blue?</summary><p>Pick a color under Background. The person is cut out on your own device and placed on that color. It works best when the hair stands out from what is behind it.</p></details>
+  <details><summary>How do I print passport photos at home?</summary><p>Choose your paper and the number of copies, then download the sheet as PDF. Print it at 100% or Actual size. If you choose Fit to page, the photos come out the wrong size.</p></details>
+  <details><summary>How big should the face be?</summary><p>It depends on the country. Move and zoom until the top of the hair and the chin touch the two dashed lines, which are set for the document you picked.</p></details>
+  <details><summary>Will my photo be accepted?</summary><p>This tool sets the size, the background and the position of the face. It cannot check the light, your expression or glasses, and rules change, so read the official page for your document before you send it.</p></details>
+  <details><summary>Is my photo uploaded?</summary><p>No. Cropping, background change and the print sheet are all done in your browser.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

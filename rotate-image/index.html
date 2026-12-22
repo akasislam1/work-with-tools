@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rotate Image Online – Turn, Flip and Straighten Photos | Work With Tools</title>
+<meta name="description" content="Turn photos left or right, flip them like a mirror, or straighten a tilted picture by any angle. Works on many photos at once. Free, in your browser.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="Rotate Image Online – Turn, Flip and Straighten Photos">
+<meta property="og:description" content="Turn photos left or right, flip them like a mirror, or straighten a tilted picture by any angle. Works on many photos at once. Free, in your browser.">
+<meta property="og:url" content="https://workwithtool.com/rotate-image/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://workwithtool.com/rotate-image/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Rotate & Flip Photos","url":"https://workwithtool.com/rotate-image/","applicationCategory":"MultimediaApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Turn photos left or right, flip them like a mirror, or straighten a tilted picture by any angle. Works on many photos at once. Free, in your browser."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I rotate a photo and save it?","acceptedAnswer":{"@type":"Answer","text":"Add the photo, press Left or Right until it stands the right way up, then press Download photo. The turn is saved in the new file, so it looks right everywhere."}},{"@type":"Question","name":"Why does my photo look sideways on some websites?","acceptedAnswer":{"@type":"Answer","text":"Phones often save the photo sideways with a small note that says how to turn it. Some programs ignore that note. A photo saved here is really turned, so the note is no longer needed."}},{"@type":"Question","name":"How do I fix a mirrored selfie?","acceptedAnswer":{"@type":"Answer","text":"Press Mirror. Left and right change places, and text in the photo can be read again."}},{"@type":"Question","name":"How do I straighten a tilted horizon?","acceptedAnswer":{"@type":"Answer","text":"Move the Straighten slider until the line is level. The empty corners are cut off, or you can fill them with a color."}},{"@type":"Question","name":"Can I rotate many photos at once?","acceptedAnswer":{"@type":"Answer","text":"Yes. Add them all and leave Do the same to every photo ticked. Untick it to turn only the photo you picked in the list."}},{"@type":"Question","name":"Can I rotate a PDF here?","acceptedAnswer":{"@type":"Answer","text":"Use Rotate PDF for that."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<style>
+.ri-b{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ri-b svg{width:20px;height:20px;fill:none;stroke:#1f4bd8;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>Rotate &amp; Flip Photos</h1>
+  <p>Turn photos the right way up, mirror them, or straighten a tilted one.</p>
+</header>
+
+<main class="pk">
+  <label id="drop" class="tp-drop tp-shrink" for="file" tabindex="0"><i class="tp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5"/><path d="M12 20v-8M8.8 14.8 12 11.6l3.2 3.2"/></svg></i>
+    <p class="tp-t">Drop photos here, or click to choose</p>
+    <p class="tp-hint">JPG, PNG, WebP · many at once · paste with Ctrl+V</p>
+  </label>
+  <input type="file" id="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div id="work" class="pk-work" hidden>
+    <div>
+      <div class="pk-card pk-prev"><canvas id="view" role="img" aria-label="Preview of the turned photo"></canvas><p id="cap" aria-live="polite"></p></div>
+      <ul id="list" class="pk-list tp-list"></ul>
+    </div>
+    <div class="pk-side">
+      <div class="pk-card">
+        <div class="ri-b">
+          <button type="button" class="pk-btn" data-do="left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg>Left</button>
+          <button type="button" class="pk-btn" data-do="right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></svg>Right</button>
+          <button type="button" class="pk-btn" data-do="h"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M9 7 3 17h6zM15 7l6 10h-6z"/></svg>Mirror</button>
+          <button type="button" class="pk-btn" data-do="v"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18M7 9 17 3v6zM7 15l10 6v-6z"/></svg>Upside down</button>
+        </div>
+        <div class="pk-f"><div class="pk-row sp"><label for="ang">Straighten</label><output class="pk-val" id="angOut">0°</output></div><input type="range" id="ang" min="-45" max="45" step="0.5" value="0"></div>
+        <div class="pk-f" id="cornerBox" hidden><span class="pk-lbl">Empty corners</span><div class="pk-seg" id="corner" role="group" aria-label="Empty corners"><button data-v="crop" class="on">Cut off</button><button data-v="color">Fill</button><button data-v="clear">See-through</button></div><input type="color" id="fill" value="#ffffff" aria-label="Color of the corners" hidden></div>
+        <label class="pk-check" id="allBox" hidden><input type="checkbox" id="all" checked><span>Do the same to every photo</span></label>
+        <button type="button" class="pk-btn" id="reset">Undo all changes</button>
+      </div>
+      <div class="pk-card">
+        <div class="pk-f"><label for="fmt">Save as</label><select id="fmt"><option value="same">Same as the original</option><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></div>
+        <button type="button" class="pk-main" id="run">Download photo</button>
+        <div class="pk-bar" id="bar" hidden><i></i></div>
+        <button type="button" class="pk-btn" id="clear">Remove all photos</button>
+        <p class="pk-note">Your photos stay on this device.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>How do I rotate a photo and save it?</summary><p>Add the photo, press Left or Right until it stands the right way up, then press Download photo. The turn is saved in the new file, so it looks right everywhere.</p></details>
+  <details><summary>Why does my photo look sideways on some websites?</summary><p>Phones often save the photo sideways with a small note that says how to turn it. Some programs ignore that note. A photo saved here is really turned, so the note is no longer needed.</p></details>
+  <details><summary>How do I fix a mirrored selfie?</summary><p>Press Mirror. Left and right change places, and text in the photo can be read again.</p></details>
+  <details><summary>How do I straighten a tilted horizon?</summary><p>Move the Straighten slider until the line is level. The empty corners are cut off, or you can fill them with a color.</p></details>
+  <details><summary>Can I rotate many photos at once?</summary><p>Yes. Add them all and leave Do the same to every photo ticked. Untick it to turn only the photo you picked in the list.</p></details>
+  <details><summary>Can I rotate a PDF here?</summary><p>Use <a href="/rotate-pdf/">Rotate PDF</a> for that.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

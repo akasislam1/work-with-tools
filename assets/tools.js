@@ -168,7 +168,7 @@ window.TOOLS = [
     "status": "live",
     "desc": "Turn SVG files or code into sharp PNG, JPG or WebP in any size.",
     "kw": "svg png jpg webp vector convert icon logo code",
-    "icon": "<rect x=\"3\" y=\"3\" width=\"10\" height=\"18\" rx=\"2\"/><rect x=\"15\" y=\"3\" width=\"6\" height=\"8\" rx=\"1.5\"/><rect x=\"15\" y=\"13\" width=\"6\" height=\"8\" rx=\"1.5\"/>"
+    "icon": "<path d=\"M5 9V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-1\"/><path d=\"M14 3v5h5M3 13.5h8M8.5 11l2.5 2.5L8.5 16\"/>"
   },
   {
     "slug": "gif-maker",
@@ -177,7 +177,7 @@ window.TOOLS = [
     "status": "live",
     "desc": "Make a moving GIF from photos or from a part of a video.",
     "kw": "gif animated animation video to gif mp4 photos slideshow",
-    "icon": "<rect x=\"3\" y=\"3\" width=\"10\" height=\"18\" rx=\"2\"/><rect x=\"15\" y=\"3\" width=\"6\" height=\"8\" rx=\"1.5\"/><rect x=\"15\" y=\"13\" width=\"6\" height=\"8\" rx=\"1.5\"/>"
+    "icon": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"2.5\"/><path d=\"M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4\"/><path d=\"m10.5 9.5 4 2.5-4 2.5z\"/>"
   },
   {
     "slug": "meme-maker",
@@ -186,7 +186,7 @@ window.TOOLS = [
     "status": "live",
     "desc": "Put top and bottom text on a picture, in Bangla or English.",
     "kw": "meme funny text caption top bottom bangla picture",
-    "icon": "<rect x=\"3\" y=\"3\" width=\"10\" height=\"18\" rx=\"2\"/><rect x=\"15\" y=\"3\" width=\"6\" height=\"8\" rx=\"1.5\"/><rect x=\"15\" y=\"13\" width=\"6\" height=\"8\" rx=\"1.5\"/>"
+    "icon": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2.5\"/><path d=\"M7 7h10M7 17.5h10M9 11v.5M15 11v.5M9.5 13.5c1.4 1.2 3.6 1.2 5 0\"/>"
   },
   {
     "slug": "blur-photo",

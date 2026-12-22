@@ -2,7 +2,7 @@
 window.SITE = {
   "siteUrl": "",
   "heroTitle": "Image, PDF and document tools that run in your browser",
-  "heroText": "Compress, convert, sign, extract and generate — over 30 free tools that work right in your browser. No sign-up needed.",
+  "heroText": "Compress, convert, sign, extract and generate — over 40 free tools that work right in your browser. No sign-up needed.",
   "footerText": "Free image, PDF and document tools that run in your browser."
 };
 window.TOOL_CATS = [
@@ -129,10 +129,46 @@ window.TOOLS = [
     "slug": "resize-photo",
     "cat": "image",
     "name": "Resize Photos",
-    "status": "soon",
-    "desc": "Set an exact width and height or scale by percentage.",
-    "kw": "resize scale dimensions pixels width height",
+    "status": "live",
+    "desc": "Set exact pixels, scale by percent or pick a social media size.",
+    "kw": "resize scale dimensions pixels width height percent instagram facebook youtube signature",
     "icon": "<path d=\"M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7\"/>"
+  },
+  {
+    "slug": "passport-photo",
+    "cat": "image",
+    "name": "Passport Photo Maker",
+    "status": "live",
+    "desc": "Make passport, visa and stamp size photos with a new background and a print sheet.",
+    "kw": "passport visa id photo stamp size background white blue print sheet 35x45 300x300",
+    "icon": "<rect x=\"4\" y=\"3\" width=\"16\" height=\"18\" rx=\"2\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/><path d=\"M7.5 17.5a4.5 4.5 0 0 1 9 0\"/>"
+  },
+  {
+    "slug": "heic-to-jpg",
+    "cat": "image",
+    "name": "HEIC to JPG",
+    "status": "live",
+    "desc": "Turn iPhone HEIC photos into JPG, PNG or WebP, many at once.",
+    "kw": "heic heif iphone ipad apple photo jpg png convert",
+    "icon": "<rect x=\"3\" y=\"3\" width=\"11\" height=\"14\" rx=\"2\"/><path d=\"M7 6h3M17 8h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7a2 2 0 0 1-2-1M5.5 12.5l2.5 2.5 3.5-4\"/>"
+  },
+  {
+    "slug": "photo-collage",
+    "cat": "image",
+    "name": "Photo Collage Maker",
+    "status": "live",
+    "desc": "Join 2 to 12 photos in one picture, with spacing, round corners and color.",
+    "kw": "collage grid join combine photos side by side layout frame",
+    "icon": "<rect x=\"3\" y=\"3\" width=\"10\" height=\"18\" rx=\"2\"/><rect x=\"15\" y=\"3\" width=\"6\" height=\"8\" rx=\"1.5\"/><rect x=\"15\" y=\"13\" width=\"6\" height=\"8\" rx=\"1.5\"/>"
+  },
+  {
+    "slug": "blur-photo",
+    "cat": "image",
+    "name": "Blur Photo",
+    "status": "live",
+    "desc": "Blur or pixelate faces, number plates and private text in a photo.",
+    "kw": "blur pixelate censor hide face number plate mosaic privacy text background",
+    "icon": "<path d=\"M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3\"/><path d=\"M8 9h.01M12 9h.01M16 9h.01M8 12h.01M12 12h.01M16 12h.01M8 15h.01M12 15h.01M16 15h.01\"/>"
   },
   {
     "slug": "jpg-to-pdf",
@@ -277,6 +313,15 @@ window.TOOLS = [
     "desc": "Turn photos of paper documents into a clean, straightened PDF.",
     "kw": "scan camera photo document pdf straighten",
     "icon": "<path d=\"M4 7V5a1 1 0 0 1 1-1h2M20 7V5a1 1 0 0 0-1-1h-2M4 17v2a1 1 0 0 0 1 1h2M20 17v2a1 1 0 0 1-1 1h-2\"/><circle cx=\"12\" cy=\"12\" r=\"3.5\"/>"
+  },
+  {
+    "slug": "protect-pdf",
+    "cat": "pdf",
+    "name": "Protect & Unlock PDF",
+    "status": "live",
+    "desc": "Add a password to a PDF, or remove one that you know.",
+    "kw": "password protect lock encrypt unlock decrypt remove secure pdf",
+    "icon": "<rect x=\"5\" y=\"11\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M8 11V7a4 4 0 0 1 8 0v4M12 15v2\"/>"
   },
   {
     "slug": "image-to-text",

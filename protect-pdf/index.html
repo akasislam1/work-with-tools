@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protect PDF With a Password or Remove a PDF Password | Work With Tools</title>
+<meta name="description" content="Add a password to a PDF with strong AES-256 encryption, or remove a password you know. The file and the password never leave your browser. Free, no sign-up.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="Protect PDF With a Password or Remove a PDF Password">
+<meta property="og:description" content="Add a password to a PDF with strong AES-256 encryption, or remove a password you know. The file and the password never leave your browser. Free, no sign-up.">
+<meta property="og:url" content="https://workwithtool.com/protect-pdf/">
+<meta property="og:image" content="https://workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://workwithtool.com/protect-pdf/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Protect & Unlock PDF","url":"https://workwithtool.com/protect-pdf/","applicationCategory":"BusinessApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Add a password to a PDF with strong AES-256 encryption, or remove a password you know. The file and the password never leave your browser. Free, no sign-up."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I put a password on a PDF?","acceptedAnswer":{"@type":"Answer","text":"Choose Add a password, add your PDF, type the password twice and press Protect PDF. The new file asks for the password each time it is opened."}},{"@type":"Question","name":"How do I remove a password from a PDF?","acceptedAnswer":{"@type":"Answer","text":"Choose Remove a password, add the PDF and type its password. You get a copy that opens without one."}},{"@type":"Question","name":"I forgot the password. Can you open the file?","acceptedAnswer":{"@type":"Answer","text":"No. This tool needs the right password and does not guess it. Ask the person who sent you the file."}},{"@type":"Question","name":"How strong is the protection?","acceptedAnswer":{"@type":"Answer","text":"It uses AES-256, the strongest kind in the PDF standard. A long password matters most: use 12 or more letters and numbers that nobody can guess."}},{"@type":"Question","name":"Can people get around the print and copy limits?","acceptedAnswer":{"@type":"Answer","text":"The password itself is strong. The limits on printing, copying and changing are only a request that good PDF readers follow, so do not count on them for secret papers."}},{"@type":"Question","name":"Do you see my file or my password?","acceptedAnswer":{"@type":"Answer","text":"No. Both stay in your browser. That also means nobody can tell you the password later, so write it down in a safe place."}},{"@type":"Question","name":"Does the PDF lose quality?","acceptedAnswer":{"@type":"Answer","text":"No. The pages are not drawn again. Text, pictures and links stay as they are."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<style>
+.pl-mode{max-width:420px;margin:0 auto 18px}
+.pl-pw{position:relative}
+.pk .pl-pw input{padding-right:70px}
+.pl-pw button{position:absolute;right:5px;top:5px;height:32px;padding:0 10px;border:0;border-radius:7px;background:#eef3ff;color:#1f4bd8;font-size:.86rem;font-weight:600;cursor:pointer}
+</style>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>Protect &amp; Unlock PDF</h1>
+  <p>Add a password to a PDF, or remove one that you know.</p>
+</header>
+
+<main class="pk">
+  <div class="pk-seg pl-mode" id="mode" role="group" aria-label="What to do"><button data-v="lock" class="on">Add a password</button><button data-v="unlock">Remove a password</button></div>
+  <label id="drop" class="tp-drop tp-shrink" for="file" tabindex="0"><i class="tp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5"/><path d="M12 20v-8M8.8 14.8 12 11.6l3.2 3.2"/></svg></i>
+    <p class="tp-t">Drop your PDF here, or click to choose</p>
+    <p class="tp-hint">PDF · one file or several</p>
+  </label>
+  <input type="file" id="file" accept="application/pdf,.pdf" multiple hidden>
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div id="work" class="pk-work" hidden>
+    <ul id="list" class="pk-list tp-list" style="margin-top:0"></ul>
+    <form class="pk-side" id="form" autocomplete="off">
+      <div class="pk-card">
+        <div class="pk-f"><label for="pw" id="pwLbl">New password</label><div class="pl-pw"><input type="password" id="pw" autocomplete="new-password" spellcheck="false" autocapitalize="off"><button type="button" id="show" aria-pressed="false">Show</button></div><small id="pwNote"></small></div>
+        <div class="pk-f" id="againBox"><label for="pw2">Type it again</label><input type="password" id="pw2" autocomplete="new-password" spellcheck="false" autocapitalize="off"></div>
+        <div class="pk-f" id="permBox"><span class="pk-lbl">People who open it may</span><label class="pk-check"><input type="checkbox" id="print" checked><span>Print it</span></label><label class="pk-check"><input type="checkbox" id="copy" checked><span>Copy text from it</span></label><label class="pk-check"><input type="checkbox" id="edit" checked><span>Change it</span></label></div>
+        <button type="submit" class="pk-main" id="run">Protect PDF</button>
+        <button type="button" class="pk-btn" id="clear">Remove all files</button>
+        <p class="pk-note" id="foot"></p>
+      </div>
+    </form>
+  </div>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>How do I put a password on a PDF?</summary><p>Choose Add a password, add your PDF, type the password twice and press Protect PDF. The new file asks for the password each time it is opened.</p></details>
+  <details><summary>How do I remove a password from a PDF?</summary><p>Choose Remove a password, add the PDF and type its password. You get a copy that opens without one.</p></details>
+  <details><summary>I forgot the password. Can you open the file?</summary><p>No. This tool needs the right password and does not guess it. Ask the person who sent you the file.</p></details>
+  <details><summary>How strong is the protection?</summary><p>It uses AES-256, the strongest kind in the PDF standard. A long password matters most: use 12 or more letters and numbers that nobody can guess.</p></details>
+  <details><summary>Can people get around the print and copy limits?</summary><p>The password itself is strong. The limits on printing, copying and changing are only a request that good PDF readers follow, so do not count on them for secret papers.</p></details>
+  <details><summary>Do you see my file or my password?</summary><p>No. Both stay in your browser. That also means nobody can tell you the password later, so write it down in a safe place.</p></details>
+  <details><summary>Does the PDF lose quality?</summary><p>No. The pages are not drawn again. Text, pictures and links stay as they are.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

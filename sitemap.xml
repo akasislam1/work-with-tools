@@ -10,6 +10,11 @@
 <url><loc>https://workwithtool.com/crop-photo/</loc><priority>0.8</priority></url>
 <url><loc>https://workwithtool.com/add-text-to-photo/</loc><priority>0.8</priority></url>
 <url><loc>https://workwithtool.com/background-remover/</loc><priority>0.8</priority></url>
+<url><loc>https://workwithtool.com/resize-photo/</loc><priority>0.8</priority></url>
+<url><loc>https://workwithtool.com/passport-photo/</loc><priority>0.8</priority></url>
+<url><loc>https://workwithtool.com/heic-to-jpg/</loc><priority>0.8</priority></url>
+<url><loc>https://workwithtool.com/photo-collage/</loc><priority>0.8</priority></url>
+<url><loc>https://workwithtool.com/blur-photo/</loc><priority>0.8</priority></url>
 <url><loc>https://workwithtool.com/jpg-to-pdf/</loc><priority>0.8</priority></url>
 <url><loc>https://workwithtool.com/merge-pdf/</loc><priority>0.8</priority></url>
 <url><loc>https://workwithtool.com/compress-pdf/</loc><priority>0.8</priority></url>
@@ -26,6 +31,7 @@
 <url><loc>https://workwithtool.com/organize-pdf/</loc><priority>0.8</priority></url>
 <url><loc>https://workwithtool.com/pdf-forms/</loc><priority>0.8</priority></url>
 <url><loc>https://workwithtool.com/scan-to-pdf/</loc><priority>0.8</priority></url>
+<url><loc>https://workwithtool.com/protect-pdf/</loc><priority>0.8</priority></url>
 <url><loc>https://workwithtool.com/image-to-text/</loc><priority>0.8</priority></url>
 <url><loc>https://workwithtool.com/invoice-maker/</loc><priority>0.8</priority></url>
 <url><loc>https://workwithtool.com/table-extractor/</loc><priority>0.8</priority></url>

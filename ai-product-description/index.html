@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Product Description Generator – Daraz, Facebook, Shopify | Work With Tools</title>
+<meta name="description" content="Write product titles, descriptions, highlights and search words with AI for Daraz, a Facebook shop, Shopify or Amazon, in Bangla or English. Uses your own free AI key.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="AI Product Description Generator – Daraz, Facebook, Shopify">
+<meta property="og:description" content="Write product titles, descriptions, highlights and search words with AI for Daraz, a Facebook shop, Shopify or Amazon, in Bangla or English. Uses your own free AI key.">
+<meta property="og:url" content="https://www.workwithtool.com/ai-product-description/">
+<meta property="og:image" content="https://www.workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.workwithtool.com/ai-product-description/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AI Product Description Generator","url":"https://www.workwithtool.com/ai-product-description/","applicationCategory":"BusinessApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Write product titles, descriptions, highlights and search words with AI for Daraz, a Facebook shop, Shopify or Amazon, in Bangla or English. Uses your own free AI key."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which AI key do I need?","acceptedAnswer":{"@type":"Answer","text":"Google Gemini and Groq have free keys. Press “Add AI key”, choose a company and follow the link to get one. You add it once, and it works in all our AI tools."}},{"@type":"Question","name":"What should I write about my product?","acceptedAnswer":{"@type":"Answer","text":"The facts that a buyer asks about: material, size, colour, what is in the box, price, warranty and delivery. The AI uses only what you give it. More facts make a better text."}},{"@type":"Question","name":"What does [size] in the text mean?","acceptedAnswer":{"@type":"Answer","text":"That detail was missing. Fill it in or remove it before you post the product."}},{"@type":"Question","name":"Why are Amazon titles so short here?","acceptedAnswer":{"@type":"Answer","text":"Since July 2026 Amazon allows only 75 letters in most titles and has a separate field for highlights with up to 125 letters."}},{"@type":"Question","name":"Can I trust the text?","acceptedAnswer":{"@type":"Answer","text":"Read it before you use it. A wrong size or promise in a product text leads to returns and complaints, and you are responsible for it."}},{"@type":"Question","name":"Where does my text go?","acceptedAnswer":{"@type":"Answer","text":"From your browser to the AI company you choose, not to us. On free plans the company may use it to improve its AI, so do not add private things with a free key."}},{"@type":"Question","name":"How many can I do?","acceptedAnswer":{"@type":"Answer","text":"Each finished product text uses one of your free credits for today. If it fails, trying again is free."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/text-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/ai-tools.css?v=2">
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>AI Product Description Generator</h1>
+  <p>Titles, a description and highlights for Daraz, Facebook, Shopify or Amazon.</p>
+</header>
+
+<main class="pk">
+  <p class="ai-line" id="ai"></p>
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div class="wr-two">
+    <div class="pk-card wr-form">
+      <div class="pk-f"><label for="name">Product</label><input type="text" id="name" maxlength="200" placeholder="Cotton panjabi for men" autocomplete="off" dir="auto"></div>
+      <div class="pk-f"><label for="facts">What should buyers know?</label><textarea id="facts" class="mid" maxlength="5000" placeholder="Pure cotton, sizes 40 to 46, white and navy, price 1,250 taka, 3 days return" dir="auto"></textarea></div>
+      <div class="pk-row" id="photo"></div><p class="pk-note">With a Gemini key the AI can also look at a photo of the product.</p>
+      <div class="pk-two"><div class="pk-f"><label for="shop">Where do you sell?</label><select id="shop"><option value="daraz">Daraz</option><option value="facebook">Facebook shop</option><option value="shopify">Shopify or own site</option><option value="amazon">Amazon</option><option value="other">Other shop</option></select></div><div class="pk-f"><label for="lang">Language</label><select id="lang"></select></div></div>
+      <div class="pk-f"><label for="tone">Style</label><select id="tone"><option value="plain">Clear and factual</option><option value="warm">Friendly</option><option value="premium">Elegant</option><option value="fun">Fun</option></select></div>
+      <div class="pk-f"><label for="keys">Search words to include (optional)</label><input type="text" id="keys" maxlength="300" placeholder="panjabi, eid collection" autocomplete="off" dir="auto"></div>
+      <button type="button" class="pk-main" id="go">Write it</button><p class="pk-note" id="stat" role="status" style="text-align:center"></p>
+    </div>
+    <div class="wr-r"><div class="pk-card" id="empty"><p class="pk-note">The titles, description and highlights show here. You can change everything before you copy it.</p></div><div class="wr-res" id="res"></div></div>
+  </div>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>Which AI key do I need?</summary><p>Google Gemini and Groq have free keys. Press “Add AI key”, choose a company and follow the link to get one. You add it once, and it works in all our AI tools.</p></details>
+  <details><summary>What should I write about my product?</summary><p>The facts that a buyer asks about: material, size, colour, what is in the box, price, warranty and delivery. The AI uses only what you give it. More facts make a better text.</p></details>
+  <details><summary>What does [size] in the text mean?</summary><p>That detail was missing. Fill it in or remove it before you post the product.</p></details>
+  <details><summary>Why are Amazon titles so short here?</summary><p>Since July 2026 Amazon allows only 75 letters in most titles and has a separate field for highlights with up to 125 letters.</p></details>
+  <details><summary>Can I trust the text?</summary><p>Read it before you use it. A wrong size or promise in a product text leads to returns and complaints, and you are responsible for it.</p></details>
+  <details><summary>Where does my text go?</summary><p>From your browser to the AI company you choose, not to us. On free plans the company may use it to improve its AI, so do not add private things with a free key.</p></details>
+  <details><summary>How many can I do?</summary><p>Each finished product text uses one of your free credits for today. If it fails, trying again is free.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="../assets/text-kit.js?v=2"></script>
+<script src="../assets/ai-kit.js?v=1"></script>
+<script src="../assets/write-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script>window.WT_OWN_LIMIT = "ai-product-description"; /* counts finished jobs, not files */</script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

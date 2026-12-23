@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Cover Letter Writer – From Your CV and the Job Post | Work With Tools</title>
+<meta name="description" content="Write a cover letter with AI from your own CV and the job post, in English or Bangla. It uses only what is in your CV and shows what is missing. Uses your own free AI key.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="AI Cover Letter Writer – From Your CV and the Job Post">
+<meta property="og:description" content="Write a cover letter with AI from your own CV and the job post, in English or Bangla. It uses only what is in your CV and shows what is missing. Uses your own free AI key.">
+<meta property="og:url" content="https://www.workwithtool.com/ai-cover-letter/">
+<meta property="og:image" content="https://www.workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.workwithtool.com/ai-cover-letter/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AI Cover Letter Writer","url":"https://www.workwithtool.com/ai-cover-letter/","applicationCategory":"BusinessApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Write a cover letter with AI from your own CV and the job post, in English or Bangla. It uses only what is in your CV and shows what is missing. Uses your own free AI key."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which AI key do I need?","acceptedAnswer":{"@type":"Answer","text":"Google Gemini and Groq have free keys. Press “Add AI key”, choose a company and follow the link to get one. You add it once, and it works in all our AI tools."}},{"@type":"Question","name":"Will it make up experience?","acceptedAnswer":{"@type":"Answer","text":"It is told to use only your CV. Still read each sentence, because you have to stand by it in the interview."}},{"@type":"Question","name":"My CV is a Word file. What can I do?","acceptedAnswer":{"@type":"Answer","text":"Open it in Word, press Ctrl+A and Ctrl+C, and paste it here. Or save it as a PDF and open that."}},{"@type":"Question","name":"I have no CV yet.","acceptedAnswer":{"@type":"Answer","text":"Make one first with our free CV Maker."}},{"@type":"Question","name":"How do I get a PDF?","acceptedAnswer":{"@type":"Answer","text":"Press “Print or PDF” and choose “Save as PDF” in the window that opens."}},{"@type":"Question","name":"Is my CV private?","acceptedAnswer":{"@type":"Answer","text":"It goes from your browser to the AI company you choose, not to us. On free plans the company may use it to improve its AI, so take out your phone number, address and birth date first."}},{"@type":"Question","name":"How many can I do?","acceptedAnswer":{"@type":"Answer","text":"Each finished letter uses one of your free credits for today. If it fails, trying again is free."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/text-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/ai-tools.css?v=2">
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>AI Cover Letter Writer</h1>
+  <p>A letter that fits the job, written from your own CV.</p>
+</header>
+
+<main class="pk">
+  <p class="ai-line" id="ai"></p>
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div class="wr-two">
+    <div class="pk-card wr-form">
+      <div class="pk-f"><label for="job">Job post</label><textarea id="job" class="mid" maxlength="30000" placeholder="Paste the text of the job post here" dir="auto"></textarea></div>
+      <div class="pk-f"><div class="tk-head" style="margin:0"><label for="cv">Your CV</label><button type="button" class="pk-btn sm" id="open">Open PDF or TXT</button></div><textarea id="cv" class="mid" maxlength="40000" placeholder="Paste your CV here, or open its file" dir="auto"></textarea><small>You can leave out your phone number, address and birth date. The letter does not need them.</small></div>
+      <div class="pk-f"><label for="why">Why do you want this job? (optional)</label><textarea id="why" class="short" maxlength="1000" placeholder="I use their app every day and want to work closer to home." dir="auto"></textarea></div>
+      <div class="pk-two"><div class="pk-f"><label for="lang">Language</label><select id="lang"></select></div><div class="pk-f"><label for="tone">Tone</label><select id="tone"><option value="pro">Professional</option><option value="warm">Warm</option><option value="formal">Very formal</option></select></div></div>
+      <div class="pk-f"><label for="long">Length</label><select id="long"><option value="normal">Normal</option><option value="short">Short</option></select></div>
+      <button type="button" class="pk-main" id="go">Write the letter</button><p class="pk-note" id="stat" role="status" style="text-align:center"></p>
+    </div>
+    <div class="wr-r"><div class="pk-card" id="empty"><p class="pk-note">The letter shows here, with a list of things the job asks for that your CV does not show.</p></div><div class="wr-res" id="res"></div></div>
+  </div>
+  <input type="file" id="cvfile" accept=".pdf,.txt,application/pdf,text/plain" hidden>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>Which AI key do I need?</summary><p>Google Gemini and Groq have free keys. Press “Add AI key”, choose a company and follow the link to get one. You add it once, and it works in all our AI tools.</p></details>
+  <details><summary>Will it make up experience?</summary><p>It is told to use only your CV. Still read each sentence, because you have to stand by it in the interview.</p></details>
+  <details><summary>My CV is a Word file. What can I do?</summary><p>Open it in Word, press Ctrl+A and Ctrl+C, and paste it here. Or save it as a PDF and open that.</p></details>
+  <details><summary>I have no CV yet.</summary><p>Make one first with our free <a href="/cv-maker/">CV Maker</a>.</p></details>
+  <details><summary>How do I get a PDF?</summary><p>Press “Print or PDF” and choose “Save as PDF” in the window that opens.</p></details>
+  <details><summary>Is my CV private?</summary><p>It goes from your browser to the AI company you choose, not to us. On free plans the company may use it to improve its AI, so take out your phone number, address and birth date first.</p></details>
+  <details><summary>How many can I do?</summary><p>Each finished letter uses one of your free credits for today. If it fails, trying again is free.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="../assets/pdf-kit.js?v=1"></script>
+<script src="../assets/text-kit.js?v=2"></script>
+<script src="../assets/ai-kit.js?v=1"></script>
+<script src="../assets/write-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script>window.WT_OWN_LIMIT = "ai-cover-letter"; /* counts finished jobs, not files */</script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

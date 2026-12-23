@@ -1134,6 +1134,86 @@ window.TOOLS = [
     "kw": "youtube title generator description tags hashtag chapters seo video ai shorts",
     "icon": "<rect x=\"2.5\" y=\"5\" width=\"19\" height=\"10.5\" rx=\"3\"/><path d=\"m10.5 8 4 2.2-4 2.3zM5 19.5h14\"/>",
     "bn": "ইউটিউব টাইটেল ডেসক্রিপশন ট্যাগ youtube title description tag"
+  },
+  {
+    "slug": "ai-product-description",
+    "cat": "marketing-seo",
+    "name": "AI Product Description Generator",
+    "status": "live",
+    "desc": "Titles, a description and highlights for Daraz, Facebook, Shopify or Amazon. Uses your own AI key.",
+    "kw": "product description title generator daraz facebook shop shopify woocommerce amazon ecommerce f-commerce listing ai gemini groq",
+    "icon": "<path d=\"M4 8.5 12 4l8 4.5v7L12 20l-8-4.5z\"/><path d=\"M4 8.5 12 13l8-4.5M12 13v7\"/><path d=\"M14.5 16.8l3-1.7\"/>",
+    "bn": "পণ্যের বিবরণ প্রোডাক্ট ডেসক্রিপশন দারাজ ফেসবুক শপ ponner biboron product description daraz"
+  },
+  {
+    "slug": "ai-grammar-checker",
+    "cat": "text",
+    "name": "AI Grammar Checker",
+    "status": "live",
+    "desc": "Correct spelling and grammar in Bangla, English and more, and see every change. Uses your own AI key.",
+    "kw": "grammar spelling checker spell check proofread correct punctuation english bangla ai gemini groq",
+    "icon": "<path d=\"M3 15 7 4l4 11M4.4 11.2h5.2\"/><path d=\"m12 17.5 3 3 6-7M15 5h6M15 9h4\"/>",
+    "bn": "বানান ব্যাকরণ গ্রামার শুদ্ধ banan grammar thik kora bakoron"
+  },
+  {
+    "slug": "ai-paraphraser",
+    "cat": "text",
+    "name": "AI Paraphraser",
+    "status": "live",
+    "desc": "Say the same thing in other words: simpler, more formal, shorter or longer. Uses your own AI key.",
+    "kw": "paraphrase paraphraser rewrite reword rephrase text simplify formal shorten ai gemini groq",
+    "icon": "<path d=\"M4 5h16M4 9h9\"/><path d=\"M4 15a4 4 0 0 0 4 4h11M16 16l3 3-3 3\"/><path d=\"M17 9.5v3\"/>",
+    "bn": "অন্যভাবে লেখা প্যারাফ্রেজ পুনর্লিখন onno vabe lekha paraphrase rewrite"
+  },
+  {
+    "slug": "ai-text-summarizer",
+    "cat": "text",
+    "name": "AI Text Summarizer",
+    "status": "live",
+    "desc": "Turn a long text into a short summary, main points or a to-do list. Uses your own AI key.",
+    "kw": "summary summarize summarise summarizer text article notes main points key points tldr meeting ai gemini groq",
+    "icon": "<path d=\"M4 4h16M4 8h16M4 12h16\"/><path d=\"M12 14v3M10 15.5l2 2 2-2M7 21h10\"/>",
+    "bn": "সারাংশ সারসংক্ষেপ লেখা ছোট করা saransho summary lekha choto kora"
+  },
+  {
+    "slug": "ai-email-writer",
+    "cat": "text",
+    "name": "AI Email & Reply Writer",
+    "status": "live",
+    "desc": "Say in a few words what you want and get an email or a reply. Uses your own AI key.",
+    "kw": "email mail writer reply answer letter application leave office formal ai gemini groq",
+    "icon": "<rect x=\"3\" y=\"5\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"m3.5 7 8.5 6 8.5-6M14 21h7\"/>",
+    "bn": "ইমেইল লেখা উত্তর ছুটির আবেদন email lekha uttor mail chutir abedon"
+  },
+  {
+    "slug": "ai-cover-letter",
+    "cat": "documents",
+    "name": "AI Cover Letter Writer",
+    "status": "live",
+    "desc": "A letter that fits the job, written from your own CV. Uses your own AI key.",
+    "kw": "cover letter job application cv resume motivation letter writer ai gemini groq",
+    "icon": "<rect x=\"4\" y=\"3\" width=\"13\" height=\"18\" rx=\"2\"/><path d=\"M7.5 7.5h6M7.5 11h6M7.5 14.5h3\"/><path d=\"m13 18.5 6.5-6.5 1.8 1.8-6.5 6.5H13z\"/>",
+    "bn": "কভার লেটার চাকরির আবেদন cover letter chakrir abedon"
+  },
+  {
+    "slug": "ai-blog-writer",
+    "cat": "marketing-seo",
+    "name": "AI Blog Outline & Article Writer",
+    "status": "live",
+    "desc": "Plan an article, change the outline and let AI write it part by part. Uses your own AI key.",
+    "kw": "blog article writer outline content seo post wordpress ai gemini groq",
+    "icon": "<path d=\"M4 4h11v5H4zM4 13h7M4 17h5\"/><path d=\"m12.5 20 .8-3.2 6-6 2.4 2.4-6 6z\"/>",
+    "bn": "ব্লগ আর্টিকেল লেখা আউটলাইন blog article lekha content"
+  },
+  {
+    "slug": "ai-caption-generator",
+    "cat": "marketing-seo",
+    "name": "AI Caption & Hashtag Generator",
+    "status": "live",
+    "desc": "Five captions with hashtags for Facebook, Instagram, TikTok, X or LinkedIn. Uses your own AI key.",
+    "kw": "caption hashtag generator facebook instagram tiktok twitter linkedin social media post ai gemini groq",
+    "icon": "<path d=\"M4 4h16v12H10l-4 4v-4H4z\"/><path d=\"M10.5 7 9.5 13M14.5 7l-1 6M8.3 9h7.4M8 11.2h7.4\"/>",
+    "bn": "ক্যাপশন হ্যাশট্যাগ ফেসবুক পোস্ট caption hashtag facebook post"
   }
 ];
 window.ADS = {

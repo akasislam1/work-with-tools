@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Grammar Checker – Bangla and English Spelling | Work With Tools</title>
+<meta name="description" content="Correct spelling, grammar and punctuation in Bangla, English and over 40 other languages with AI. See every change and undo the ones you do not want.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="AI Grammar Checker – Bangla and English Spelling">
+<meta property="og:description" content="Correct spelling, grammar and punctuation in Bangla, English and over 40 other languages with AI. See every change and undo the ones you do not want.">
+<meta property="og:url" content="https://www.workwithtool.com/ai-grammar-checker/">
+<meta property="og:image" content="https://www.workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.workwithtool.com/ai-grammar-checker/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AI Grammar Checker","url":"https://www.workwithtool.com/ai-grammar-checker/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Correct spelling, grammar and punctuation in Bangla, English and over 40 other languages with AI. See every change and undo the ones you do not want."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which AI key do I need?","acceptedAnswer":{"@type":"Answer","text":"Google Gemini and Groq have free keys. Press “Add AI key”, choose a company and follow the link to get one. You add it once, and it works in all our AI tools."}},{"@type":"Question","name":"How do I undo one change?","acceptedAnswer":{"@type":"Answer","text":"Press it in the corrected text. Red is what you wrote and green is the new word. Press it again to use the change. Copy and Save take only the changes that are on."}},{"@type":"Question","name":"Is it good for Bangla?","acceptedAnswer":{"@type":"Answer","text":"It finds many spelling mistakes in Bangla, such as ি and ী or ন and ণ, and wrong word forms. It can miss some or change a word that was right, so look at each change."}},{"@type":"Question","name":"Does it change my style?","acceptedAnswer":{"@type":"Answer","text":"Not with “Only mistakes”. Choose “Mistakes and clumsy sentences” if you also want smoother sentences."}},{"@type":"Question","name":"How long can my text be?","acceptedAnswer":{"@type":"Answer","text":"Up to 60,000 letters. A long text is checked in parts. Groq’s free plan is slow for long texts, so choose Gemini for them."}},{"@type":"Question","name":"Where does my text go?","acceptedAnswer":{"@type":"Answer","text":"From your browser to the AI company you choose, not to us. On free plans the company may use it to improve its AI, so do not check private papers with a free key."}},{"@type":"Question","name":"How many can I do?","acceptedAnswer":{"@type":"Answer","text":"One finished text uses one of your free credits for today. If it fails, trying again is free."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/text-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/ai-tools.css?v=2">
+<style>
+.gr-c{display:inline;padding:0 3px;border:0;border-radius:5px;background:#eef8f0;font:inherit;text-align:inherit;white-space:pre-wrap;cursor:pointer}.gr-c:hover{outline:1px solid #1f4bd8}
+.gr-c del{color:#a32024;opacity:.75}.gr-c ins{color:#0f6b36;font-weight:600;text-decoration:none}.gr-c.off{background:#f1f3f8}.gr-c.off del{color:inherit;opacity:1;text-decoration:none}.gr-c.off ins{color:#7a87a3;font-weight:400;text-decoration:line-through}
+</style>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>AI Grammar Checker</h1>
+  <p>Correct spelling and grammar in Bangla, English and other languages, and see every change.</p>
+</header>
+
+<main class="pk">
+  <p class="ai-line" id="ai"></p>
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div class="tk-pair">
+    <div class="pk-card"><div class="tk-head"><label for="text">Your text</label><button type="button" class="pk-btn sm" data-do="paste" data-for="text">Paste</button><button type="button" class="pk-btn sm" data-do="open" data-for="text">Open file</button><button type="button" class="pk-btn sm" data-do="clear" data-for="text">Clear</button></div><textarea id="text" placeholder="Type or paste your text here" autofocus dir="auto"></textarea><p class="pk-note" id="count" style="margin-top:8px"></p></div>
+    <div class="pk-card"><div class="tk-head"><h2>Corrected</h2><button type="button" class="pk-btn sm" id="all" hidden>Undo all</button><button type="button" class="pk-btn sm" id="copy">Copy</button><button type="button" class="pk-btn sm" id="save">Save</button></div><div class="wr-view" id="view" dir="auto" aria-label="Corrected text"></div><p class="pk-note" id="sum" role="status" style="margin-top:8px"></p></div>
+  </div>
+  <button type="button" class="pk-main ai-go" id="go">Check my text</button>
+  <p class="ai-stat pk-note" id="stat" role="status"></p>
+  <div class="pk-card" style="margin-top:14px"><div class="pk-two"><div class="pk-f"><label for="lang">Language</label><select id="lang"></select></div><div class="pk-f"><label for="how">What to change</label><select id="how"><option value="fix">Only mistakes</option><option value="style">Mistakes and clumsy sentences</option></select></div></div></div>
+  <input type="file" id="file" accept=".txt,.md,.srt,text/*" hidden>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>Which AI key do I need?</summary><p>Google Gemini and Groq have free keys. Press “Add AI key”, choose a company and follow the link to get one. You add it once, and it works in all our AI tools.</p></details>
+  <details><summary>How do I undo one change?</summary><p>Press it in the corrected text. Red is what you wrote and green is the new word. Press it again to use the change. Copy and Save take only the changes that are on.</p></details>
+  <details><summary>Is it good for Bangla?</summary><p>It finds many spelling mistakes in Bangla, such as ি and ী or ন and ণ, and wrong word forms. It can miss some or change a word that was right, so look at each change.</p></details>
+  <details><summary>Does it change my style?</summary><p>Not with “Only mistakes”. Choose “Mistakes and clumsy sentences” if you also want smoother sentences.</p></details>
+  <details><summary>How long can my text be?</summary><p>Up to 60,000 letters. A long text is checked in parts. Groq’s free plan is slow for long texts, so choose Gemini for them.</p></details>
+  <details><summary>Where does my text go?</summary><p>From your browser to the AI company you choose, not to us. On free plans the company may use it to improve its AI, so do not check private papers with a free key.</p></details>
+  <details><summary>How many can I do?</summary><p>One finished text uses one of your free credits for today. If it fails, trying again is free.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="../assets/text-kit.js?v=2"></script>
+<script src="../assets/ai-kit.js?v=1"></script>
+<script src="../assets/write-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script>window.WT_OWN_LIMIT = "ai-grammar-checker"; /* counts finished jobs, not files */</script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

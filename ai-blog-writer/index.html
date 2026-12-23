@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Blog Writer – Outline and Article in Bangla or English | Work With Tools</title>
+<meta name="description" content="Plan a blog article with AI, change the outline, then let it write the article part by part, in Bangla, English and more. Copy it to WordPress. Uses your own free AI key.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="AI Blog Writer – Outline and Article in Bangla or English">
+<meta property="og:description" content="Plan a blog article with AI, change the outline, then let it write the article part by part, in Bangla, English and more. Copy it to WordPress. Uses your own free AI key.">
+<meta property="og:url" content="https://www.workwithtool.com/ai-blog-writer/">
+<meta property="og:image" content="https://www.workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.workwithtool.com/ai-blog-writer/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AI Blog Outline & Article Writer","url":"https://www.workwithtool.com/ai-blog-writer/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Plan a blog article with AI, change the outline, then let it write the article part by part, in Bangla, English and more. Copy it to WordPress. Uses your own free AI key."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which AI key do I need?","acceptedAnswer":{"@type":"Answer","text":"Google Gemini and Groq have free keys. Press “Add AI key”, choose a company and follow the link to get one. You add it once, and it works in all our AI tools."}},{"@type":"Question","name":"How do I put it into WordPress or Google Docs?","acceptedAnswer":{"@type":"Answer","text":"Press “Copy with headings” and paste it there. The headings, lists and bold words stay."}},{"@type":"Question","name":"Are the facts right?","acceptedAnswer":{"@type":"Answer","text":"Not always. The AI cannot look things up here and can be wrong or out of date. Check each fact, and look for [check: …] notes."}},{"@type":"Question","name":"Will Google show an AI article?","acceptedAnswer":{"@type":"Answer","text":"Google says that it looks at how useful a text is, not at how it was made. Many quick articles without anything new can hurt a site. Add your own experience, photos and prices."}},{"@type":"Question","name":"It stopped halfway. Is my text lost?","acceptedAnswer":{"@type":"Answer","text":"No. The finished parts stay as long as the page is open. Press “Continue” to go on."}},{"@type":"Question","name":"Where does my text go?","acceptedAnswer":{"@type":"Answer","text":"From your browser to the AI company you choose, not to us. On free plans the company may use it to improve its AI, so do not add private things with a free key."}},{"@type":"Question","name":"How many can I do?","acceptedAnswer":{"@type":"Answer","text":"An outline uses one of your free credits for today, and an article uses one more. If it fails, trying again is free."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/text-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/ai-tools.css?v=2">
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>AI Blog Writer</h1>
+  <p>Plan the article first, change the outline, then write it part by part.</p>
+</header>
+
+<main class="pk">
+  <p class="ai-line" id="ai"></p>
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div class="wr-two">
+    <div class="pk-card wr-form">
+      <h2>1. Plan</h2>
+      <div class="pk-f"><label for="topic">What is the article about?</label><textarea id="topic" class="mid" maxlength="5000" placeholder="How a small shop in Dhaka can start selling online. Steps, costs and common mistakes." dir="auto"></textarea></div>
+      <div class="pk-f"><label for="who">Who reads it? (optional)</label><input type="text" id="who" maxlength="200" placeholder="Shop owners who are new to it" autocomplete="off" dir="auto"></div>
+      <div class="pk-f"><label for="keys">Search words (optional)</label><input type="text" id="keys" maxlength="300" placeholder="online business in Bangladesh" autocomplete="off" dir="auto"></div>
+      <div class="pk-two"><div class="pk-f"><label for="lang">Language</label><select id="lang"></select></div><div class="pk-f"><label for="tone">Tone</label><select id="tone"><option value="clear">Clear</option><option value="friendly">Friendly</option><option value="expert">Expert</option><option value="story">With a story</option></select></div></div>
+      <div class="pk-f"><label for="long">Length</label><select id="long"><option value="600">Short, about 600 words</option><option value="1200" selected>Normal, about 1,200 words</option><option value="2000">Long, about 2,000 words</option></select></div>
+      <button type="button" class="pk-main" id="go">Make an outline</button><p class="pk-note" id="stat" role="status" style="text-align:center"></p>
+    </div>
+    <div class="wr-r"><div class="pk-card" id="empty"><p class="pk-note">The outline shows here first. Change it as you like before the article is written.</p></div><div class="wr-res" id="res"></div>
+      <div class="pk-card wr-form" id="step2" hidden><h2>2. Change the outline</h2><div class="pk-f"><label for="title">Title</label><input type="text" id="title" maxlength="200" placeholder="" autocomplete="off" dir="auto"></div><div class="pk-f"><label for="meta">Text for Google <span class="pk-val" id="mn"></span></label><textarea id="meta" class="wr-t" dir="auto"></textarea></div><div class="pk-f"><label for="plan">Outline</label><textarea id="plan" dir="auto"></textarea><small>## starts a heading. The lines with - under it say what that part is about.</small></div><button type="button" class="pk-main" id="write">Write the article</button><p class="pk-note" id="stat2" role="status" style="text-align:center"></p></div>
+      <div class="pk-card" id="artBox" hidden><div class="tk-head"><h2>3. Article</h2><span class="pk-val" id="an"></span><button id="copyR"></button><button id="copyM"></button><button type="button" class="pk-btn sm" id="txt">TXT</button><button type="button" class="pk-btn sm" id="htm">HTML</button></div><div class="pk-f"><div class="pk-seg" id="view" role="group" aria-label="Show"><button data-v="read" class="on">Read</button><button data-v="edit">Edit</button></div></div><div id="page" style="margin-top:14px"></div><textarea id="art" aria-label="Article" dir="auto" style="min-height:520px;margin-top:14px" hidden></textarea></div></div>
+  </div>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>Which AI key do I need?</summary><p>Google Gemini and Groq have free keys. Press “Add AI key”, choose a company and follow the link to get one. You add it once, and it works in all our AI tools.</p></details>
+  <details><summary>How do I put it into WordPress or Google Docs?</summary><p>Press “Copy with headings” and paste it there. The headings, lists and bold words stay.</p></details>
+  <details><summary>Are the facts right?</summary><p>Not always. The AI cannot look things up here and can be wrong or out of date. Check each fact, and look for [check: …] notes.</p></details>
+  <details><summary>Will Google show an AI article?</summary><p>Google says that it looks at how useful a text is, not at how it was made. Many quick articles without anything new can hurt a site. Add your own experience, photos and prices.</p></details>
+  <details><summary>It stopped halfway. Is my text lost?</summary><p>No. The finished parts stay as long as the page is open. Press “Continue” to go on.</p></details>
+  <details><summary>Where does my text go?</summary><p>From your browser to the AI company you choose, not to us. On free plans the company may use it to improve its AI, so do not add private things with a free key.</p></details>
+  <details><summary>How many can I do?</summary><p>An outline uses one of your free credits for today, and an article uses one more. If it fails, trying again is free.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="../assets/text-kit.js?v=2"></script>
+<script src="../assets/ai-kit.js?v=1"></script>
+<script src="../assets/write-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script>window.WT_OWN_LIMIT = "ai-blog-writer"; /* counts finished jobs, not files */</script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

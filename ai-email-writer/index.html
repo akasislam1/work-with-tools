@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Email Writer – Write and Answer Emails | Work With Tools</title>
+<meta name="description" content="Write an email or a reply with AI in English, Bangla and other languages. Say in a few words what you want, choose the tone and copy it. Uses your own free AI key.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="AI Email Writer – Write and Answer Emails">
+<meta property="og:description" content="Write an email or a reply with AI in English, Bangla and other languages. Say in a few words what you want, choose the tone and copy it. Uses your own free AI key.">
+<meta property="og:url" content="https://www.workwithtool.com/ai-email-writer/">
+<meta property="og:image" content="https://www.workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.workwithtool.com/ai-email-writer/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AI Email & Reply Writer","url":"https://www.workwithtool.com/ai-email-writer/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Write an email or a reply with AI in English, Bangla and other languages. Say in a few words what you want, choose the tone and copy it. Uses your own free AI key."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which AI key do I need?","acceptedAnswer":{"@type":"Answer","text":"Google Gemini and Groq have free keys. Press “Add AI key”, choose a company and follow the link to get one. You add it once, and it works in all our AI tools."}},{"@type":"Question","name":"Can I write in Bangla and get an English email?","acceptedAnswer":{"@type":"Answer","text":"Yes. Tell it in Bangla or Banglish what you want to say, and choose English as the language."}},{"@type":"Question","name":"Does it send the email?","acceptedAnswer":{"@type":"Answer","text":"No. Copy the subject and the text into Gmail or another email app and send it there."}},{"@type":"Question","name":"What does [date] in the email mean?","acceptedAnswer":{"@type":"Answer","text":"That detail was missing. Fill it in before you send the email."}},{"@type":"Question","name":"Where does my text go?","acceptedAnswer":{"@type":"Answer","text":"From your browser to the AI company you choose, not to us. On free plans the company may use it to improve its AI, so leave out passwords, bank numbers and other people’s private things."}},{"@type":"Question","name":"How many can I do?","acceptedAnswer":{"@type":"Answer","text":"Each finished email uses one of your free credits for today. If it fails, trying again is free."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/text-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/ai-tools.css?v=2">
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>AI Email Writer</h1>
+  <p>Say in a few words what you want, and get an email or a reply.</p>
+</header>
+
+<main class="pk">
+  <p class="ai-line" id="ai"></p>
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div class="wr-two">
+    <div class="pk-card wr-form">
+      <div class="pk-f"><span class="pk-lbl">What do you need?</span><div class="pk-seg" id="mode" role="group" aria-label="What do you need?"><button data-v="new" class="on">New email</button><button data-v="reply">Reply</button></div></div>
+      <div id="gotBox" hidden><div class="pk-f"><label for="got">The email you got</label><textarea id="got" class="mid" maxlength="20000" placeholder="Paste it here. Leave out private numbers and passwords." dir="auto"></textarea></div></div>
+      <div class="pk-f"><label id="sayL" for="say">What is the email about?</label><textarea id="say" class="mid" maxlength="5000" placeholder="" dir="auto"></textarea></div>
+      <div class="pk-two"><div class="pk-f"><label for="to">To (optional)</label><input type="text" id="to" maxlength="100" placeholder="My manager, Mr Rahman" autocomplete="off" dir="auto"></div><div class="pk-f"><label for="me">Your name (optional)</label><input type="text" id="me" maxlength="100" placeholder="" autocomplete="off" dir="auto"></div></div>
+      <div class="pk-two"><div class="pk-f"><label for="lang">Language</label><select id="lang"></select></div><div class="pk-f"><label for="tone">Tone</label><select id="tone"><option value="polite">Polite</option><option value="friendly">Friendly</option><option value="formal">Very formal</option><option value="firm">Firm</option><option value="sorry">Sorry</option></select></div></div>
+      <div class="pk-f"><label for="long">Length</label><select id="long"><option value="normal">Normal</option><option value="short">Short</option><option value="long">Long</option></select></div>
+      <button type="button" class="pk-main" id="go">Write the email</button><p class="pk-note" id="stat" role="status" style="text-align:center"></p>
+    </div>
+    <div class="wr-r"><div class="pk-card" id="empty"><p class="pk-note">The subject and the email show here. You can change them before you copy them.</p></div><div class="wr-res" id="res"></div></div>
+  </div>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>Which AI key do I need?</summary><p>Google Gemini and Groq have free keys. Press “Add AI key”, choose a company and follow the link to get one. You add it once, and it works in all our AI tools.</p></details>
+  <details><summary>Can I write in Bangla and get an English email?</summary><p>Yes. Tell it in Bangla or Banglish what you want to say, and choose English as the language.</p></details>
+  <details><summary>Does it send the email?</summary><p>No. Copy the subject and the text into Gmail or another email app and send it there.</p></details>
+  <details><summary>What does [date] in the email mean?</summary><p>That detail was missing. Fill it in before you send the email.</p></details>
+  <details><summary>Where does my text go?</summary><p>From your browser to the AI company you choose, not to us. On free plans the company may use it to improve its AI, so leave out passwords, bank numbers and other people’s private things.</p></details>
+  <details><summary>How many can I do?</summary><p>Each finished email uses one of your free credits for today. If it fails, trying again is free.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="../assets/text-kit.js?v=2"></script>
+<script src="../assets/ai-kit.js?v=1"></script>
+<script src="../assets/write-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script>window.WT_OWN_LIMIT = "ai-email-writer"; /* counts finished jobs, not files */</script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

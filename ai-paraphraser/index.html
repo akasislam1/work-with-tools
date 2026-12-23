@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Paraphraser – Rewrite Text in Bangla or English | Work With Tools</title>
+<meta name="description" content="Say the same thing in other words with AI. Make a text simpler, more formal, shorter or longer, in Bangla, English and other languages. Uses your own free AI key.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="AI Paraphraser – Rewrite Text in Bangla or English">
+<meta property="og:description" content="Say the same thing in other words with AI. Make a text simpler, more formal, shorter or longer, in Bangla, English and other languages. Uses your own free AI key.">
+<meta property="og:url" content="https://www.workwithtool.com/ai-paraphraser/">
+<meta property="og:image" content="https://www.workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.workwithtool.com/ai-paraphraser/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AI Paraphraser","url":"https://www.workwithtool.com/ai-paraphraser/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Say the same thing in other words with AI. Make a text simpler, more formal, shorter or longer, in Bangla, English and other languages. Uses your own free AI key."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which AI key do I need?","acceptedAnswer":{"@type":"Answer","text":"Google Gemini and Groq have free keys. Press “Add AI key”, choose a company and follow the link to get one. You add it once, and it works in all our AI tools."}},{"@type":"Question","name":"I do not like the result. What now?","acceptedAnswer":{"@type":"Answer","text":"Press “Write another version”. The AI then uses clearly different words. You can also change the text by hand."}},{"@type":"Question","name":"Can I use it for school or university?","acceptedAnswer":{"@type":"Answer","text":"Ask what your school allows. Using somebody’s ideas in other words still needs the source, or it is plagiarism. We do not promise that a text passes a plagiarism or AI check."}},{"@type":"Question","name":"Does the meaning stay the same?","acceptedAnswer":{"@type":"Answer","text":"It should, but AI can lose a small “not” or change a detail. Compare both texts before you use the new one."}},{"@type":"Question","name":"Can it change the language?","acceptedAnswer":{"@type":"Answer","text":"No, it keeps the language of your text. Use our AI Translator for that."}},{"@type":"Question","name":"Where does my text go?","acceptedAnswer":{"@type":"Answer","text":"From your browser to the AI company you choose, not to us. On free plans the company may use it to improve its AI, so do not add private things with a free key."}},{"@type":"Question","name":"How many can I do?","acceptedAnswer":{"@type":"Answer","text":"Each finished version uses one of your free credits for today. If it fails, trying again is free."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/text-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/ai-tools.css?v=2">
+<style>
+@media (max-width:560px){#how{flex-wrap:wrap}#how button{flex:1 0 30%}}
+</style>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>AI Paraphraser</h1>
+  <p>Say the same thing in other words: simpler, more formal, shorter or longer.</p>
+</header>
+
+<main class="pk">
+  <p class="ai-line" id="ai"></p>
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div class="tk-pair">
+    <div class="pk-card"><div class="tk-head"><label for="text">Your text</label><button type="button" class="pk-btn sm" data-do="paste" data-for="text">Paste</button><button type="button" class="pk-btn sm" data-do="open" data-for="text">Open file</button><button type="button" class="pk-btn sm" data-do="clear" data-for="text">Clear</button></div><textarea id="text" placeholder="Type or paste your text here" autofocus dir="auto"></textarea><p class="pk-note" id="n1" style="margin-top:8px"></p></div>
+    <div class="pk-card"><div class="tk-head"><label for="out">New text</label><button type="button" class="pk-btn sm" data-do="copy" data-for="out">Copy</button><button type="button" class="pk-btn sm" data-do="save" data-for="out">Save</button></div><textarea id="out" placeholder="The new text shows here. You can change it." dir="auto"></textarea><p class="pk-note" id="n2" style="margin-top:8px"></p></div>
+  </div>
+  <button type="button" class="pk-main ai-go" id="go">Rewrite</button>
+  <p class="ai-stat pk-note" id="stat" role="status"></p>
+  <div class="pk-card" style="margin-top:14px;display:grid;gap:14px"><div class="pk-f"><span class="pk-lbl">How</span><div class="pk-seg" id="how" role="group" aria-label="How"><button data-v="plain" class="on">Other words</button><button data-v="simple">Simple</button><button data-v="formal">Formal</button><button data-v="casual">Casual</button><button data-v="short">Shorter</button><button data-v="long">Longer</button></div></div><div class="pk-f"><label for="keep">Words that must stay (optional)</label><input type="text" id="keep" maxlength="300" placeholder="climate change, World Bank" autocomplete="off" dir="auto"></div></div>
+  <input type="file" id="file" accept=".txt,.md,.srt,text/*" hidden>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>Which AI key do I need?</summary><p>Google Gemini and Groq have free keys. Press “Add AI key”, choose a company and follow the link to get one. You add it once, and it works in all our AI tools.</p></details>
+  <details><summary>I do not like the result. What now?</summary><p>Press “Write another version”. The AI then uses clearly different words. You can also change the text by hand.</p></details>
+  <details><summary>Can I use it for school or university?</summary><p>Ask what your school allows. Using somebody’s ideas in other words still needs the source, or it is plagiarism. We do not promise that a text passes a plagiarism or AI check.</p></details>
+  <details><summary>Does the meaning stay the same?</summary><p>It should, but AI can lose a small “not” or change a detail. Compare both texts before you use the new one.</p></details>
+  <details><summary>Can it change the language?</summary><p>No, it keeps the language of your text. Use our <a href="/ai-translator/">AI Translator</a> for that.</p></details>
+  <details><summary>Where does my text go?</summary><p>From your browser to the AI company you choose, not to us. On free plans the company may use it to improve its AI, so do not add private things with a free key.</p></details>
+  <details><summary>How many can I do?</summary><p>Each finished version uses one of your free credits for today. If it fails, trying again is free.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="../assets/text-kit.js?v=2"></script>
+<script src="../assets/ai-kit.js?v=1"></script>
+<script src="../assets/write-kit.js?v=1"></script>
+<script src="script.js?v=1"></script>
+<script>window.WT_OWN_LIMIT = "ai-paraphraser"; /* counts finished jobs, not files */</script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

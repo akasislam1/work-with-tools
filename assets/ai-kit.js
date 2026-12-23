@@ -10,7 +10,8 @@ window.AI = (function () {
 
   /* ---------- the AI companies ----------
      room: about how many tokens of text fit in one question. Groq's free plan takes only 8,000 tokens a minute, answer included.
-     piece: how many tokens to translate at once. out: longest answer to ask for (0 = the company decides). sound: seconds of sound in one question. */
+     piece: how many tokens to translate at once. out: longest answer to ask for (0 = the company decides). sound: seconds of sound in one question.
+     see: the model that can look at photos, if the usual one cannot. */
   const G = "https://generativelanguage.googleapis.com/v1beta/models", bearer = (key) => ({ Authorization: "Bearer " + key });
   const COMPANY = {
     gemini: {
@@ -29,7 +30,7 @@ window.AI = (function () {
         return t;
       }
     },
-    groq: chat("Groq", "Groq (free plan)", "https://console.groq.com/keys", "https://api.groq.com/openai/v1", { room: 3200, piece: 900, out: 4000, sound: 600, stt: "whisper-large-v3", models: ["openai/gpt-oss-120b", "qwen/qwen3.8-27b", "llama-3.3-70b-versatile"] },
+    groq: chat("Groq", "Groq (free plan)", "https://console.groq.com/keys", "https://api.groq.com/openai/v1", { room: 3200, piece: 900, out: 4000, sound: 600, stt: "whisper-large-v3", see: "qwen/qwen3.8-27b", models: ["openai/gpt-oss-120b", "qwen/qwen3.8-27b", "llama-3.3-70b-versatile"] },
       (d) => (d.data || []).filter((m) => m.active !== false).map((m) => m.id).filter((id) => !/whisper|guard|orpheus|tts|safeguard|compound/i.test(id))),
     mistral: chat("Mistral", "Mistral", "https://console.mistral.ai/api-keys", "https://api.mistral.ai/v1", { room: 50000, piece: 3000, out: 0, sound: 900, stt: "voxtral-mini-transcribe-3", models: ["mistral-medium-latest", "mistral-small-latest", "mistral-large-latest"] },
       (d) => (d.data || []).filter((m) => m.capabilities && m.capabilities.completion_chat && !/^(codestral|devstral|ft:)|embed|ocr|moderation/.test(m.id)).map((m) => m.id))
@@ -38,7 +39,7 @@ window.AI = (function () {
     return Object.assign({
       name, label, keyUrl, base, pick, list: (key) => [base + "/models", { headers: bearer(key) }],
       request(key, model, q) {
-        const b = { model, messages: [{ role: "system", content: q.system }, { role: "user", content: q.text }] };
+        const link = (f) => "data:" + f.type + ";base64," + f.data, content = q.files ? [{ type: "text", text: q.text }].concat(q.files.map((f) => ({ type: "image_url", image_url: name === "Groq" ? { url: link(f) } : link(f) }))) : q.text, b = { model, messages: [{ role: "system", content: q.system }, { role: "user", content }] };
         if (q.json) b.response_format = { type: "json_object" }; if (o.out) b.max_completion_tokens = q.out || o.out; if (/gpt-oss/.test(model)) b.reasoning_effort = "low"; // more thinking would use up the free minute
         return [base + "/chat/completions", { method: "POST", headers: Object.assign({ "Content-Type": "application/json" }, bearer(key)), body: JSON.stringify(b) }];
       },
@@ -115,7 +116,7 @@ window.AI = (function () {
   /* q: {system, text, json, files: [{type, data (base64)}]}. With json the answer is an object. */
   async function ask(q, job, tell) {
     for (let n = 0; ; n++) {
-      const t = co().answer(await call((key) => co().request(key, model(), q), job, tell)); if (!q.json) return t.trim();
+      const t = co().answer(await call((key) => co().request(key, q.files && co().see || model(), q), job, tell)); if (!q.json) return t.trim();
       const s = t.replace(/```(?:json)?/gi, ""), a = s.indexOf("{"), b = s.lastIndexOf("}"); try { const o = JSON.parse(s.slice(a, b + 1)); if (o && typeof o === "object") return o; } catch (e) { /* asked once more below */ }
       if (n) throw fail("format", "The AI answer was not in the right form. Please try again.");
     }

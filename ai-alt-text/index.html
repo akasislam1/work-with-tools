@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Alt Text Generator – For Many Images at Once | Work With Tools</title>
+<meta name="description" content="Write alt text for up to 30 images at once with AI, for blind visitors and Google Images, in English, Bangla and more. Copy the HTML or a CSV. Uses your own free AI key.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="AI Alt Text Generator – For Many Images at Once">
+<meta property="og:description" content="Write alt text for up to 30 images at once with AI, for blind visitors and Google Images, in English, Bangla and more. Copy the HTML or a CSV. Uses your own free AI key.">
+<meta property="og:url" content="https://www.workwithtool.com/ai-alt-text/">
+<meta property="og:image" content="https://www.workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.workwithtool.com/ai-alt-text/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AI Image Alt Text Generator","url":"https://www.workwithtool.com/ai-alt-text/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Write alt text for up to 30 images at once with AI, for blind visitors and Google Images, in English, Bangla and more. Copy the HTML or a CSV. Uses your own free AI key."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which AI key do I need?","acceptedAnswer":{"@type":"Answer","text":"Google Gemini and Groq have free keys. Press “Add AI key”, choose a company and follow the link to get one. You add it once, and it works in all our AI tools."}},{"@type":"Question","name":"What is alt text?","acceptedAnswer":{"@type":"Answer","text":"A short description in the code of a page. A screen reader reads it aloud to blind people, it shows when the image does not load, and Google uses it to understand the image."}},{"@type":"Question","name":"How long should it be?","acceptedAnswer":{"@type":"Answer","text":"One sentence is enough. A number turns red above 125 letters, which is a common advice and not a hard limit."}},{"@type":"Question","name":"Does every image need one?","acceptedAnswer":{"@type":"Answer","text":"No. If an image is only decoration, use an empty alt text: alt=&quot;&quot;."}},{"@type":"Question","name":"Are my images uploaded to you?","acceptedAnswer":{"@type":"Answer","text":"No. A small copy goes from your browser to the AI company you choose. On free plans the company may use it to improve its AI, so do not use private photos with a free key."}},{"@type":"Question","name":"It stopped halfway. What now?","acceptedAnswer":{"@type":"Answer","text":"The finished texts stay. Press “Continue” later, or add another key."}},{"@type":"Question","name":"How many can I do?","acceptedAnswer":{"@type":"Answer","text":"One run with up to 30 images uses one of your free credits for today. If it fails, trying again is free."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/text-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/ai-tools.css?v=3">
+<style>
+.al-l{display:grid;gap:12px;margin:0;padding:0;list-style:none}.al-l li{display:grid;grid-template-columns:88px minmax(0,1fr) 34px;gap:12px;align-items:start;padding:10px;border:1px solid #e3eafa;border-radius:12px}.al-l li.on{border-color:#1f4bd8;background:#f7f9ff}.al-l img{width:88px;height:88px;object-fit:cover;border-radius:8px}.al-n{display:flex;align-items:center;gap:8px;margin-bottom:6px}.al-n b{margin-right:auto;overflow-wrap:anywhere;font-size:.88rem}@media (max-width:560px){.al-l li{grid-template-columns:56px minmax(0,1fr) 30px;gap:8px}.al-l img{width:56px;height:56px}}
+</style>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>AI Alt Text Generator</h1>
+  <p>Descriptions of your images for blind visitors and Google Images, up to 30 at once.</p>
+</header>
+
+<main class="pk">
+  <p class="ai-line" id="ai"></p>
+  <label id="drop" class="tp-drop tp-shrink" for="file" tabindex="0"><i class="tp-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5"/><path d="M12 20v-8M8.8 14.8 12 11.6l3.2 3.2"/></svg></i>
+    <p class="tp-t">Choose images</p>
+    <p class="tp-hint">JPG, PNG, WebP or GIF, up to 30</p>
+  </label>
+  <input type="file" id="file" accept="image/*" multiple hidden>
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div id="work" hidden>
+    <div class="pk-work">
+      <div class="pk-card"><div class="tk-head"><h2 id="n"></h2><span class="pk-row" id="tools" hidden></span></div><ul class="al-l" id="list"></ul></div>
+      <div class="pk-side">
+        <div class="pk-card" style="display:grid;gap:14px"><div class="pk-f"><label for="lang">Language</label><select id="lang"></select></div><div class="pk-f"><label for="about">What is the page about? (optional)</label><textarea id="about" class="short" maxlength="500" placeholder="Shop for handmade jute bags" dir="auto"></textarea></div></div>
+        <button type="button" class="pk-main" id="go">Write alt text</button><p class="pk-note" id="stat" role="status" style="text-align:center"></p>
+        <button type="button" class="pk-btn sm" id="clear">Remove all images</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>Which AI key do I need?</summary><p>Google Gemini and Groq have free keys. Press “Add AI key”, choose a company and follow the link to get one. You add it once, and it works in all our AI tools.</p></details>
+  <details><summary>What is alt text?</summary><p>A short description in the code of a page. A screen reader reads it aloud to blind people, it shows when the image does not load, and Google uses it to understand the image.</p></details>
+  <details><summary>How long should it be?</summary><p>One sentence is enough. A number turns red above 125 letters, which is a common advice and not a hard limit.</p></details>
+  <details><summary>Does every image need one?</summary><p>No. If an image is only decoration, use an empty alt text: alt=&quot;&quot;.</p></details>
+  <details><summary>Are my images uploaded to you?</summary><p>No. A small copy goes from your browser to the AI company you choose. On free plans the company may use it to improve its AI, so do not use private photos with a free key.</p></details>
+  <details><summary>It stopped halfway. What now?</summary><p>The finished texts stay. Press “Continue” later, or add another key.</p></details>
+  <details><summary>How many can I do?</summary><p>One run with up to 30 images uses one of your free credits for today. If it fails, trying again is free.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="../assets/text-kit.js?v=2"></script>
+<script src="../assets/ai-kit.js?v=2"></script>
+<script src="../assets/write-kit.js?v=2"></script>
+<script src="script.js?v=1"></script>
+<script>window.WT_OWN_LIMIT = "ai-alt-text"; /* counts finished jobs, not files */</script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -24,3 +24,5 @@
 .ai-out>:is(p,ul,ol,h1,h2,h3,h4){margin:0 0 12px}.ai-out :is(ul,ol){padding-left:22px}.ai-out h1{font-size:1.6rem}.ai-out h2{font-size:1.25rem}.ai-out h3,.ai-out h4{font-size:1.05rem}
 @media (max-width:900px){.wr-two{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:760px){.wr-view{min-height:200px}}
+.wr-rows{display:grid;gap:10px;margin:0;padding:0;list-style:none}.wr-rows li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center}.wr-rows .pk-val{min-width:52px;text-align:right}
+@media (max-width:560px){.wr-rows li{grid-template-columns:1fr auto}.wr-rows textarea{grid-column:1/-1}}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Video Script Writer – YouTube, Reels and TikTok | Work With Tools</title>
+<meta name="description" content="Write a video script with a strong first sentence for YouTube, Reels or TikTok with AI, in Bangla, Banglish or English, with times and scenes. Uses your own free AI key.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="AI Video Script Writer – YouTube, Reels and TikTok">
+<meta property="og:description" content="Write a video script with a strong first sentence for YouTube, Reels or TikTok with AI, in Bangla, Banglish or English, with times and scenes. Uses your own free AI key.">
+<meta property="og:url" content="https://www.workwithtool.com/ai-video-script/">
+<meta property="og:image" content="https://www.workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.workwithtool.com/ai-video-script/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AI Video Script & Hook Writer","url":"https://www.workwithtool.com/ai-video-script/","applicationCategory":"MultimediaApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Write a video script with a strong first sentence for YouTube, Reels or TikTok with AI, in Bangla, Banglish or English, with times and scenes. Uses your own free AI key."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which AI key do I need?","acceptedAnswer":{"@type":"Answer","text":"Google Gemini and Groq have free keys. Press “Add AI key”, choose a company and follow the link to get one. You add it once, and it works in all our AI tools."}},{"@type":"Question","name":"How exact are the times?","acceptedAnswer":{"@type":"Answer","text":"They are counted from the number of words, at about 130 words a minute. Read the script aloud once with a clock, because everybody speaks at another speed."}},{"@type":"Question","name":"Can it write in Banglish?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose “Banglish” to get Bangla in English letters."}},{"@type":"Question","name":"How do I get the voice or subtitles?","acceptedAnswer":{"@type":"Answer","text":"Paste the spoken words into our Text to Speech tool for a voice. When the video is ready, make subtitles with the AI Subtitle Generator."}},{"@type":"Question","name":"Are the facts right?","acceptedAnswer":{"@type":"Answer","text":"Not always. The AI cannot look things up here. Check prices, laws, health tips and numbers before you record."}},{"@type":"Question","name":"Where does my text go?","acceptedAnswer":{"@type":"Answer","text":"From your browser to the AI company you choose, not to us. On free plans the company may use it to improve its AI, so do not add private things with a free key."}},{"@type":"Question","name":"How many can I do?","acceptedAnswer":{"@type":"Answer","text":"Each finished script uses one of your free credits for today. If it fails, trying again is free."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/text-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/ai-tools.css?v=3">
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>AI Video Script Writer</h1>
+  <p>A script with a strong first sentence, scenes and times, from 30 seconds to 10 minutes.</p>
+</header>
+
+<main class="pk">
+  <p class="ai-line" id="ai"></p>
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div class="wr-two">
+    <div class="pk-card wr-form">
+      <div class="pk-f"><label for="topic">What is the video about?</label><textarea id="topic" class="mid" maxlength="5000" placeholder="3 mistakes people make when they buy a used phone in Dhaka. What to check: battery, IMEI, display." dir="auto"></textarea></div>
+      <div class="pk-two"><div class="pk-f"><label for="long">Length</label><select id="long"><option value="30">30 seconds</option><option value="60" selected>1 minute</option><option value="180">3 minutes</option><option value="300">5 minutes</option><option value="600">10 minutes</option></select></div><div class="pk-f"><label for="lang">Language</label><select id="lang"></select></div></div>
+      <div class="pk-two"><div class="pk-f"><label for="kind">Style</label><select id="kind"><option value="talk">Talk to the camera</option><option value="voice">Voice over pictures</option><option value="skit">Short scene</option></select></div><div class="pk-f"><label for="tone">Tone</label><select id="tone"><option value="friendly">Friendly</option><option value="energy">Full of energy</option><option value="calm">Calm</option><option value="funny">Funny</option></select></div></div>
+      <div class="pk-f"><label for="end">What should viewers do at the end? (optional)</label><input type="text" id="end" maxlength="300" placeholder="Follow for more phone tips" autocomplete="off" dir="auto"></div>
+      <button type="button" class="pk-main" id="go">Write the script</button><p class="pk-note" id="stat" role="status" style="text-align:center"></p>
+    </div>
+    <div class="wr-r"><div class="pk-card" id="empty"><p class="pk-note">First sentences, the script and the spoken words show here.</p></div><div class="wr-res" id="res"></div></div>
+  </div>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>Which AI key do I need?</summary><p>Google Gemini and Groq have free keys. Press “Add AI key”, choose a company and follow the link to get one. You add it once, and it works in all our AI tools.</p></details>
+  <details><summary>How exact are the times?</summary><p>They are counted from the number of words, at about 130 words a minute. Read the script aloud once with a clock, because everybody speaks at another speed.</p></details>
+  <details><summary>Can it write in Banglish?</summary><p>Yes. Choose “Banglish” to get Bangla in English letters.</p></details>
+  <details><summary>How do I get the voice or subtitles?</summary><p>Paste the spoken words into our <a href="/text-to-speech/">Text to Speech</a> tool for a voice. When the video is ready, make subtitles with the <a href="/ai-subtitle-generator/">AI Subtitle Generator</a>.</p></details>
+  <details><summary>Are the facts right?</summary><p>Not always. The AI cannot look things up here. Check prices, laws, health tips and numbers before you record.</p></details>
+  <details><summary>Where does my text go?</summary><p>From your browser to the AI company you choose, not to us. On free plans the company may use it to improve its AI, so do not add private things with a free key.</p></details>
+  <details><summary>How many can I do?</summary><p>Each finished script uses one of your free credits for today. If it fails, trying again is free.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="../assets/text-kit.js?v=2"></script>
+<script src="../assets/ai-kit.js?v=2"></script>
+<script src="../assets/write-kit.js?v=2"></script>
+<script src="script.js?v=1"></script>
+<script>window.WT_OWN_LIMIT = "ai-video-script"; /* counts finished jobs, not files */</script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

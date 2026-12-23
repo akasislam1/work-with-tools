@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Meta Title &amp; Description Generator | Work With Tools</title>
+<meta name="description" content="Write the title and description of a web page for Google with AI, see how they look and copy the HTML. In Bangla, English and more. Uses your own free AI key.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="AI Meta Title &amp; Description Generator">
+<meta property="og:description" content="Write the title and description of a web page for Google with AI, see how they look and copy the HTML. In Bangla, English and more. Uses your own free AI key.">
+<meta property="og:url" content="https://www.workwithtool.com/ai-meta-generator/">
+<meta property="og:image" content="https://www.workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.workwithtool.com/ai-meta-generator/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AI Meta Title & Description Generator","url":"https://www.workwithtool.com/ai-meta-generator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Write the title and description of a web page for Google with AI, see how they look and copy the HTML. In Bangla, English and more. Uses your own free AI key."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which AI key do I need?","acceptedAnswer":{"@type":"Answer","text":"Google Gemini and Groq have free keys. Press “Add AI key”, choose a company and follow the link to get one. You add it once, and it works in all our AI tools."}},{"@type":"Question","name":"How long should they be?","acceptedAnswer":{"@type":"Answer","text":"Google cuts by width. About 55 to 60 English letters fit in a title and about 150 in a description. The tool measures the width and says when a text is too wide."}},{"@type":"Question","name":"Will Google use my text?","acceptedAnswer":{"@type":"Answer","text":"Often, but not always. Google can show another title or a piece of the page if it thinks that fits the search better."}},{"@type":"Question","name":"Can I paste a web address?","acceptedAnswer":{"@type":"Answer","text":"No. The AI cannot open web pages here. Copy the text of the page and paste it."}},{"@type":"Question","name":"Where do I put the HTML?","acceptedAnswer":{"@type":"Answer","text":"Between &lt;head&gt; and &lt;/head&gt; of the page. In WordPress paste the title and description into the boxes of your SEO plugin. All tags for sharing can be made with our Meta Tag Generator."}},{"@type":"Question","name":"Where does my text go?","acceptedAnswer":{"@type":"Answer","text":"From your browser to the AI company you choose, not to us. On free plans the company may use it to improve its AI, so do not add private things with a free key."}},{"@type":"Question","name":"How many can I do?","acceptedAnswer":{"@type":"Answer","text":"Each set of five uses one of your free credits for today. If it fails, trying again is free."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/text-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/ai-tools.css?v=3">
+<style>
+.mt-g{margin-bottom:14px;padding:14px;border:1px solid #e3eafa;border-radius:12px;font-family:Arial,"Noto Sans Bengali",sans-serif}.mt-u{color:#4d5156;font-size:.8rem}.mt-t{margin:3px 0;color:#1a0dab;font-size:1.25rem;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mt-d{color:#4d5156;font-size:.88rem;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.mt-r{display:flex;align-items:center;gap:8px;margin:10px 0 6px}.mt-r .pk-lbl{margin-right:auto}
+</style>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>AI Meta Title & Description Generator</h1>
+  <p>Five titles and descriptions for your page, shown as they look on Google.</p>
+</header>
+
+<main class="pk">
+  <p class="ai-line" id="ai"></p>
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div class="wr-two">
+    <div class="pk-card wr-form">
+      <div class="pk-f"><div class="tk-head" style="margin:0"><label for="page">Text of the page</label><button type="button" class="pk-btn sm" data-do="paste" data-for="page">Paste</button><button type="button" class="pk-btn sm" data-do="clear" data-for="page">Clear</button></div><textarea id="page" class="mid" style="min-height:200px" placeholder="Paste the text of the page, or write in a few sentences what it is about" dir="auto"></textarea></div>
+      <div class="pk-f"><label for="keys">Main search words (optional)</label><input type="text" id="keys" maxlength="300" placeholder="used phone price in Bangladesh" autocomplete="off" dir="auto"></div>
+      <div class="pk-f"><label for="brand">Name of the site (optional)</label><input type="text" id="brand" maxlength="80" placeholder="" autocomplete="off" dir="auto"></div>
+      <div class="pk-f"><label for="lang">Language</label><select id="lang"></select></div>
+      <button type="button" class="pk-main" id="go">Write them</button><p class="pk-note" id="stat" role="status" style="text-align:center"></p>
+    </div>
+    <div class="wr-r"><div class="pk-card" id="empty"><p class="pk-note">Five versions show here as Google results.</p></div><div class="wr-res" id="res"></div></div>
+  </div>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>Which AI key do I need?</summary><p>Google Gemini and Groq have free keys. Press “Add AI key”, choose a company and follow the link to get one. You add it once, and it works in all our AI tools.</p></details>
+  <details><summary>How long should they be?</summary><p>Google cuts by width. About 55 to 60 English letters fit in a title and about 150 in a description. The tool measures the width and says when a text is too wide.</p></details>
+  <details><summary>Will Google use my text?</summary><p>Often, but not always. Google can show another title or a piece of the page if it thinks that fits the search better.</p></details>
+  <details><summary>Can I paste a web address?</summary><p>No. The AI cannot open web pages here. Copy the text of the page and paste it.</p></details>
+  <details><summary>Where do I put the HTML?</summary><p>Between &lt;head&gt; and &lt;/head&gt; of the page. In WordPress paste the title and description into the boxes of your SEO plugin. All tags for sharing can be made with our <a href="/meta-tag-generator/">Meta Tag Generator</a>.</p></details>
+  <details><summary>Where does my text go?</summary><p>From your browser to the AI company you choose, not to us. On free plans the company may use it to improve its AI, so do not add private things with a free key.</p></details>
+  <details><summary>How many can I do?</summary><p>Each set of five uses one of your free credits for today. If it fails, trying again is free.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="../assets/text-kit.js?v=2"></script>
+<script src="../assets/ai-kit.js?v=2"></script>
+<script src="../assets/write-kit.js?v=2"></script>
+<script src="script.js?v=1"></script>
+<script>window.WT_OWN_LIMIT = "ai-meta-generator"; /* counts finished jobs, not files */</script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

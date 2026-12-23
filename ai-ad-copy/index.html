@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Ad Copy Generator – Google and Facebook Ads | Work With Tools</title>
+<meta name="description" content="Write headlines and descriptions for Google Ads, or texts for Facebook and Instagram ads with AI, with the letters counted. In Bangla or English. Uses your own free AI key.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="AI Ad Copy Generator – Google and Facebook Ads">
+<meta property="og:description" content="Write headlines and descriptions for Google Ads, or texts for Facebook and Instagram ads with AI, with the letters counted. In Bangla or English. Uses your own free AI key.">
+<meta property="og:url" content="https://www.workwithtool.com/ai-ad-copy/">
+<meta property="og:image" content="https://www.workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.workwithtool.com/ai-ad-copy/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AI Ad Copy Generator","url":"https://www.workwithtool.com/ai-ad-copy/","applicationCategory":"BusinessApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Write headlines and descriptions for Google Ads, or texts for Facebook and Instagram ads with AI, with the letters counted. In Bangla or English. Uses your own free AI key."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which AI key do I need?","acceptedAnswer":{"@type":"Answer","text":"Google Gemini and Groq have free keys. Press “Add AI key”, choose a company and follow the link to get one. You add it once, and it works in all our AI tools."}},{"@type":"Question","name":"How long can the texts be?","acceptedAnswer":{"@type":"Answer","text":"A Google search ad takes up to 15 headlines of 30 letters and 4 descriptions of 90 letters. For Facebook and Instagram there is more room, but about 27 letters for a headline and up to 150 for the main text are advised, because longer texts are cut off."}},{"@type":"Question","name":"Why is a number red?","acceptedAnswer":{"@type":"Answer","text":"That text is too long. The tool already asked the AI once to shorten it. Shorten it by hand."}},{"@type":"Question","name":"Will my ad be accepted?","acceptedAnswer":{"@type":"Answer","text":"Nobody can promise that. Read the rules of Google or Meta for your product. Health, money, politics and before-and-after claims have strict rules."}},{"@type":"Question","name":"How many should I use?","acceptedAnswer":{"@type":"Answer","text":"Put all good ones in. Google and Meta try them and show the ones that work better more often."}},{"@type":"Question","name":"Where does my text go?","acceptedAnswer":{"@type":"Answer","text":"From your browser to the AI company you choose, not to us. On free plans the company may use it to improve its AI, so do not add private things with a free key."}},{"@type":"Question","name":"How many can I do?","acceptedAnswer":{"@type":"Answer","text":"Each finished set of ads uses one of your free credits for today. If it fails, trying again is free."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/text-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/ai-tools.css?v=3">
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>AI Ad Copy Generator</h1>
+  <p>Texts for Google, Facebook and Instagram ads, with every letter counted.</p>
+</header>
+
+<main class="pk">
+  <p class="ai-line" id="ai"></p>
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div class="wr-two">
+    <div class="pk-card wr-form">
+      <div class="pk-f"><label for="net">For</label><select id="net"><option value="google">Google search ads</option><option value="meta">Facebook and Instagram ads</option></select></div>
+      <div class="pk-f"><label for="what">What do you advertise?</label><textarea id="what" class="mid" maxlength="5000" placeholder="Home delivery of fresh fish in Dhaka. Cleaned and cut, order by phone, cash on delivery." dir="auto"></textarea></div>
+      <div class="pk-f"><label for="offer">Offer (optional)</label><input type="text" id="offer" maxlength="300" placeholder="Free delivery over 1,000 taka until 31 January" autocomplete="off" dir="auto"></div>
+      <div class="pk-f"><label for="who">For whom? (optional)</label><input type="text" id="who" maxlength="200" placeholder="Working families in Dhaka" autocomplete="off" dir="auto"></div>
+      <div class="pk-f"><label for="keys">Search words (optional)</label><input type="text" id="keys" maxlength="300" placeholder="fresh fish home delivery" autocomplete="off" dir="auto"></div>
+      <div class="pk-two"><div class="pk-f"><label for="lang">Language</label><select id="lang"></select></div><div class="pk-f"><label for="tone">Tone</label><select id="tone"><option value="clear">Clear</option><option value="friendly">Friendly</option><option value="bold">Bold</option><option value="premium">Elegant</option></select></div></div>
+      <button type="button" class="pk-main" id="go">Write the ads</button><p class="pk-note" id="stat" role="status" style="text-align:center"></p>
+    </div>
+    <div class="wr-r"><div class="pk-card" id="empty"><p class="pk-note">The headlines and texts show here, each with its number of letters.</p></div><div class="wr-res" id="res"></div></div>
+  </div>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>Which AI key do I need?</summary><p>Google Gemini and Groq have free keys. Press “Add AI key”, choose a company and follow the link to get one. You add it once, and it works in all our AI tools.</p></details>
+  <details><summary>How long can the texts be?</summary><p>A Google search ad takes up to 15 headlines of 30 letters and 4 descriptions of 90 letters. For Facebook and Instagram there is more room, but about 27 letters for a headline and up to 150 for the main text are advised, because longer texts are cut off.</p></details>
+  <details><summary>Why is a number red?</summary><p>That text is too long. The tool already asked the AI once to shorten it. Shorten it by hand.</p></details>
+  <details><summary>Will my ad be accepted?</summary><p>Nobody can promise that. Read the rules of Google or Meta for your product. Health, money, politics and before-and-after claims have strict rules.</p></details>
+  <details><summary>How many should I use?</summary><p>Put all good ones in. Google and Meta try them and show the ones that work better more often.</p></details>
+  <details><summary>Where does my text go?</summary><p>From your browser to the AI company you choose, not to us. On free plans the company may use it to improve its AI, so do not add private things with a free key.</p></details>
+  <details><summary>How many can I do?</summary><p>Each finished set of ads uses one of your free credits for today. If it fails, trying again is free.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="../assets/text-kit.js?v=2"></script>
+<script src="../assets/ai-kit.js?v=2"></script>
+<script src="../assets/write-kit.js?v=2"></script>
+<script src="script.js?v=1"></script>
+<script>window.WT_OWN_LIMIT = "ai-ad-copy"; /* counts finished jobs, not files */</script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

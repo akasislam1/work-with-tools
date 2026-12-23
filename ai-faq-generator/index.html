@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI FAQ Generator – Questions and Answers for Your Page | Work With Tools</title>
+<meta name="description" content="Make questions and answers for a product, service or web page with AI, change them, and copy them as text, HTML or schema. In Bangla or English. Uses your own free AI key.">
+<meta name="theme-color" content="#1f4bd8">
+<meta property="og:title" content="AI FAQ Generator – Questions and Answers for Your Page">
+<meta property="og:description" content="Make questions and answers for a product, service or web page with AI, change them, and copy them as text, HTML or schema. In Bangla or English. Uses your own free AI key.">
+<meta property="og:url" content="https://www.workwithtool.com/ai-faq-generator/">
+<meta property="og:image" content="https://www.workwithtool.com/assets/og-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://www.workwithtool.com/ai-faq-generator/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AI FAQ Generator","url":"https://www.workwithtool.com/ai-faq-generator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Make questions and answers for a product, service or web page with AI, change them, and copy them as text, HTML or schema. In Bangla or English. Uses your own free AI key."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which AI key do I need?","acceptedAnswer":{"@type":"Answer","text":"Google Gemini and Groq have free keys. Press “Add AI key”, choose a company and follow the link to get one. You add it once, and it works in all our AI tools."}},{"@type":"Question","name":"Does Google still show FAQ in the results?","acceptedAnswer":{"@type":"Answer","text":"No. Google stopped showing questions and answers under a result in May 2026. They still help readers, and other programs can read the schema, but do not expect more room on Google."}},{"@type":"Question","name":"What does [how many days] mean?","acceptedAnswer":{"@type":"Answer","text":"Your text did not tell it. Fill it in or remove the question before you publish."}},{"@type":"Question","name":"What is foldable HTML?","acceptedAnswer":{"@type":"Answer","text":"Each question opens when somebody presses it. It works in every modern browser without a script."}},{"@type":"Question","name":"Which copy button do I need?","acceptedAnswer":{"@type":"Answer","text":"“Copy” is for WordPress, Google Docs and messages. “HTML” is for the code of a page. “Schema” is the hidden code for search engines and goes in the same page as the visible questions."}},{"@type":"Question","name":"Where does my text go?","acceptedAnswer":{"@type":"Answer","text":"From your browser to the AI company you choose, not to us. On free plans the company may use it to improve its AI, so do not add private things with a free key."}},{"@type":"Question","name":"How many can I do?","acceptedAnswer":{"@type":"Answer","text":"Each finished list uses one of your free credits for today. If it fails, trying again is free."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
+<link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/text-tools.css?v=1">
+<link rel="stylesheet" href="../assets/css/ai-tools.css?v=3">
+<style>
+.fq-l{display:grid;gap:12px}.fq-r{display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:8px;align-items:start}.fq-r>div{display:grid;gap:6px}.pk .fq-q{font-weight:700}
+</style>
+</head>
+<body class="tp">
+<div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
+<header class="tp-head">
+  <h1>AI FAQ Generator</h1>
+  <p>Questions and answers for your page, as text, HTML or schema.</p>
+</header>
+
+<main class="pk">
+  <p class="ai-line" id="ai"></p>
+  <p id="msg" class="pk-msg" role="status" hidden></p>
+  <div class="wr-two">
+    <div class="pk-card wr-form">
+      <div class="pk-f"><div class="tk-head" style="margin:0"><label for="page">Your page, product or service</label><button type="button" class="pk-btn sm" data-do="paste" data-for="page">Paste</button><button type="button" class="pk-btn sm" data-do="clear" data-for="page">Clear</button></div><textarea id="page" style="min-height:220px" placeholder="Paste the text of the page. Or write the facts: price, delivery, return, warranty, opening hours." dir="auto"></textarea></div>
+      <div class="pk-f"><label for="asked">Questions people already ask (optional)</label><textarea id="asked" class="short" maxlength="2000" placeholder="Do you deliver outside Dhaka?" dir="auto"></textarea></div>
+      <div class="pk-two"><div class="pk-f"><label for="many">How many?</label><select id="many"><option value="5">5</option><option value="8" selected>8</option><option value="12">12</option></select></div><div class="pk-f"><label for="long">Answers</label><select id="long"><option value="short">Short</option><option value="normal">Normal</option></select></div></div>
+      <div class="pk-f"><label for="lang">Language</label><select id="lang"></select></div>
+      <button type="button" class="pk-main" id="go">Write the questions</button><p class="pk-note" id="stat" role="status" style="text-align:center"></p>
+    </div>
+    <div class="wr-r"><div class="pk-card" id="empty"><p class="pk-note">The questions and answers show here. You can change or remove each one.</p></div><div class="wr-res" id="res"></div></div>
+  </div>
+</main>
+
+<section class="tp-faq">
+  <h2>Questions</h2>
+  <details><summary>Which AI key do I need?</summary><p>Google Gemini and Groq have free keys. Press “Add AI key”, choose a company and follow the link to get one. You add it once, and it works in all our AI tools.</p></details>
+  <details><summary>Does Google still show FAQ in the results?</summary><p>No. Google stopped showing questions and answers under a result in May 2026. They still help readers, and other programs can read the schema, but do not expect more room on Google.</p></details>
+  <details><summary>What does [how many days] mean?</summary><p>Your text did not tell it. Fill it in or remove the question before you publish.</p></details>
+  <details><summary>What is foldable HTML?</summary><p>Each question opens when somebody presses it. It works in every modern browser without a script.</p></details>
+  <details><summary>Which copy button do I need?</summary><p>“Copy” is for WordPress, Google Docs and messages. “HTML” is for the code of a page. “Schema” is the hidden code for search engines and goes in the same page as the visible questions.</p></details>
+  <details><summary>Where does my text go?</summary><p>From your browser to the AI company you choose, not to us. On free plans the company may use it to improve its AI, so do not add private things with a free key.</p></details>
+  <details><summary>How many can I do?</summary><p>Each finished list uses one of your free credits for today. If it fails, trying again is free.</p></details>
+</section>
+<script src="../assets/photo-kit.js?v=2"></script>
+<script src="../assets/text-kit.js?v=2"></script>
+<script src="../assets/ai-kit.js?v=2"></script>
+<script src="../assets/write-kit.js?v=2"></script>
+<script src="script.js?v=1"></script>
+<script>window.WT_OWN_LIMIT = "ai-faq-generator"; /* counts finished jobs, not files */</script>
+<script src="../assets/tools.js"></script>
+<script src="../assets/site.js"></script>
+</body>
+</html>

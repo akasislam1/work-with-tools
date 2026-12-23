@@ -1214,6 +1214,86 @@ window.TOOLS = [
     "kw": "caption hashtag generator facebook instagram tiktok twitter linkedin social media post ai gemini groq",
     "icon": "<path d=\"M4 4h16v12H10l-4 4v-4H4z\"/><path d=\"M10.5 7 9.5 13M14.5 7l-1 6M8.3 9h7.4M8 11.2h7.4\"/>",
     "bn": "ক্যাপশন হ্যাশট্যাগ ফেসবুক পোস্ট caption hashtag facebook post"
+  },
+  {
+    "slug": "ai-video-script",
+    "cat": "video-audio",
+    "name": "AI Video Script & Hook Writer",
+    "status": "live",
+    "desc": "A script with a strong first sentence for YouTube, Reels or TikTok. Uses your own AI key.",
+    "kw": "video script writer hook youtube shorts reels tiktok scenario voiceover ai gemini groq",
+    "icon": "<path d=\"M3 9h18v11H3zM3 9l1.5-5 17 2.5-.5 2.5M8 4.6 7 9M13.5 5.4l-1 3.6\"/><path d=\"M7 13h10M7 16.5h6\"/>",
+    "bn": "ভিডিও স্ক্রিপ্ট হুক video script hook lekha"
+  },
+  {
+    "slug": "ai-ad-copy",
+    "cat": "marketing-seo",
+    "name": "AI Ad Copy Generator",
+    "status": "live",
+    "desc": "Texts for Google, Facebook and Instagram ads, with every letter counted. Uses your own AI key.",
+    "kw": "ad copy ads generator google ads facebook ads instagram headline description advertisement boost ai gemini groq",
+    "icon": "<path d=\"M4 10v4h3l8 4.5v-13L7 10z\"/><path d=\"M18 9.5a4 4 0 0 1 0 5M7.5 14.5 9 20h2.5l-1.3-4\"/>",
+    "bn": "বিজ্ঞাপন লেখা ফেসবুক গুগল এড biggapon ad copy boost"
+  },
+  {
+    "slug": "ai-business-names",
+    "cat": "marketing-seo",
+    "name": "AI Business Name & Slogan Generator",
+    "status": "live",
+    "desc": "Names and slogans for a shop or company, with a check of the .com address. Uses your own AI key.",
+    "kw": "business name generator company shop brand slogan tagline domain checker com ai gemini groq",
+    "icon": "<path d=\"M4 10v10h16V10M3 10l2-6h14l2 6z\"/><path d=\"M3 10a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0\"/><path d=\"M9.5 20v-4.5h5V20\"/>",
+    "bn": "ব্যবসার নাম দোকানের নাম স্লোগান ডোমেইন bebsar nam dokaner nam slogan"
+  },
+  {
+    "slug": "ai-review-reply",
+    "cat": "marketing-seo",
+    "name": "AI Review Reply Writer",
+    "status": "live",
+    "desc": "Polite answers to good and bad customer reviews. Uses your own AI key.",
+    "kw": "review reply response answer customer google maps facebook daraz feedback ai gemini groq",
+    "icon": "<path d=\"M4 4h16v11H11l-5 4.5V15H4z\"/><path d=\"m12 6 1.1 2.2 2.4.3-1.8 1.7.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.7 2.4-.3z\"/>",
+    "bn": "রিভিউ উত্তর কাস্টমার review er uttor customer"
+  },
+  {
+    "slug": "ai-meta-generator",
+    "cat": "marketing-seo",
+    "name": "AI Meta Title & Description Generator",
+    "status": "live",
+    "desc": "Five titles and descriptions for your page, shown as on Google. Uses your own AI key.",
+    "kw": "meta title description generator seo google snippet serp ai gemini groq",
+    "icon": "<circle cx=\"17\" cy=\"16.5\" r=\"3.5\"/><path d=\"m19.6 19.1 2.4 2.4M3 5h14M3 9.5h10M3 14h7M3 18.5h7\"/>",
+    "bn": "মেটা টাইটেল ডেসক্রিপশন এসইও meta title description seo"
+  },
+  {
+    "slug": "ai-keyword-ideas",
+    "cat": "marketing-seo",
+    "name": "AI Keyword Ideas & Grouping",
+    "status": "live",
+    "desc": "Find search phrases in Bangla and English, or group your own list. Uses your own AI key.",
+    "kw": "keyword ideas research grouping cluster clustering seo search intent long tail ai gemini groq",
+    "icon": "<circle cx=\"7\" cy=\"7\" r=\"3.5\"/><circle cx=\"17.5\" cy=\"6\" r=\"2\"/><circle cx=\"6\" cy=\"18\" r=\"2\"/><circle cx=\"16.5\" cy=\"16.5\" r=\"3.5\"/><path d=\"M10.4 6.7l5.1-.5M6.6 10.5 6.2 16M9.5 9.5l4.5 4.5\"/>",
+    "bn": "কীওয়ার্ড আইডিয়া গ্রুপ এসইও keyword idea research seo"
+  },
+  {
+    "slug": "ai-faq-generator",
+    "cat": "marketing-seo",
+    "name": "AI FAQ Generator",
+    "status": "live",
+    "desc": "Questions and answers for your page, as text, HTML or schema. Uses your own AI key.",
+    "kw": "faq generator questions answers schema html product page ai gemini groq",
+    "icon": "<path d=\"M3 4h12v9H8l-3 3v-3H3z\"/><path d=\"M7.5 7.2a1.6 1.6 0 1 1 2 1.7v.6M9.5 11.2v.01\"/><path d=\"M18 9h3v9h-2v2.5L16.5 18H11\"/>",
+    "bn": "প্রশ্ন উত্তর faq proshno uttor"
+  },
+  {
+    "slug": "ai-alt-text",
+    "cat": "image",
+    "name": "AI Image Alt Text Generator",
+    "status": "live",
+    "desc": "Descriptions of up to 30 images for blind visitors and Google Images. Uses your own AI key.",
+    "kw": "alt text generator image description seo accessibility photo caption html ai gemini groq",
+    "icon": "<rect x=\"3\" y=\"3\" width=\"18\" height=\"12\" rx=\"2\"/><circle cx=\"8\" cy=\"7.5\" r=\"1.4\"/><path d=\"m5 13 4-4 3 3 2.5-2.5L19 13M5 18.5h14M5 21.5h8\"/>",
+    "bn": "ছবির বিবরণ অল্ট টেক্সট chobir biboron alt text"
   }
 ];
 window.ADS = {

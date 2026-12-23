@@ -24,6 +24,21 @@ window.WRITE = (function () {
     const box = el("div", { className: "pk-card" }, el("div", { className: "tk-head" }, el("label", { htmlFor: id, textContent: o.label }), n, copyButton(() => t.value)), t); box.text = t; return box;
   }
   const gaps = (t) => new Set(t.match(/\[[^\[\]\n]{2,60}\]/g) || []).size, gapNote = (t) => { const n = gaps(t); return n ? "Done. Fill in the " + (n > 1 ? n + " parts" : "part") + " in [brackets]." : "Done. Read it once before you use it."; };
+  /* A card with several short texts, one in each row. o: {label, items, max} */
+  function rows(o) {
+    const L = el("ol", { className: "wr-rows" }), all = () => [...L.querySelectorAll("textarea")].map((t) => t.value.trim()).filter(Boolean); o.items.forEach((v, i) => { const t = el("textarea", { value: v, dir: "auto", rows: 1, className: "wr-t" }), n = el("span", { className: "pk-val" }), count = () => { const k = letters(t.value); n.textContent = TK.num(k) + (o.max ? " / " + TK.num(o.max) : ""); n.classList.toggle("over", !!o.max && k > o.max); }; t.setAttribute("aria-label", o.label + " " + (i + 1)); t.oninput = count; count(); L.append(el("li", {}, t, n, copyButton(() => t.value))); });
+    const box = el("div", { className: "pk-card" }, el("div", { className: "tk-head" }, el("h2", { textContent: o.label }), copyButton(() => all().join("\n"), "Copy all")), L); box.all = all; return box;
+  }
+  /* A list from the AI, whatever form it came in */
+  const list = (v) => [...new Set((Array.isArray(v) ? v : typeof v === "string" ? v.split("\n") : []).map((x) => clean(x && typeof x === "object" ? x.text || x.name || "" : x).replace(/^[-•*]\s*/, "")).filter(Boolean))];
+  function put(cards, note) { $("res").replaceChildren(...cards.filter(Boolean)); $("empty").hidden = true; stat(note); if (innerWidth < 900) $("res").scrollIntoView({ behavior: "smooth", block: "start" }); }
+  const bad = () => AI.fail("format", "The AI sent an incomplete answer. Please try again.");
+  /* A sheet for Excel. A cell that starts like a formula gets a ' in front. */
+  const csv = (R, name) => PK.download(new Blob(["\ufeff" + R.map((r) => r.map((c) => { c = String(c).replace(/^[=+@\t]/, "'$&"); return /[",\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; }).join(",")).join("\r\n")], { type: "text/csv" }), name);
+  const button = (t, fn) => { const b = el("button", { type: "button", className: "pk-btn sm", textContent: t }); b.onclick = fn; return b; };
+  /* The start of a text that fits in part of one question */
+  function fit(t, share) { const p = AI.cut(t.trim(), Math.floor((AI.limit("room") - 700) * share)); return { text: p[0] || "", cut: p.length > 1 }; }
+  const CUT = () => " Your text was long, so " + AI.name() + " read only its first part.";
   /* Status line under a button. task() clears a line that says work is still going on. */
   const stat = (t) => { $("stat").textContent = t || ""; }, idle = () => { if (/…$|seconds\.$/.test($("stat").textContent)) stat(""); };
   const need = (id, words) => { if ($(id).value.trim()) return true; PK.msg($("msg"), words, "err"); $(id).focus(); return false; };
@@ -64,12 +79,13 @@ window.WRITE = (function () {
   const plain = (md) => md.replace(/^\s*#{1,6}\s+/gm, "").replace(/\*\*/g, ""), html = (md) => Array.from(rich(md).children).map((n) => n.outerHTML).join("\n");
   async function copyRich(md) { try { await navigator.clipboard.write([new ClipboardItem({ "text/html": new Blob([html(md)], { type: "text/html" }), "text/plain": new Blob([plain(md)], { type: "text/plain" }) })]); return true; } catch (e) { return TK.copy(plain(md)); } }
 
-  /* ---------- a photo to go with the question (Gemini only) ---------- */
+  /* ---------- a photo to go with the question ---------- */
+  async function small(f) { const bmp = await createImageBitmap(f), k = Math.min(1, 1024 / Math.max(bmp.width, bmp.height)), c = PK.canvas(Math.max(1, Math.round(bmp.width * k)), Math.max(1, Math.round(bmp.height * k))), x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(bmp, 0, 0, c.width, c.height); bmp.close(); return c.toDataURL("image/jpeg", 0.85); }
   function photo(host) {
     let data = null; const pick = el("input", { type: "file", accept: "image/*", hidden: true }), b = el("button", { type: "button", className: "pk-btn sm", textContent: "Add a photo" }), no = el("button", { type: "button", className: "pk-btn sm", textContent: "Remove", hidden: true }), img = el("img", { alt: "Your photo", hidden: true, className: "wr-pic" });
     host.append(img, b, no, pick); b.onclick = () => pick.click(); const drop = () => { data = null; img.hidden = no.hidden = true; img.removeAttribute("src"); b.textContent = "Add a photo"; }; no.onclick = drop;
-    pick.onchange = async () => { const f = pick.files[0]; pick.value = ""; if (!f) return; try { const bmp = await createImageBitmap(f), k = Math.min(1, 1024 / Math.max(bmp.width, bmp.height)), c = PK.canvas(Math.max(1, Math.round(bmp.width * k)), Math.max(1, Math.round(bmp.height * k))), x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(bmp, 0, 0, c.width, c.height); bmp.close(); const u = c.toDataURL("image/jpeg", 0.85); data = u.split(",")[1]; img.src = u; img.hidden = no.hidden = false; b.textContent = "Change photo"; PK.msg($("msg"), ""); } catch (e) { PK.msg($("msg"), "This photo could not be opened. Use a JPG, PNG or WebP photo.", "err"); } };
-    return { has: () => !!data, files() { if (!data) return undefined; if (AI.company() !== "gemini") throw AI.fail("scan", "Only Gemini can look at photos here. Press “Change” at the top and choose Google Gemini, or remove the photo."); return [{ type: "image/jpeg", data }]; } };
+    pick.onchange = async () => { const f = pick.files[0]; pick.value = ""; if (!f) return; try { const u = await small(f); data = u.split(",")[1]; img.src = u; img.hidden = no.hidden = false; b.textContent = "Change photo"; PK.msg($("msg"), ""); } catch (e) { PK.msg($("msg"), "This photo could not be opened. Use a JPG, PNG or WebP photo.", "err"); } };
+    return { has: () => !!data, files: () => data ? [{ type: "image/jpeg", data }] : undefined };
   }
-  return { TRUE, GAP, remember, langs, lang, letters, clean, clip, copyButton, card, gaps, gapNote, stat, idle, need, tooLong, parts, digest, diff, rich, plain, html, copyRich, photo };
+  return { TRUE, GAP, remember, langs, lang, letters, clean, clip, copyButton, card, gaps, gapNote, stat, idle, need, tooLong, parts, digest, diff, rich, plain, html, copyRich, photo, small, rows, list, put, bad, csv, button, fit, CUT };
 })();

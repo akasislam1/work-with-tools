@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AI Caption & Hashtag Generator","url":"https://www.workwithtool.com/ai-caption-generator/","applicationCategory":"MultimediaApplication","operatingSystem":"Any (runs in the browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Get 5 captions with hashtags for Facebook, Instagram, TikTok, X or LinkedIn with AI, in Bangla, Banglish or English. Uses your own free AI key."}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which AI key do I need?","acceptedAnswer":{"@type":"Answer","text":"Google Gemini and Groq have free keys. Press “Add AI key”, choose a company and follow the link to get one. You add it once, and it works in all our AI tools."}},{"@type":"Question","name":"Why only a few hashtags?","acceptedAnswer":{"@type":"Answer","text":"Instagram allows at most 5 hashtags in a post since December 2025. A few that really fit work better than many on the other sites too."}},{"@type":"Question","name":"Can it write in Banglish?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose “Banglish” to get Bangla in English letters."}},{"@type":"Question","name":"Can it see my photo?","acceptedAnswer":{"@type":"Answer","text":"Yes, with a Gemini key. The photo is made small in your browser first. Do not use a photo of other people without asking them."}},{"@type":"Question","name":"Does it post for me?","acceptedAnswer":{"@type":"Answer","text":"No. Copy the caption you like and paste it into the app."}},{"@type":"Question","name":"Where does my text go?","acceptedAnswer":{"@type":"Answer","text":"From your browser to the AI company you choose, not to us. On free plans the company may use it to improve its AI, so do not add private things with a free key."}},{"@type":"Question","name":"How many can I do?","acceptedAnswer":{"@type":"Answer","text":"Each set of five captions uses one of your free credits for today. If it fails, trying again is free."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which AI key do I need?","acceptedAnswer":{"@type":"Answer","text":"Google Gemini and Groq have free keys. Press “Add AI key”, choose a company and follow the link to get one. You add it once, and it works in all our AI tools."}},{"@type":"Question","name":"Why only a few hashtags?","acceptedAnswer":{"@type":"Answer","text":"Instagram allows at most 5 hashtags in a post since December 2025. A few that really fit work better than many on the other sites too."}},{"@type":"Question","name":"Can it write in Banglish?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose “Banglish” to get Bangla in English letters."}},{"@type":"Question","name":"Can it see my photo?","acceptedAnswer":{"@type":"Answer","text":"Yes. The photo is made small in your browser first. Do not use a photo of other people without asking them."}},{"@type":"Question","name":"Does it post for me?","acceptedAnswer":{"@type":"Answer","text":"No. Copy the caption you like and paste it into the app."}},{"@type":"Question","name":"Where does my text go?","acceptedAnswer":{"@type":"Answer","text":"From your browser to the AI company you choose, not to us. On free plans the company may use it to improve its AI, so do not add private things with a free key."}},{"@type":"Question","name":"How many can I do?","acceptedAnswer":{"@type":"Answer","text":"Each set of five captions uses one of your free credits for today. If it fails, trying again is free."}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Instrument+Sans:wght@400;500;600;700&display=swap">
@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="../assets/css/tool-page.css?v=1">
 <link rel="stylesheet" href="../assets/css/photo-tools.css?v=1">
 <link rel="stylesheet" href="../assets/css/text-tools.css?v=1">
-<link rel="stylesheet" href="../assets/css/ai-tools.css?v=2">
+<link rel="stylesheet" href="../assets/css/ai-tools.css?v=3">
 </head>
 <body class="tp">
 <div class="wt-bar"><a class="wt-logo" href="/"><span class="wt-mark"><img src="/assets/logo-mark.png" alt="" width="26" height="26" loading="lazy"></span>Work With Tools</a><a class="wt-all" href="/">All tools</a></div>
@@ -39,7 +39,7 @@
   <div class="wr-two">
     <div class="pk-card wr-form">
       <div class="pk-f"><label for="topic">What is the post about?</label><textarea id="topic" class="mid" maxlength="5000" placeholder="New winter hoodies in our shop, 850 taka, free delivery in Dhaka until Friday" dir="auto"></textarea></div>
-      <div class="pk-row" id="photo"></div><p class="pk-note">With a Gemini key the AI can also look at your photo.</p>
+      <div class="pk-row" id="photo"></div><p class="pk-note">The AI can also look at your photo.</p>
       <div class="pk-two"><div class="pk-f"><label for="net">For</label><select id="net"><option value="facebook">Facebook</option><option value="instagram">Instagram</option><option value="tiktok">TikTok or Reels</option><option value="x">X (Twitter)</option><option value="linkedin">LinkedIn</option></select></div><div class="pk-f"><label for="lang">Language</label><select id="lang"></select></div></div>
       <div class="pk-two"><div class="pk-f"><label for="goal">You want people to</label><select id="goal"><option value="talk">Comment</option><option value="sell">Buy or message you</option><option value="tell">Know the news</option><option value="feel">Feel something</option></select></div><div class="pk-f"><label for="tone">Tone</label><select id="tone"><option value="friendly">Friendly</option><option value="funny">Funny</option><option value="pro">Professional</option><option value="poetic">Poetic</option></select></div></div>
       <div class="pk-two"><div class="pk-f"><label for="emoji">Emoji</label><select id="emoji"><option value="few">A few</option><option value="none">None</option><option value="many">Many</option></select></div><div class="pk-f"><label for="tags">Hashtags</label><select id="tags"><option value="yes">Yes</option><option value="no">No</option></select></div></div>
@@ -54,15 +54,15 @@
   <details><summary>Which AI key do I need?</summary><p>Google Gemini and Groq have free keys. Press “Add AI key”, choose a company and follow the link to get one. You add it once, and it works in all our AI tools.</p></details>
   <details><summary>Why only a few hashtags?</summary><p>Instagram allows at most 5 hashtags in a post since December 2025. A few that really fit work better than many on the other sites too.</p></details>
   <details><summary>Can it write in Banglish?</summary><p>Yes. Choose “Banglish” to get Bangla in English letters.</p></details>
-  <details><summary>Can it see my photo?</summary><p>Yes, with a Gemini key. The photo is made small in your browser first. Do not use a photo of other people without asking them.</p></details>
+  <details><summary>Can it see my photo?</summary><p>Yes. The photo is made small in your browser first. Do not use a photo of other people without asking them.</p></details>
   <details><summary>Does it post for me?</summary><p>No. Copy the caption you like and paste it into the app.</p></details>
   <details><summary>Where does my text go?</summary><p>From your browser to the AI company you choose, not to us. On free plans the company may use it to improve its AI, so do not add private things with a free key.</p></details>
   <details><summary>How many can I do?</summary><p>Each set of five captions uses one of your free credits for today. If it fails, trying again is free.</p></details>
 </section>
 <script src="../assets/photo-kit.js?v=2"></script>
 <script src="../assets/text-kit.js?v=2"></script>
-<script src="../assets/ai-kit.js?v=1"></script>
-<script src="../assets/write-kit.js?v=1"></script>
+<script src="../assets/ai-kit.js?v=2"></script>
+<script src="../assets/write-kit.js?v=2"></script>
 <script src="script.js?v=1"></script>
 <script>window.WT_OWN_LIMIT = "ai-caption-generator"; /* counts finished jobs, not files */</script>
 <script src="../assets/tools.js"></script>

@@ -30,7 +30,7 @@ const DEFAULTS = {
 const MEDIA_TOOLS = ['video-to-mp3', 'video-trimmer', 'video-compressor', 'mute-video', 'audio-cutter', 'audio-converter', 'gif-maker'];
 /* Tools with their own starting limits. They apply until a row for the tool is saved in /admin/ > Premium. */
 const AI_QUOTA = { guest: null, free: 30, premium: null };
-const TOOL_QUOTA = { 'stock-metadata-generator': AI_QUOTA, 'ai-translator': AI_QUOTA, 'ai-transcription': AI_QUOTA, 'ai-subtitle-generator': AI_QUOTA, 'ai-pdf-summary': AI_QUOTA, 'youtube-title-generator': AI_QUOTA, 'ai-product-description': AI_QUOTA, 'ai-grammar-checker': AI_QUOTA, 'ai-paraphraser': AI_QUOTA, 'ai-text-summarizer': AI_QUOTA, 'ai-email-writer': AI_QUOTA, 'ai-cover-letter': AI_QUOTA, 'ai-blog-writer': AI_QUOTA, 'ai-caption-generator': AI_QUOTA };
+const TOOL_QUOTA = { 'stock-metadata-generator': AI_QUOTA, 'ai-translator': AI_QUOTA, 'ai-transcription': AI_QUOTA, 'ai-subtitle-generator': AI_QUOTA, 'ai-pdf-summary': AI_QUOTA, 'youtube-title-generator': AI_QUOTA, 'ai-product-description': AI_QUOTA, 'ai-grammar-checker': AI_QUOTA, 'ai-paraphraser': AI_QUOTA, 'ai-text-summarizer': AI_QUOTA, 'ai-email-writer': AI_QUOTA, 'ai-cover-letter': AI_QUOTA, 'ai-blog-writer': AI_QUOTA, 'ai-caption-generator': AI_QUOTA, 'ai-video-script': AI_QUOTA, 'ai-ad-copy': AI_QUOTA, 'ai-business-names': AI_QUOTA, 'ai-review-reply': AI_QUOTA, 'ai-meta-generator': AI_QUOTA, 'ai-keyword-ideas': AI_QUOTA, 'ai-faq-generator': AI_QUOTA, 'ai-alt-text': AI_QUOTA };
 function cleanCfg(c) {
   c = c || {};
   const num = (v, d, min, max) => { v = Number(v); return Number.isFinite(v) ? Math.min(max, Math.max(min, Math.round(v))) : d; };

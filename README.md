@@ -8,6 +8,7 @@ This is the complete, merged project — ready to push to GitHub and deploy on V
 
 - 120 live tools (each its own top-level folder, e.g. `/crop-photo/`, `/sign-pdf/`)
 - `index.html` — homepage (search + category filter + tool grid), driven by `assets/tools.js`
+- The tool cards in `index.html` are also written into the page as plain HTML, so search engines see every tool link. The script on the page draws them again from `assets/tools.js`, so visitors always see the latest list. After adding or removing tools, update this copy too
 - `assets/` — shared CSS/JS, the site's logo/icons, and per-tool CSS
 - `api/` — Vercel serverless functions (accounts, premium/usage limits, admin, OG-image fetch helper)
 - `admin/` — the tools/ads/premium management panel (`/admin/`)

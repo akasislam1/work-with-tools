@@ -1300,9 +1300,37 @@ window.ADS = {
   "enabled": false,
   "adsenseClient": "",
   "slots": {
-    "homeTop": { "on": false, "type": "code", "code": "", "img": "", "link": "", "alt": "" },
-    "homeMiddle": { "on": false, "type": "code", "code": "", "img": "", "link": "", "alt": "" },
-    "toolTop": { "on": false, "type": "code", "code": "", "img": "", "link": "", "alt": "" },
-    "toolBottom": { "on": false, "type": "code", "code": "", "img": "", "link": "", "alt": "" }
+    "homeTop": {
+      "on": false,
+      "type": "code",
+      "code": "<script src=\"https://quge5.com/88/tag.min.js\" data-zone=\"328475\" async data-cfasync=\"false\"></script>",
+      "img": "",
+      "link": "",
+      "alt": ""
+    },
+    "homeMiddle": {
+      "on": false,
+      "type": "code",
+      "code": "",
+      "img": "",
+      "link": "",
+      "alt": ""
+    },
+    "toolTop": {
+      "on": false,
+      "type": "code",
+      "code": "",
+      "img": "",
+      "link": "",
+      "alt": ""
+    },
+    "toolBottom": {
+      "on": false,
+      "type": "code",
+      "code": "",
+      "img": "",
+      "link": "",
+      "alt": ""
+    }
   }
 };

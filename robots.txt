@@ -4,5 +4,4 @@ Disallow: /admin/
 Disallow: /api/
 Disallow: /login/
 Disallow: /signup/
-
 Sitemap: https://www.workwithtool.com/sitemap.xml

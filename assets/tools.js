@@ -9,6 +9,7 @@ window.SITE = {
     "background-remover",
     "merge-pdf",
     "compress-pdf",
+    "job-photo-resizer",
     "passport-photo",
     "image-to-text",
     "cv-maker",
@@ -23,7 +24,8 @@ window.SITE = {
     "/bn/",
     "/bn/age-calculator/",
     "/bn/cv-maker/",
-    "/bn/bijoy-to-unicode/"
+    "/bn/bijoy-to-unicode/",
+    "/bn/job-photo-resizer/"
   ]
 };
 window.TOOL_CATS = [
@@ -194,6 +196,16 @@ window.TOOLS = [
     "kw": "resize scale dimensions pixels width height percent instagram facebook youtube signature",
     "icon": "<path d=\"M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7\"/>",
     "bn": "ছবির মাপ রিসাইজ সিগনেচার ৩০০x৩০০ চাকরির আবেদন chobir map resize signature 300x300 300x80 chakrir abedon teletalk"
+  },
+  {
+    "slug": "job-photo-resizer",
+    "cat": "image",
+    "name": "Job Photo & Signature Resizer",
+    "status": "live",
+    "desc": "Make a 300×300 photo and a 300×80 signature for online job forms.",
+    "kw": "job form application photo signature resize 300x300 300x80 100kb 60kb teletalk bpsc bcs",
+    "icon": "<rect x=\"3\" y=\"3\" width=\"11\" height=\"12\" rx=\"2\"/><circle cx=\"8.5\" cy=\"7.5\" r=\"1.8\"/><path d=\"M5.5 12.5a3 3 0 0 1 6 0M4 20c2-3 3-3 4 0 1-2 2-2 3 0h9\"/>",
+    "bn": "চাকরির ছবি স্বাক্ষর রিসাইজ টেলিটক chakrir chobi sakkhor signature resize teletalk"
   },
   {
     "slug": "passport-photo",

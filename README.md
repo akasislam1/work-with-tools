@@ -6,7 +6,7 @@ Free image, PDF and document tools that run entirely in the browser (no uploads,
 
 This is the complete, merged project — ready to push to GitHub and deploy on Vercel as-is.
 
-- 120 live tools (each its own top-level folder, e.g. `/crop-photo/`, `/sign-pdf/`)
+- 121 live tools (each its own top-level folder, e.g. `/crop-photo/`, `/sign-pdf/`)
 - `index.html` — homepage (search + category filter + tool grid), driven by `assets/tools.js`
 - The tool cards in `index.html` are also written into the page as plain HTML, so search engines see every tool link. The script on the page draws them again from `assets/tools.js`, so visitors always see the latest list. After adding or removing tools, update this copy too
 - `assets/` — shared CSS/JS, the site's logo/icons, and per-tool CSS
